@@ -445,7 +445,7 @@
     <string name="settings_section_app">செயலி</string>
     <string name="settings_about_version">பதிப்பு %1$s</string>
     <string name="settings_about_source_code">மூலக் குறியீடு</string>
-    <string name="settings_about_source_code_summary">github.com/SwitchToWork/PebbleGram</string>
+    <string name="settings_about_source_code_summary">github.com/SwitchToWork/BonkiGram</string>
     <string name="settings_about_privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="settings_about_privacy_policy_summary">உங்கள் தரவை BonkiGram என்ன செய்கிறது</string>
     <string name="settings_about_license">உரிமம்</string>

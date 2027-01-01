@@ -6,9 +6,9 @@ Categories:
   - Messaging
 License: GPL-3.0-or-later
 AuthorName: Bonki Labs
-SourceCode: https://github.com/SwitchToWork/PebbleGram
-IssueTracker: https://github.com/SwitchToWork/PebbleGram/issues
-Changelog: https://github.com/SwitchToWork/PebbleGram/blob/HEAD/CHANGELOG.md
+SourceCode: https://github.com/SwitchToWork/BonkiGram
+IssueTracker: https://github.com/SwitchToWork/BonkiGram/issues
+Changelog: https://github.com/SwitchToWork/BonkiGram/blob/HEAD/CHANGELOG.md
 Translation: https://hosted.weblate.org/engage/bonkigram/
 
 AntiFeatures:
@@ -22,7 +22,7 @@ AutoName: BonkiGram
 # Descriptions, graphics and screenshots come from fastlane/metadata/android/en-US/ in the repository.
 
 RepoType: git
-Repo: https://github.com/SwitchToWork/PebbleGram.git
+Repo: https://github.com/SwitchToWork/BonkiGram.git
 
 Builds:
   # One build per ABI, as the GitHub releases: version codes MAJOR*1_000_000 + MINOR*10_000 + PATCH*100 + ABI index

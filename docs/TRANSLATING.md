@@ -71,7 +71,7 @@ One Weblate project, **BonkiGram** (slug `bonkigram`), with one component per mo
 **Settings → Access**: public; **Settings → Workflow**: translation review on, "Enable suggestions" on; **Settings →
 Machine translation**: none configured (no machine translation reaches the repository).
 
-The repository connection: connect the Hosted Weblate GitHub App to `SwitchToWork/PebbleGram` ("Connect GitHub
+The repository connection: connect the Hosted Weblate GitHub App to `SwitchToWork/BonkiGram` ("Connect GitHub
 account" on Hosted Weblate), or add the `weblate` user as a collaborator with write access. Then create the first
 component, **Settings**, "From version control", with these values (the others are the same but for the name, slug and
 paths, and choose "Use existing repository: bonkigram/settings" so they share one checkout and one pull request):
@@ -80,10 +80,10 @@ paths, and choose "Use existing repository: bonkigram/settings" so they share on
 |---|---|
 | Component name / slug | `Settings` / `settings` |
 | Version control system | GitHub pull request (via the GitHub App: "GitHub (via Weblate GitHub app)") |
-| Source code repository | `https://github.com/SwitchToWork/PebbleGram.git` |
+| Source code repository | `https://github.com/SwitchToWork/BonkiGram.git` |
 | Repository branch | `main` |
 | Push branch | `weblate` (Weblate pushes to this branch of the repository and opens a pull request from it into `main`) |
-| Repository push URL | empty (the GitHub App pushes), or `git@github.com:SwitchToWork/PebbleGram.git` with the `weblate` user |
+| Repository push URL | empty (the GitHub App pushes), or `git@github.com:SwitchToWork/BonkiGram.git` with the `weblate` user |
 | File format | Android String Resource |
 | File mask | `feature/settings/src/main/res/values-*/strings.xml` |
 | Monolingual base language file | `feature/settings/src/main/res/values/strings.xml` |

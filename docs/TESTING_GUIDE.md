@@ -7,7 +7,7 @@ you do in it is real (messages are sent, calls ring, groups are created). Test w
 ## Installing
 
 - Download an APK from the latest release on GitHub
-  (https://github.com/SwitchToWork/PebbleGram/releases) or the owner's channel:
+  (https://github.com/SwitchToWork/BonkiGram/releases) or the owner's channel:
   - `bonkigram-X.Y.Z-universal.apk` works on every phone; `-arm64-v8a.apk` is smaller and fits almost every phone
     since 2017.
   - The files without a suffix (`foss`) use no Google services: notifications arrive while BonkiGram runs, or always

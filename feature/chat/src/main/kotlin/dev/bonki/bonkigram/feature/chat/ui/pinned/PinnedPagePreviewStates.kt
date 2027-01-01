@@ -74,7 +74,7 @@ internal object PinnedPagePreviewData {
                 entities = listOf(TextEntity(GUIDE.indexOf(GUIDE_LINK), GUIDE_LINK.length, TextEntityType.Url)),
                 linkPreview =
                     LinkPreviewCard(
-                        url = "https://github.com/SwitchToWork/PebbleGram",
+                        url = "https://github.com/SwitchToWork/BonkiGram",
                         siteName = "GitHub",
                         title = "Testing guide",
                         description = "How to send feedback from the app, with the crash report and the log.",
@@ -100,6 +100,6 @@ internal object PinnedPagePreviewData {
     private const val NOVEMBER_14 = 20_406L
     private const val RELEASE_NOTES =
         "Release notes for 2.2.0: the floating folder bar, sticker search and Start a call. Please test on your phones."
-    private const val GUIDE_LINK = "github.com/SwitchToWork/PebbleGram/wiki/Testing"
+    private const val GUIDE_LINK = "github.com/SwitchToWork/BonkiGram/wiki/Testing"
     private const val GUIDE = "Read this before reporting a bug: $GUIDE_LINK"
 }

@@ -13,9 +13,9 @@
 <h3>一款快速、注重隐私的 Android Telegram 客户端，采用 Material 3 Expressive 设计。</h3>
 
 <a href="https://play.google.com/store/apps/details?id=dev.bonki.bonkigram"><img src="docs/images/google-play-badge.png" height="54" alt="在 Google Play 获取"></a>
-<a href="https://github.com/SwitchToWork/PebbleGram/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="在 GitHub 获取"></a>
+<a href="https://github.com/SwitchToWork/BonkiGram/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="在 GitHub 获取"></a>
 <a href="https://url.cloud.huawei.com/CXKdcPQ1DW"><img src="docs/images/appgallery-badge.png" height="54" alt="前往 AppGallery"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/SwitchToWork/PebbleGram"><img src="docs/images/obtainium-badge.png" height="54" alt="在 Obtainium 获取"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/SwitchToWork/BonkiGram"><img src="docs/images/obtainium-badge.png" height="54" alt="在 Obtainium 获取"></a>
 
 <sub><a href="#highlights">核心亮点</a> · <a href="#screenshots">应用截图</a> ·
 <a href="#download-and-install">下载与安装</a> · <a href="CHANGELOG.md">更新日志</a> ·
@@ -232,8 +232,8 @@ BonkiGram 需要 Android 8.0 或更高版本，并且可以与其他 Telegram �
 | 获取渠道 | BonkiGram 关闭时如何接收新消息 |
 |---|---|
 | **[Google Play](https://play.google.com/store/apps/details?id=dev.bonki.bonkigram)**<br>适用于支持 Google Play 服务的手机 | 使用与其他应用相同的 Google 推送服务，无需额外设置 |
-| **[GitHub](https://github.com/SwitchToWork/PebbleGram/releases/latest)，普通 APK**<br>适用于没有 Google 服务的设备 | 前往“设置” → “通知” → **通过 UnifiedPush 推送**，并搭配 [ntfy](https://ntfy.sh) 等推送应用使用；也可以选择**保持连接** |
-| **[GitHub](https://github.com/SwitchToWork/PebbleGram/releases/latest)，`-gms` APK**<br>适用于安装了 Google Play 服务、但从应用商店以外渠道安装的手机 | 使用与其他应用相同的 Google 推送服务，无需额外设置 |
+| **[GitHub](https://github.com/SwitchToWork/BonkiGram/releases/latest)，普通 APK**<br>适用于没有 Google 服务的设备 | 前往“设置” → “通知” → **通过 UnifiedPush 推送**，并搭配 [ntfy](https://ntfy.sh) 等推送应用使用；也可以选择**保持连接** |
+| **[GitHub](https://github.com/SwitchToWork/BonkiGram/releases/latest)，`-gms` APK**<br>适用于安装了 Google Play 服务、但从应用商店以外渠道安装的手机 | 使用与其他应用相同的 Google 推送服务，无需额外设置 |
 | **[AppGallery](https://url.cloud.huawei.com/CXKdcPQ1DW)**<br>适用于华为手机 | 普通版本：使用 UnifiedPush 或保持连接 |
 | **[Obtainium](https://github.com/ImranR98/Obtainium)**<br>直接从 GitHub 获取更新 | 由 APK 筛选规则选择对应版本：`arm64-v8a\.apk$` 为普通版，`arm64-v8a-gms\.apk$` 为支持 Google 推送的版本 |
 

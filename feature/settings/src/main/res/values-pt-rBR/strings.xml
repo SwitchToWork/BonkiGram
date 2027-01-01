@@ -494,7 +494,7 @@
     <string name="settings_section_app">App</string>
     <string name="settings_about_version">Versão %1$s</string>
     <string name="settings_about_source_code">Código-fonte</string>
-    <string name="settings_about_source_code_summary">github.com/SwitchToWork/PebbleGram</string>
+    <string name="settings_about_source_code_summary">github.com/SwitchToWork/BonkiGram</string>
     <string name="settings_about_privacy_policy">Política de privacidade</string>
     <string name="settings_about_privacy_policy_summary">Como o BonkiGram usa seus dados</string>
     <string name="settings_about_license">Licença</string>

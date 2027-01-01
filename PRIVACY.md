@@ -108,5 +108,5 @@ BonkiGram is not meant for children under 13, Telegram's minimum age.
 
 ## Contact and changes
 
-Questions: open an issue at https://github.com/SwitchToWork/PebbleGram/issues. Changes to this policy are made
+Questions: open an issue at https://github.com/SwitchToWork/BonkiGram/issues. Changes to this policy are made
 in this file; its history is public.
