@@ -36,6 +36,7 @@ internal fun BonkiFeaturesRoute(
     alwaysShowDownloadsViewModel: AlwaysShowDownloadsViewModel = hiltViewModel(),
     signUpPrivacyViewModel: SignUpPrivacyViewModel = hiltViewModel(),
     alwaysAnimateStickersViewModel: AlwaysAnimateStickersViewModel = hiltViewModel(),
+    stickerPowerViewModel: StickerPowerViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -85,6 +86,7 @@ internal fun BonkiFeaturesRoute(
         signUpPrivacy = signUpPrivacyViewModel.enabled.collectAsStateWithLifecycle().value,
         onSignUpPrivacyChange = signUpPrivacyViewModel::onCheckedChange,
         alwaysAnimateStickers = alwaysAnimateStickersViewModel.enabled.collectAsStateWithLifecycle().value,
+        stickersHeldStill = stickerPowerViewModel.heldStill.collectAsStateWithLifecycle().value,
         onAlwaysAnimateStickersChange = alwaysAnimateStickersViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
     )
@@ -132,6 +134,7 @@ internal fun BonkiFeaturesScreen(
     signUpPrivacy: Boolean? = null,
     onSignUpPrivacyChange: (Boolean) -> Unit = {},
     alwaysAnimateStickers: Boolean? = null,
+    stickersHeldStill: Boolean? = null,
     onAlwaysAnimateStickersChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
 ) {
@@ -161,6 +164,7 @@ internal fun BonkiFeaturesScreen(
             signUpPrivacy?.let { signUpPrivacyItem(it, onSignUpPrivacyChange) }
             alwaysAnimateStickers?.let { alwaysAnimateStickersItem(it, onAlwaysAnimateStickersChange) }
             videoStickerCheckItem(videoStickerDecoder)
+            stickerPowerItem(stickersHeldStill)
         }
     }
 }

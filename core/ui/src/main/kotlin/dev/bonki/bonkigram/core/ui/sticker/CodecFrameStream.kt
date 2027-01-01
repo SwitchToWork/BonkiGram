@@ -2,6 +2,7 @@ package dev.bonki.bonkigram.core.ui.sticker
 
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
+import android.media.MediaCodecInfo.CodecCapabilities
 import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.os.Build
@@ -77,15 +78,31 @@ internal class CodecFrameStream private constructor(
         index: Int,
         read: ((Picture) -> Unit)?,
     ): Boolean {
-        val deadline = System.nanoTime() + FRAME_TIMEOUT_US * NANOS_PER_MICRO
+        val start = System.nanoTime()
+        val deadline = start + FRAME_TIMEOUT_US * NANOS_PER_MICRO
+        // A decoder that changes the timestamps it was given (hardware ones do) still hands out its frames in order,
+        // one for every frame queued: a picture with another time is taken once the exact one is clearly not coming.
+        val patientUntil = start + FRAME_TIMEOUT_US * NANOS_PER_MICRO / 2
         var shown: Boolean? = null
+        var late: Int? = null
         while (shown == null && System.nanoTime() < deadline) {
             val output = codec.dequeueOutputBuffer(info, POLL_US)
             if (output >= 0) {
-                if (info.presentationTimeUs == index.toLong()) shown = read == null || readImage(output, read)
-                codec.releaseOutputBuffer(output, false)
+                if (info.presentationTimeUs == index.toLong()) {
+                    shown = read == null || readImage(output, read)
+                    codec.releaseOutputBuffer(output, false)
+                } else if (late == null) {
+                    late = output
+                } else {
+                    codec.releaseOutputBuffer(output, false)
+                }
+            } else if (late != null && System.nanoTime() >= patientUntil) {
+                shown = read == null || readImage(late, read)
+                codec.releaseOutputBuffer(late, false)
+                late = null
             }
         }
+        late?.let { codec.releaseOutputBuffer(it, false) }
         return shown == true
     }
 
@@ -146,10 +163,24 @@ internal class CodecFrameStream private constructor(
          */
         internal fun decoderName(): String? {
             val codecs = MediaCodecList(MediaCodecList.REGULAR_CODECS)
-            val software = codecs.codecInfos.firstOrNull { !it.isEncoder && it.name == DECODER }
+            val decoders = codecs.codecInfos.filter { !it.isEncoder }
+            val software = decoders.firstOrNull { it.name == DECODER }
+            // A decoder that hands its frames out as flexible YUV, which is what this stream reads; one that does not
+            // (some hardware ones) would take the file and fail to give a picture.
+            val flexible = decoders.firstOrNull(::readsFlexibleYuv)
             val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_VP9, STICKER_SIDE, STICKER_SIDE)
-            return software?.name ?: codecs.findDecoderForFormat(format)
+            return software?.name ?: flexible?.name ?: codecs.findDecoderForFormat(format)
         }
+
+        /** Whether [info] decodes VP9 into the flexible YUV pictures [CodecFrameStream] reads. */
+        private fun readsFlexibleYuv(info: MediaCodecInfo): Boolean =
+            try {
+                info.getCapabilitiesForType(MediaFormat.MIMETYPE_VIDEO_VP9)
+                    .colorFormats
+                    .contains(CodecCapabilities.COLOR_FormatYUV420Flexible)
+            } catch (_: IllegalArgumentException) {
+                false
+            }
 
         /**
          * Whether video stickers play here: Android 10 or later, where [DECODER] is the platform's own, and the device

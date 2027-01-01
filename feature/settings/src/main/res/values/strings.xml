@@ -1677,6 +1677,10 @@
     <string name="settings_always_show_downloads_summary">The download button stays next to the search button at the top of the chat list</string>
     <string name="settings_google_translate">Translate with Google</string>
     <string name="settings_google_translate_summary">Messages translate through Google: whole chats translate without Telegram Premium. Only the text of a message leaves the device</string>
+    <string name="settings_stickers_power">Stickers</string>
+    <string name="settings_stickers_power_held">Power saving holds animated and video stickers still</string>
+    <string name="settings_stickers_power_play">Animated and video stickers play</string>
+    <string name="settings_stickers_power_unknown">Reading power saving…</string>
     <string name="settings_video_stickers">Video stickers</string>
     <string name="settings_video_stickers_decoder">Playing on %1$s</string>
     <string name="settings_video_stickers_none">No VP9 decoder on this device: they stay still</string>
