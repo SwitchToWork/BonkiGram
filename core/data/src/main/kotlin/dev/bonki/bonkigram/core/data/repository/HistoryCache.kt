@@ -113,11 +113,9 @@ internal data class HistoryCache(
     private fun remembering(message: TdApi.Message): HistoryCache {
         val chatId = message.chatId
         val known = recent[chatId]?.messages.orEmpty()
-        val put = message.toMessage()
-        val oldest = recent.entries.minByOrNull { it.value.lastUsed }?.key
         val within =
             when {
-                known.any { it.id == put.id } -> {
+                known.any { it.id == message.id } -> {
                     return this
                 }
 
@@ -125,15 +123,13 @@ internal data class HistoryCache(
                     recent
                 }
 
-                oldest != null -> {
-                    recent.removing(oldest)
-                }
-
+                // Only when the list is full: looking for the least recently seen chat walks every chat remembered.
                 else -> {
-                    recent
+                    recent.entries.minByOrNull { it.value.lastUsed }?.let { recent.removing(it.key) } ?: recent
                 }
             }
-        val messages = (persistentListOf(put) + known).take(RECENT_PER_CHAT).toPersistentList()
+        // Kept as TDLib sent it: mapping a message is what the conversation does, not every update of every chat.
+        val messages = (persistentListOf(message) + known).take(RECENT_PER_CHAT).toPersistentList()
         return copy(recent = within.putting(chatId, RecentMessages(messages, clock + 1)), clock = clock + 1)
     }
 
@@ -149,7 +145,7 @@ internal data class HistoryCache(
             windows.filterKeys { it.chatId == chatId }.values.flatMap { window ->
                 window.messages.filter { it.id in ids }
             }
-        val fromRecent = recent[chatId]?.messages.orEmpty().filter { it.id in ids }
+        val fromRecent = recent[chatId]?.messages.orEmpty().filter { it.id in ids }.map { it.toMessage() }
         val found = (fromWindows + fromRecent).distinctBy { it.id }
         if (found.isEmpty()) return this
         return kept(chatId, ids, found)
@@ -294,7 +290,7 @@ internal fun HistoryCache.windowsOf(chatId: Long): List<HistoryWindow> =
  * recently seen chats are forgotten first.
  */
 internal data class RecentMessages(
-    val messages: PersistentList<Message>,
+    val messages: PersistentList<TdApi.Message>,
     val lastUsed: Long,
 )
 
