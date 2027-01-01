@@ -800,6 +800,16 @@ data class ScheduledMessagesRoute(
 )
 
 /**
+ * The messages chat [chatId] kept as deleted on this device (entinyGram FE002, "Keep deleted messages"),
+ * `:feature:chat`: pushed above the conversation whose "More options" opens it, with the shared axis on X, newest
+ * first, each to copy or forget for good.
+ */
+@Serializable
+data class DeletedMessagesRoute(
+    val chatId: Long,
+)
+
+/**
  * Every pinned message of chat [chatId] (of its forum topic [topicId], message thread [threadId], Saved Messages topic
  * [savedTopicId] or direct messages topic [directTopicId], if one is given),
  * `:feature:chat`: pushed above the conversation whose pinned bar's "All pinned messages" opens it, with the shared

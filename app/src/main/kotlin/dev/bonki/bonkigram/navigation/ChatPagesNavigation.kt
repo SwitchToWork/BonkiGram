@@ -6,7 +6,9 @@ import dev.bonki.bonkigram.core.navigation.ChatRoute
 import dev.bonki.bonkigram.feature.chat.navigation.bookmarksScreen
 import dev.bonki.bonkigram.feature.chat.navigation.chatExportScreen
 import dev.bonki.bonkigram.feature.chat.navigation.chatScreen
+import dev.bonki.bonkigram.feature.chat.navigation.deletedMessagesScreen
 import dev.bonki.bonkigram.feature.chat.navigation.navigateToBookmarkTags
+import dev.bonki.bonkigram.feature.chat.navigation.navigateToDeletedMessages
 import dev.bonki.bonkigram.feature.chat.navigation.navigateToScheduledMessages
 import dev.bonki.bonkigram.feature.chat.navigation.pinnedMessagesScreen
 import dev.bonki.bonkigram.feature.chat.navigation.scheduledMessagesScreen
@@ -36,6 +38,7 @@ internal fun NavGraphBuilder.chatScreens(
         onOpenProfile = navController::navigateToProfile,
         onOpenChatInfo = navController::navigateToChatInfo,
         onOpenScheduledMessages = navController::navigateToScheduledMessages,
+        onOpenDeletedMessages = navController::navigateToDeletedMessages,
         onOpenWallpaper = navController::navigateToChatWallpaper,
         onOpenNextChat = { navController.navigateToChatInPlace(it) },
         onOpenNextTopic = { navController.navigateToChatInPlace(it) },
@@ -45,6 +48,7 @@ internal fun NavGraphBuilder.chatScreens(
     chatExportScreen(onBack = { navController.popBackStack() })
     chatWallpaperScreen(onBack = { navController.popBackStack() })
     scheduledMessagesScreen(onBack = { navController.popBackStack() })
+    deletedMessagesScreen(onBack = { navController.popBackStack() })
     pinnedMessagesScreen(
         onBack = { navController.popBackStack() },
         onOpenMedia = openMedia,

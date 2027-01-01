@@ -74,6 +74,11 @@
     <string name="chat_unread_divider">Unread messages</string>
     <!-- Before the time of a message that was edited. -->
     <string name="chat_edited">edited</string>
+    <string name="chat_deleted_archive">Deleted messages</string>
+    <string name="chat_deleted_archive_empty">No deleted messages are kept in this chat. Messages deleted here stay while "Keep deleted messages" is on.</string>
+    <string name="chat_deleted_archive_media">Media</string>
+    <string name="chat_deleted_archive_forget">Delete for good</string>
+    <string name="chat_menu_deleted_messages">Deleted messages</string>
     <string name="chat_deleted">deleted</string>
     <!-- %1$s is who originally sent a forwarded message. -->
     <string name="chat_forwarded_from">Forwarded from %1$s</string>

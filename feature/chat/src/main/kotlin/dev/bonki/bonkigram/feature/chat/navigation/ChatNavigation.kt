@@ -62,6 +62,7 @@ fun NavGraphBuilder.chatScreen(
     onOpenProfile: ((userId: Long) -> Unit)? = null,
     onOpenChatInfo: ((chatId: Long) -> Unit)? = null,
     onOpenScheduledMessages: ((chatId: Long) -> Unit)? = null,
+    onOpenDeletedMessages: ((chatId: Long) -> Unit)? = null,
     onOpenWallpaper: ((chatId: Long) -> Unit)? = null,
     onOpenNextChat: ((chatId: Long) -> Unit)? = null,
     onOpenNextTopic: ((ChatDestination) -> Unit)? = null,
@@ -85,6 +86,7 @@ fun NavGraphBuilder.chatScreen(
                     onOpenProfile = onOpenProfile,
                     onOpenChatInfo = onOpenChatInfo,
                     onOpenScheduledMessages = onOpenScheduledMessages,
+                    onOpenDeletedMessages = onOpenDeletedMessages,
                     onOpenWallpaper = onOpenWallpaper,
                     onOpenNextChat = onOpenNextChat,
                     onOpenNextTopic =

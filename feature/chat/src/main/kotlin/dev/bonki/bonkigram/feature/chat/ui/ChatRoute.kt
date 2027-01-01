@@ -184,6 +184,7 @@ internal fun ConversationRoute(
     onOpenChatInfo: ((chatId: Long) -> Unit)? = null,
     focusComposer: Boolean = false,
     onOpenScheduledMessages: ((chatId: Long) -> Unit)? = null,
+    onOpenDeletedMessages: ((chatId: Long) -> Unit)? = null,
     onOpenWallpaper: ((chatId: Long) -> Unit)? = null,
     onOpenNextChat: ((chatId: Long) -> Unit)? = null,
     onOpenNextTopic: (chatId: Long, topicId: Int) -> Unit = { chat, topicId ->
@@ -370,7 +371,14 @@ internal fun ConversationRoute(
             rememberTopicActions(chatId, forum.topicId, snackbarHostState, onDeleted = { onBack?.invoke() })
         }
     // The end of "More options": reporting, clearing, leaving or deleting the chat, in its own conversation only.
-    val menuEnd = rememberChatMenu(menuViewModel, state.header?.title) { onEvent(ChatEvent.ReportChat) }
+    val menuEnd =
+        rememberChatMenu(menuViewModel, state.header?.title) { onEvent(ChatEvent.ReportChat) } +
+            listOfNotNull(
+                // The deleted archive (entinyGram FE002): this chat's kept deleted messages, on a page of their own.
+                onOpenDeletedMessages?.let { open ->
+                    BarAction(R.string.chat_menu_deleted_messages, UiR.drawable.ic_history, onClick = { open(chatId) })
+                },
+            )
     // The bubbles, reactions and composer draw custom emoji as the view model loads them, without composing again.
     val customEmoji = rememberCustomEmojiRenderer(viewModel.customEmoji)
     val videoNoteSurface = remember(viewModel) { { surface: Surface? -> viewModel.videoNoteSurface = surface } }
@@ -442,6 +450,7 @@ internal fun ConversationRoute(
                             topicAction = topicActions?.action,
                             connection = connectionViewModel.status.collectAsStateWithLifecycle().value,
                             onOpenScheduledMessages = onOpenScheduledMessages?.let { open -> { open(chatId) } },
+                            onOpenDeletedMessages = onOpenDeletedMessages?.let { open -> { open(chatId) } },
                             welcome = welcomeViewModel?.pack?.collectAsStateWithLifecycle()?.value,
                             onWelcomeEvent = onWelcomeEvent,
                             nextChannel = viewModel.nextChannel.collectAsStateWithLifecycle().value,
