@@ -27,8 +27,12 @@ data class AccountSlot(
     internal fun suffix(separator: String) = if (index == 0) "" else "$separator$index"
 
     companion object {
-        /** Telegram's app allows 3 accounts, a fourth while one has Telegram Premium (ADR 0031). */
-        const val MAX_ACCOUNTS = 4
+        /**
+         * Slots on the device: Telegram's app allows 3 accounts, a fourth while one has Telegram Premium (ADR 0031);
+         * BonkiGram raises the limit as inugram and entinyGram do (entinyGram FI153: 16 accounts), so a slot exists
+         * for each.
+         */
+        const val MAX_ACCOUNTS = 16
 
         val First = AccountSlot(0)
 

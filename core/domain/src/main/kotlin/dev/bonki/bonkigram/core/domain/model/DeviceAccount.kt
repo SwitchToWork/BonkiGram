@@ -11,10 +11,14 @@ data class DeviceAccount(
     val isActive: Boolean,
 )
 
-/** How many accounts a device holds: Telegram's app allows 3, a fourth while one of them has Telegram Premium. */
+/**
+ * How many accounts a device holds. Telegram's app allows 3, a fourth while one of them has Telegram Premium; BonkiGram
+ * raises the limit to 16 with the premium gating lifted, as entinyGram does (FI153: account limit raised to 16), and
+ * inugram raises it to 8.
+ */
 object DeviceAccountLimits {
-    const val MAX_ACCOUNTS = 3
-    const val MAX_ACCOUNTS_WITH_PREMIUM = 4
+    const val MAX_ACCOUNTS = 16
+    const val MAX_ACCOUNTS_WITH_PREMIUM = 16
 
     fun of(accounts: List<DeviceAccount>): Int =
         if (accounts.any { it.user?.isPremium == true }) MAX_ACCOUNTS_WITH_PREMIUM else MAX_ACCOUNTS
