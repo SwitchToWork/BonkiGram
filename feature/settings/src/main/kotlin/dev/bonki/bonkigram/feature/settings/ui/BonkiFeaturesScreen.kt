@@ -129,13 +129,18 @@ internal fun BonkiFeaturesScreen(
         modifier = modifier,
         snackbarHostState = snackbarHostState,
     ) {
-        SettingsGroup(title = stringResource(R.string.settings_section_bonki_features)) {
+        SettingsGroup(
+            title = stringResource(R.string.settings_section_entinyspoof),
+            footer = stringResource(R.string.settings_section_entinyspoof_footer),
+        ) {
             ghostMode?.let { ghostModeItem(it, onGhostModeChange) }
+            hideOnline?.let { hideOnlineItem(it, onHideOnlineChange) }
             hidePreview?.let { hidePreviewItem(it, onHidePreviewChange) }
+        }
+        SettingsGroup(title = stringResource(R.string.settings_section_bonki_features)) {
             keepDeleted?.let { keepDeletedItem(it, onKeepDeletedChange) }
             hideSponsored?.let { hideSponsoredItem(it, onHideSponsoredChange) }
             unreadFirst?.let { unreadFirstItem(it, onUnreadFirstChange) }
-            hideOnline?.let { hideOnlineItem(it, onHideOnlineChange) }
             zalgoFilter?.let { zalgoFilterItem(it, onZalgoFilterChange) }
             hideEditedMark?.let { hideEditedMarkItem(it, onHideEditedMarkChange) }
             localPremium?.let { localPremiumItem(it, onLocalPremiumChange) }

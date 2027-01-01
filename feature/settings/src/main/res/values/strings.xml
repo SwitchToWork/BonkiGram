@@ -356,6 +356,8 @@
     <string name="settings_bonki_features">Bonki features</string>
     <string name="settings_bonki_features_summary">Ghost mode, hidden previews, deleted messages and the rest ported from entinyGram</string>
     <string name="settings_bonki_features_footer">The switches BonkiGram brought from entinyGram and NagramXF, all in one place.</string>
+    <string name="settings_section_entinyspoof">EntinySpoof</string>
+    <string name="settings_section_entinyspoof_footer">Ghost mode and the rest of entinyGram's anonymity: nothing here is told to Telegram.</string>
     <string name="settings_section_bonki_features">Bonki features</string>
     <string name="settings_section_security">Security</string>
     <string name="settings_section_contacts">Contacts</string>
