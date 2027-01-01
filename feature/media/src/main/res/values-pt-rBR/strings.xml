@@ -51,7 +51,7 @@
     <string name="media_storage_denied">Para salvar na galeria, é necessário ter acesso ao armazenamento</string>
     <string name="media_storage_settings">Configurações</string>
     <string name="media_storage_rationale_title">Permitir acesso ao armazenamento?</string>
-    <string name="media_storage_rationale_body">Nesta versão do Android, o Pingogram precisa de acesso ao armazenamento para adicionar fotos e vídeos à sua galeria. Ele só adiciona os itens que você salva.</string>
+    <string name="media_storage_rationale_body">Nesta versão do Android, o BonkiGram precisa de acesso ao armazenamento para adicionar fotos e vídeos à sua galeria. Ele só adiciona os itens que você salva.</string>
     <string name="media_storage_rationale_not_now">Agora não</string>
     <string name="media_storage_rationale_continue">Continuar</string>
     <string name="media_delete">Excluir</string>
@@ -160,7 +160,7 @@
         <item quantity="other">%d assistindo</item>
     </plurals>
     <string name="story_unsupported_title">Não é possível exibir este story</string>
-    <string name="story_unsupported_body">O Pingogram ainda não pode exibir esse tipo de story.</string>
+    <string name="story_unsupported_body">O BonkiGram ainda não pode exibir esse tipo de story.</string>
     <string name="story_unavailable_title">Story indisponível</string>
     <string name="story_unavailable_body">Este story foi excluído, expirou ou quem o publicou alterou quem pode vê-lo. Indo para o próximo story…</string>
     <string name="new_story_title">Novo story</string>
@@ -182,11 +182,11 @@
     <string name="new_story_a11y_video">Vídeo %1$d de %2$d, %3$s</string>
     <string name="new_story_a11y_preparing">Adicionando uma foto ou um vídeo</string>
     <plurals name="new_story_picker_note">
-        <item quantity="one">Selecionado com o seletor de fotos do Android. O Pingogram só pode ver este %1$d item.</item>
-        <item quantity="many">Selecionados com o seletor de fotos do Android. O Pingogram só pode ver estes %1$d itens.</item>
-        <item quantity="other">Selecionados com o seletor de fotos do Android. O Pingogram só pode ver estes %1$d itens.</item>
+        <item quantity="one">Selecionado com o seletor de fotos do Android. O BonkiGram só pode ver este %1$d item.</item>
+        <item quantity="many">Selecionados com o seletor de fotos do Android. O BonkiGram só pode ver estes %1$d itens.</item>
+        <item quantity="other">Selecionados com o seletor de fotos do Android. O BonkiGram só pode ver estes %1$d itens.</item>
     </plurals>
-    <string name="new_story_picker_note_one">Selecionado com o seletor de fotos do Android. O Pingogram só pode ver este item.</string>
+    <string name="new_story_picker_note_one">Selecionado com o seletor de fotos do Android. O BonkiGram só pode ver este item.</string>
     <string name="new_story_not_postable">Só é possível adicionar fotos e vídeos a um story</string>
     <string name="new_story_no_picker">Nenhum app neste dispositivo pode selecionar fotos</string>
     <string name="new_story_no_camera_app">Nenhum app de câmera neste dispositivo pode tirar fotos</string>

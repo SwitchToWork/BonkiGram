@@ -51,7 +51,7 @@
     <string name="media_storage_denied">கேலரியில் சேமிக்க சேமிப்பக அணுகல் தேவை</string>
     <string name="media_storage_settings">அமைப்புகள்</string>
     <string name="media_storage_rationale_title">சேமிப்பக அணுகலை அனுமதிக்கவா?</string>
-    <string name="media_storage_rationale_body">Android-இன் இந்தப் பதிப்பில், உங்கள் கேலரியில் புகைப்படங்களையும் வீடியோக்களையும் சேர்க்க Pingogram-க்குச் சேமிப்பக அணுகல் தேவை. நீங்கள் சேமிப்பவற்றை மட்டுமே அது சேர்க்கும்.</string>
+    <string name="media_storage_rationale_body">Android-இன் இந்தப் பதிப்பில், உங்கள் கேலரியில் புகைப்படங்களையும் வீடியோக்களையும் சேர்க்க BonkiGram-க்குச் சேமிப்பக அணுகல் தேவை. நீங்கள் சேமிப்பவற்றை மட்டுமே அது சேர்க்கும்.</string>
     <string name="media_storage_rationale_not_now">இப்போது வேண்டாம்</string>
     <string name="media_storage_rationale_continue">தொடர்</string>
     <string name="media_delete">நீக்கு</string>
@@ -155,7 +155,7 @@
         <item quantity="other">%d பேர் பார்க்கிறார்கள்</item>
     </plurals>
     <string name="story_unsupported_title">இந்த ஸ்டோரியைக் காட்ட முடியவில்லை</string>
-    <string name="story_unsupported_body">இந்த வகை ஸ்டோரியை Pingogram-ஆல் இன்னும் காட்ட முடியாது.</string>
+    <string name="story_unsupported_body">இந்த வகை ஸ்டோரியை BonkiGram-ஆல் இன்னும் காட்ட முடியாது.</string>
     <string name="story_unavailable_title">ஸ்டோரி கிடைக்கவில்லை</string>
     <string name="story_unavailable_body">இந்த ஸ்டோரி நீக்கப்பட்டது, காலாவதியானது, அல்லது பதிவிட்டவர் அதை யார் பார்க்கலாம் என்பதை மாற்றிவிட்டார். அடுத்த ஸ்டோரிக்குச் செல்கிறது…</string>
     <string name="new_story_title">புதிய ஸ்டோரி</string>
@@ -176,10 +176,10 @@
     <string name="new_story_a11y_video">வீடியோ %2$d-இல் %1$d, %3$s</string>
     <string name="new_story_a11y_preparing">புகைப்படம் அல்லது வீடியோவைச் சேர்க்கிறது</string>
     <plurals name="new_story_picker_note">
-        <item quantity="one">Android-இன் புகைப்படத் தேர்வியில் தேர்ந்தெடுக்கப்பட்டது. இந்த உருப்படியை மட்டுமே Pingogram-ஆல் பார்க்க முடியும்.</item>
-        <item quantity="other">Android-இன் புகைப்படத் தேர்வியில் தேர்ந்தெடுக்கப்பட்டது. இந்த %1$d உருப்படிகளை மட்டுமே Pingogram-ஆல் பார்க்க முடியும்.</item>
+        <item quantity="one">Android-இன் புகைப்படத் தேர்வியில் தேர்ந்தெடுக்கப்பட்டது. இந்த உருப்படியை மட்டுமே BonkiGram-ஆல் பார்க்க முடியும்.</item>
+        <item quantity="other">Android-இன் புகைப்படத் தேர்வியில் தேர்ந்தெடுக்கப்பட்டது. இந்த %1$d உருப்படிகளை மட்டுமே BonkiGram-ஆல் பார்க்க முடியும்.</item>
     </plurals>
-    <string name="new_story_picker_note_one">Android-இன் புகைப்படத் தேர்வியில் தேர்ந்தெடுக்கப்பட்டது. இந்த உருப்படியை மட்டுமே Pingogram-ஆல் பார்க்க முடியும்.</string>
+    <string name="new_story_picker_note_one">Android-இன் புகைப்படத் தேர்வியில் தேர்ந்தெடுக்கப்பட்டது. இந்த உருப்படியை மட்டுமே BonkiGram-ஆல் பார்க்க முடியும்.</string>
     <string name="new_story_not_postable">புகைப்படங்களையும் வீடியோக்களையும் மட்டுமே ஸ்டோரியில் சேர்க்க முடியும்</string>
     <string name="new_story_no_picker">புகைப்படங்களைத் தேர்ந்தெடுக்கக்கூடிய செயலி இந்தச் சாதனத்தில் இல்லை</string>
     <string name="new_story_no_camera_app">புகைப்படம் எடுக்கக்கூடிய கேமரா செயலி இந்தச் சாதனத்தில் இல்லை</string>

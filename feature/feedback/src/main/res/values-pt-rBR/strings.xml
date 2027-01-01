@@ -2,7 +2,7 @@
 <resources>
     <string name="feedback_title">Enviar feedback</string>
     <string name="feedback_back">Voltar</string>
-    <string name="feedback_intro">Conte o que aconteceu e compartilhe o relatório usando um app de sua escolha ou abra uma issue no GitHub. O Pingogram não envia nada por conta própria, e você pode ler o relatório inteiro antes.</string>
+    <string name="feedback_intro">Conte o que aconteceu e compartilhe o relatório usando um app de sua escolha ou abra uma issue no GitHub. O BonkiGram não envia nada por conta própria, e você pode ler o relatório inteiro antes.</string>
     <string name="feedback_description">O que aconteceu?</string>
     <string name="feedback_description_hint">O que você fez, o que esperava e o que aconteceu</string>
     <string name="feedback_section_report">No relatório</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="feedback_title">கருத்தை அனுப்பு</string>
     <string name="feedback_back">பின்செல்</string>
-    <string name="feedback_intro">என்ன நடந்தது என்று சொல்லிவிட்டு, அறிக்கையை நீங்கள் தேர்ந்தெடுக்கும் செயலியில் பகிரவும் அல்லது GitHub-இல் சிக்கலைத் திறக்கவும். Pingogram தானாக எதையும் அனுப்பாது; முழு அறிக்கையையும் முதலில் படித்துப் பார்க்கலாம்.</string>
+    <string name="feedback_intro">என்ன நடந்தது என்று சொல்லிவிட்டு, அறிக்கையை நீங்கள் தேர்ந்தெடுக்கும் செயலியில் பகிரவும் அல்லது GitHub-இல் சிக்கலைத் திறக்கவும். BonkiGram தானாக எதையும் அனுப்பாது; முழு அறிக்கையையும் முதலில் படித்துப் பார்க்கலாம்.</string>
     <string name="feedback_description">என்ன நடந்தது?</string>
     <string name="feedback_description_hint">நீங்கள் என்ன செய்தீர்கள், என்ன எதிர்பார்த்தீர்கள், அதற்குப் பதிலாக என்ன நடந்தது</string>
     <string name="feedback_section_report">அறிக்கையில் உள்ளவை</string>
