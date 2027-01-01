@@ -58,6 +58,8 @@ import dev.bonki.bonkigram.core.domain.repository.SponsoredMessageRepository
 import dev.bonki.bonkigram.core.domain.repository.GhostModeOff
 import dev.bonki.bonkigram.core.domain.repository.HideSponsoredRepository
 import dev.bonki.bonkigram.core.domain.repository.HideSponsoredOff
+import dev.bonki.bonkigram.core.domain.repository.ZalgoFilterOff
+import dev.bonki.bonkigram.core.domain.repository.ZalgoFilterRepository
 import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
 import dev.bonki.bonkigram.core.domain.repository.TypingStatusRepository
 import dev.bonki.bonkigram.core.domain.repository.UserRepository
@@ -443,6 +445,7 @@ class ChatViewModel internal constructor(
         typingStatus: TypingStatusRepository,
         ghostMode: GhostModeRepository = GhostModeOff,
         hideSponsored: HideSponsoredRepository = HideSponsoredOff,
+        zalgoFilter: ZalgoFilterRepository = ZalgoFilterOff,
         @ApplicationScope applicationScope: CoroutineScope,
         @Assisted("messageId") messageId: Long? = null,
         @Assisted("topic") topic: MessageTopic? = null,
@@ -605,6 +608,7 @@ class ChatViewModel internal constructor(
             messages = messageRepository,
             attachments = thread.attachments(attachmentRepository),
             linkPreviews = linkPreviews,
+            zalgo = zalgoFilter,
         )
 
     private val files = ChatFiles(fileRepository, viewModelScope) { effectChannel.trySend(ChatEffect.ShowError(it)) }

@@ -63,6 +63,7 @@ internal fun PrivacySecurityRoute(
     hideSponsoredViewModel: HideSponsoredViewModel = hiltViewModel(),
     unreadFirstViewModel: UnreadFirstViewModel = hiltViewModel(),
     hideOnlineViewModel: HideOnlineViewModel = hiltViewModel(),
+    zalgoFilterViewModel: ZalgoFilterViewModel = hiltViewModel(),
     sharePhoneNumberViewModel: SharePhoneNumberViewModel = hiltViewModel(),
     birthdaysRowViewModel: BirthdaysRowViewModel = hiltViewModel(),
     directShareViewModel: DirectShareViewModel = hiltViewModel(),
@@ -93,6 +94,7 @@ internal fun PrivacySecurityRoute(
         hideSponsoredViewModel.errors,
         unreadFirstViewModel.errors,
         hideOnlineViewModel.errors,
+        zalgoFilterViewModel.errors,
         sharePhoneNumberViewModel.errors,
         privacyScreenViewModel.errors,
     )
@@ -132,6 +134,8 @@ internal fun PrivacySecurityRoute(
         onUnreadFirstChange = unreadFirstViewModel::onCheckedChange,
         hideOnline = hideOnlineViewModel.hidden.collectAsStateWithLifecycle().value,
         onHideOnlineChange = hideOnlineViewModel::onCheckedChange,
+        zalgoFilter = zalgoFilterViewModel.enabled.collectAsStateWithLifecycle().value,
+        onZalgoFilterChange = zalgoFilterViewModel::onCheckedChange,
         sharesPhoneNumber = sharePhoneNumberViewModel.enabled.collectAsStateWithLifecycle().value,
         onSharesPhoneNumberChange = sharePhoneNumberViewModel::onCheckedChange,
         showsBirthdays = birthdaysRowViewModel.enabled.collectAsStateWithLifecycle().value,
@@ -205,6 +209,8 @@ internal fun PrivacySecurityScreen(
     onUnreadFirstChange: (Boolean) -> Unit = {},
     hideOnline: Boolean? = null,
     onHideOnlineChange: (Boolean) -> Unit = {},
+    zalgoFilter: Boolean? = null,
+    onZalgoFilterChange: (Boolean) -> Unit = {},
     sharesPhoneNumber: Boolean? = null,
     onSharesPhoneNumberChange: (Boolean) -> Unit = {},
     showsBirthdays: Boolean? = null,
@@ -257,6 +263,8 @@ internal fun PrivacySecurityScreen(
                         onUnreadFirstChange,
                         hideOnline,
                         onHideOnlineChange,
+                        zalgoFilter,
+                        onZalgoFilterChange,
                     ),
                 )
                 ContactsSection(
@@ -336,6 +344,7 @@ private fun PrivacySection(
         switches.hideSponsored?.let { hideSponsoredItem(it, switches.onHideSponsoredChange) }
         switches.unreadFirst?.let { unreadFirstItem(it, switches.onUnreadFirstChange) }
         switches.hideOnline?.let { hideOnlineItem(it, switches.onHideOnlineChange) }
+        switches.zalgoFilter?.let { zalgoFilterItem(it, switches.onZalgoFilterChange) }
     }
 }
 
@@ -357,6 +366,8 @@ private class PrivacySwitches(
     val onUnreadFirstChange: (Boolean) -> Unit,
     val hideOnline: Boolean?,
     val onHideOnlineChange: (Boolean) -> Unit,
+    val zalgoFilter: Boolean?,
+    val onZalgoFilterChange: (Boolean) -> Unit,
 )
 
 /** The key of the "Messages" row among the privacy settings' rows. */

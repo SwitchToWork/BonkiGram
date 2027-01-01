@@ -28,6 +28,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -89,8 +91,12 @@ internal class ChatComposer(
     private val log: ChatLog,
     private val previews: ComposerLinkPreview,
     private val captionLengths: Flow<Int> = flowOf(AttachmentLimits.CAPTION_LENGTH_MAX_DEFAULT),
+    zalgoFilter: Flow<Boolean> = flowOf(false),
 ) : CaptionHandoff,
     MessageDrafts {
+    /** Zalgo filter (entinyGram FE114): while it is on, glitch text is stripped from what the user sends. */
+    private val zalgoOn: StateFlow<Boolean> = zalgoFilter.stateIn(scope, SharingStarted.Eagerly, false)
+
     /** The text the composer edits. */
     val text = ComposerText(restoredText(savedState[KEY_TEXT], savedState[KEY_ENTITIES]) ?: FormattedText.Empty)
 
@@ -446,7 +452,8 @@ internal class ChatComposer(
         replyTo: ReplyTarget?,
     ) {
         // Calculator in messages (entinyGram FE184): `=2+2*3` goes out as `2+2*3 = 8`.
-        val content = withCalculator(text.content)
+        val content =
+            withCalculator(text.content).let { if (zalgoOn.value) it.copy(text = stripZalgo(it.text)) else it }
         if (content.text.isBlank()) return
         val chosen = previews.optionsFor(content)
         // A scheduled message shows no bubble in the conversation.

@@ -4,6 +4,8 @@ import dev.bonki.bonkigram.core.domain.repository.AttachmentRepository
 import dev.bonki.bonkigram.core.domain.repository.ChatRepository
 import dev.bonki.bonkigram.core.domain.repository.GroupRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewRepository
+import dev.bonki.bonkigram.core.domain.repository.ZalgoFilterOff
+import dev.bonki.bonkigram.core.domain.repository.ZalgoFilterRepository
 import dev.bonki.bonkigram.core.domain.repository.MessageRepository
 import dev.bonki.bonkigram.core.domain.repository.SearchRepository
 import dev.bonki.bonkigram.core.domain.repository.UserRepository
@@ -21,4 +23,5 @@ internal class ConversationRepositories(
     val messages: MessageRepository,
     val attachments: AttachmentRepository,
     val linkPreviews: LinkPreviewRepository? = null,
+    val zalgo: ZalgoFilterRepository = ZalgoFilterOff,
 )
