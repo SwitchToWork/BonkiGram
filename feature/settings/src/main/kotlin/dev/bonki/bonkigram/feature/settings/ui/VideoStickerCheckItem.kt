@@ -11,22 +11,23 @@ import dev.bonki.bonkigram.feature.settings.R
  * "Video stickers": what this device plays them with, [decoder] being the VP9 decoder found (null where none): a plain
  * row, not a switch, so a device where they stay still says why.
  */
-internal fun SettingsGroupScope.videoStickerCheckItem(decoder: String?) = item(key = VIDEO_STICKER_CHECK) { shapes ->
-    SettingsListItem(
-        shapes = shapes,
-        supportingContent = {
-            Text(
-                if (decoder == null) {
-                    stringResource(R.string.settings_video_stickers_none)
-                } else {
-                    stringResource(R.string.settings_video_stickers_decoder, decoder)
-                },
-            )
-        },
-    ) {
-        Text(stringResource(R.string.settings_video_stickers))
+internal fun SettingsGroupScope.videoStickerCheckItem(decoder: String?) =
+    item(key = VIDEO_STICKER_CHECK) { shapes ->
+        SettingsListItem(
+            shapes = shapes,
+            supportingContent = {
+                Text(
+                    if (decoder == null) {
+                        stringResource(R.string.settings_video_stickers_none)
+                    } else {
+                        stringResource(R.string.settings_video_stickers_decoder, decoder)
+                    },
+                )
+            },
+        ) {
+            Text(stringResource(R.string.settings_video_stickers))
+        }
     }
-}
 
 private const val VIDEO_STICKER_CHECK = "video_sticker_check"
 

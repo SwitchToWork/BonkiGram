@@ -387,14 +387,7 @@ private fun MessageBubble(
             reactions = resources.reactions,
             opener = input?.opener,
             onEvent = onEvent,
-            // A message kept as deleted is drawn a little lighter (entinyGram E053): it is not part of the chat any
-            // more. Drawn in the graphics layer, so nothing recomposes for it.
-            modifier =
-                if (bubble.isDeleted) {
-                    bubbleModifier.graphicsLayer { alpha = DELETED_ALPHA }
-                } else {
-                    bubbleModifier
-                },
+            modifier = bubbleModifier.deletedDim(bubble.isDeleted),
             frame = frame,
         )
     }
@@ -703,3 +696,7 @@ private fun Modifier.maxWidthFraction(
 
 /** How light a message kept as deleted is drawn (entinyGram E053): the bubble's content, its mark and its time. */
 private const val DELETED_ALPHA = 0.6f
+
+/** A message kept as deleted is drawn a little lighter (entinyGram E053): it is not part of the chat any more. */
+private fun Modifier.deletedDim(isDeleted: Boolean): Modifier =
+    if (isDeleted) graphicsLayer { alpha = DELETED_ALPHA } else this

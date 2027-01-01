@@ -71,8 +71,9 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
 /**
  * The header's Downloads button, while "Always show download" is on (Settings → Bonki features): a [TopBarAction]
  * with the download symbol next to the search button, which opens the Downloads page
- * ([ChatListHeaderActions.openDownloads]) as the Downloads chip does. While downloads run it shows the ring at their progress and, once they are done, the
- * check, as the chip does ([LocalHeaderDownloads]); with none it is the plain symbol.
+ * ([ChatListHeaderActions.openDownloads]) as the Downloads chip does. While downloads run it shows the ring at their
+ * progress and, once they are done, the check, as the chip does ([LocalHeaderDownloads]); with none it is the plain
+ * symbol.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

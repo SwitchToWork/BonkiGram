@@ -85,7 +85,7 @@ private fun Sticker.toJson(): JSONObject =
         put("height", height)
         put("emoji", emoji)
         put("format", format.name)
-        put("file", JSONObject().apply { put("id", file.id); put("size", file.size) })
+        put("file", file.toJson())
         put("customEmojiId", customEmojiId)
         thumbnail?.let { thumb ->
             put(
@@ -94,7 +94,7 @@ private fun Sticker.toJson(): JSONObject =
                     put("format", thumb.format.name)
                     put("width", thumb.width)
                     put("height", thumb.height)
-                    put("file", JSONObject().apply { put("id", thumb.file.id); put("size", thumb.file.size) })
+                    put("file", thumb.file.toJson())
                 },
             )
         }
@@ -123,3 +123,9 @@ private fun JSONObject.toSticker(): Sticker? {
 }
 
 private fun JSONObject.toFile(): FileRef = FileRef(id = optInt("id"), size = optLong("size"))
+
+private fun FileRef.toJson(): JSONObject =
+    JSONObject().apply {
+        put("id", id)
+        put("size", size)
+    }
