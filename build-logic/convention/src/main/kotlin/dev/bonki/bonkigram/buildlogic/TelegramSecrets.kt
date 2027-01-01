@@ -22,6 +22,7 @@ class TelegramSecrets private constructor(
 
         private const val WHERE_TO_GET =
             "with the api_id and api_hash from https://my.telegram.org (see docs/OWNER_SETUP.md)"
+
         /** NagramXF's `BuildVars.APP_ID`, the credentials the forks ship with; 0 in a file means "none given". */
         const val FALLBACK_API_ID = 4
 
