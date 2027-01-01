@@ -219,6 +219,21 @@ class TdlibMessageActionRepository
             }
         }
 
+        override suspend fun sendCopies(
+            toChatId: Long,
+            texts: List<FormattedText>,
+            comment: FormattedText?,
+            options: ForwardOptions,
+        ): Outcome<Unit> {
+            for (text in listOfNotNull(comment) + texts) {
+                val preview = linkPreviews?.optionsFor(toChatId)
+                val content = TdApi.InputMessageText(text.cleaned().toTdFormattedText(), preview, false)
+                val sent = client.request(TdApi.SendMessage(toChatId, null, null, NOW, null, content))
+                if (sent is Outcome.Failure) return sent
+            }
+            return Outcome.Success(Unit)
+        }
+
         /**
          * The comment as `sendMessage` of an `inputMessageText` that keeps the target chat's draft (`clear_draft`
          * false: the user wrote the comment in the forward sheet, not in that chat), loses its links' tracking as

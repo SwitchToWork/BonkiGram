@@ -707,16 +707,40 @@ internal fun ActionContext.actionsOf(
         addAll(interactionActions(message, properties))
         if (message.canBeResent) add(MessageAction.Resend)
         addAll(replyActions(message, properties))
-        if (properties.canBeSaved && message.textOrCaption.text.isNotEmpty()) add(MessageAction.Copy)
+        if (canCopy(message, properties)) add(MessageAction.Copy)
         if (message.textOrCaption.text.isNotBlank()) add(MessageAction.Listen)
         if (properties.canGetLink) add(if (inThread) MessageAction.CopyThreadLink else MessageAction.CopyLink)
-        if (properties.canBeForwarded) add(MessageAction.Forward)
+        if (canForward(message, properties)) add(MessageAction.Forward)
         if (properties.canBeEdited && canWrite && message.editTarget != null) add(MessageAction.Edit)
         addAll(pollActions(message, properties))
         if (message.stickerSetId != 0L) add(MessageAction.StickerSet)
         if (properties.canBePinned) addAll(pinActions(message))
         addAll(laterActions(message, properties))
     }
+
+/**
+ * Whether [message] may be copied: where the chat lets it be saved, or it is kept as deleted on this device
+ * (entinyGram FE002), whose text TDLib no longer has.
+ */
+private fun canCopy(
+    message: Message,
+    properties: MessageProperties,
+): Boolean = (properties.canBeSaved || message.isDeleted) && message.textOrCaption.text.isNotEmpty()
+
+/**
+ * Whether [message] may be forwarded: where TDLib allows it, or it is kept as deleted on this device with text, which
+ * goes to the target chat as a copy (TDLib can no longer forward a deleted message).
+ */
+private fun canForward(
+    message: Message,
+    properties: MessageProperties,
+): Boolean = properties.canBeForwarded || (message.isDeleted && message.textOrCaption.text.isNotBlank())
+
+/** Whether [message]'s files may be saved: where the chat lets it be saved, or it is kept as deleted. */
+private fun canSave(
+    message: Message,
+    properties: MessageProperties,
+): Boolean = properties.canBeSaved || message.isDeleted
 
 /** Who saw [message] where TDLib lists them, and who added its reactions where TDLib lists them and it has some. */
 private fun ActionContext.interactionActions(
@@ -758,7 +782,7 @@ private fun ActionContext.laterActions(
         // Bookmarks keep what the message says on this device: never for a secret chat or content kept from saving.
         if (properties.canBeSaved && chat.type !is ChatType.Secret) add(MessageAction.Bookmark)
         val hasFiles = albumOf(message).any { it.downloadsFile != null }
-        if (properties.canBeSaved && hasFiles) add(MessageAction.SaveToDownloads)
+        if (canSave(message, properties) && hasFiles) add(MessageAction.SaveToDownloads)
         add(MessageAction.Select)
         if (properties.canBeReported) add(MessageAction.Report)
         // A message kept as deleted on this device (entinyGram FE002) is deleted here too, from the history.

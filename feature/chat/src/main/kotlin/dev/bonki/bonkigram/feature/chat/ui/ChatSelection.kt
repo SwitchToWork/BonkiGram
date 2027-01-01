@@ -236,11 +236,9 @@ internal class ChatSelection(
         val properties = answers.map { (it as Outcome.Success<MessageProperties>).value }
         val actions =
             buildList {
-                if (properties.all { it.canBeSaved } && messages.any { it.textOrCaption.text.isNotEmpty() }) {
-                    add(MessageAction.Copy)
-                }
-                if (properties.all { it.canBeForwarded }) add(MessageAction.Forward)
-                if (properties.all { it.canBeSaved } && messages.all { it.downloadsFile != null }) {
+                if (canCopy(messages, properties)) add(MessageAction.Copy)
+                if (canForward(messages, properties)) add(MessageAction.Forward)
+                if (canSave(messages, properties)) {
                     add(MessageAction.SaveToDownloads)
                     if (messages.any { it.galleryFile != null }) add(MessageAction.SaveToGallery)
                 }
@@ -286,3 +284,26 @@ private fun canDelete(
     properties: List<MessageProperties>,
 ): Boolean =
     properties.all { it.canBeDeletedOnlyForSelf || it.canBeDeletedForAllUsers } || messages.all { it.isDeleted }
+
+/** Whether the selection may be copied: where the chat lets it be saved, or every message is kept deleted. */
+private fun canCopy(
+    messages: List<Message>,
+    properties: List<MessageProperties>,
+): Boolean =
+    (properties.all { it.canBeSaved } || messages.all { it.isDeleted }) &&
+        messages.any { it.textOrCaption.text.isNotEmpty() }
+
+/** Whether the selection may be forwarded: where TDLib allows it, or every message is kept deleted (a copy goes). */
+private fun canForward(
+    messages: List<Message>,
+    properties: List<MessageProperties>,
+): Boolean =
+    properties.all { it.canBeForwarded } ||
+        (messages.all { it.isDeleted } && messages.all { it.textOrCaption.text.isNotBlank() })
+
+/** Whether the selection's files may be saved to Downloads: where the chat lets it be saved, or kept deleted. */
+private fun canSave(
+    messages: List<Message>,
+    properties: List<MessageProperties>,
+): Boolean =
+    (properties.all { it.canBeSaved } || messages.all { it.isDeleted }) && messages.all { it.downloadsFile != null }

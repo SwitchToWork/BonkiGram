@@ -1,5 +1,6 @@
 package dev.bonki.bonkigram.core.domain.repository
 
+import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.domain.model.AvailableReactions
 import dev.bonki.bonkigram.core.domain.model.ChatReportResult
@@ -138,6 +139,19 @@ interface MessageActionRepository {
         comment: FormattedText?,
         options: ForwardOptions,
     ): Outcome<Unit>
+
+    /**
+     * Sends copies of [texts] to [toChatId], one message each, after [comment] as a message of its own if it is not
+     * null: the texts of messages kept as deleted on this device ("Keep deleted messages"), which TDLib can no longer
+     * forward. Each goes as a new text message does, with its links' tracking removed and no link preview in a secret
+     * chat unless allowed there.
+     */
+    suspend fun sendCopies(
+        toChatId: Long,
+        texts: List<FormattedText>,
+        comment: FormattedText?,
+        options: ForwardOptions,
+    ): Outcome<Unit> = Outcome.Failure(DomainError.Unknown(code = 0, message = "Copies are not available"))
 
     /**
      * Reports [messageIds] of chat [chatId] to Telegram's moderators: first with [ReportOptionId.Initial], then with

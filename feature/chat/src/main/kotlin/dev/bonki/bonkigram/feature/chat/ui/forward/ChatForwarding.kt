@@ -131,7 +131,9 @@ internal class ChatForwarding(
                 val allowed =
                     toForward.zip(answers).mapNotNull { (message, answer) ->
                         val properties = (answer as Outcome.Success<MessageProperties>).value
-                        (message to properties).takeIf { properties.canBeForwarded }
+                        // A message kept as deleted on this device (entinyGram FE002) goes as a copy of its text.
+                        val kept = message.isDeleted && message.textOrCaption.text.isNotBlank()
+                        (message to properties).takeIf { properties.canBeForwarded || kept }
                     }
                 if (allowed.isEmpty()) {
                     onEffect(ChatEffect.ActionUnavailable)
@@ -141,9 +143,11 @@ internal class ChatForwarding(
                 choice.value = Choice()
                 gate.clear()
                 chatTargets.setQuery("")
+                val (kept, live) = allowed.partition { (message, _) -> message.isDeleted }
                 request.value =
                     ForwardRequest(
-                        messageIds = allowed.map { it.first.id },
+                        messageIds = live.map { it.first.id },
+                        copies = kept.map { (message, _) -> message.textOrCaption },
                         canHideSenderName = allowed.all { it.second.canBeCopied },
                         hasCaptions = allowed.any { (message, _) -> message.hasCaption },
                         canCopyToSecretChat = allowed.all { it.second.canBeCopiedToSecretChat },
@@ -220,7 +224,8 @@ internal class ChatForwarding(
         val request = request.value ?: return
         val targets = choice.value.selected.toList()
         if (targets.isEmpty()) return
-        val messages = (if (request.isOneMessage) 1 else request.messageIds.size) + (if (comment.isBlank) 0 else 1)
+        val forwards = if (request.isOneMessage) 1 else request.messageIds.size + request.copies.size
+        val messages = forwards + (if (comment.isBlank) 0 else 1)
         val shown = sheet.value?.targets.orEmpty()
         gate.check(targets, messages, { id -> shown.firstOrNull { it.chatId == id }?.title }, onPass)
     }
@@ -244,7 +249,7 @@ internal class ChatForwarding(
             var forwarded = 0
             var error: DomainError? = null
             for (target in targets) {
-                val result = actions.forward(fromChatId, request.messageIds, target, text, options)
+                val result = forwardTo(target, request, text, options)
                 if (result is Outcome.Failure) {
                     error = error ?: result.error
                     if (result.error is DomainError.FloodWait) break
@@ -267,6 +272,25 @@ internal class ChatForwarding(
         }
     }
 
+    /**
+     * Forwards [request]'s messages to [target]: the ones TDLib forwards through `forwardMessages`, the kept deleted
+     * ones (entinyGram FE002) as copies of their text. [text] is the comment, sent before either.
+     */
+    private suspend fun forwardTo(
+        target: Long,
+        request: ForwardRequest,
+        text: FormattedText?,
+        options: ForwardOptions,
+    ): Outcome<Unit> {
+        val live = request.messageIds.isNotEmpty()
+        if (live) {
+            val forwarded = actions.forward(fromChatId, request.messageIds, target, text, options)
+            if (forwarded is Outcome.Failure || request.copies.isEmpty()) return forwarded
+        }
+        if (request.copies.isEmpty()) return Outcome.Success(Unit)
+        return actions.sendCopies(target, request.copies, if (live) null else text, options)
+    }
+
     /** The sheet for [request]: its targets as the query and the chats change, with the user's choices. */
     private fun sheetOf(request: ForwardRequest): Flow<ForwardSheet> {
         // Only chats where the user can send messages; into a secret chat only what can be copied there.
@@ -276,7 +300,7 @@ internal class ChatForwarding(
             }
         return combine(found, choice, gate.state) { found, choice, gate ->
             ForwardSheet(
-                messageCount = request.messageIds.size,
+                messageCount = request.messageIds.size + request.copies.size,
                 targets = found.targets,
                 selectedIds = choice.selected,
                 isSearching = found.isSearching,
@@ -296,6 +320,8 @@ internal class ChatForwarding(
     /** What the sheet forwards, as far as the choices depend on it. */
     private data class ForwardRequest(
         val messageIds: List<Long>,
+        /** Texts of messages kept as deleted on this device, sent as copies: TDLib cannot forward them. */
+        val copies: List<FormattedText>,
         val canHideSenderName: Boolean,
         val hasCaptions: Boolean,
         val canCopyToSecretChat: Boolean,
