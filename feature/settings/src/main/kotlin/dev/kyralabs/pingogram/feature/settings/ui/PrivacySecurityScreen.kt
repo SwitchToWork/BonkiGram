@@ -57,6 +57,7 @@ internal fun PrivacySecurityRoute(
     incognitoKeyboardViewModel: IncognitoKeyboardViewModel = hiltViewModel(),
     cleanLinksViewModel: CleanLinksViewModel = hiltViewModel(),
     typingStatusViewModel: TypingStatusViewModel = hiltViewModel(),
+    ghostModeViewModel: GhostModeViewModel = hiltViewModel(),
     sharePhoneNumberViewModel: SharePhoneNumberViewModel = hiltViewModel(),
     birthdaysRowViewModel: BirthdaysRowViewModel = hiltViewModel(),
     directShareViewModel: DirectShareViewModel = hiltViewModel(),
@@ -81,6 +82,7 @@ internal fun PrivacySecurityRoute(
         incognitoKeyboardViewModel.errors,
         cleanLinksViewModel.errors,
         typingStatusViewModel.errors,
+        ghostModeViewModel.errors,
         sharePhoneNumberViewModel.errors,
         privacyScreenViewModel.errors,
     )
@@ -108,6 +110,8 @@ internal fun PrivacySecurityRoute(
         onCleanLinksChange = cleanLinksViewModel::onCheckedChange,
         typingStatus = typingStatusViewModel.enabled.collectAsStateWithLifecycle().value,
         onTypingStatusChange = typingStatusViewModel::onCheckedChange,
+        ghostMode = ghostModeViewModel.ghostMode.collectAsStateWithLifecycle().value,
+        onGhostModeChange = ghostModeViewModel::onCheckedChange,
         sharesPhoneNumber = sharePhoneNumberViewModel.enabled.collectAsStateWithLifecycle().value,
         onSharesPhoneNumberChange = sharePhoneNumberViewModel::onCheckedChange,
         showsBirthdays = birthdaysRowViewModel.enabled.collectAsStateWithLifecycle().value,
@@ -169,6 +173,8 @@ internal fun PrivacySecurityScreen(
     onCleanLinksChange: (Boolean) -> Unit = {},
     typingStatus: Boolean? = null,
     onTypingStatusChange: (Boolean) -> Unit = {},
+    ghostMode: Boolean? = null,
+    onGhostModeChange: (Boolean) -> Unit = {},
     sharesPhoneNumber: Boolean? = null,
     onSharesPhoneNumberChange: (Boolean) -> Unit = {},
     showsBirthdays: Boolean? = null,
@@ -204,7 +210,14 @@ internal fun PrivacySecurityScreen(
                 PrivacySection(
                     state,
                     onOpen,
-                    PrivacySwitches(cleanLinks, onCleanLinksChange, typingStatus, onTypingStatusChange),
+                    PrivacySwitches(
+                        cleanLinks,
+                        onCleanLinksChange,
+                        typingStatus,
+                        onTypingStatusChange,
+                        ghostMode,
+                        onGhostModeChange,
+                    ),
                 )
                 ContactsSection(
                     contactSync,
@@ -277,6 +290,7 @@ private fun PrivacySection(
         }
         switches.cleanLinks?.let { cleanLinksItem(it, switches.onCleanLinksChange) }
         switches.typingStatus?.let { typingStatusItem(it, switches.onTypingStatusChange) }
+        switches.ghostMode?.let { ghostModeItem(it, switches.onGhostModeChange) }
     }
 }
 
@@ -286,6 +300,8 @@ private class PrivacySwitches(
     val onCleanLinksChange: (Boolean) -> Unit,
     val typingStatus: Boolean?,
     val onTypingStatusChange: (Boolean) -> Unit,
+    val ghostMode: Boolean?,
+    val onGhostModeChange: (Boolean) -> Unit,
 )
 
 /** The key of the "Messages" row among the privacy settings' rows. */

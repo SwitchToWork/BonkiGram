@@ -5,6 +5,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import dev.kyralabs.pingogram.core.common.ApplicationScope
 import dev.kyralabs.pingogram.core.data.di.AccountScoped
 import dev.kyralabs.pingogram.core.domain.model.NetworkType
+import dev.kyralabs.pingogram.core.domain.repository.GhostModeRepository
 import dev.kyralabs.pingogram.core.tdlib.AuthState
 import dev.kyralabs.pingogram.core.tdlib.ConnectionState
 import dev.kyralabs.pingogram.core.tdlib.TdlibClient
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -44,17 +46,20 @@ class TdlibNetworkTypeReporter internal constructor(
     private val defaultNetwork: Flow<DefaultNetwork>,
     private val foreground: Flow<Boolean>,
     private val scope: CoroutineScope,
+    private val ghost: Flow<Boolean> = flowOf(false),
 ) {
     @Inject
     constructor(
         client: TdlibClient,
         networks: dagger.Lazy<AndroidNetworkRepository>,
+        ghostMode: GhostModeRepository,
         @ApplicationScope scope: CoroutineScope,
     ) : this(
         client,
         // Created where the flow is collected, on the scope's dispatcher: the repository asks Android for the network
         // and registers its callbacks as it is created, binder calls that would otherwise run in Application.onCreate.
         flow { emitAll(networks.get().defaultNetwork) },
+        ghostMode.ghostMode,
         ProcessLifecycleOwner
             .get()
             .lifecycle.currentStateFlow
@@ -81,7 +86,10 @@ class TdlibNetworkTypeReporter internal constructor(
                 .collect { (_, type) -> client.request(TdApi.SetNetworkType(type.toTdlib())) }
         }
         scope.launch {
-            combine(acceptsRequests, inForeground) { accepts, online -> online.takeIf { accepts } }
+            // Ghost mode (entinyGram FE001) keeps the account offline whatever the app's lifecycle says.
+            combine(acceptsRequests, inForeground, ghost) { accepts, online, hidden ->
+                    if (accepts) online && !hidden else null
+                }
                 .distinctUntilChanged()
                 .filterNotNull()
                 .collect { online ->

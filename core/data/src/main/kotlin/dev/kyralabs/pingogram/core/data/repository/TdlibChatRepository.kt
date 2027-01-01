@@ -36,6 +36,8 @@ import dev.kyralabs.pingogram.core.domain.model.NotificationScope
 import dev.kyralabs.pingogram.core.domain.model.UnreadChatCount
 import dev.kyralabs.pingogram.core.domain.model.UnreadMessageCount
 import dev.kyralabs.pingogram.core.domain.repository.ChatRepository
+import dev.kyralabs.pingogram.core.domain.repository.GhostModeOff
+import dev.kyralabs.pingogram.core.domain.repository.GhostModeRepository
 import dev.kyralabs.pingogram.core.tdlib.TdlibClient
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
@@ -51,6 +53,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
@@ -87,6 +90,7 @@ class TdlibChatRepository
         @ApplicationScope private val scope: CoroutineScope,
         @Dispatcher(Default) private val dispatcher: CoroutineDispatcher,
         private val openChats: OpenChats,
+        private val ghostMode: GhostModeRepository = GhostModeOff,
     ) : ChatRepository,
         TdlibUpdateCache {
         private val store = UpdateStore(client, scope, CHAT_UPDATES, ChatCache(), ChatCache::reduce)
@@ -264,6 +268,10 @@ class TdlibChatRepository
             messageIds: List<Long>,
             topic: MessageTopic?,
         ): Outcome<Unit> {
+            // Ghost mode (entinyGram FE001): reading a chat here never tells Telegram that it was read.
+            if (ghostMode.ghostMode.first()) {
+                return Outcome.Success(Unit)
+            }
             val source =
                 when (topic) {
                     null -> TdApi.MessageSourceChatHistory()

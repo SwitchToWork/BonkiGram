@@ -55,6 +55,8 @@ import dev.kyralabs.pingogram.core.domain.repository.SecretChatRepository
 import dev.kyralabs.pingogram.core.domain.repository.SendAsRepository
 import dev.kyralabs.pingogram.core.domain.repository.SharedStorageRepository
 import dev.kyralabs.pingogram.core.domain.repository.SponsoredMessageRepository
+import dev.kyralabs.pingogram.core.domain.repository.GhostModeOff
+import dev.kyralabs.pingogram.core.domain.repository.GhostModeRepository
 import dev.kyralabs.pingogram.core.domain.repository.TypingStatusRepository
 import dev.kyralabs.pingogram.core.domain.repository.UserRepository
 import dev.kyralabs.pingogram.core.domain.repository.VoiceNoteRepository
@@ -437,6 +439,7 @@ class ChatViewModel internal constructor(
         linkPreviews: LinkPreviewRepository,
         pictures: PictureFiles,
         typingStatus: TypingStatusRepository,
+        ghostMode: GhostModeRepository = GhostModeOff,
         @ApplicationScope applicationScope: CoroutineScope,
         @Assisted("messageId") messageId: Long? = null,
         @Assisted("topic") topic: MessageTopic? = null,
@@ -484,7 +487,8 @@ class ChatViewModel internal constructor(
         topic = topic,
         sendsPhotosInOriginalQuality = composerSettings.sendPhotosInOriginalQuality,
         confirmsBotCommands = composerSettings.confirmsBotCommands,
-        sendsTypingStatus = typingStatus.enabled,
+        // Ghost mode (entinyGram FE001) silences typing even when "Send typing status" is on.
+        sendsTypingStatus = combine(typingStatus.enabled, ghostMode.ghostMode) { typing, ghost -> typing && !ghost },
         targetPreferences = targetPreferences,
         cleanupScope = applicationScope,
         appInfo = appInfo,

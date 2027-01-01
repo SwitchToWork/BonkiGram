@@ -1663,6 +1663,8 @@
     <string name="settings_birthdays_row_summary">Shows your contacts\' birthdays these days at the top of Contacts. Reminders you set still ring.</string>
     <string name="settings_clean_links">Remove tracking from links</string>
     <string name="settings_clean_links_summary">Links you send and open lose the parts that only tell sites where you came from, such as utm_source</string>
+    <string name="settings_ghost_mode">Ghost mode</string>
+    <string name="settings_ghost_mode_summary">Don\'t send read receipts, stay offline and silence typing — a chat stays unread on the other side while you read it</string>
     <string name="settings_send_typing_status">Send typing status</string>
     <string name="settings_send_typing_status_summary">Others in a chat see when you\'re typing, recording a voice or round video message, or sending a photo or a file</string>
     <string name="settings_incognito_keyboard">Incognito keyboard</string>
