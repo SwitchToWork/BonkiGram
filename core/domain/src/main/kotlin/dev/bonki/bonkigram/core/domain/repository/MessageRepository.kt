@@ -9,6 +9,7 @@ import dev.bonki.bonkigram.core.domain.model.MessageTopic
 import dev.bonki.bonkigram.core.domain.model.ReplyTarget
 import dev.bonki.bonkigram.core.domain.model.SendOptions
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /**
  * The history of chats, loaded a page at a time as the conversation scrolls (`REQUIREMENTS.md` FR-C1), from the newest
@@ -182,6 +183,13 @@ interface MessageRepository {
         chatId: Long,
         messageIds: List<Long>,
     ) = Unit
+
+    /**
+     * The messages of chat [chatId] kept as deleted on this device (entinyGram FE002), newest first, and again whenever
+     * another is kept or one is forgotten. Empty while "Keep deleted messages" is off, and for a chat nothing was kept
+     * in. Not every one is still in [history]: the archive reads them all.
+     */
+    fun deletedMessages(chatId: Long): Flow<List<Message>> = flowOf(emptyList())
 
     /**
      * Sends [text] to chat [chatId] as [options] say, replying as [replyTo] says if it is not null (a message of the

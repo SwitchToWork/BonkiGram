@@ -310,6 +310,9 @@ class TdlibMessageRepository
                 }
             }
 
+        override fun deletedMessages(chatId: Long): Flow<List<Message>> =
+            store.state.map { it.keptDeleted[chatId].orEmpty() }.distinctUntilChanged()
+
         override suspend fun forgetDeleted(
             chatId: Long,
             messageIds: List<Long>,
