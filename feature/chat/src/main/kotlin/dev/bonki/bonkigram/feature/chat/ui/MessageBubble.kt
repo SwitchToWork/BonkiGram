@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorProducer
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -82,9 +83,9 @@ import dev.bonki.bonkigram.feature.chat.ui.translation.ShownMeta
 import dev.bonki.bonkigram.feature.chat.ui.translation.clipChange
 import dev.bonki.bonkigram.feature.chat.ui.translation.rememberShownBubble
 import dev.bonki.bonkigram.feature.chat.ui.translation.shapeOnTheWay
+import kotlin.math.max
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
-import kotlin.math.max
 
 /**
  * A message in the conversation (`REQUIREMENTS.md` FR-C2, FR-C4, `docs/DESIGN_SYSTEM.md` §2.2, §4, §9): its bubble at
@@ -386,7 +387,14 @@ private fun MessageBubble(
             reactions = resources.reactions,
             opener = input?.opener,
             onEvent = onEvent,
-            modifier = bubbleModifier,
+            // A message kept as deleted is drawn a little lighter (entinyGram E053): it is not part of the chat any
+            // more. Drawn in the graphics layer, so nothing recomposes for it.
+            modifier =
+                if (bubble.isDeleted) {
+                    bubbleModifier.graphicsLayer { alpha = DELETED_ALPHA }
+                } else {
+                    bubbleModifier
+                },
             frame = frame,
         )
     }
@@ -692,3 +700,6 @@ private fun Modifier.maxWidthFraction(
         val placeable = measurable.measure(constraints.copy(maxWidth = maxWidth))
         layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
     }
+
+/** How light a message kept as deleted is drawn (entinyGram E053): the bubble's content, its mark and its time. */
+private const val DELETED_ALPHA = 0.6f
