@@ -1210,8 +1210,27 @@ class ChatViewModel internal constructor(
         if (!sendWait.refuses(event, isEditing, botKeyboard::sendsText)) dispatch(event)
     }
 
+    /** Ghost mode (entinyGram FE001/FE016): while it is on, every message goes out without sound. */
+    private val ghostOn: StateFlow<Boolean> =
+        ghostMode.ghostMode.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** [this] with silence forced while ghost mode is on. */
+    private fun ChatEvent.ghosted(): ChatEvent =
+        if (!ghostOn.value) {
+            this
+        } else {
+            when (this) {
+                is ChatEvent.Send -> copy(options = options.copy(silent = true))
+                is ChatEvent.SendLocation -> copy(options = options.copy(silent = true))
+                is ChatEvent.SendAttachments -> copy(options = options.copy(silent = true))
+                is ChatEvent.SendPoll -> copy(options = options.copy(silent = true))
+                is ChatEvent.SendChecklist -> copy(options = options.copy(silent = true))
+                else -> this
+            }
+        }
+
     private fun dispatch(event: ChatEvent) {
-        when (event) {
+        when (event.ghosted()) {
             ChatEvent.Started -> setOpen(true)
             ChatEvent.Stopped -> setOpen(false)
             is ListEvent -> event.dispatch(window)
