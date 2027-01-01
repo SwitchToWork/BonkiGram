@@ -59,8 +59,8 @@
     <string name="call_route_headset">Fone de ouvido com fio</string>
     <string name="call_route_bluetooth">Bluetooth</string>
     <string name="call_route_selected">Selecionado</string>
-    <string name="call_microphone_rationale">Para conversar, o Pingogram precisa acessar seu microfone. Ele é usado somente durante as chamadas, e nada é gravado. No Android 12 ou posterior, o Android também solicita acesso para encontrar seus fones de ouvido Bluetooth, para que você possa transferir a chamada para um deles.</string>
-    <string name="call_microphone_settings">Para conversar, permita que o Pingogram use seu microfone nas configurações.</string>
+    <string name="call_microphone_rationale">Para conversar, o BonkiGram precisa acessar seu microfone. Ele é usado somente durante as chamadas, e nada é gravado. No Android 12 ou posterior, o Android também solicita acesso para encontrar seus fones de ouvido Bluetooth, para que você possa transferir a chamada para um deles.</string>
+    <string name="call_microphone_settings">Para conversar, permita que o BonkiGram use seu microfone nas configurações.</string>
     <string name="call_not_now">Agora não</string>
     <string name="call_continue">Continuar</string>
     <string name="call_open_settings">Abrir configurações</string>
@@ -84,7 +84,7 @@
     <string name="group_call_end_text">Ela será encerrada para todos que estão nela.</string>
     <string name="group_call_end_confirm">Encerrar</string>
     <string name="group_call_cancel">Cancelar</string>
-    <string name="group_call_microphone_rationale">Para falar no chat de voz, o Pingogram precisa acessar o microfone. Você entra com o microfone mutado, e nada é enviado até ativá-lo.</string>
+    <string name="group_call_microphone_rationale">Para falar no chat de voz, o BonkiGram precisa acessar o microfone. Você entra com o microfone mutado, e nada é enviado até ativá-lo.</string>
     <string name="recent_calls_title">Chamadas recentes</string>
     <string name="recent_calls_back">Voltar</string>
     <string name="recent_calls_filter_all">Todas</string>
@@ -173,7 +173,7 @@
     <string name="group_call_comments_turn_on">Ativar comentários</string>
     <string name="group_call_comments_empty">Ainda não há comentários</string>
     <string name="group_call_comments_off">Os comentários estão desativados</string>
-    <string name="group_call_comments_paid">Comentar aqui custa Telegram Stars. O Pingogram ainda não pode pagar.</string>
+    <string name="group_call_comments_paid">Comentar aqui custa Telegram Stars. O BonkiGram ainda não pode pagar.</string>
     <string name="group_call_comments_too_large">Há pessoas demais aqui para comentar</string>
     <string name="group_call_comment_hint">Adicione um comentário</string>
     <string name="group_call_comment_send">Enviar comentário</string>

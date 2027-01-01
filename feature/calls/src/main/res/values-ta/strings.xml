@@ -59,8 +59,8 @@
     <string name="call_route_headset">வயர்டு ஹெட்செட்</string>
     <string name="call_route_bluetooth">புளூடூத்</string>
     <string name="call_route_selected">தேர்ந்தெடுக்கப்பட்டது</string>
-    <string name="call_microphone_rationale">பேசுவதற்கு Pingogram-க்கு உங்கள் மைக்ரோஃபோன் தேவை. இது அழைப்புகளின்போது மட்டுமே பயன்படுத்தப்படும்; எதுவும் பதிவு செய்யப்படாது. Android 12 மற்றும் அதற்குப் பிந்தையவற்றில், உங்கள் புளூடூத் ஹெட்செட்களைக் கண்டறியவும் Android அனுமதி கேட்கும்; அதனால் அழைப்பை ஒன்றுக்கு மாற்றலாம்.</string>
-    <string name="call_microphone_settings">பேசுவதற்கு, அமைப்புகளில் Pingogram உங்கள் மைக்ரோஃபோனைப் பயன்படுத்த அனுமதிக்கவும்.</string>
+    <string name="call_microphone_rationale">பேசுவதற்கு BonkiGram-க்கு உங்கள் மைக்ரோஃபோன் தேவை. இது அழைப்புகளின்போது மட்டுமே பயன்படுத்தப்படும்; எதுவும் பதிவு செய்யப்படாது. Android 12 மற்றும் அதற்குப் பிந்தையவற்றில், உங்கள் புளூடூத் ஹெட்செட்களைக் கண்டறியவும் Android அனுமதி கேட்கும்; அதனால் அழைப்பை ஒன்றுக்கு மாற்றலாம்.</string>
+    <string name="call_microphone_settings">பேசுவதற்கு, அமைப்புகளில் BonkiGram உங்கள் மைக்ரோஃபோனைப் பயன்படுத்த அனுமதிக்கவும்.</string>
     <string name="call_not_now">இப்போது வேண்டாம்</string>
     <string name="call_continue">தொடர்</string>
     <string name="call_open_settings">அமைப்புகளைத் திற</string>
@@ -84,7 +84,7 @@
     <string name="group_call_end_text">இதில் உள்ள அனைவருக்கும் இது முடிந்துவிடும்.</string>
     <string name="group_call_end_confirm">முடி</string>
     <string name="group_call_cancel">ரத்துசெய்</string>
-    <string name="group_call_microphone_rationale">குரல் அரட்டையில் பேச Pingogram-க்கு மைக்ரோஃபோன் தேவை. ஒலியடக்கிய நிலையில் சேர்வீர்கள்; ஒலியடக்கத்தை நீக்கும் வரை எதுவும் அனுப்பப்படாது.</string>
+    <string name="group_call_microphone_rationale">குரல் அரட்டையில் பேச BonkiGram-க்கு மைக்ரோஃபோன் தேவை. ஒலியடக்கிய நிலையில் சேர்வீர்கள்; ஒலியடக்கத்தை நீக்கும் வரை எதுவும் அனுப்பப்படாது.</string>
     <string name="recent_calls_title">சமீபத்திய அழைப்புகள்</string>
     <string name="recent_calls_back">பின்செல்</string>
     <string name="recent_calls_filter_all">அனைத்தும்</string>
@@ -168,7 +168,7 @@
     <string name="group_call_comments_turn_on">கருத்துகளை ஆன் செய்</string>
     <string name="group_call_comments_empty">இன்னும் கருத்துகள் இல்லை</string>
     <string name="group_call_comments_off">கருத்துகள் ஆஃப் ஆக உள்ளன</string>
-    <string name="group_call_comments_paid">இங்கே கருத்து தெரிவிக்க Telegram Stars தேவை. Pingogram-ஆல் இன்னும் செலுத்த முடியாது.</string>
+    <string name="group_call_comments_paid">இங்கே கருத்து தெரிவிக்க Telegram Stars தேவை. BonkiGram-ஆல் இன்னும் செலுத்த முடியாது.</string>
     <string name="group_call_comments_too_large">கருத்துகளுக்கு இங்கே மிக அதிகமானோர் உள்ளனர்</string>
     <string name="group_call_comment_hint">கருத்தைச் சேர்</string>
     <string name="group_call_comment_send">கருத்தை அனுப்பு</string>

@@ -63,8 +63,8 @@
     <string name="call_route_selected">已选</string>
     <string name="call_not_now">不是现在</string>
     <string name="call_continue">继续</string>
-    <string name="call_microphone_rationale">使用Pingogram通话时需要您的麦克风。麦克风仅在通话期间使用，不会进行任何录音。在 Android 12 及更高版本中，Android 还会提示查找您的蓝牙耳机，以便您可以将通话切换到耳机上。</string>
-    <string name="call_microphone_settings">说话，请在设置中允许 Pingogram 使用你的麦克风。</string>
+    <string name="call_microphone_rationale">使用BonkiGram通话时需要您的麦克风。麦克风仅在通话期间使用，不会进行任何录音。在 Android 12 及更高版本中，Android 还会提示查找您的蓝牙耳机，以便您可以将通话切换到耳机上。</string>
+    <string name="call_microphone_settings">说话，请在设置中允许 BonkiGram 使用你的麦克风。</string>
     <string name="group_call_status_stream">直播</string>
     <string name="group_call_left">你已退出</string>
     <string name="group_call_ended">语音通话已结束</string>
@@ -82,7 +82,7 @@
     <string name="group_call_end_stream_title">结束直播？</string>
     <string name="group_call_end_confirm">结束</string>
     <string name="group_call_cancel">取消</string>
-    <string name="group_call_microphone_rationale">Pingogram 要在语音聊天中说话，需要麦克风。你加入时是静音的，直到你解除静音，什么都不会被发送。</string>
+    <string name="group_call_microphone_rationale">BonkiGram 要在语音聊天中说话，需要麦克风。你加入时是静音的，直到你解除静音，什么都不会被发送。</string>
     <string name="recent_calls_title">最近通话记录</string>
     <string name="recent_calls_back">返回</string>
     <string name="recent_calls_filter_all">全部</string>
@@ -152,7 +152,7 @@
     <string name="group_call_comments_turn_on">开启评论</string>
     <string name="group_call_comments_empty">暂无评论</string>
     <string name="group_call_comments_off">评论已关闭</string>
-    <string name="group_call_comments_paid">这里的评论需要花费 Telegram 星级。Pingogram 还没付钱。</string>
+    <string name="group_call_comments_paid">这里的评论需要花费 Telegram 星级。BonkiGram 还没付钱。</string>
     <string name="group_call_comments_too_large">太多的人来到这里征求意见</string>
     <string name="group_call_comment_hint">添加评论</string>
     <string name="group_call_comment_send">发送评论</string>
