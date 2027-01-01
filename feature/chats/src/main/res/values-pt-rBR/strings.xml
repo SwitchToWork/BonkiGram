@@ -182,7 +182,7 @@
         <item quantity="other">Você usou as %1$d buscas gratuitas de hoje</item>
     </plurals>
     <string name="search_posts_exhausted_title_one">Você usou a busca gratuita de hoje</string>
-    <string name="search_posts_exhausted_body">Sua próxima busca gratuita será às %1$s. O Telegram oferece mais buscas em troca de Telegram Stars, que o Pingogram não pode pagar.</string>
+    <string name="search_posts_exhausted_body">Sua próxima busca gratuita será às %1$s. O Telegram oferece mais buscas em troca de Telegram Stars, que o BonkiGram não pode pagar.</string>
     <plurals name="search_posts_left">
         <item quantity="one">Restam %1$d de %2$d buscas gratuitas hoje</item>
         <item quantity="many">Restam %1$d de %2$d buscas gratuitas hoje</item>
@@ -221,7 +221,7 @@
     <string name="notification_prompt_title">Ativar notificações</string>
     <string name="notification_prompt_body">Receba notificações sobre novas mensagens e chamadas. Você pode silenciar conversas quando quiser.</string>
     <string name="notification_prompt_blocked_title">As notificações estão desativadas</string>
-    <string name="notification_prompt_blocked_body">Para receber notificações sobre novas mensagens e chamadas, permita notificações do Pingogram nas configurações do dispositivo.</string>
+    <string name="notification_prompt_blocked_body">Para receber notificações sobre novas mensagens e chamadas, permita notificações do BonkiGram nas configurações do dispositivo.</string>
     <string name="notification_prompt_not_now">Agora não</string>
     <string name="notification_prompt_allow">Permitir</string>
     <string name="notification_prompt_open_settings">Abrir configurações</string>
@@ -441,7 +441,7 @@
     <string name="stories_upload_failed_title_one">Seu story não foi publicado</string>
     <string name="stories_upload_sent">%1$d%% enviado</string>
     <string name="stories_upload_waiting">Aguardando envio</string>
-    <string name="stories_upload_note">Continue usando o Pingogram enquanto publica. Ao interromper, o que ainda não foi publicado será excluído.</string>
+    <string name="stories_upload_note">Continue usando o BonkiGram enquanto publica. Ao interromper, o que ainda não foi publicado será excluído.</string>
     <string name="stories_upload_stop">Interromper publicação</string>
     <string name="stories_upload_remove">Remover</string>
     <string name="stories_upload_view">Ver seu story</string>
