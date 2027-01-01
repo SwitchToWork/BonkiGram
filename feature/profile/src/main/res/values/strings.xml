@@ -88,8 +88,8 @@
     <string name="profile_call">Call</string>
     <!-- What tapping a photo, video or file of the shared media does, spoken by screen readers ("double-tap to open"). -->
     <string name="profile_shared_media_open">Open</string>
-    <!-- The label of what Pingogram puts on the clipboard, which Android may show. -->
-    <string name="profile_copy_label">Copied from Pingogram</string>
+    <!-- The label of what BonkiGram puts on the clipboard, which Android may show. -->
+    <string name="profile_copy_label">Copied from BonkiGram</string>
     <!-- Snackbars before Android 13, which confirms copies itself. -->
     <string name="profile_username_copied">Username copied</string>
     <string name="profile_phone_copied">Phone number copied</string>
@@ -139,7 +139,7 @@
 
     <!-- Secret chat confirmation -->
     <string name="profile_secret_chat_title">Start a secret chat?</string>
-    <string name="profile_secret_chat_text">Secret chats are end-to-end encrypted and exist only on this device and the other person\'s. They aren\'t in your Telegram account, so you won\'t see them on your other devices, and logging out of Pingogram deletes them.</string>
+    <string name="profile_secret_chat_text">Secret chats are end-to-end encrypted and exist only on this device and the other person\'s. They aren\'t in your Telegram account, so you won\'t see them on your other devices, and logging out of BonkiGram deletes them.</string>
     <string name="profile_secret_chat_confirm">Start</string>
 
     <!-- Report sheet -->
@@ -272,7 +272,7 @@
     <!-- What screen readers hear for "Join" on a chat's row: the chat's name. -->
     <string name="community_join_chat">Join %1$s</string>
     <string name="community_join_requested">Request sent. An administrator decides.</string>
-    <string name="community_join_bot">This chat checks new members in a Mini App, which Pingogram can\'t open yet.</string>
+    <string name="community_join_bot">This chat checks new members in a Mini App, which BonkiGram can\'t open yet.</string>
     <string name="community_join_declined">Telegram didn\'t let you join this chat.</string>
     <string name="community_kind_group">Group</string>
     <string name="community_kind_channel">Channel</string>
@@ -585,8 +585,8 @@
     <string name="invite_members_include">Members include %1$s</string>
     <string name="invite_request_note_group">An admin has to accept your request to join this group.</string>
     <string name="invite_request_note_channel">An admin has to accept your request to join this channel.</string>
-    <string name="invite_needs_subscription">Joining needs a paid subscription, which Pingogram doesn\'t offer.</string>
-    <string name="invite_needs_bot_approval">This group checks new members with a bot, which Pingogram can\'t show yet.</string>
+    <string name="invite_needs_subscription">Joining needs a paid subscription, which BonkiGram doesn\'t offer.</string>
+    <string name="invite_needs_bot_approval">This group checks new members with a bot, which BonkiGram can\'t show yet.</string>
     <string name="invite_declined">Telegram didn\'t let you join.</string>
     <string name="invite_request_sent_title">Request sent</string>
     <string name="invite_request_sent_group">You can join the group once an admin accepts your request.</string>
@@ -620,8 +620,8 @@
     <string name="boost_row_you">You</string>
     <string name="boost_you_boost_channel">You boost this channel</string>
     <string name="boost_you_boost_group">You boost this group</string>
-    <string name="boost_note_channel">Subscribers with Telegram Premium can boost a channel to unlock features for it. Pingogram shows boosts, but can\'t give them.</string>
-    <string name="boost_note_group">Members with Telegram Premium can boost a group to unlock features for it. Pingogram shows boosts, but can\'t give them.</string>
+    <string name="boost_note_channel">Subscribers with Telegram Premium can boost a channel to unlock features for it. BonkiGram shows boosts, but can\'t give them.</string>
+    <string name="boost_note_group">Members with Telegram Premium can boost a group to unlock features for it. BonkiGram shows boosts, but can\'t give them.</string>
     <plurals name="boost_unused">
         <item quantity="one">You have %1$s boost that isn\'t in use.</item>
         <item quantity="other">You have %1$s boosts that aren\'t in use.</item>
@@ -785,7 +785,7 @@
     <string name="recent_actions_invites_off">Stopped members from adding people</string>
     <string name="recent_actions_history_on">Showed the history to new members</string>
     <string name="recent_actions_history_off">Hid the history from new members</string>
-    <string name="recent_actions_other">Did something Pingogram can’t show yet</string>
+    <string name="recent_actions_other">Did something BonkiGram can’t show yet</string>
     <!-- Statistics of a supergroup or channel, from the info page's Administration. -->
     <string name="statistics">Statistics</string>
     <!-- A poll's statistics (docs/DESIGN_SYSTEM.md §6 "Poll statistics"). -->
@@ -848,7 +848,7 @@
     <string name="welcome_kind_photo">Photo</string>
     <string name="welcome_kind_photo_caption">Photo and caption</string>
     <string name="welcome_kind_other">Can\'t be shown</string>
-    <string name="welcome_other_text">Another app set this message, of a kind Pingogram can\'t show yet. You can delete it.</string>
+    <string name="welcome_other_text">Another app set this message, of a kind BonkiGram can\'t show yet. You can delete it.</string>
     <string name="welcome_message_description">Message %1$d</string>
     <string name="welcome_edit">Edit message %1$d</string>
     <string name="welcome_delete">Delete message %1$d</string>

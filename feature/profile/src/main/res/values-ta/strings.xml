@@ -50,7 +50,7 @@
     <string name="profile_copy">நகலெடு</string>
     <string name="profile_call">அழை</string>
     <string name="profile_shared_media_open">திற</string>
-    <string name="profile_copy_label">Pingogram-இலிருந்து நகலெடுக்கப்பட்டது</string>
+    <string name="profile_copy_label">BonkiGram-இலிருந்து நகலெடுக்கப்பட்டது</string>
     <string name="profile_username_copied">பயனர்பெயர் நகலெடுக்கப்பட்டது</string>
     <string name="profile_phone_copied">ஃபோன் எண் நகலெடுக்கப்பட்டது</string>
     <string name="profile_id">ஐடி</string>
@@ -85,7 +85,7 @@
     <string name="profile_blocked">%1$s தடுக்கப்பட்டார்</string>
     <string name="profile_unblocked">%1$s-இன் தடை நீக்கப்பட்டது</string>
     <string name="profile_secret_chat_title">ரகசிய அரட்டையைத் தொடங்கவா?</string>
-    <string name="profile_secret_chat_text">ரகசிய அரட்டைகள் முழுமையாக என்க்ரிப்ட் செய்யப்பட்டவை; அவை இந்தச் சாதனத்திலும் மற்றவரின் சாதனத்திலும் மட்டுமே இருக்கும். அவை உங்கள் Telegram கணக்கில் இல்லை, அதனால் உங்கள் மற்ற சாதனங்களில் அவற்றைப் பார்க்க முடியாது, மேலும் Pingogram-இலிருந்து வெளியேறினால் அவை நீக்கப்படும்.</string>
+    <string name="profile_secret_chat_text">ரகசிய அரட்டைகள் முழுமையாக என்க்ரிப்ட் செய்யப்பட்டவை; அவை இந்தச் சாதனத்திலும் மற்றவரின் சாதனத்திலும் மட்டுமே இருக்கும். அவை உங்கள் Telegram கணக்கில் இல்லை, அதனால் உங்கள் மற்ற சாதனங்களில் அவற்றைப் பார்க்க முடியாது, மேலும் BonkiGram-இலிருந்து வெளியேறினால் அவை நீக்கப்படும்.</string>
     <string name="profile_secret_chat_confirm">தொடங்கு</string>
     <string name="profile_report_title">புகாரளி</string>
     <string name="profile_report_comment_title">Telegram-க்கு மேலும் சொல்லுங்கள்</string>
@@ -190,7 +190,7 @@
     <string name="community_join">சேர்</string>
     <string name="community_join_chat">%1$s-இல் சேர்</string>
     <string name="community_join_requested">கோரிக்கை அனுப்பப்பட்டது. நிர்வாகி முடிவு செய்வார்.</string>
-    <string name="community_join_bot">இந்த அரட்டை புதிய உறுப்பினர்களை ஒரு மினி ஆப்ஸில் சரிபார்க்கிறது; Pingogram-ஆல் அதை இன்னும் திறக்க முடியாது.</string>
+    <string name="community_join_bot">இந்த அரட்டை புதிய உறுப்பினர்களை ஒரு மினி ஆப்ஸில் சரிபார்க்கிறது; BonkiGram-ஆல் அதை இன்னும் திறக்க முடியாது.</string>
     <string name="community_join_declined">இந்த அரட்டையில் சேர Telegram உங்களை அனுமதிக்கவில்லை.</string>
     <string name="community_kind_group">குழு</string>
     <string name="community_kind_channel">சேனல்</string>
@@ -465,8 +465,8 @@
     <string name="invite_members_include">உறுப்பினர்களில் %1$s உள்ளார்</string>
     <string name="invite_request_note_group">இந்தக் குழுவில் சேரும் உங்கள் கோரிக்கையை நிர்வாகி ஏற்க வேண்டும்.</string>
     <string name="invite_request_note_channel">இந்தச் சேனலில் சேரும் உங்கள் கோரிக்கையை நிர்வாகி ஏற்க வேண்டும்.</string>
-    <string name="invite_needs_subscription">சேர்வதற்குக் கட்டணச் சந்தா தேவை; அதை Pingogram வழங்குவதில்லை.</string>
-    <string name="invite_needs_bot_approval">இந்தக் குழு புதிய உறுப்பினர்களை ஒரு போட் மூலம் சரிபார்க்கிறது; Pingogram-ஆல் அதை இன்னும் காட்ட முடியாது.</string>
+    <string name="invite_needs_subscription">சேர்வதற்குக் கட்டணச் சந்தா தேவை; அதை BonkiGram வழங்குவதில்லை.</string>
+    <string name="invite_needs_bot_approval">இந்தக் குழு புதிய உறுப்பினர்களை ஒரு போட் மூலம் சரிபார்க்கிறது; BonkiGram-ஆல் அதை இன்னும் காட்ட முடியாது.</string>
     <string name="invite_declined">சேர Telegram உங்களை அனுமதிக்கவில்லை.</string>
     <string name="invite_request_sent_title">கோரிக்கை அனுப்பப்பட்டது</string>
     <string name="invite_request_sent_group">நிர்வாகி உங்கள் கோரிக்கையை ஏற்றதும் நீங்கள் குழுவில் சேரலாம்.</string>
@@ -496,8 +496,8 @@
     <string name="boost_row_you">நீங்கள்</string>
     <string name="boost_you_boost_channel">நீங்கள் இந்தச் சேனலைப் பூஸ்ட் செய்கிறீர்கள்</string>
     <string name="boost_you_boost_group">நீங்கள் இந்தக் குழுவைப் பூஸ்ட் செய்கிறீர்கள்</string>
-    <string name="boost_note_channel">Telegram Premium உள்ள சந்தாதாரர்கள் ஒரு சேனலைப் பூஸ்ட் செய்து அதற்கான வசதிகளைத் திறக்கலாம். Pingogram பூஸ்ட்களைக் காட்டும், ஆனால் அவற்றை வழங்க முடியாது.</string>
-    <string name="boost_note_group">Telegram Premium உள்ள உறுப்பினர்கள் ஒரு குழுவைப் பூஸ்ட் செய்து அதற்கான வசதிகளைத் திறக்கலாம். Pingogram பூஸ்ட்களைக் காட்டும், ஆனால் அவற்றை வழங்க முடியாது.</string>
+    <string name="boost_note_channel">Telegram Premium உள்ள சந்தாதாரர்கள் ஒரு சேனலைப் பூஸ்ட் செய்து அதற்கான வசதிகளைத் திறக்கலாம். BonkiGram பூஸ்ட்களைக் காட்டும், ஆனால் அவற்றை வழங்க முடியாது.</string>
+    <string name="boost_note_group">Telegram Premium உள்ள உறுப்பினர்கள் ஒரு குழுவைப் பூஸ்ட் செய்து அதற்கான வசதிகளைத் திறக்கலாம். BonkiGram பூஸ்ட்களைக் காட்டும், ஆனால் அவற்றை வழங்க முடியாது.</string>
     <plurals name="boost_unused">
         <item quantity="one">உங்களிடம் பயன்படுத்தாத %1$s பூஸ்ட் உள்ளது.</item>
         <item quantity="other">உங்களிடம் பயன்படுத்தாத %1$s பூஸ்ட்கள் உள்ளன.</item>
@@ -640,7 +640,7 @@
     <string name="recent_actions_invites_off">உறுப்பினர்கள் பிறரைச் சேர்ப்பதைத் தடுத்தார்</string>
     <string name="recent_actions_history_on">புதிய உறுப்பினர்களுக்கு வரலாற்றைக் காட்டினார்</string>
     <string name="recent_actions_history_off">புதிய உறுப்பினர்களுக்கு வரலாற்றை மறைத்தார்</string>
-    <string name="recent_actions_other">Pingogram-ஆல் இன்னும் காட்ட முடியாத ஒன்றைச் செய்தார்</string>
+    <string name="recent_actions_other">BonkiGram-ஆல் இன்னும் காட்ட முடியாத ஒன்றைச் செய்தார்</string>
     <string name="statistics">புள்ளிவிவரங்கள்</string>
     <string name="poll_statistics">வாக்கெடுப்புப் புள்ளிவிவரங்கள்</string>
     <string name="poll_statistics_note">வாக்கெடுப்பில் 100 வாக்குகள் ஆனதும் Telegram வாக்குகளின் வரைபடத்தை உருவாக்கும். அரட்டையின் நிர்வாகிகள் மட்டுமே இந்தப் புள்ளிவிவரங்களைப் பார்க்கலாம்.</string>
@@ -700,7 +700,7 @@
     <string name="welcome_kind_photo">புகைப்படம்</string>
     <string name="welcome_kind_photo_caption">புகைப்படமும் தலைப்பும்</string>
     <string name="welcome_kind_other">காட்ட முடியாது</string>
-    <string name="welcome_other_text">வேறொரு செயலி இந்தச் செய்தியை அமைத்தது; அது Pingogram-ஆல் இன்னும் காட்ட முடியாத வகை. இதை நீக்கலாம்.</string>
+    <string name="welcome_other_text">வேறொரு செயலி இந்தச் செய்தியை அமைத்தது; அது BonkiGram-ஆல் இன்னும் காட்ட முடியாத வகை. இதை நீக்கலாம்.</string>
     <string name="welcome_message_description">செய்தி %1$d</string>
     <string name="welcome_edit">செய்தி %1$d-ஐத் திருத்து</string>
     <string name="welcome_delete">செய்தி %1$d-ஐ நீக்கு</string>

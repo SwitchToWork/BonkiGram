@@ -51,7 +51,7 @@
     <string name="profile_copy">Copiar</string>
     <string name="profile_call">Ligar</string>
     <string name="profile_shared_media_open">Abrir</string>
-    <string name="profile_copy_label">Copiado do Pingogram</string>
+    <string name="profile_copy_label">Copiado do BonkiGram</string>
     <string name="profile_username_copied">Nome de usuário copiado</string>
     <string name="profile_phone_copied">Número de telefone copiado</string>
     <string name="profile_id">ID</string>
@@ -87,7 +87,7 @@
     <string name="profile_blocked">%1$s foi bloqueado</string>
     <string name="profile_unblocked">%1$s foi desbloqueado</string>
     <string name="profile_secret_chat_title">Iniciar uma conversa secreta?</string>
-    <string name="profile_secret_chat_text">As conversas secretas são criptografadas de ponta a ponta e existem apenas neste dispositivo e no da outra pessoa. Elas não ficam na sua conta do Telegram, então você não as verá nos outros dispositivos. Sair do Pingogram as exclui.</string>
+    <string name="profile_secret_chat_text">As conversas secretas são criptografadas de ponta a ponta e existem apenas neste dispositivo e no da outra pessoa. Elas não ficam na sua conta do Telegram, então você não as verá nos outros dispositivos. Sair do BonkiGram as exclui.</string>
     <string name="profile_secret_chat_confirm">Iniciar</string>
     <string name="profile_report_title">Denunciar</string>
     <string name="profile_report_comment_title">Conte mais ao Telegram</string>
@@ -197,7 +197,7 @@
     <string name="community_join">Participar</string>
     <string name="community_join_chat">Participar de %1$s</string>
     <string name="community_join_requested">Solicitação enviada. Um administrador decidirá.</string>
-    <string name="community_join_bot">Este bate-papo verifica novos membros em um Mini App, que o Pingogram ainda não consegue abrir.</string>
+    <string name="community_join_bot">Este bate-papo verifica novos membros em um Mini App, que o BonkiGram ainda não consegue abrir.</string>
     <string name="community_join_declined">O Telegram não permitiu que você participasse deste bate-papo.</string>
     <string name="community_kind_group">Grupo</string>
     <string name="community_kind_channel">Canal</string>
@@ -484,8 +484,8 @@
     <string name="invite_members_include">Entre os membros estão %1$s</string>
     <string name="invite_request_note_group">Um administrador precisa aceitar sua solicitação para entrar neste grupo.</string>
     <string name="invite_request_note_channel">Um administrador precisa aceitar sua solicitação para entrar neste canal.</string>
-    <string name="invite_needs_subscription">Para entrar, é necessária uma assinatura paga, que o Pingogram não oferece.</string>
-    <string name="invite_needs_bot_approval">Este grupo verifica novos membros com um bot, algo que o Pingogram ainda não consegue exibir.</string>
+    <string name="invite_needs_subscription">Para entrar, é necessária uma assinatura paga, que o BonkiGram não oferece.</string>
+    <string name="invite_needs_bot_approval">Este grupo verifica novos membros com um bot, algo que o BonkiGram ainda não consegue exibir.</string>
     <string name="invite_declined">O Telegram não permitiu que você entrasse.</string>
     <string name="invite_request_sent_title">Solicitação enviada</string>
     <string name="invite_request_sent_group">Você poderá entrar no grupo quando um administrador aceitar sua solicitação.</string>
@@ -517,8 +517,8 @@
     <string name="boost_row_you">Você</string>
     <string name="boost_you_boost_channel">Você impulsiona este canal</string>
     <string name="boost_you_boost_group">Você impulsiona este grupo</string>
-    <string name="boost_note_channel">Assinantes do Telegram Premium podem impulsionar um canal para desbloquear recursos. O Pingogram exibe os impulsos, mas não pode concedê-los.</string>
-    <string name="boost_note_group">Membros com Telegram Premium podem impulsionar um grupo para desbloquear recursos. O Pingogram exibe os impulsos, mas não pode concedê-los.</string>
+    <string name="boost_note_channel">Assinantes do Telegram Premium podem impulsionar um canal para desbloquear recursos. O BonkiGram exibe os impulsos, mas não pode concedê-los.</string>
+    <string name="boost_note_group">Membros com Telegram Premium podem impulsionar um grupo para desbloquear recursos. O BonkiGram exibe os impulsos, mas não pode concedê-los.</string>
     <plurals name="boost_unused">
         <item quantity="one">Você tem %1$s impulso sem uso.</item>
         <item quantity="many">Você tem %1$s impulsos sem uso.</item>
@@ -662,7 +662,7 @@
     <string name="recent_actions_invites_off">Impediu que os membros adicionassem pessoas</string>
     <string name="recent_actions_history_on">Exibiu o histórico para novos membros</string>
     <string name="recent_actions_history_off">Ocultou o histórico dos novos membros</string>
-    <string name="recent_actions_other">Fez algo que o Pingogram ainda não consegue mostrar</string>
+    <string name="recent_actions_other">Fez algo que o BonkiGram ainda não consegue mostrar</string>
     <string name="statistics">Estatísticas</string>
     <string name="poll_statistics">Estatísticas da enquete</string>
     <string name="poll_statistics_note">O Telegram gera o gráfico dos votos quando uma enquete atinge 100 votos. Somente os administradores do chat veem essas estatísticas.</string>
@@ -724,7 +724,7 @@
     <string name="welcome_kind_photo">Foto</string>
     <string name="welcome_kind_photo_caption">Foto e legenda</string>
     <string name="welcome_kind_other">Não pode ser exibida</string>
-    <string name="welcome_other_text">Outro app definiu esta mensagem, de um tipo que o Pingogram ainda não consegue exibir. Você pode excluí-la.</string>
+    <string name="welcome_other_text">Outro app definiu esta mensagem, de um tipo que o BonkiGram ainda não consegue exibir. Você pode excluí-la.</string>
     <string name="welcome_message_description">Mensagem %1$d</string>
     <string name="welcome_edit">Editar mensagem %1$d</string>
     <string name="welcome_delete">Excluir mensagem %1$d</string>

@@ -10,7 +10,7 @@
     <string name="miniapp_failed_body">Check your connection and try again.</string>
     <string name="miniapp_try_again">Try again</string>
     <string name="miniapp_insecure_title">Not a secure page</string>
-    <string name="miniapp_insecure_body">This Mini App\'s address isn\'t secure (HTTPS), so Pingogram doesn\'t open it.</string>
+    <string name="miniapp_insecure_body">This Mini App\'s address isn\'t secure (HTTPS), so BonkiGram doesn\'t open it.</string>
     <string name="miniapp_popup_ok">OK</string>
     <string name="miniapp_popup_close">Close</string>
     <string name="miniapp_popup_cancel">Cancel</string>
@@ -26,19 +26,19 @@
     <string name="miniapp_share_phone">Share</string>
     <string name="miniapp_cancel">Cancel</string>
     <string name="miniapp_no_inline_mode">This bot has no inline mode, so nothing was added to the chat.</string>
-    <!-- Snackbar: a Mini App asked to share a message its bot prepared, of a kind Pingogram cannot show yet. -->
-    <string name="miniapp_prepared_message_unsupported">Pingogram can\'t show this message yet, so it wasn\'t sent.</string>
+    <!-- Snackbar: a Mini App asked to share a message its bot prepared, of a kind BonkiGram cannot show yet. -->
+    <string name="miniapp_prepared_message_unsupported">BonkiGram can\'t show this message yet, so it wasn\'t sent.</string>
     <string name="miniapp_location_title">Let %1$s know your location?</string>
     <string name="miniapp_location_body">%1$s\'s Mini App will get your location each time it asks while it\'s open, never in the background.</string>
     <string name="miniapp_dont_allow">Don\'t allow</string>
     <string name="miniapp_location_off">Your device\'s location is off, so the Mini App didn\'t get it.</string>
-    <string name="miniapp_no_location_fix">Pingogram couldn\'t find your location, so the Mini App didn\'t get it.</string>
-    <string name="miniapp_no_payments">Pingogram doesn\'t take payments, so this payment was cancelled.</string>
-    <string name="miniapp_link_unavailable">Pingogram can\'t open this link.</string>
+    <string name="miniapp_no_location_fix">BonkiGram couldn\'t find your location, so the Mini App didn\'t get it.</string>
+    <string name="miniapp_no_payments">BonkiGram doesn\'t take payments, so this payment was cancelled.</string>
+    <string name="miniapp_link_unavailable">BonkiGram can\'t open this link.</string>
     <!-- Snackbar: the Mini App's menu "Privacy policy" for a bot without one; as the first-open dialog says -->
     <string name="miniapp_no_privacy_policy">This bot has no privacy policy. Send /privacy to the bot to read how it uses your data.</string>
     <string name="miniapp_consent_title">Open %1$s?</string>
-    <string name="miniapp_consent_site">It opens %1$s, the bot\'s own website, made by its developer, not by Telegram or Pingogram.</string>
+    <string name="miniapp_consent_site">It opens %1$s, the bot\'s own website, made by its developer, not by Telegram or BonkiGram.</string>
     <string name="miniapp_consent_data">Telegram gives it your name, username, photo, language and Telegram ID. What it does with them is up to the bot and its privacy policy.</string>
     <string name="miniapp_consent_data_no_policy">Telegram gives it your name, username, photo, language and Telegram ID. What it does with them is up to the bot: send /privacy to the bot to read how it uses them.</string>
     <!-- Before the first open of a link to a bot Telegram adds to the attachment menu; %1$s is the bot's name -->
