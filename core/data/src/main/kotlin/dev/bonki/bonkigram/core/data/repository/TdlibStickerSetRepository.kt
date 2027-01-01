@@ -43,10 +43,33 @@ class TdlibStickerSetRepository
 
         override fun archivedSets(kind: StickerSetKind): Flow<Outcome<List<StickerSetSummary>>> =
             client.updateRouter(scope).readOn(INSTALLED, { it.changesInstalledSets(kind) }) {
-                client.request(TdApi.GetArchivedStickerSets(kind.toStickerType(), 0, PAGE_SIZE)).map { result ->
-                    result.sets.orEmpty().map { it.toStickerSetSummary() }
-                }
+                archivedPages(kind.toStickerType())
             }
+
+        /**
+         * Every archived set of [type], page by page, up to [MAX_SETS]: Telegram keeps 200 sticker sets per account,
+         * archiving the unused ones as more are added, so a first page of 100 is not the whole list.
+         */
+        private suspend fun archivedPages(type: TdApi.StickerType): Outcome<List<StickerSetSummary>> {
+            val sets = mutableListOf<TdApi.StickerSetInfo>()
+            while (sets.size < MAX_SETS) {
+                val request = TdApi.GetArchivedStickerSets(type, sets.size.toLong(), PAGE_SIZE)
+                val page =
+                    when (val answer = client.request(request)) {
+                        is Outcome.Failure -> {
+                            return answer
+                        }
+
+                        is Outcome.Success -> {
+                            answer.value
+                        }
+                    }
+                val found = page.sets.orEmpty()
+                sets += found
+                if (found.size < PAGE_SIZE) break
+            }
+            return Outcome.Success(sets.take(MAX_SETS).map { it.toStickerSetSummary() })
+        }
 
         override fun trendingSets(kind: StickerSetKind): Flow<Outcome<List<StickerSetSummary>>> =
             client.updateRouter(scope).readOn(INSTALLED_OR_TRENDING, { it.changesSets(kind) }) {
@@ -104,6 +127,9 @@ class TdlibStickerSetRepository
         private companion object {
             /** The most sets TDLib returns at once from the archived and the trending lists. */
             const val PAGE_SIZE = 100
+
+            /** The sticker sets an account keeps at most (Telegram's limit: 200), installed and archived together. */
+            const val MAX_SETS = 200
         }
     }
 
