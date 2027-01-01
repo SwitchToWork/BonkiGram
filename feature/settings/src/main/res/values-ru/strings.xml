@@ -22,7 +22,7 @@
     <string name="settings_chats_summary">Отправка, голосовые сообщения и жесты</string>
     <string name="settings_section_voice_messages">Голосовые сообщения</string>
     <string name="settings_language">Язык</string>
-    <string name="settings_language_summary">Язык самого Pingogram</string>
+    <string name="settings_language_summary">Язык самого BonkiGram</string>
     <string name="settings_data_storage">Данные и память</string>
     <string name="settings_data_storage_summary">Автозагрузка, использование памяти</string>
     <string name="settings_about">О приложении</string>
@@ -32,10 +32,10 @@
     <string name="settings_notifications">Уведомления</string>
     <string name="settings_notifications_summary">Сообщения, группы, каналы, исключения</string>
     <string name="settings_log_out">Выйти</string>
-    <string name="settings_log_out_summary">Удалить этот аккаунт из Pingogram на этом устройстве</string>
+    <string name="settings_log_out_summary">Удалить этот аккаунт из BonkiGram на этом устройстве</string>
     <string name="settings_logging_out">Выход из аккаунта</string>
     <string name="settings_log_out_dialog_title">Выйти?</string>
-    <string name="settings_log_out_dialog_text">Pingogram удалит данные этого аккаунта с устройства, включая секретные чаты, которые есть только здесь. Остальные чаты останутся в вашем аккаунте Telegram, и вы сможете войти снова в любое время.</string>
+    <string name="settings_log_out_dialog_text">BonkiGram удалит данные этого аккаунта с устройства, включая секретные чаты, которые есть только здесь. Остальные чаты останутся в вашем аккаунте Telegram, и вы сможете войти снова в любое время.</string>
     <string name="settings_log_out_dialog_confirm">Выйти</string>
     <string name="settings_appearance_loading">Загрузка настроек оформления</string>
     <string name="settings_section_light_dark">Светлая и тёмная</string>
@@ -139,7 +139,7 @@
     <string name="settings_language_loading">Загрузка языков</string>
     <string name="settings_section_app_language">Язык приложения</string>
     <string name="settings_language_system">Как в системе</string>
-    <string name="settings_language_footer">Текст, для которого в Pingogram ещё нет перевода, отображается на английском.</string>
+    <string name="settings_language_footer">Текст, для которого в BonkiGram ещё нет перевода, отображается на английском.</string>
     <string name="settings_section_android">Android</string>
     <string name="settings_language_android_settings">Язык приложения в настройках Android</string>
     <string name="settings_language_android_settings_summary">Тот же выбор, там, где Android показывает язык каждого приложения</string>
@@ -172,7 +172,7 @@
     <string name="settings_auto_download_up_to">До %1$s</string>
     <string name="settings_auto_download_footer">Стикеры, фото профилей и превью загружаются всегда. Всё остальное загружается по нажатию.</string>
     <string name="settings_auto_download_data_saver">Экономия трафика включена</string>
-    <string name="settings_auto_download_data_saver_summary">Медиа загружаются только по нажатию, пока вы не выключите экономию трафика или не разрешите Pingogram свободно использовать трафик в настройках Android</string>
+    <string name="settings_auto_download_data_saver_summary">Медиа загружаются только по нажатию, пока вы не выключите экономию трафика или не разрешите BonkiGram свободно использовать трафик в настройках Android</string>
     <string name="settings_section_sending">Отправка</string>
     <string name="settings_section_calls">Звонки</string>
     <string name="settings_call_data_saving">Меньше трафика в звонках</string>
@@ -238,7 +238,7 @@
     <string name="settings_contact_sync_on">Включено. Имена и номера из телефона отправляются в Telegram, когда вы открываете «Контакты» и при синхронизации</string>
     <string name="settings_frequent_contacts">Предлагать частых собеседников</string>
     <string name="settings_frequent_contacts_summary">Поиск показывает людей, которым вы пишете чаще всего. Если выключить, список очистится.</string>
-    <string name="settings_contact_sync_paused">Приостановлено: Pingogram больше не может читать ваши контакты. Разрешите это на вкладке «Контакты» или в настройках Android</string>
+    <string name="settings_contact_sync_paused">Приостановлено: BonkiGram больше не может читать ваши контакты. Разрешите это на вкладке «Контакты» или в настройках Android</string>
     <string name="settings_privacy_phone_number">Номер телефона</string>
     <string name="settings_privacy_last_seen">Последняя активность и статус «в сети»</string>
     <string name="settings_privacy_profile_photo">Фото профиля</string>
@@ -465,16 +465,16 @@
     <string name="settings_section_app">Приложение</string>
     <string name="settings_about_version">Версия %1$s</string>
     <string name="settings_about_source_code">Исходный код</string>
-    <string name="settings_about_source_code_summary">github.com/kyra-labs/pingogram-android</string>
+    <string name="settings_about_source_code_summary">github.com/kyra-labs/bonkigram-android</string>
     <string name="settings_about_privacy_policy">Политика конфиденциальности</string>
-    <string name="settings_about_privacy_policy_summary">Что Pingogram делает с вашими данными</string>
+    <string name="settings_about_privacy_policy_summary">Что BonkiGram делает с вашими данными</string>
     <string name="settings_about_license">Лицензия</string>
     <string name="settings_about_license_summary">GNU General Public License версии 3.0 или новее</string>
-    <string name="settings_about_unofficial">Pingogram — неофициальный клиент Telegram на основе TDLib. Он не связан с Telegram.</string>
+    <string name="settings_about_unofficial">BonkiGram — неофициальный клиент Telegram на основе TDLib. Он не связан с Telegram.</string>
     <string name="settings_about_licenses">Лицензии открытого ПО</string>
     <string name="settings_about_licenses_summary">Библиотеки, шрифты и значки</string>
     <string name="settings_about_open_links">Открывать ссылки Telegram</string>
-    <string name="settings_about_open_links_summary">Чтобы Pingogram открывал ссылки t.me, включите «Открывать поддерживаемые ссылки» в настройках Android</string>
+    <string name="settings_about_open_links_summary">Чтобы BonkiGram открывал ссылки t.me, включите «Открывать поддерживаемые ссылки» в настройках Android</string>
     <string name="settings_about_feedback">Отправить отзыв или сообщить об ошибке</string>
     <string name="settings_about_feedback_summary">Готовит отчёт, который вы читаете и отправляете сами</string>
     <string name="settings_licenses_loading">Загрузка лицензий</string>
@@ -485,7 +485,7 @@
         <item quantity="other">%1$s библиотек</item>
     </plurals>
     <string name="settings_licenses_library_summary">%1$s · %2$s</string>
-    <string name="settings_licenses_intro">Pingogram создан с использованием этих библиотек, шрифтов и значков с открытым исходным кодом. Нажмите на любой из них, чтобы прочитать лицензию.</string>
+    <string name="settings_licenses_intro">BonkiGram создан с использованием этих библиотек, шрифтов и значков с открытым исходным кодом. Нажмите на любой из них, чтобы прочитать лицензию.</string>
     <string name="settings_license_loading">Загрузка лицензии</string>
     <string name="settings_license_version">Версия</string>
     <string name="settings_license_artifact">Артефакт</string>
@@ -556,7 +556,7 @@
     <string name="settings_discard_profile_dialog_confirm">Отменить</string>
     <string name="settings_notifications_loading">Загрузка настроек уведомлений</string>
     <string name="settings_notifications_off">Уведомления выключены</string>
-    <string name="settings_notifications_off_banner">Pingogram не может сообщать вам о новых сообщениях.</string>
+    <string name="settings_notifications_off_banner">BonkiGram не может сообщать вам о новых сообщениях.</string>
     <string name="settings_notifications_turn_on">Включить</string>
     <string name="settings_notifications_show_for">Показать настройки для</string>
     <string name="settings_notifications_scope_private">Личные</string>
@@ -641,7 +641,7 @@
     <string name="settings_passcode_lock_off">Выключен</string>
     <string name="settings_passcode_lock_loading">Загрузка настроек кода-пароля</string>
     <string name="settings_passcode_turn_on">Включить код-пароль</string>
-    <string name="settings_passcode_off_footer">Запрашивайте код-пароль при каждом возвращении в Pingogram, чтобы никто другой, кто пользуется этим устройством, не мог читать ваши чаты. Если вы его забудете, придётся выйти и войти снова, а секретные чаты будут потеряны.</string>
+    <string name="settings_passcode_off_footer">Запрашивайте код-пароль при каждом возвращении в BonkiGram, чтобы никто другой, кто пользуется этим устройством, не мог читать ваши чаты. Если вы его забудете, придётся выйти и войти снова, а секретные чаты будут потеряны.</string>
     <string name="settings_passcode_section_passcode">Код-пароль</string>
     <string name="settings_passcode_change">Изменить код-пароль</string>
     <string name="settings_passcode_turn_off">Выключить код-пароль</string>
@@ -651,17 +651,17 @@
     <string name="settings_passcode_auto_lock_one_minute">Через 1 минуту</string>
     <string name="settings_passcode_auto_lock_five_minutes">Через 5 минут</string>
     <string name="settings_passcode_auto_lock_one_hour">Через 1 час</string>
-    <string name="settings_passcode_auto_lock_footer">Как долго Pingogram может оставаться в фоне, прежде чем снова запросит код-пароль. После перезапуска он запрашивает его всегда.</string>
+    <string name="settings_passcode_auto_lock_footer">Как долго BonkiGram может оставаться в фоне, прежде чем снова запросит код-пароль. После перезапуска он запрашивает его всегда.</string>
     <string name="settings_passcode_section_unlock">Разблокировка и конфиденциальность</string>
     <string name="settings_passcode_biometric">Разблокировка по отпечатку пальца или лицу</string>
     <string name="settings_passcode_biometric_summary">Использовать биометрию, настроенную на этом устройстве, вместо кода-пароля</string>
     <string name="settings_passcode_screen_lock">Разблокировка блокировкой экрана</string>
-    <string name="settings_passcode_screen_lock_summary">PIN-код, графический ключ или пароль вашего телефона тоже открывают Pingogram. Любой, кто их знает, может открыть ваши чаты.</string>
+    <string name="settings_passcode_screen_lock_summary">PIN-код, графический ключ или пароль вашего телефона тоже открывают BonkiGram. Любой, кто их знает, может открыть ваши чаты.</string>
     <string name="settings_passcode_hide_content">Скрывать содержимое в списке недавних приложений</string>
-    <string name="settings_passcode_hide_content_summary">В списке недавних приложений Pingogram показывается без ваших чатов</string>
-    <string name="settings_passcode_hide_content_summary_secure">В списке недавних приложений Pingogram показывается без ваших чатов. Это также блокирует скриншоты в Pingogram.</string>
+    <string name="settings_passcode_hide_content_summary">В списке недавних приложений BonkiGram показывается без ваших чатов</string>
+    <string name="settings_passcode_hide_content_summary_secure">В списке недавних приложений BonkiGram показывается без ваших чатов. Это также блокирует скриншоты в BonkiGram.</string>
     <string name="settings_passcode_turn_off_dialog_title">Выключить код-пароль?</string>
-    <string name="settings_passcode_turn_off_dialog_text">Любой, кто пользуется этим устройством, сможет открыть Pingogram и читать ваши чаты.</string>
+    <string name="settings_passcode_turn_off_dialog_text">Любой, кто пользуется этим устройством, сможет открыть BonkiGram и читать ваши чаты.</string>
     <string name="settings_passcode_turn_off_dialog_confirm">Выключить</string>
     <string name="settings_passcode_set_title">Задать код-пароль</string>
     <string name="settings_passcode_create_pin">Выберите PIN-код</string>
@@ -691,7 +691,7 @@
     </plurals>
     <string name="settings_passcode_no_digits">Цифры не введены</string>
     <string name="settings_passcode_delete">Удалить</string>
-    <string name="lock_title">Pingogram заблокирован</string>
+    <string name="lock_title">BonkiGram заблокирован</string>
     <string name="lock_hint_pin">Введите PIN-код</string>
     <string name="lock_hint_password">Введите пароль</string>
     <string name="lock_unlock">Разблокировать</string>
@@ -716,7 +716,7 @@
     <string name="lock_forgot">Забыли код-пароль?</string>
     <string name="lock_biometric">Разблокировка по отпечатку пальца или лицу</string>
     <string name="lock_screen_lock">Разблокировка блокировкой экрана</string>
-    <string name="lock_biometric_prompt_title">Разблокировать Pingogram</string>
+    <string name="lock_biometric_prompt_title">Разблокировать BonkiGram</string>
     <string name="lock_biometric_prompt_cancel">Ввести код-пароль</string>
     <string name="lock_forgot_dialog_title">Выйти, чтобы удалить код-пароль?</string>
     <string name="lock_forgot_dialog_text">Забытый код-пароль восстановить нельзя. Выход удаляет его и стирает данные этого аккаунта с устройства, включая секретные чаты, которые существуют только здесь. Остальные чаты останутся в вашем аккаунте Telegram, и вы сможете войти снова.</string>
@@ -1007,7 +1007,7 @@
     </plurals>
     <string name="settings_emoji_section_yours">Ваши наборы эмодзи</string>
     <string name="settings_emoji_none">У вас нет наборов эмодзи. Добавьте их из раздела «Популярные эмодзи».</string>
-    <string name="settings_emoji_footer">Ваши наборы эмодзи сохраняют этот порядок на всех ваших устройствах. Перетащите набор, чтобы переместить его. Pingogram показывает пользовательские эмодзи в сообщениях, но пока не предлагает их для отправки.</string>
+    <string name="settings_emoji_footer">Ваши наборы эмодзи сохраняют этот порядок на всех ваших устройствах. Перетащите набор, чтобы переместить его. BonkiGram показывает пользовательские эмодзи в сообщениях, но пока не предлагает их для отправки.</string>
     <string name="settings_emoji_show">Показывать эмодзи</string>
     <string name="settings_emoji_remove_text">Набор исчезнет из ваших наборов эмодзи на всех устройствах. Его можно добавить снова по ссылке.</string>
     <string name="settings_emoji_added_done">«%1$s» добавлен в ваши эмодзи</string>
@@ -1042,7 +1042,7 @@
     <string name="settings_proxy_use_summary">Подключаться к Telegram через прокси-сервер</string>
     <string name="settings_proxy_add">Добавить прокси</string>
     <string name="settings_proxy_section">Ваши прокси</string>
-    <string name="settings_proxy_footer">Pingogram подключается к Telegram через выбранный вами прокси. Владелец прокси видит, что вы пользуетесь Telegram, и с какого адреса, но не видит ваших сообщений.</string>
+    <string name="settings_proxy_footer">BonkiGram подключается к Telegram через выбранный вами прокси. Владелец прокси видит, что вы пользуетесь Telegram, и с какого адреса, но не видит ваших сообщений.</string>
     <string name="settings_proxy_kind_socks5">SOCKS5</string>
     <string name="settings_proxy_kind_http">HTTP</string>
     <string name="settings_proxy_kind_mtproto">MTProto</string>
@@ -1056,7 +1056,7 @@
     <string name="settings_proxy_edit">Изменить</string>
     <string name="settings_proxy_delete">Удалить</string>
     <string name="settings_proxy_delete_title">Удалить этот прокси?</string>
-    <string name="settings_proxy_delete_text">%1$s будет удалён из Pingogram. Если вы используете его сейчас, Pingogram будет подключаться напрямую.</string>
+    <string name="settings_proxy_delete_text">%1$s будет удалён из BonkiGram. Если вы используете его сейчас, BonkiGram будет подключаться напрямую.</string>
     <string name="settings_proxy_delete_confirm">Удалить</string>
     <string name="settings_proxy_none_text">Добавьте прокси, если Telegram заблокирован или работает медленно там, где вы находитесь.</string>
     <string name="settings_proxy_new">Новый прокси</string>
@@ -1079,13 +1079,13 @@
     <string name="settings_proxy_save_connect">Сохранить и подключиться</string>
     <string name="settings_proxy_saving">Сохранение прокси</string>
     <string name="settings_proxy_link_title">Подключиться через этот прокси?</string>
-    <string name="settings_proxy_link_text">Pingogram будет подключаться к Telegram через этот сервер. Его владелец видит, что вы пользуетесь Telegram, и с какого адреса, но не видит ваших сообщений. Используйте только прокси, которым доверяете.</string>
+    <string name="settings_proxy_link_text">BonkiGram будет подключаться к Telegram через этот сервер. Его владелец видит, что вы пользуетесь Telegram, и с какого адреса, но не видит ваших сообщений. Используйте только прокси, которым доверяете.</string>
     <string name="settings_proxy_link_in_use">Вы уже используете этот прокси.</string>
     <string name="settings_proxy_link_connect">Подключиться</string>
     <string name="settings_proxy_link_cancel">Отмена</string>
     <string name="settings_proxy_link_connecting">Подключение через прокси</string>
     <string name="settings_proxy_link_connected">Прокси включён</string>
-    <string name="settings_proxy_link_connected_text">Теперь Pingogram подключается через этот прокси. Его можно выключить в разделе «Настройки» → «Данные и память» → «Прокси».</string>
+    <string name="settings_proxy_link_connected_text">Теперь BonkiGram подключается через этот прокси. Его можно выключить в разделе «Настройки» → «Данные и память» → «Прокси».</string>
     <string name="settings_proxy_link_done">Готово</string>
     <string name="settings_oauth_loading">Чтение запроса на вход</string>
     <string name="settings_oauth_title">Войти в %1$s через Telegram?</string>
@@ -1100,24 +1100,24 @@
     <string name="settings_oauth_messages_bot">Разрешить %1$s писать мне</string>
     <string name="settings_oauth_messages">Разрешить его боту писать мне</string>
     <string name="settings_oauth_phone">Поделиться моим номером телефона</string>
-    <string name="settings_oauth_ton">Также запрашивается ваш кошелёк TON, которым Pingogram не делится.</string>
+    <string name="settings_oauth_ton">Также запрашивается ваш кошелёк TON, которым BonkiGram не делится.</string>
     <string name="settings_oauth_code_title">Какой код показывает %1$s?</string>
     <string name="settings_oauth_code_text">Выберите код, который вы видите на сайте. Неверный код отменит вход.</string>
     <string name="settings_oauth_allow">Разрешить</string>
     <string name="settings_oauth_decline">Отклонить</string>
     <string name="settings_oauth_working">Запрос к Telegram</string>
     <string name="settings_oauth_done">Вы вошли в %1$s</string>
-    <string name="settings_oauth_done_text">Pingogram открыл его в вашем браузере, чтобы продолжить. Он есть в разделе «Конфиденциальность и безопасность» → «Сайты», где можно выйти из него.</string>
+    <string name="settings_oauth_done_text">BonkiGram открыл его в вашем браузере, чтобы продолжить. Он есть в разделе «Конфиденциальность и безопасность» → «Сайты», где можно выйти из него.</string>
     <string name="settings_oauth_failed">Не удалось войти</string>
     <string name="settings_oauth_try_again">Повторить</string>
     <string name="settings_oauth_close">Закрыть</string>
     <string name="settings_network_usage">Использование сети</string>
-    <string name="settings_network_usage_summary">Сколько данных отправил и получил Pingogram</string>
+    <string name="settings_network_usage_summary">Сколько данных отправил и получил BonkiGram</string>
     <string name="settings_prefer_ipv6">Предпочитать IPv6</string>
     <string name="settings_prefer_ipv6_summary">Подключаться по IPv6, где это поддерживают ваша сеть и Telegram</string>
     <string name="settings_network_usage_loading">Загрузка данных об использовании сети</string>
     <string name="settings_network_usage_since">С %1$s</string>
-    <string name="settings_network_usage_footer">Считается на этом устройстве. Pingogram считает только собственный трафик, а не трафик других приложений.</string>
+    <string name="settings_network_usage_footer">Считается на этом устройстве. BonkiGram считает только собственный трафик, а не трафик других приложений.</string>
     <string name="settings_network_usage_total">Всего</string>
     <string name="settings_network_usage_amount">Отправлено: %1$s · Получено: %2$s</string>
     <string name="settings_network_usage_messages">Сообщения и другие данные</string>
@@ -1154,7 +1154,7 @@
     <string name="settings_reactions_nobody">Никто</string>
     <string name="settings_reactions_preview">Показывать реакцию</string>
     <string name="settings_reactions_preview_summary">В уведомлениях указано, кто отреагировал и каким эмодзи</string>
-    <string name="settings_reactions_footer">Эти настройки принадлежат вашему аккаунту Telegram, поэтому им следуют и ваши другие приложения. Pingogram пока не может показывать уведомления о реакциях: библиотека, на которой он построен, их не получает.</string>
+    <string name="settings_reactions_footer">Эти настройки принадлежат вашему аккаунту Telegram, поэтому им следуют и ваши другие приложения. BonkiGram пока не может показывать уведомления о реакциях: библиотека, на которой он построен, их не получает.</string>
     <string name="settings_double_tap">Двойное касание для реакции</string>
     <string name="settings_double_tap_summary">Ваша быстрая реакция и на каких сообщениях её добавляет двойное касание</string>
     <string name="settings_double_tap_loading">Загрузка реакций</string>
@@ -1200,8 +1200,8 @@
     </plurals>
     <string name="settings_section_passkeys">Ваши ключи доступа</string>
     <string name="settings_passkeys_none">У вас пока нет ключей доступа.</string>
-    <string name="settings_passkeys_footer">Ключи доступа хранятся в вашем менеджере паролей, а не в Pingogram. Удаление ключа здесь лишает его возможности входить в этот аккаунт.</string>
-    <string name="settings_passkeys_footer_old_android">Ключи доступа хранятся в вашем менеджере паролей, а не в Pingogram. Удаление ключа здесь лишает его возможности входить в этот аккаунт. Для добавления ключа доступа нужен Android 14 или новее.</string>
+    <string name="settings_passkeys_footer">Ключи доступа хранятся в вашем менеджере паролей, а не в BonkiGram. Удаление ключа здесь лишает его возможности входить в этот аккаунт.</string>
+    <string name="settings_passkeys_footer_old_android">Ключи доступа хранятся в вашем менеджере паролей, а не в BonkiGram. Удаление ключа здесь лишает его возможности входить в этот аккаунт. Для добавления ключа доступа нужен Android 14 или новее.</string>
     <string name="settings_passkey_add">Добавить ключ доступа</string>
     <string name="settings_passkey_adding">Добавление ключа доступа</string>
     <string name="settings_passkey_added_on">Добавлен %1$s</string>
@@ -1215,7 +1215,7 @@
     <string name="settings_passkey_dialog_text">Ключ доступа в %1$s больше не сможет входить в ваш аккаунт. Ваш менеджер паролей хранит его, пока вы не удалите его там.</string>
     <string name="settings_passkey_added">Ключ доступа добавлен в %1$s</string>
     <string name="settings_passkey_removed">Удалено: %1$s</string>
-    <string name="settings_passkey_unavailable">Ключи доступа пока недоступны для Pingogram</string>
+    <string name="settings_passkey_unavailable">Ключи доступа пока недоступны для BonkiGram</string>
     <string name="settings_passkey_failed">Не удалось добавить ключ доступа. Повторите попытку.</string>
     <string name="settings_section_passkeys_also">Также защищает этот аккаунт</string>
     <string name="settings_passkeys_two_step_on">Включена</string>
@@ -1235,14 +1235,14 @@
     <string name="settings_secret_chat_previews_summary">Превью создают серверы Telegram, поэтому они видят отправляемые вами ссылки</string>
     <string name="settings_section_on_screen">На экране</string>
     <string name="settings_hide_phone_numbers">Скрывать номера телефонов</string>
-    <string name="settings_hide_phone_numbers_summary">Везде в Pingogram показывается только код страны или региона звонка, для демонстрации экрана или стриминга</string>
+    <string name="settings_hide_phone_numbers_summary">Везде в BonkiGram показывается только код страны или региона звонка, для демонстрации экрана или стриминга</string>
     <string name="settings_show_ids">Показывать ID</string>
     <string name="settings_show_ids_summary">В профилях и информации показывается ID, по которому боты и другие приложения знают человека или чат</string>
     <string name="settings_direct_share">Чаты в меню «Поделиться»</string>
-    <string name="settings_direct_share_summary">Меню «Поделиться» в Android показывает ваши недавние чаты с именами и фото. Если выключить, оно показывает только Pingogram, а чат вы выбираете здесь</string>
+    <string name="settings_direct_share_summary">Меню «Поделиться» в Android показывает ваши недавние чаты с именами и фото. Если выключить, оно показывает только BonkiGram, а чат вы выбираете здесь</string>
     <string name="settings_section_chat_list">Список чатов</string>
     <string name="settings_show_stories">Показывать истории</string>
-    <string name="settings_show_stories_summary">Кольца историй над чатами. Если выключить, Pingogram не загружает там истории</string>
+    <string name="settings_show_stories_summary">Кольца историй над чатами. Если выключить, BonkiGram не загружает там истории</string>
     <string name="settings_edit_folders_button">Кнопка изменения папок</string>
     <string name="settings_edit_folders_button_summary">Показывает кнопку в конце вкладок папок</string>
     <string name="settings_chat_type_icons">Значки типов чатов</string>
@@ -1321,7 +1321,7 @@
     <string name="settings_leave_demo">Выйти из демо</string>
     <string name="settings_leave_demo_summary">Удаляет всё, что вы в нём сделали, и возвращает в начало</string>
     <string name="settings_leave_demo_dialog_title">Выйти из демо?</string>
-    <string name="settings_leave_demo_dialog_text">Всё, что вы сделали в демо, будет удалено, и Pingogram вернётся на первый экран.</string>
+    <string name="settings_leave_demo_dialog_text">Всё, что вы сделали в демо, будет удалено, и BonkiGram вернётся на первый экран.</string>
     <string name="settings_leave_demo_dialog_confirm">Выйти</string>
     <string name="settings_home_make_it_yours">Настройте под себя</string>
     <string name="settings_home_alerts_privacy">Оповещения и конфиденциальность</string>
@@ -1452,7 +1452,7 @@
     <string name="settings_transcription_automatic">Расшифровывать автоматически</string>
     <string name="settings_transcription_automatic_summary">Текст появляется под каждым полученным голосовым сообщением и видеосообщением</string>
     <string name="settings_transcription_privacy_title">Использует собственное распознавание речи Android, на этом телефоне</string>
-    <string name="settings_transcription_privacy">Pingogram не включает никаких моделей, не запрашивает новых разрешений и ничего никуда не отправляет. Работает без интернета.</string>
+    <string name="settings_transcription_privacy">BonkiGram не включает никаких моделей, не запрашивает новых разрешений и ничего никуда не отправляет. Работает без интернета.</string>
     <string name="settings_transcription_section_languages">Языки на этом телефоне</string>
     <string name="settings_transcription_language_ready">Готов</string>
     <string name="settings_transcription_language_downloading">Загрузка</string>
@@ -1565,7 +1565,7 @@
     </plurals>
     <string name="settings_keyword_alerts_matching">Ищет слова целиком, в любом регистре, с учётом диакритики или без неё. Числа — это совпадения за эту неделю, которые вы ещё не прочитали; они считаются на этом телефоне.</string>
     <string name="settings_keyword_alerts_empty_title">Слов для оповещений пока нет</string>
-    <string name="settings_keyword_alerts_empty_body">Добавьте слово, и Pingogram сообщит вам, когда кто-то его упомянет. Проверка выполняется на этом телефоне. Ваши слова никуда не отправляются.</string>
+    <string name="settings_keyword_alerts_empty_body">Добавьте слово, и BonkiGram сообщит вам, когда кто-то его упомянет. Проверка выполняется на этом телефоне. Ваши слова никуда не отправляются.</string>
     <string name="settings_keyword_alerts_try">Попробуйте</string>
     <string name="settings_keyword_alerts_suggest_urgent">срочно</string>
     <string name="settings_keyword_alerts_suggest_meeting">встреча</string>
@@ -1585,7 +1585,7 @@
     <string name="settings_keyword_alerts_when_muted_summary">Для подходящих сообщений отключение уведомлений игнорируется</string>
     <string name="settings_keyword_alerts_in_chat_list">Показывать «Оповещения по ключевым словам» в списке чатов</string>
     <string name="settings_keyword_alerts_in_chat_list_summary">Вкладка только с чатами, где есть совпадение</string>
-    <string name="settings_keyword_alerts_muted_note">Для чатов с отключёнными уведомлениями Telegram не присылает push, поэтому их оповещения приходят, пока Pingogram подключён. В остальных чатах вас оповещает собственное уведомление чата.</string>
+    <string name="settings_keyword_alerts_muted_note">Для чатов с отключёнными уведомлениями Telegram не присылает push, поэтому их оповещения приходят, пока BonkiGram подключён. В остальных чатах вас оповещает собственное уведомление чата.</string>
     <string name="settings_keyword_alerts_folders_title">Искать в этих папках</string>
     <string name="settings_backup">Резервное копирование и восстановление</string>
     <string name="settings_backup_summary">Настройки, закладки и напоминания в файле</string>
@@ -1610,7 +1610,7 @@
     <string name="backup_footer">Настройки, а также закладки, напоминания, оповещения по ключевым словам и шаблоны каждого аккаунта. Сообщения и чаты вернутся из Telegram, когда вы войдёте.</string>
     <string name="backup_done">Копия сохранена в %1$s</string>
     <string name="backup_password_new">Задайте пароль копии</string>
-    <string name="backup_password_new_body">Он понадобится для восстановления. Pingogram его не хранит и не может восстановить.</string>
+    <string name="backup_password_new_body">Он понадобится для восстановления. BonkiGram его не хранит и не может восстановить.</string>
     <string name="backup_password">Пароль копии</string>
     <string name="backup_password_field">Пароль</string>
     <string name="backup_password_repeat">Повторите пароль</string>
@@ -1654,8 +1654,8 @@
     </plurals>
     <string name="backup_restored">Восстановлено</string>
     <string name="backup_restored_other_account">Восстановлено. Данные другого аккаунта остаются в копии.</string>
-    <string name="backup_restore_newer">Эта копия создана в более новой версии Pingogram. Обновите приложение, чтобы восстановить её.</string>
-    <string name="backup_restore_not_backup">Этот файл не является копией Pingogram или повреждён.</string>
+    <string name="backup_restore_newer">Эта копия создана в более новой версии BonkiGram. Обновите приложение, чтобы восстановить её.</string>
+    <string name="backup_restore_not_backup">Этот файл не является копией BonkiGram или повреждён.</string>
     <plurals name="settings_privacy_checkup_what">
         <item quantity="one">%1$d элемент, видимый всем в Telegram</item>
         <item quantity="few">%1$d элемента, видимых всем в Telegram</item>

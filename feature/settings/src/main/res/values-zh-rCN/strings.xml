@@ -22,7 +22,7 @@
     <string name="settings_chats_summary">发送、 语音消息和滑动</string>
     <string name="settings_section_voice_messages">语音留言</string>
     <string name="settings_language">语言</string>
-    <string name="settings_language_summary">Pingogram自己的语言</string>
+    <string name="settings_language_summary">BonkiGram自己的语言</string>
     <string name="settings_data_storage">数据与存储</string>
     <string name="settings_data_storage_summary">自动下载，存储使用</string>
     <string name="settings_about">关于</string>
@@ -32,10 +32,10 @@
     <string name="settings_notifications">通知</string>
     <string name="settings_notifications_summary">消息、组、频道、例外</string>
     <string name="settings_log_out">注销</string>
-    <string name="settings_log_out_summary">在此设备上从 Pingogram 中移除此账户</string>
+    <string name="settings_log_out_summary">在此设备上从 BonkiGram 中移除此账户</string>
     <string name="settings_logging_out">注销</string>
     <string name="settings_log_out_dialog_title">登出？</string>
-    <string name="settings_log_out_dialog_text">Pingogram 会从该设备上删除该账户的数据，包括只存在于此处的秘密聊天记录。你的其他聊天记录会保留在你的 Telegram 账户中，你可以随时重新登录。</string>
+    <string name="settings_log_out_dialog_text">BonkiGram 会从该设备上删除该账户的数据，包括只存在于此处的秘密聊天记录。你的其他聊天记录会保留在你的 Telegram 账户中，你可以随时重新登录。</string>
     <string name="settings_log_out_dialog_confirm">注销</string>
     <string name="settings_appearance_loading">加载外观设置</string>
     <string name="settings_theme_system">系统</string>

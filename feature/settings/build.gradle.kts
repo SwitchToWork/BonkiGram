@@ -1,7 +1,7 @@
 plugins {
-    alias(libs.plugins.pingogram.android.feature)
+    alias(libs.plugins.bonkigram.android.feature)
     // Kotlin warnings fail the build here (docs/audit/v1-readiness.md).
-    alias(libs.plugins.pingogram.kotlin.warnings)
+    alias(libs.plugins.bonkigram.kotlin.warnings)
 }
 
 dependencies {
@@ -14,7 +14,7 @@ dependencies {
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.savedstate)
-    // The notification channels whose system settings Notifications opens (PingogramChannel).
+    // The notification channels whose system settings Notifications opens (BonkiGramChannel).
     implementation(projects.core.notifications)
 
     // SettingsViewModel is tested through the real TDLib repositories on FakeTdlibClient (docs/TESTING.md).

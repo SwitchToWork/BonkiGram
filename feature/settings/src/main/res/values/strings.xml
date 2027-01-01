@@ -35,7 +35,7 @@
     <string name="settings_chats_summary">Sending, voice messages and swipes</string>
     <string name="settings_section_voice_messages">Voice messages</string>
     <string name="settings_language">Language</string>
-    <string name="settings_language_summary">Pingogram\'s own language</string>
+    <string name="settings_language_summary">BonkiGram\'s own language</string>
     <string name="settings_data_storage">Data and storage</string>
     <string name="settings_data_storage_summary">Automatic download, storage usage</string>
     <string name="settings_about">About</string>
@@ -45,13 +45,13 @@
     <string name="settings_notifications">Notifications</string>
     <string name="settings_notifications_summary">Messages, groups, channels, exceptions</string>
     <string name="settings_log_out">Log out</string>
-    <string name="settings_log_out_summary">Remove this account from Pingogram on this device</string>
+    <string name="settings_log_out_summary">Remove this account from BonkiGram on this device</string>
     <!-- Spoken by screen readers for the progress indicator while logging out. -->
     <string name="settings_logging_out">Logging out</string>
 
     <!-- Log out confirmation (FR-A8) -->
     <string name="settings_log_out_dialog_title">Log out?</string>
-    <string name="settings_log_out_dialog_text">Pingogram will delete this account\'s data from this device, including secret chats, which exist only here. Your other chats stay in your Telegram account, and you can log in again at any time.</string>
+    <string name="settings_log_out_dialog_text">BonkiGram will delete this account\'s data from this device, including secret chats, which exist only here. Your other chats stay in your Telegram account, and you can log in again at any time.</string>
     <string name="settings_log_out_dialog_confirm">Log out</string>
 
     <!-- Appearance (FR-S2) -->
@@ -165,7 +165,7 @@
     <string name="settings_color_theme_chat_wallpaper">Chat wallpaper colors</string>
     <!-- Under the wallpaper colors while the chat wallpaper's are chosen but it has none to give. -->
     <string name="settings_color_theme_chat_wallpaper_none">Your chat wallpaper has no colors to take yet, so the last basic color shows.</string>
-    <string name="settings_color_theme_pingogram" translatable="false">Pingogram</string>
+    <string name="settings_color_theme_bonkigram" translatable="false">BonkiGram</string>
     <string name="settings_color_theme_blue">Blue</string>
     <string name="settings_color_theme_teal">Teal</string>
     <string name="settings_color_theme_green">Green</string>
@@ -194,7 +194,7 @@
     <!-- Android 14+, where the system's contrast setting applies to every app. -->
     <string name="settings_contrast_follows_system">Follows your device\'s contrast setting</string>
     <!-- Before Android 14, wallpaper colors have no contrast levels. -->
-    <!-- %1$s is the theme's name, e.g. "Pingogram". -->
+    <!-- %1$s is the theme's name, e.g. "BonkiGram". -->
     <string name="settings_contrast_fallback_theme">Medium and high contrast use the %1$s theme instead of your wallpaper\'s colors</string>
 
     <!-- Language (FR-S1, per-app language) -->
@@ -203,7 +203,7 @@
     <string name="settings_section_app_language">App language</string>
     <!-- The choice that follows the device's language; the device's language, named in itself, shows below it. -->
     <string name="settings_language_system">System default</string>
-    <string name="settings_language_footer">Text that Pingogram has no translation for yet shows in English.</string>
+    <string name="settings_language_footer">Text that BonkiGram has no translation for yet shows in English.</string>
     <!-- Android 13+: the heading above the row that opens Android's own app language settings. -->
     <string name="settings_section_android">Android</string>
     <string name="settings_language_android_settings">App language in Android settings</string>
@@ -227,13 +227,13 @@
     <string name="settings_downloads_none">No downloads yet</string>
     <string name="settings_downloads_folder">Save to Downloads folder</string>
     <!-- The folder files are saved into until the user chooses one; a folder name, not translated -->
-    <string name="settings_downloads_default_folder" translatable="false">Download/Pingogram</string>
+    <string name="settings_downloads_default_folder" translatable="false">Download/BonkiGram</string>
     <!-- The chosen folder's summary once it is deleted or its access is taken back -->
     <string name="settings_downloads_folder_unreachable">Can\'t reach this folder</string>
-    <string name="settings_downloads_use_default">Use Download/Pingogram</string>
+    <string name="settings_downloads_use_default">Use Download/BonkiGram</string>
     <string name="settings_downloads_keep_out_of_gallery">Keep out of the gallery</string>
     <string name="settings_downloads_keep_out_of_gallery_summary">Pictures and videos saved to this folder don\'t show in gallery apps</string>
-    <!-- The gallery switch's summary while files go to Download/Pingogram, where it does not apply -->
+    <!-- The gallery switch's summary while files go to Download/BonkiGram, where it does not apply -->
     <string name="settings_downloads_choose_folder_first">Choose a folder first</string>
     <string name="settings_section_auto_download">Automatic download</string>
     <string name="settings_auto_download_mobile">Mobile data</string>
@@ -270,7 +270,7 @@
     <string name="settings_auto_download_up_to">Up to %1$s</string>
     <string name="settings_auto_download_footer">Stickers, profile photos and previews always download. Everything else downloads when you tap it.</string>
     <string name="settings_auto_download_data_saver">Data Saver is on</string>
-    <string name="settings_auto_download_data_saver_summary">Media downloads only when you tap it, until you turn Data Saver off or let Pingogram use data freely in Android\'s settings</string>
+    <string name="settings_auto_download_data_saver_summary">Media downloads only when you tap it, until you turn Data Saver off or let BonkiGram use data freely in Android\'s settings</string>
 
     <!-- Data and storage → Sending -->
     <string name="settings_section_sending">Sending</string>
@@ -317,7 +317,7 @@
     </plurals>
     <string name="settings_privacy_checkup_review">Review</string>
     <string name="settings_privacy_checkup_not_now">Not now</string>
-    <!-- Experimental UI: after the storage Pingogram takes, "1.2 GB used on this device" -->
+    <!-- Experimental UI: after the storage BonkiGram takes, "1.2 GB used on this device" -->
     <string name="settings_storage_used_on_device">used on this device</string>
     <!-- Experimental UI (docs/DESIGN_SYSTEM.md §13.10): About's buttons, which open this version's release notes and the latest release on GitHub in the browser -->
     <string name="settings_about_whats_new">What\'s new</string>
@@ -362,7 +362,7 @@
     <!-- Privacy and security → Contacts: TDLib's option disable_top_chats. -->
     <string name="settings_frequent_contacts">Suggest frequent contacts</string>
     <string name="settings_frequent_contacts_summary">Search shows the people you write to most. Turning this off clears them.</string>
-    <string name="settings_contact_sync_paused">Paused: Pingogram can no longer read your contacts. Allow it on the Contacts tab or in Android\'s settings</string>
+    <string name="settings_contact_sync_paused">Paused: BonkiGram can no longer read your contacts. Allow it on the Contacts tab or in Android\'s settings</string>
     <string name="settings_privacy_phone_number">Phone number</string>
     <string name="settings_privacy_last_seen">Last seen and online</string>
     <string name="settings_privacy_profile_photo">Profile photos</string>
@@ -557,7 +557,7 @@
     <string name="settings_section_new_logins">New logins</string>
     <string name="settings_section_other_sessions">Other sessions</string>
     <string name="settings_session_unknown_device">Unknown device</string>
-    <!-- Two parts of a session's description, such as "Pingogram 0.3.0" and "Android 15", or a place and a time. -->
+    <!-- Two parts of a session's description, such as "BonkiGram 0.3.0" and "Android 15", or a place and a time. -->
     <string name="settings_session_parts">%1$s · %2$s</string>
     <string name="settings_session_online">Online</string>
     <string name="settings_session_new_login">New login</string>
@@ -609,28 +609,28 @@
 
     <!-- About -->
     <string name="settings_section_app">App</string>
-    <string name="settings_about_app_name" translatable="false">Pingogram</string>
+    <string name="settings_about_app_name" translatable="false">BonkiGram</string>
     <!-- %1$s is the version, such as "0.3.0". -->
     <string name="settings_about_version">Version %1$s</string>
     <string name="settings_about_source_code">Source code</string>
-    <string name="settings_about_source_code_summary">github.com/kyra-labs/pingogram-android</string>
-    <!-- Opens Pingogram's own privacy policy (its website) in the browser; Telegram's has its own on the first screen. -->
+    <string name="settings_about_source_code_summary">github.com/kyra-labs/bonkigram-android</string>
+    <!-- Opens BonkiGram's own privacy policy (its website) in the browser; Telegram's has its own on the first screen. -->
     <string name="settings_about_privacy_policy">Privacy policy</string>
     <!-- Under "Privacy policy" in About. -->
-    <string name="settings_about_privacy_policy_summary">What Pingogram does with your data</string>
+    <string name="settings_about_privacy_policy_summary">What BonkiGram does with your data</string>
     <string name="settings_about_license">License</string>
     <string name="settings_about_license_summary">GNU General Public License v3.0 or later</string>
-    <string name="settings_about_unofficial">Pingogram is an unofficial Telegram client built on TDLib. It is not affiliated with Telegram.</string>
+    <string name="settings_about_unofficial">BonkiGram is an unofficial Telegram client built on TDLib. It is not affiliated with Telegram.</string>
     <string name="settings_about_licenses">Open-source licenses</string>
     <string name="settings_about_licenses_summary">Libraries, fonts and icons</string>
-    <!-- Android 12+: opens Android's "Open by default" settings, where "Open supported links" lets Pingogram open
+    <!-- Android 12+: opens Android's "Open by default" settings, where "Open supported links" lets BonkiGram open
          t.me links instead of the browser (docs/adr/0013-deep-links.md) -->
     <string name="settings_about_open_links">Open Telegram links</string>
-    <string name="settings_about_open_links_summary">Let Pingogram open t.me links: turn on \"Open supported links\" in Android\'s settings</string>
+    <string name="settings_about_open_links_summary">Let BonkiGram open t.me links: turn on \"Open supported links\" in Android\'s settings</string>
     <string name="settings_about_feedback">Send feedback or report a bug</string>
     <string name="settings_about_feedback_summary">Prepares a report that you read and share yourself</string>
 
-    <!-- The Update page (Settings, About, Check for updates): Pingogram's own updates from GitHub. -->
+    <!-- The Update page (Settings, About, Check for updates): BonkiGram's own updates from GitHub. -->
     <string name="settings_update_title">Update</string>
     <!-- While GitHub is asked for the newest version; in large letters. -->
     <string name="settings_update_checking">Checking…</string>
@@ -657,35 +657,35 @@
     <string name="settings_update_waiting">Waiting for a connection</string>
     <string name="settings_update_cancel">Cancel download</string>
     <string name="settings_update_install">Install</string>
-    <string name="settings_update_install_note">Pingogram closes for a moment to update</string>
+    <string name="settings_update_install_note">BonkiGram closes for a moment to update</string>
     <!-- Why "Install" is off. -->
     <string name="settings_update_in_call">Installing would end your call. Hang up first.</string>
     <string name="settings_update_installing">Installing…</string>
     <!-- Android lets an app install apps only once the user allowed it in Android's settings. -->
     <string name="settings_update_allow_title">Allow updates once</string>
     <!-- "Allow from this source" is the name of the switch in Android's settings, as Android says it. -->
-    <string name="settings_update_allow_text">Android asks you to let Pingogram install apps. Turn on \"Allow from this source\", then come back here.</string>
+    <string name="settings_update_allow_text">Android asks you to let BonkiGram install apps. Turn on \"Allow from this source\", then come back here.</string>
     <string name="settings_update_allow_button">Open Android\'s settings</string>
     <string name="settings_update_try_again">Try again</string>
     <string name="settings_update_no_connection">No connection to GitHub</string>
     <string name="settings_update_no_connection_download">The download goes on where it stopped.</string>
     <string name="settings_update_no_connection_check">Check your connection, then try again.</string>
     <string name="settings_update_check_failed">Couldn\'t check for updates</string>
-    <string name="settings_update_check_failed_text">Pingogram couldn\'t read GitHub\'s answer. Try again later.</string>
+    <string name="settings_update_check_failed_text">BonkiGram couldn\'t read GitHub\'s answer. Try again later.</string>
     <string name="settings_update_no_room">Not enough space</string>
     <!-- %1$s is a whole number of megabytes. -->
     <string name="settings_update_no_room_text">The update needs about %1$s MB. Free up some space, then try again.</string>
     <string name="settings_update_not_genuine">Something\'s wrong with the file</string>
-    <string name="settings_update_not_genuine_text">It isn\'t the one Pingogram published, so it was deleted. Nothing was installed.</string>
+    <string name="settings_update_not_genuine_text">It isn\'t the one BonkiGram published, so it was deleted. Nothing was installed.</string>
     <string name="settings_update_not_installed">Android didn\'t install the update</string>
     <string name="settings_update_not_installed_text">Android\'s own installer may still do it.</string>
     <string name="settings_update_open_installer">Open the installer</string>
     <string name="settings_update_installer_not_opened">Couldn\'t open the installer</string>
     <!-- Below the switch "Check for updates". -->
-    <string name="settings_update_daily_summary">Once a day, when you open Pingogram</string>
+    <string name="settings_update_daily_summary">Once a day, when you open BonkiGram</string>
     <!-- Opens the installed version's changes on GitHub; %1$s is the version, "2.10.0". -->
     <string name="settings_update_whats_new">What\'s new in %1$s</string>
-    <string name="settings_update_github_note">Pingogram asks GitHub, where its versions are published. GitHub sees your IP address, as for any website, and nothing about your account.</string>
+    <string name="settings_update_github_note">BonkiGram asks GitHub, where its versions are published. GitHub sees your IP address, as for any website, and nothing about your account.</string>
     <!-- Shown only while a proxy is on. -->
     <string name="settings_update_proxy_note">Checking by hand and downloading don\'t go through your proxy, so GitHub sees your real IP address.</string>
     <string name="settings_update_check_now">Check now</string>
@@ -700,7 +700,7 @@
     </plurals>
     <!-- Below a library's name. %1$s is its version, such as "1.5.0", %2$s its licenses, such as "Apache License 2.0". -->
     <string name="settings_licenses_library_summary">%1$s · %2$s</string>
-    <string name="settings_licenses_intro">Pingogram is built with these open-source libraries, fonts and icons. Tap one to read its license.</string>
+    <string name="settings_licenses_intro">BonkiGram is built with these open-source libraries, fonts and icons. Tap one to read its license.</string>
     <!-- Spoken by screen readers for the progress indicator while a library's page loads. -->
     <string name="settings_license_loading">Loading license</string>
     <string name="settings_license_version">Version</string>
@@ -782,10 +782,10 @@
     <!-- Notifications (FR-S1, FR-N1) -->
     <!-- Spoken by screen readers for the progress indicator while the settings load. -->
     <string name="settings_notifications_loading">Loading notification settings</string>
-    <!-- A banner at the top when Android shows none of Pingogram's notifications (permission refused, or turned off). -->
+    <!-- A banner at the top when Android shows none of BonkiGram's notifications (permission refused, or turned off). -->
     <string name="settings_notifications_off">Notifications are off</string>
     <!-- Experimental UI (docs/DESIGN_SYSTEM.md §13.10): the banner's text and button while notifications are off -->
-    <string name="settings_notifications_off_banner">Pingogram can\'t tell you about new messages.</string>
+    <string name="settings_notifications_off_banner">BonkiGram can\'t tell you about new messages.</string>
     <string name="settings_notifications_turn_on">Turn on</string>
     <!-- Experimental UI: above the buttons that pick whose defaults the page shows -->
     <string name="settings_notifications_show_for">Show settings for</string>
@@ -833,26 +833,26 @@
     <string name="settings_keep_connected">Keep connected</string>
     <string name="settings_keep_connected_summary">Stay connected in the background, so new messages arrive at once. Uses more battery and shows a notification while on.</string>
     <string name="settings_keep_connected_not_needed">Not needed while push through UnifiedPush works</string>
-    <!-- UnifiedPush (foss builds only, docs/adr/0043-unifiedpush-for-foss.md): a push app wakes Pingogram for new
+    <!-- UnifiedPush (foss builds only, docs/adr/0043-unifiedpush-for-foss.md): a push app wakes BonkiGram for new
          messages. "UnifiedPush" and "ntfy" are names, not translated. -->
     <string name="settings_unified_push">Push through UnifiedPush</string>
-    <string name="settings_unified_push_summary">A push app wakes Pingogram for new messages, without Google and with little battery</string>
+    <string name="settings_unified_push_summary">A push app wakes BonkiGram for new messages, without Google and with little battery</string>
     <string name="settings_unified_push_through">Through %1$s</string>
     <string name="settings_unified_push_needs_distributor">Needs a UnifiedPush distributor app, such as ntfy</string>
     <string name="settings_unified_push_get_ntfy">Get ntfy on F-Droid</string>
     <string name="settings_unified_push_daily_limit_title">About 250 a day on ntfy.sh</string>
     <string name="settings_unified_push_daily_limit">ntfy.sh, the server your push app uses, passes on about 250 notifications a day for free; muted chats don\'t count. A self-hosted ntfy server, a paid ntfy.sh plan or Keep connected avoid the limit.</string>
-    <string name="settings_unified_push_footer">Without Google\'s services, Pingogram needs a push app such as ntfy to hold the connection that wakes it for new messages. Install it once and keep its default server; nothing else to set up. Without one, use Keep connected instead. Its default server, ntfy.sh, passes on about 250 notifications a day for free.</string>
+    <string name="settings_unified_push_footer">Without Google\'s services, BonkiGram needs a push app such as ntfy to hold the connection that wakes it for new messages. Install it once and keep its default server; nothing else to set up. Without one, use Keep connected instead. Its default server, ntfy.sh, passes on about 250 notifications a day for free.</string>
     <string name="settings_unified_push_test">Send test notification</string>
-    <string name="settings_unified_push_test_summary">Sends one push to your push server and checks that it comes back. For this, Pingogram contacts that server itself.</string>
+    <string name="settings_unified_push_test_summary">Sends one push to your push server and checks that it comes back. For this, BonkiGram contacts that server itself.</string>
     <string name="settings_unified_push_test_sending">Sending a test push…</string>
     <string name="settings_unified_push_test_works_title">Notifications work</string>
     <string name="settings_unified_push_test_works_text">The test push came back through your push app within 10 seconds.</string>
     <string name="settings_unified_push_test_limit_title">Daily limit reached</string>
-    <string name="settings_unified_push_test_limit_text">Your push server\'s daily limit is used up: new messages won\'t wake Pingogram until it resets, at %1$s. A self-hosted ntfy server, a paid ntfy.sh plan or Keep connected avoid the limit.</string>
-    <string name="settings_unified_push_test_limit_text_unknown">Your push server\'s daily limit is used up: new messages won\'t wake Pingogram until it resets. A self-hosted ntfy server, a paid ntfy.sh plan or Keep connected avoid the limit.</string>
+    <string name="settings_unified_push_test_limit_text">Your push server\'s daily limit is used up: new messages won\'t wake BonkiGram until it resets, at %1$s. A self-hosted ntfy server, a paid ntfy.sh plan or Keep connected avoid the limit.</string>
+    <string name="settings_unified_push_test_limit_text_unknown">Your push server\'s daily limit is used up: new messages won\'t wake BonkiGram until it resets. A self-hosted ntfy server, a paid ntfy.sh plan or Keep connected avoid the limit.</string>
     <string name="settings_unified_push_test_gone_title">Push needs setting up again</string>
-    <string name="settings_unified_push_test_gone_text">Your push server no longer knows Pingogram\'s address. Set push up again to get a new one.</string>
+    <string name="settings_unified_push_test_gone_text">Your push server no longer knows BonkiGram\'s address. Set push up again to get a new one.</string>
     <string name="settings_unified_push_test_failed_title">Your push app isn\'t delivering</string>
     <string name="settings_unified_push_test_failed_text">The test push didn\'t come back within 10 seconds. Check that your push app is running and connected, or use Keep connected.</string>
     <string name="settings_unified_push_test_network">This holds for the network the phone is on now; on another network the result can differ.</string>
@@ -911,7 +911,7 @@
     <string name="settings_passcode_lock_off">Off</string>
     <string name="settings_passcode_lock_loading">Loading passcode lock settings</string>
     <string name="settings_passcode_turn_on">Turn passcode on</string>
-    <string name="settings_passcode_off_footer">Ask for a passcode whenever you come back to Pingogram, so nobody else who uses this device can read your chats. If you forget it, you\'ll have to log out and log in again, and secret chats will be lost.</string>
+    <string name="settings_passcode_off_footer">Ask for a passcode whenever you come back to BonkiGram, so nobody else who uses this device can read your chats. If you forget it, you\'ll have to log out and log in again, and secret chats will be lost.</string>
     <string name="settings_passcode_section_passcode">Passcode</string>
     <string name="settings_passcode_change">Change passcode</string>
     <string name="settings_passcode_turn_off">Turn passcode off</string>
@@ -921,18 +921,18 @@
     <string name="settings_passcode_auto_lock_one_minute">After 1 minute</string>
     <string name="settings_passcode_auto_lock_five_minutes">After 5 minutes</string>
     <string name="settings_passcode_auto_lock_one_hour">After 1 hour</string>
-    <string name="settings_passcode_auto_lock_footer">How long Pingogram can stay in the background before it asks for the passcode again. It always asks after a restart.</string>
+    <string name="settings_passcode_auto_lock_footer">How long BonkiGram can stay in the background before it asks for the passcode again. It always asks after a restart.</string>
     <string name="settings_passcode_section_unlock">Unlock and privacy</string>
     <string name="settings_passcode_biometric">Unlock with fingerprint or face</string>
     <string name="settings_passcode_biometric_summary">Use the biometrics set up on this device instead of the passcode</string>
-    <!-- Unlocking Pingogram with the phone's own PIN, pattern or password (Android 11 and later). -->
+    <!-- Unlocking BonkiGram with the phone's own PIN, pattern or password (Android 11 and later). -->
     <string name="settings_passcode_screen_lock">Unlock with screen lock</string>
-    <string name="settings_passcode_screen_lock_summary">Your phone\'s PIN, pattern or password opens Pingogram too. Anyone who knows it can open your chats.</string>
+    <string name="settings_passcode_screen_lock_summary">Your phone\'s PIN, pattern or password opens BonkiGram too. Anyone who knows it can open your chats.</string>
     <string name="settings_passcode_hide_content">Hide content in recent apps</string>
-    <string name="settings_passcode_hide_content_summary">Recent apps show Pingogram without your chats</string>
-    <string name="settings_passcode_hide_content_summary_secure">Recent apps show Pingogram without your chats. This also blocks screenshots in Pingogram.</string>
+    <string name="settings_passcode_hide_content_summary">Recent apps show BonkiGram without your chats</string>
+    <string name="settings_passcode_hide_content_summary_secure">Recent apps show BonkiGram without your chats. This also blocks screenshots in BonkiGram.</string>
     <string name="settings_passcode_turn_off_dialog_title">Turn passcode off?</string>
-    <string name="settings_passcode_turn_off_dialog_text">Anyone who uses this device will be able to open Pingogram and read your chats.</string>
+    <string name="settings_passcode_turn_off_dialog_text">Anyone who uses this device will be able to open BonkiGram and read your chats.</string>
     <string name="settings_passcode_turn_off_dialog_confirm">Turn off</string>
     <string name="settings_passcode_set_title">Set passcode</string>
     <string name="settings_passcode_create_pin">Choose a PIN</string>
@@ -961,7 +961,7 @@
     </plurals>
     <string name="settings_passcode_no_digits">No digits entered</string>
     <string name="settings_passcode_delete">Delete</string>
-    <string name="lock_title">Pingogram is locked</string>
+    <string name="lock_title">BonkiGram is locked</string>
     <string name="lock_hint_pin">Enter your PIN</string>
     <string name="lock_hint_password">Enter your password</string>
     <string name="lock_unlock">Unlock</string>
@@ -987,7 +987,7 @@
     <string name="lock_biometric">Unlock with fingerprint or face</string>
     <!-- The lock screen's button where only the phone's own PIN, pattern or password unlocks (no biometrics). -->
     <string name="lock_screen_lock">Unlock with your screen lock</string>
-    <string name="lock_biometric_prompt_title">Unlock Pingogram</string>
+    <string name="lock_biometric_prompt_title">Unlock BonkiGram</string>
     <string name="lock_biometric_prompt_cancel">Use passcode</string>
     <string name="lock_forgot_dialog_title">Log out to remove the passcode?</string>
     <string name="lock_forgot_dialog_text">A forgotten passcode can\'t be recovered. Logging out removes it and deletes this account\'s data from this device, including secret chats, which exist only here. Your other chats stay in your Telegram account, and you can log in again.</string>
@@ -1424,7 +1424,7 @@
     <!-- Snackbar after "Paste proxies": "Added 2 proxies · 1 was already in your list". -->
     <string name="settings_proxy_pasted_both">%1$s · %2$s</string>
     <string name="settings_proxy_section">Your proxies</string>
-    <string name="settings_proxy_footer">Pingogram connects to Telegram through the proxy you pick. The proxy’s owner can see that you use Telegram, and from which address, but not your messages.</string>
+    <string name="settings_proxy_footer">BonkiGram connects to Telegram through the proxy you pick. The proxy’s owner can see that you use Telegram, and from which address, but not your messages.</string>
     <!-- A proxy's address and port, e.g. "proxy.example.org:1080". -->
     <string name="settings_proxy_address" translatable="false">%1$s:%2$s</string>
     <string name="settings_proxy_kind_socks5">SOCKS5</string>
@@ -1448,7 +1448,7 @@
     <string name="settings_proxy_delete">Delete</string>
     <string name="settings_proxy_delete_title">Delete this proxy?</string>
     <!-- %1$s is the proxy's name or address. -->
-    <string name="settings_proxy_delete_text">%1$s will be removed from Pingogram. If you use it now, Pingogram connects directly.</string>
+    <string name="settings_proxy_delete_text">%1$s will be removed from BonkiGram. If you use it now, BonkiGram connects directly.</string>
     <string name="settings_proxy_delete_confirm">Delete</string>
     <string name="settings_proxy_none_text">Add a proxy if Telegram is blocked or slow where you are.</string>
     <!-- Adding or editing a proxy -->
@@ -1474,14 +1474,14 @@
     <string name="settings_proxy_saving">Saving the proxy</string>
     <!-- The sheet a proxy link opens -->
     <string name="settings_proxy_link_title">Connect through this proxy?</string>
-    <string name="settings_proxy_link_text">Pingogram will connect to Telegram through this server. Its owner can see that you use Telegram, and from which address, but not your messages. Only use proxies you trust.</string>
+    <string name="settings_proxy_link_text">BonkiGram will connect to Telegram through this server. Its owner can see that you use Telegram, and from which address, but not your messages. Only use proxies you trust.</string>
     <string name="settings_proxy_link_in_use">You already use this proxy.</string>
     <string name="settings_proxy_link_connect">Connect</string>
     <string name="settings_proxy_link_cancel">Cancel</string>
     <!-- Spoken by screen readers for the progress indicator while the proxy is added. -->
     <string name="settings_proxy_link_connecting">Connecting through the proxy</string>
     <string name="settings_proxy_link_connected">Proxy turned on</string>
-    <string name="settings_proxy_link_connected_text">Pingogram now connects through this proxy. You can turn it off in Settings → Data and storage → Proxy.</string>
+    <string name="settings_proxy_link_connected_text">BonkiGram now connects through this proxy. You can turn it off in Settings → Data and storage → Proxy.</string>
     <string name="settings_proxy_link_done">Done</string>
     <!-- Log in with Telegram: a website's or app's login request (docs/DESIGN_SYSTEM.md §6). -->
     <string name="settings_oauth_loading">Reading the login request</string>
@@ -1497,21 +1497,21 @@
     <string name="settings_oauth_messages_bot">Let %1$s message me</string>
     <string name="settings_oauth_messages">Let its bot message me</string>
     <string name="settings_oauth_phone">Share my phone number</string>
-    <string name="settings_oauth_ton">It also asks for your TON wallet, which Pingogram doesn\'t share.</string>
+    <string name="settings_oauth_ton">It also asks for your TON wallet, which BonkiGram doesn\'t share.</string>
     <string name="settings_oauth_code_title">Which code does %1$s show?</string>
     <string name="settings_oauth_code_text">Pick the code you see on the website. A wrong one cancels the login.</string>
     <string name="settings_oauth_allow">Allow</string>
     <string name="settings_oauth_decline">Decline</string>
     <string name="settings_oauth_working">Asking Telegram</string>
     <string name="settings_oauth_done">You\'re logged in to %1$s</string>
-    <string name="settings_oauth_done_text">Pingogram opened it in your browser to go on. It\'s listed in Privacy and security, Websites, where you can log out of it.</string>
+    <string name="settings_oauth_done_text">BonkiGram opened it in your browser to go on. It\'s listed in Privacy and security, Websites, where you can log out of it.</string>
     <string name="settings_oauth_failed">Couldn\'t log in</string>
     <string name="settings_oauth_try_again">Try again</string>
     <string name="settings_oauth_close">Close</string>
 
     <!-- Data and storage → Network usage -->
     <string name="settings_network_usage">Network usage</string>
-    <string name="settings_network_usage_summary">How much data Pingogram sent and received</string>
+    <string name="settings_network_usage_summary">How much data BonkiGram sent and received</string>
     <!-- Data and storage → Network: TDLib's option prefer_ipv6. -->
     <string name="settings_prefer_ipv6">Prefer IPv6</string>
     <string name="settings_prefer_ipv6_summary">Connect over IPv6 where your network and Telegram offer it</string>
@@ -1519,7 +1519,7 @@
     <string name="settings_network_usage_loading">Loading network usage</string>
     <!-- A section header. %1$s is a date such as "Oct 1, 2026". -->
     <string name="settings_network_usage_since">Since %1$s</string>
-    <string name="settings_network_usage_footer">Counted on this device. Pingogram counts its own traffic only, not other apps’.</string>
+    <string name="settings_network_usage_footer">Counted on this device. BonkiGram counts its own traffic only, not other apps’.</string>
     <string name="settings_network_usage_total">Total</string>
     <!-- %1$s and %2$s are sizes such as "1.2 MB". -->
     <string name="settings_network_usage_amount">Sent %1$s · Received %2$s</string>
@@ -1559,7 +1559,7 @@
     <string name="settings_reactions_nobody">Nobody</string>
     <string name="settings_reactions_preview">Show the reaction</string>
     <string name="settings_reactions_preview_summary">Notifications say who reacted and with which emoji</string>
-    <string name="settings_reactions_footer">These settings belong to your Telegram account, so your other apps follow them. Pingogram can’t show reaction notifications yet: the library it’s built on doesn’t receive them.</string>
+    <string name="settings_reactions_footer">These settings belong to your Telegram account, so your other apps follow them. BonkiGram can’t show reaction notifications yet: the library it’s built on doesn’t receive them.</string>
     <string name="settings_double_tap">Double-tap to react</string>
     <string name="settings_double_tap_summary">Your quick reaction, and what a double tap on a message does</string>
     <string name="settings_double_tap_loading">Loading reactions</string>
@@ -1607,8 +1607,8 @@
     </plurals>
     <string name="settings_section_passkeys">Your passkeys</string>
     <string name="settings_passkeys_none">You have no passkeys yet.</string>
-    <string name="settings_passkeys_footer">Passkeys are kept by your password manager, not by Pingogram. Removing one here stops it from signing in to this account.</string>
-    <string name="settings_passkeys_footer_old_android">Passkeys are kept by your password manager, not by Pingogram. Removing one here stops it from signing in to this account. Adding a passkey needs Android 14 or later.</string>
+    <string name="settings_passkeys_footer">Passkeys are kept by your password manager, not by BonkiGram. Removing one here stops it from signing in to this account.</string>
+    <string name="settings_passkeys_footer_old_android">Passkeys are kept by your password manager, not by BonkiGram. Removing one here stops it from signing in to this account. Adding a passkey needs Android 14 or later.</string>
     <string name="settings_passkey_add">Add passkey</string>
     <string name="settings_passkey_adding">Adding a passkey</string>
     <!-- %1$s is a short date such as "Oct 14". -->
@@ -1630,7 +1630,7 @@
     <string name="settings_passkey_added">Passkey added to %1$s</string>
     <!-- %1$s is a passkey's name, such as "Google Password Manager". -->
     <string name="settings_passkey_removed">Removed %1$s</string>
-    <string name="settings_passkey_unavailable">Passkeys aren’t available to Pingogram yet</string>
+    <string name="settings_passkey_unavailable">Passkeys aren’t available to BonkiGram yet</string>
     <string name="settings_passkey_failed">Couldn’t add a passkey. Try again.</string>
     <string name="settings_section_passkeys_also">Also protecting this account</string>
     <string name="settings_passkeys_two_step_on">On</string>
@@ -1655,7 +1655,7 @@
     <string name="settings_privacy_screen_summary">Blurs message text and photos in chats until you tap one, for reading in public</string>
     <string name="settings_hide_phone_numbers">Hide phone numbers</string>
     <!-- "Calling code", the "+44" part, never "country code": some places are regions. -->
-    <string name="settings_hide_phone_numbers_summary">Shows only their calling code everywhere in Pingogram, for sharing your screen or streaming</string>
+    <string name="settings_hide_phone_numbers_summary">Shows only their calling code everywhere in BonkiGram, for sharing your screen or streaming</string>
     <string name="settings_share_phone_number">Share my phone number with new contacts</string>
     <string name="settings_share_phone_number_summary">When you add someone, they can see your number. You can still change this on each contact’s form.</string>
     <!-- Privacy and security → Contacts (FR-X18): whether the Contacts tab shows its Birthdays row. -->
@@ -1670,11 +1670,11 @@
     <string name="settings_send_typing_status">Send typing status</string>
     <string name="settings_send_typing_status_summary">Others in a chat see when you\'re typing, recording a voice or round video message, or sending a photo or a file</string>
     <string name="settings_incognito_keyboard">Incognito keyboard</string>
-    <string name="settings_incognito_keyboard_summary">Asks your keyboard not to learn from what you type in Pingogram. Secret chats always ask.</string>
+    <string name="settings_incognito_keyboard_summary">Asks your keyboard not to learn from what you type in BonkiGram. Secret chats always ask.</string>
     <string name="settings_show_ids">Show IDs</string>
     <string name="settings_show_ids_summary">Profiles and info pages show the ID that bots and other apps know a person or chat by</string>
     <string name="settings_direct_share">Chats in the share sheet</string>
-    <string name="settings_direct_share_summary">Android\'s share sheet shows your recent chats, with their names and photos. Turned off, it shows only Pingogram, and you choose the chat here</string>
+    <string name="settings_direct_share_summary">Android\'s share sheet shows your recent chats, with their names and photos. Turned off, it shows only BonkiGram, and you choose the chat here</string>
     <!-- Settings → Appearance → Chat list. -->
     <string name="settings_section_chat_list">Chat list</string>
     <string name="settings_drafts_button">Drafts shortcut</string>
@@ -1736,7 +1736,7 @@
     <string name="settings_muted_words_switch_summary">In groups only. Never your own messages, ones that mention or reply to you, channels or ads</string>
     <string name="settings_muted_words_matching">Matches whole words, in any letter case, with or without accents, and within the text in Chinese, Japanese, Thai and other scripts written without spaces. A tap on a collapsed message shows it. Only this phone keeps these words, and your backups.</string>
     <string name="settings_show_stories">Show stories</string>
-    <string name="settings_show_stories_summary">Story rings above your chats. Turned off, Pingogram loads no stories there</string>
+    <string name="settings_show_stories_summary">Story rings above your chats. Turned off, BonkiGram loads no stories there</string>
     <string name="settings_edit_folders_button">Edit folders button</string>
     <string name="settings_edit_folders_button_summary">Shows a button at the end of the folder tabs</string>
     <string name="settings_folder_tab_counters">Unread counters</string>
@@ -1829,7 +1829,7 @@
     <string name="settings_leave_demo">Leave demo</string>
     <string name="settings_leave_demo_summary">Deletes what you did in it and goes back to the start</string>
     <string name="settings_leave_demo_dialog_title">Leave the demo?</string>
-    <string name="settings_leave_demo_dialog_text">What you did in the demo is deleted, and Pingogram goes back to its first screen.</string>
+    <string name="settings_leave_demo_dialog_text">What you did in the demo is deleted, and BonkiGram goes back to its first screen.</string>
     <string name="settings_leave_demo_dialog_confirm">Leave</string>
     <!-- Settings home in the experimental look (docs/DESIGN_SYSTEM.md §13.9). -->
     <string name="settings_home_make_it_yours">Make it yours</string>
@@ -1961,7 +1961,7 @@
     <string name="settings_transcription_automatic">Transcribe automatically</string>
     <string name="settings_transcription_automatic_summary">Text appears under every voice and round video message you receive</string>
     <string name="settings_transcription_privacy_title">Uses Android’s own speech recognition, on this phone</string>
-    <string name="settings_transcription_privacy">Pingogram bundles no model, asks for no new permission and sends nothing anywhere. Works offline.</string>
+    <string name="settings_transcription_privacy">BonkiGram bundles no model, asks for no new permission and sends nothing anywhere. Works offline.</string>
     <string name="settings_transcription_section_languages">Languages on this phone</string>
     <string name="settings_transcription_language_ready">Ready</string>
     <string name="settings_transcription_language_downloading">Downloading</string>
@@ -2074,7 +2074,7 @@
     <string name="settings_keyword_alerts_matching">Matches whole words, in any letter case, with or without accents. The numbers are this week\'s matches you haven\'t read yet, counted on this phone.</string>
     <!-- The empty state's sample word on its illustration -->
     <string name="settings_keyword_alerts_empty_title">No alert words yet</string>
-    <string name="settings_keyword_alerts_empty_body">Add a word and Pingogram will tell you when someone mentions it. Checked on this phone. Your words aren\'t sent anywhere.</string>
+    <string name="settings_keyword_alerts_empty_body">Add a word and BonkiGram will tell you when someone mentions it. Checked on this phone. Your words aren\'t sent anywhere.</string>
     <string name="settings_keyword_alerts_try">Try</string>
     <!-- Common words the empty page suggests, one tap adding each -->
     <string name="settings_keyword_alerts_suggest_urgent">urgent</string>
@@ -2096,7 +2096,7 @@
     <string name="settings_keyword_alerts_when_muted_summary">Ignores mute for matching messages</string>
     <string name="settings_keyword_alerts_in_chat_list">Show “Keyword alerts” in the chat list</string>
     <string name="settings_keyword_alerts_in_chat_list_summary">A tab of only the chats with a match</string>
-    <string name="settings_keyword_alerts_muted_note">Muted chats get no push from Telegram, so their alerts come while Pingogram is connected. In other chats, the chat\'s own notification alerts you.</string>
+    <string name="settings_keyword_alerts_muted_note">Muted chats get no push from Telegram, so their alerts come while BonkiGram is connected. In other chats, the chat\'s own notification alerts you.</string>
     <string name="settings_keyword_alerts_folders_title">Look in these folders</string>
     <!-- Backup & restore (docs/adr/0039-local-backup-and-restore.md), Settings → On this phone. -->
     <string name="settings_backup">Backup &amp; restore</string>
@@ -2125,7 +2125,7 @@
     <!-- A snackbar once a backup is written: %1$s is the folder's name. -->
     <string name="backup_done">Backed up to %1$s</string>
     <string name="backup_password_new">Set a backup password</string>
-    <string name="backup_password_new_body">You\'ll need it to restore. Pingogram doesn\'t keep it and can\'t recover it.</string>
+    <string name="backup_password_new_body">You\'ll need it to restore. BonkiGram doesn\'t keep it and can\'t recover it.</string>
     <string name="backup_password">Backup password</string>
     <string name="backup_password_field">Password</string>
     <string name="backup_password_repeat">Repeat password</string>
@@ -2164,6 +2164,6 @@
     </plurals>
     <string name="backup_restored">Restored</string>
     <string name="backup_restored_other_account">Restored. Another account\'s data stays in the backup.</string>
-    <string name="backup_restore_newer">This backup is from a newer Pingogram. Update the app to restore it.</string>
-    <string name="backup_restore_not_backup">This file isn\'t a Pingogram backup, or it\'s damaged.</string>
+    <string name="backup_restore_newer">This backup is from a newer BonkiGram. Update the app to restore it.</string>
+    <string name="backup_restore_not_backup">This file isn\'t a BonkiGram backup, or it\'s damaged.</string>
 </resources>
