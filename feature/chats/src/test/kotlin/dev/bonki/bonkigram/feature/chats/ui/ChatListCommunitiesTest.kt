@@ -33,7 +33,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
                 chat(id = 4),
                 chat(id = 5, unreadCount = 1),
             )
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(3, 5, 99))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(3, 5, 99))
 
             val viewModel = viewModel()
 
@@ -42,7 +42,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
             assertEquals(listOf(3L, 5L), entry.chats.map { it.id })
             assertEquals(1, entry.before)
             assertEquals(2, entry.unreadChatCount)
-            assertEquals("Kyra Labs", entry.name)
+            assertEquals("Bonki Labs", entry.name)
             assertFalse(entry.isExpanded)
         }
 
@@ -50,7 +50,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
     fun `a community that does not collapse its chats leaves them in their places`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2), chat(id = 3))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(3), collapsed = false)
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(3), collapsed = false)
 
             val viewModel = viewModel()
 
@@ -63,7 +63,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
         runTest {
             val main = listOf(ChatListType.Main)
             chats.setChats(ChatListType.Main, chat(id = 2, pinnedIn = main), chat(id = 3), chat(id = 4))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(2, 4))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(2, 4))
 
             val viewModel = viewModel()
 
@@ -83,7 +83,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
     fun `a community without a chat in the list has no entry`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(9))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(9))
 
             assertTrue(viewModel().communities().isEmpty())
         }
@@ -92,7 +92,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
     fun `a muted community's entry says so`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(2), muted = true)
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(2), muted = true)
 
             assertTrue(viewModel().communities().single().isMuted)
         }
@@ -104,7 +104,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
             chats.folderList.value = persistentListOf(folder(1))
             chats.setChats(folder, chat(id = 2, lists = listOf(folder)), chat(id = 3, lists = listOf(folder)))
             chats.setChats(ChatListType.Archive, chat(id = 4, lists = listOf(ChatListType.Archive)))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(2, 4))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(2, 4))
             val viewModel = viewModel()
 
             send(viewModel, ChatListEvent.SelectFolder(1))
@@ -119,7 +119,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
     fun `tapping an entry expands it, and the choice survives process death`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(2))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(2))
             val viewModel = viewModel()
 
             send(viewModel, ChatListEvent.ToggleCommunity(COMMUNITY))
@@ -136,7 +136,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
     fun `an expanded community's chats can be selected`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2), chat(id = 3))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(3))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(3))
             val viewModel = viewModel()
 
             send(viewModel, ChatListEvent.ToggleCommunity(COMMUNITY), ChatListEvent.ChatLongClicked(3))
@@ -148,7 +148,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
     fun `showing the chats separately turns the collapsing off`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2), chat(id = 3))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(3))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(3))
             val viewModel = viewModel()
 
             send(viewModel, ChatListEvent.ShowCommunityChatsSeparately(COMMUNITY))
@@ -163,7 +163,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
     fun `a refused change is a snackbar`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(2))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(2))
             communities.collapseError = DomainError.Network
             val viewModel = viewModel()
             val effects = effectsOf(viewModel)
@@ -184,7 +184,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
                 chat(id = 3, type = ChatType.Supergroup(30, isChannel = false)),
                 chat(id = 5, type = ChatType.Supergroup(50, isChannel = false)),
             )
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(3, 5))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(3, 5))
             val viewModel = viewModel()
             send(viewModel, ChatListEvent.ToggleCommunity(COMMUNITY))
             runCurrent()
@@ -212,7 +212,7 @@ class ChatListCommunitiesTest : ChatListViewModelHarness() {
         val entry =
             CommunityEntry(
                 id = COMMUNITY,
-                name = "Kyra Labs",
+                name = "Bonki Labs",
                 photo = null,
                 chats = persistentListOf(row(3), row(5)),
                 unreadChatCount = 0,

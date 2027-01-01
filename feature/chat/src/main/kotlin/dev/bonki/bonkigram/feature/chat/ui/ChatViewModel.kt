@@ -1382,7 +1382,7 @@ class ChatViewModel internal constructor(
 
     internal companion object {
         /** Where "Update BonkiGram" leads from a message this version cannot show: the latest GitHub release. */
-        const val LATEST_RELEASE_URL = "https://github.com/kyra-labs/bonkigram-android/releases/latest"
+        const val LATEST_RELEASE_URL = "https://github.com/SwitchToWork/PebbleGram/releases/latest"
 
         private const val STOP_TIMEOUT_MILLIS = 5_000L
     }

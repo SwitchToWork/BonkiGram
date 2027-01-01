@@ -60,7 +60,7 @@ Publishing is free: "there is no sign-up nor annual fee to publish in Galaxy Sto
    the terms.
 2. **Seller type.** Seller Portal asks for one. Distributing apps, free ones too, needs **commercial seller** status
    (Samsung, "Prepare"); a private seller cannot publish. There are two kinds of commercial seller:
-   - **Corporate**, under Kyra Labs' name. Samsung names D-U-N-S as the easiest proof of the business, with a "doing
+   - **Corporate**, under Bonki Labs' name. Samsung names D-U-N-S as the easiest proof of the business, with a "doing
      business as" or another national registration document as the alternative. A D-U-N-S number is free from Dun &
      Bradstreet and takes up to 10 business days.
    - **Individual.** **Unconfirmed** whether an individual commercial seller may publish Android apps: a Samsung forum
@@ -79,7 +79,7 @@ Registration is free.
 1. **HUAWEI ID.** Create one at https://developer.huawei.com/consumer/en/ (*Sign up*). Use the owner's address, not a
    personal one that may change.
 2. **Identity verification.**
-   - *Console → Identity verification → Individual*, or *Enterprise* for Kyra Labs with its business licence.
+   - *Console → Identity verification → Individual*, or *Enterprise* for Bonki Labs with its business licence.
    - An individual needs:
      - an ID card, passport or driver's licence;
      - **a bank document**: a card scan, bankbook, account-opening letter or statement.

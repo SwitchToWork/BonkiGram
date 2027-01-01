@@ -18,7 +18,7 @@ internal object DirectMessagesPreviewData {
     private val header =
         ChatHeader(
             chatId = -1_000_000_000_777L,
-            title = UiText.Plain("Kyra Labs Updates"),
+            title = UiText.Plain("Bonki Labs Updates"),
             photo = null,
             placeholderIcon = null,
             subtitle =

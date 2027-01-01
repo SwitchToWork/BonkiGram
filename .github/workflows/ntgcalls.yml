@@ -30,7 +30,7 @@ env:
   NTGCALLS_COMMIT: "e8ab467185017827625f664d024824947b5c5d5f"
   # The patches of tools/ntgcalls/ as one name, bumped whenever they change. Keep in sync with
   # gradle/libs.versions.toml → ntgcalls ("<commit>-<patches>").
-  NTGCALLS_PATCHES: "bonkigram2"
+  NTGCALLS_PATCHES: "pingogram2"
   ABIS: "arm64-v8a armeabi-v7a x86_64"
 
 jobs:

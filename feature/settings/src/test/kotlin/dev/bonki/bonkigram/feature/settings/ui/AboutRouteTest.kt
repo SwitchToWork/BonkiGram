@@ -48,7 +48,7 @@ class AboutRouteTest {
 
         assertEquals(0, updatePages)
         assertEquals(
-            "https://github.com/kyra-labs/bonkigram-android/releases/latest",
+            "https://github.com/SwitchToWork/PebbleGram/releases/latest",
             shadowOf(composeRule.activity).nextStartedActivity?.dataString,
         )
     }

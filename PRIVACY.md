@@ -1,6 +1,6 @@
 # BonkiGram privacy policy
 
-BonkiGram is an open-source client for Telegram accounts, made by Kyra Labs. This policy says what the app does with
+BonkiGram is an open-source client for Telegram accounts, made by Bonki Labs. This policy says what the app does with
 your data. It applies to every build: the ones on GitHub, Google Play, Samsung Galaxy Store and Huawei AppGallery.
 
 ## The short version
@@ -108,5 +108,5 @@ BonkiGram is not meant for children under 13, Telegram's minimum age.
 
 ## Contact and changes
 
-Questions: open an issue at https://github.com/kyra-labs/bonkigram-android/issues. Changes to this policy are made
+Questions: open an issue at https://github.com/SwitchToWork/PebbleGram/issues. Changes to this policy are made
 in this file; its history is public.

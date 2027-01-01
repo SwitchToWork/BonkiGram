@@ -492,7 +492,7 @@ class ChatInfoViewModelTest : GroupViewModelTest() {
                     TdApi.Community(
                         COMMUNITY,
                         true,
-                        "Kyra Labs",
+                        "Bonki Labs",
                         null,
                         0,
                         TdApi.CommunityMemberStatusMember(),
@@ -502,7 +502,7 @@ class ChatInfoViewModelTest : GroupViewModelTest() {
                 ),
             )
             runCurrent()
-            assertEquals(CommunityLink(COMMUNITY, "Kyra Labs"), viewModel.content.community)
+            assertEquals(CommunityLink(COMMUNITY, "Bonki Labs"), viewModel.content.community)
 
             send(viewModel, ChatInfoEvent.OpenCommunity)
             assertEquals(listOf(ChatInfoEffect.OpenCommunity(COMMUNITY)), effects)

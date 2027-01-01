@@ -41,7 +41,7 @@ internal class UpdateAddresses(
 
         /** GitHub redirects a release's files to a host of this domain. */
         const val FILE_SERVERS = ".githubusercontent.com"
-        const val RELEASES = "https://$GITHUB/kyra-labs/bonkigram-android/releases"
+        const val RELEASES = "https://$GITHUB/SwitchToWork/PebbleGram/releases"
 
         /** The port left out, or HTTPS's own. */
         val USUAL_PORTS = setOf(-1, 443)

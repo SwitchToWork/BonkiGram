@@ -76,7 +76,7 @@ class AboutViewModel
 
         internal companion object {
             /** The repository BonkiGram is developed and released in (`REQUIREMENTS.md` §2). */
-            const val SOURCE_CODE_URL = "https://github.com/kyra-labs/bonkigram-android"
+            const val SOURCE_CODE_URL = "https://github.com/SwitchToWork/PebbleGram"
 
             /**
              * BonkiGram's own privacy policy, the website's page made from `PRIVACY.md` (`docs/PLAY_STORE.md` §8: the

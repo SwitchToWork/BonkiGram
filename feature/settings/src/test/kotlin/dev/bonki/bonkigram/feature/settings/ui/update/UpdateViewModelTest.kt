@@ -234,7 +234,7 @@ class UpdateViewModelTest {
             viewModel.effects.test {
                 send(viewModel, UpdateEvent.OpenReleaseNotes)
                 assertEquals(
-                    UpdateEffect.OpenUrl("https://github.com/kyra-labs/bonkigram-android/releases/tag/v2.9.1"),
+                    UpdateEffect.OpenUrl("https://github.com/SwitchToWork/PebbleGram/releases/tag/v2.9.1"),
                     awaitItem(),
                 )
             }

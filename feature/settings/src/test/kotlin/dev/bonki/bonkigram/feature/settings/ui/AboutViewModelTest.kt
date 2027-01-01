@@ -22,7 +22,7 @@ class AboutViewModelTest {
             viewModel.effects.test {
                 viewModel.onEvent(AboutEvent.OpenSourceCode)
 
-                assertEquals(AboutEffect.OpenUrl("https://github.com/kyra-labs/bonkigram-android"), awaitItem())
+                assertEquals(AboutEffect.OpenUrl("https://github.com/SwitchToWork/PebbleGram"), awaitItem())
             }
         }
 
@@ -44,11 +44,11 @@ class AboutViewModelTest {
                 viewModel.onEvent(AboutEvent.OpenLatestRelease)
 
                 assertEquals(
-                    AboutEffect.OpenUrl("https://github.com/kyra-labs/bonkigram-android/releases/tag/v1.2.3"),
+                    AboutEffect.OpenUrl("https://github.com/SwitchToWork/PebbleGram/releases/tag/v1.2.3"),
                     awaitItem(),
                 )
                 assertEquals(
-                    AboutEffect.OpenUrl("https://github.com/kyra-labs/bonkigram-android/releases/latest"),
+                    AboutEffect.OpenUrl("https://github.com/SwitchToWork/PebbleGram/releases/latest"),
                     awaitItem(),
                 )
             }

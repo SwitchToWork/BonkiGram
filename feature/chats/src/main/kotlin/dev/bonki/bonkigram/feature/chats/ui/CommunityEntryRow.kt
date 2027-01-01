@@ -61,7 +61,7 @@ import dev.bonki.bonkigram.core.ui.R as UiR
  * with "Show chats separately" ([CommunityEntryMenu]), which screen readers get as a custom action. Disabled in
  * selection mode ([enabled]).
  *
- * For screen readers it is one button: "Kyra Labs Community, Community · 3 chats you joined, 5 unread messages",
+ * For screen readers it is one button: "Bonki Labs Community, Community · 3 chats you joined, 5 unread messages",
  * "Expanded" or "Collapsed".
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

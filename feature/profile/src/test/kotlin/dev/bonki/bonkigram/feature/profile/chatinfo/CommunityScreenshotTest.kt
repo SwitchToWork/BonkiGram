@@ -95,7 +95,7 @@ class CommunityScreenshotTest {
                     color = AlertDialogDefaults.containerColor,
                     tonalElevation = AlertDialogDefaults.TonalElevation,
                 ) {
-                    RenameCommunityContent("Kyra Labs Community", isBusy = false, onEvent = {})
+                    RenameCommunityContent("Bonki Labs Community", isBusy = false, onEvent = {})
                 }
             }
         }

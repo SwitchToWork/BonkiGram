@@ -278,7 +278,7 @@ internal class ForumScript(
     }
 
     companion object {
-        const val TITLE = "Kyra Labs"
+        const val TITLE = "Bonki Labs"
         const val TOPIC_NAME = "Releases"
         const val UNREAD = 5
         const val FORUM = -1_000_000_000_006L

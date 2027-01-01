@@ -53,7 +53,7 @@ class UpdateFeedTest {
         runTest {
             val elsewhere =
                 listOf(
-                    "http://github.com/kyra-labs/bonkigram-android/releases/download/v2.10.0/update.json",
+                    "http://github.com/SwitchToWork/PebbleGram/releases/download/v2.10.0/update.json",
                     "https://example.org/update.json",
                     "https://github.com.example.org/update.json",
                     "https://evilgithubusercontent.com/update.json",
@@ -124,7 +124,7 @@ class UpdateFeedTest {
             )
 
         assertEquals(
-            "https://github.com/kyra-labs/bonkigram-android/releases/download/v2.10.0/bonkigram-2.10.0-arm64-v8a.apk",
+            "https://github.com/SwitchToWork/PebbleGram/releases/download/v2.10.0/bonkigram-2.10.0-arm64-v8a.apk",
             UpdateAddresses().apk(update).toString(),
         )
         assertEquals(
@@ -157,7 +157,7 @@ class UpdateFeedTest {
     }
 
     private companion object {
-        const val RELEASES = "https://github.com/kyra-labs/bonkigram-android/releases"
+        const val RELEASES = "https://github.com/SwitchToWork/PebbleGram/releases"
         const val MANIFEST = "$RELEASES/latest/download/update.json"
         const val TAGGED = "$RELEASES/download/v2.10.0/update.json"
         const val TEST_FEED = "http://localhost:8000/update.json"

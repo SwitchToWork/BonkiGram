@@ -485,7 +485,7 @@
     <string name="settings_section_app">التطبيق</string>
     <string name="settings_about_version">الإصدار %1$s</string>
     <string name="settings_about_source_code">الشيفرة المصدرية</string>
-    <string name="settings_about_source_code_summary">github.com/kyra-labs/bonkigram-android</string>
+    <string name="settings_about_source_code_summary">github.com/SwitchToWork/PebbleGram</string>
     <string name="settings_about_privacy_policy">سياسة الخصوصية</string>
     <string name="settings_about_privacy_policy_summary">ما يفعله BonkiGram ببياناتك</string>
     <string name="settings_about_license">الترخيص</string>

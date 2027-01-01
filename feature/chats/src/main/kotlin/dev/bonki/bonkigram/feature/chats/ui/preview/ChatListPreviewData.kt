@@ -241,11 +241,11 @@ internal object ChatListPreviewData {
     val withCommunities: ChatListUiState =
         run {
             val pinned = items.count { it.isPinned }
-            val kyraLabs =
+            val bonkiLabs =
                 persistentListOf(
                     row(
                         id = 41,
-                        title = "Kyra Labs Updates",
+                        title = "Bonki Labs Updates",
                         preview = message("BonkiGram 1.2 beta is out"),
                         time = "9:30 AM",
                         unreadCount = 1,
@@ -294,10 +294,10 @@ internal object ChatListPreviewData {
                 persistentListOf(
                     CommunityEntry(
                         id = 40,
-                        name = "Kyra Labs Community",
+                        name = "Bonki Labs Community",
                         photo = null,
-                        chats = kyraLabs,
-                        unreadChatCount = kyraLabs.count { it.isUnread },
+                        chats = bonkiLabs,
+                        unreadChatCount = bonkiLabs.count { it.isUnread },
                         isMuted = false,
                         isExpanded = true,
                         before = pinned,
@@ -405,7 +405,7 @@ internal object ChatListPreviewData {
                     persistentListOf(
                         row(
                             id = 41,
-                            title = "Kyra Labs Updates",
+                            title = "Bonki Labs Updates",
                             preview = message("Spenzia's public launch is moving to 1 December"),
                             time = "2:32 PM",
                             isMuted = true,

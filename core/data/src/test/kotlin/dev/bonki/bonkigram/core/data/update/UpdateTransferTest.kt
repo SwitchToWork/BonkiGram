@@ -56,7 +56,7 @@ class UpdateTransferTest {
 
             val request = github.requests.single()
             assertEquals(
-                "https://github.com/kyra-labs/bonkigram-android/releases/download/v2.10.0/${update.file.name}",
+                "https://github.com/SwitchToWork/PebbleGram/releases/download/v2.10.0/${update.file.name}",
                 request.url.toString(),
             )
             assertFalse("Range" in request.sentHeaders)

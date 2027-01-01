@@ -18,7 +18,7 @@ internal object CommunityPreviewData {
             header =
                 CommunityHeader(
                     id = 77,
-                    name = "Kyra Labs Community",
+                    name = "Bonki Labs Community",
                     photo = null,
                     role = CommunityRoleLabel.Owner,
                     canRename = true,
@@ -32,7 +32,7 @@ internal object CommunityPreviewData {
                         chat =
                             CommunityChatItem(
                                 chatId = 6,
-                                title = "Kyra Labs Design",
+                                title = "Bonki Labs Design",
                                 photo = null,
                                 shape = AvatarShape.Group,
                                 kind = CommunityChatKind.Group,
@@ -46,7 +46,7 @@ internal object CommunityPreviewData {
                 persistentListOf(
                     CommunityChatItem(
                         chatId = 1,
-                        title = "Kyra Labs Updates",
+                        title = "Bonki Labs Updates",
                         photo = null,
                         shape = AvatarShape.Channel,
                         kind = CommunityChatKind.Channel,
@@ -73,7 +73,7 @@ internal object CommunityPreviewData {
                     ),
                     CommunityChatItem(
                         chatId = 4,
-                        title = "Kyra Build Bot",
+                        title = "Bonki Build Bot",
                         photo = null,
                         shape = AvatarShape.Circle,
                         kind = CommunityChatKind.Bot,
@@ -97,7 +97,7 @@ internal object CommunityPreviewData {
                 persistentListOf(
                     CommunityChatItem(
                         chatId = 7,
-                        title = "Kyra Labs Jobs",
+                        title = "Bonki Labs Jobs",
                         photo = null,
                         shape = AvatarShape.Channel,
                         kind = CommunityChatKind.Channel,
@@ -151,7 +151,7 @@ private fun CommunityScreenPreview(
 @BonkiGramPreviews
 @Composable
 private fun RenameCommunityDialogPreview() {
-    BonkiGramPreview { RenameCommunityDialog("Kyra Labs Community", isBusy = false, onEvent = {}) }
+    BonkiGramPreview { RenameCommunityDialog("Bonki Labs Community", isBusy = false, onEvent = {}) }
 }
 
 @BonkiGramPreviews

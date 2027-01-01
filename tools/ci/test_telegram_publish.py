@@ -34,7 +34,7 @@ CHANGELOG = """# Changelog
 ### Added
 - Older.
 
-[1.0.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.6.0...v1.0.0
+[1.0.0]: https://github.com/SwitchToWork/PebbleGram/compare/v0.6.0...v1.0.0
 """
 
 

@@ -54,7 +54,7 @@ class DirectMessagesViewModelTest {
     fun setUp() {
         Dispatchers.setMain(StandardTestDispatcher())
         chats.setChats(
-            chat(DM_CHAT, type = ChatType.Supergroup(DM_GROUP, isChannel = false), title = "Kyra Labs Updates"),
+            chat(DM_CHAT, type = ChatType.Supergroup(DM_GROUP, isChannel = false), title = "Bonki Labs Updates"),
         )
         users.setUsers(
             user(ADA, firstName = "Ada", lastName = "Lovelace"),
@@ -135,7 +135,7 @@ class DirectMessagesViewModelTest {
             )
             assertEquals(UiText.Plain("Message 10"), ada.preview)
             val header = viewModel.uiState.value.header
-            assertEquals(UiText.Plain("Kyra Labs Updates"), header?.title)
+            assertEquals(UiText.Plain("Bonki Labs Updates"), header?.title)
             val wrote = UiText.plural(R.plurals.direct_subtitle_people, 2, 2)
             assertEquals(
                 ChatSubtitle.Status(UiText.plural(R.plurals.direct_subtitle_unread, 1, wrote, 1)),

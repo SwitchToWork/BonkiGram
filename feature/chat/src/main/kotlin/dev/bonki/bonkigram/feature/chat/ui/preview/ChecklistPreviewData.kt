@@ -42,7 +42,7 @@ internal object ChecklistPreviewData {
     private val header =
         ChatHeader(
             chatId = GROUP,
-            title = UiText.Plain("Kyra Labs Core"),
+            title = UiText.Plain("Bonki Labs Core"),
             photo = null,
             placeholderIcon = null,
             subtitle = ChatSubtitle.Status(UiText.plural(R.plurals.chat_subtitle_members, 6, 6)),

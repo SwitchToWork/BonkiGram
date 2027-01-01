@@ -37,7 +37,7 @@ class TdlibCommunityRepositoryTest {
     private fun community(
         status: TdApi.CommunityMemberStatus = TdApi.CommunityMemberStatusCreator(),
         id: Long = ID,
-    ) = TdApi.Community(id, true, "Kyra Labs", null, 1_700_000_000, status, TdApi.CommunityPermissions(true), false)
+    ) = TdApi.Community(id, true, "Bonki Labs", null, 1_700_000_000, status, TdApi.CommunityPermissions(true), false)
 
     @Test
     fun `keeps the communities TDLib announces, with the user's role`() =
@@ -56,7 +56,7 @@ class TdlibCommunityRepositoryTest {
             client.emit(TdApi.UpdateCommunity(community(admin)))
             with(repository.community(ID).first()!!) {
                 assertEquals(CommunityRole.Administrator(canChangeInfo = true, canEditChatList = false), role)
-                assertEquals("Kyra Labs", name)
+                assertEquals("Bonki Labs", name)
                 assertTrue(canEditChatList)
             }
         }
@@ -92,10 +92,10 @@ class TdlibCommunityRepositoryTest {
             val repository = repository()
 
             assertEquals(Outcome.Failure(DomainError.TitleInvalid), repository.rename(ID, "  "))
-            repository.rename(ID, " Kyra ")
+            repository.rename(ID, " Bonki ")
             repository.delete(ID)
 
-            assertEquals("Kyra", client.sentOf<TdApi.SetCommunityName>().single().name)
+            assertEquals("Bonki", client.sentOf<TdApi.SetCommunityName>().single().name)
             assertEquals(ID, client.sentOf<TdApi.DeleteCommunity>().single().communityId)
         }
 

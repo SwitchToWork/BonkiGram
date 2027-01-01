@@ -8,7 +8,7 @@
 
 # Child safety standards
 
-Kyra Labs, which makes BonkiGram, has zero tolerance for child sexual abuse and exploitation.
+Bonki Labs, which makes BonkiGram, has zero tolerance for child sexual abuse and exploitation.
 
 ## Zero tolerance
 
@@ -29,7 +29,7 @@ are stored and moderated by Telegram. Telegram explains how it finds and removes
   the report, the app asks you to select them in your chat and report them there.
 - **A group or a channel**: report its messages, as above.
 
-Reports go to Telegram's moderators. Kyra Labs does not see them.
+Reports go to Telegram's moderators. Bonki Labs does not see them.
 
 You can also report to Telegram directly: Telegram's [safety page](https://telegram.org/safety) names
 <abuse@telegram.org> and <stopCA@telegram.org> for reports of illegal content and child abuse. Include links to the
@@ -53,7 +53,7 @@ If a child is in immediate danger, call your local emergency number.
 
 ## Compliance
 
-BonkiGram complies with applicable child safety laws and cooperates with law enforcement. Kyra Labs' designated
+BonkiGram complies with applicable child safety laws and cooperates with law enforcement. Bonki Labs' designated
 contact for these standards is [contact@bonki.dev](mailto:contact@bonki.dev).
 
 *Last updated: 2 November 2026.*

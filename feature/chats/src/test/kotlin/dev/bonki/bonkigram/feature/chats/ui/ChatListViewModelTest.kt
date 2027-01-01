@@ -508,7 +508,7 @@ class ChatListViewModelTest : ChatListViewModelHarness() {
     fun `the chats show before the communities are read, then fold into their entry`() =
         runTest {
             chats.setChats(ChatListType.Main, chat(id = 2), chat(id = 3))
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(3))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(3))
             communities.joinedAnswered.value = false
 
             val viewModel = viewModel()

@@ -29,7 +29,7 @@ internal object ChatInvitePreviewData {
     val channelRequest =
         ChatInviteUiState.Content(
             InviteCard(
-                title = "Kyra Labs news",
+                title = "Bonki Labs news",
                 kind = GroupKind.Channel,
                 isPublic = false,
                 memberCount = 12_400,

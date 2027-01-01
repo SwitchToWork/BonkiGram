@@ -87,7 +87,7 @@ class CommunityViewModelTest : GroupViewModelTest() {
     }
 
     private fun community(status: TdApi.CommunityMemberStatus) =
-        TdApi.Community(COMMUNITY, true, "Kyra Labs", null, 0, status, TdApi.CommunityPermissions(false), false)
+        TdApi.Community(COMMUNITY, true, "Bonki Labs", null, 0, status, TdApi.CommunityPermissions(false), false)
 
     private fun answerChats(
         vararg chats: TdApi.CommunityChat,
@@ -122,7 +122,7 @@ class CommunityViewModelTest : GroupViewModelTest() {
             val viewModel = viewModel()
 
             with(viewModel.content) {
-                assertEquals("Kyra Labs", header.name)
+                assertEquals("Bonki Labs", header.name)
                 assertEquals(CommunityRoleLabel.Owner, header.role)
                 assertTrue(header.canRename && header.canDelete)
                 val (joined, other) = chats
@@ -163,13 +163,13 @@ class CommunityViewModelTest : GroupViewModelTest() {
             client.on(TdApi.SetCommunityName::class, TdResult.Success(TdApi.Ok()))
             val handle = SavedStateHandle()
             val viewModel = viewModel(handle)
-            send(viewModel, CommunityEvent.Rename, CommunityEvent.NameChanged("Kyra Labs Hub"))
+            send(viewModel, CommunityEvent.Rename, CommunityEvent.NameChanged("Bonki Labs Hub"))
 
             val restored = viewModel(handle)
-            assertEquals(CommunityDialog.Rename("Kyra Labs Hub"), restored.content.dialog)
+            assertEquals(CommunityDialog.Rename("Bonki Labs Hub"), restored.content.dialog)
             send(restored, CommunityEvent.Confirm)
 
-            assertEquals("Kyra Labs Hub", client.sentOf<TdApi.SetCommunityName>().single().name)
+            assertEquals("Bonki Labs Hub", client.sentOf<TdApi.SetCommunityName>().single().name)
             assertNull(restored.content.dialog)
         }
 

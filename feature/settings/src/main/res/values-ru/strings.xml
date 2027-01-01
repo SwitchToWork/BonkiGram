@@ -465,7 +465,7 @@
     <string name="settings_section_app">Приложение</string>
     <string name="settings_about_version">Версия %1$s</string>
     <string name="settings_about_source_code">Исходный код</string>
-    <string name="settings_about_source_code_summary">github.com/kyra-labs/bonkigram-android</string>
+    <string name="settings_about_source_code_summary">github.com/SwitchToWork/PebbleGram</string>
     <string name="settings_about_privacy_policy">Политика конфиденциальности</string>
     <string name="settings_about_privacy_policy_summary">Что BonkiGram делает с вашими данными</string>
     <string name="settings_about_license">Лицензия</string>

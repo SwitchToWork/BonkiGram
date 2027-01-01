@@ -73,7 +73,7 @@ class ChatListNeighboursTest : ChatListViewModelHarness() {
     @Test
     fun `All chats beside a folder shows its chats before the communities are read`() =
         runTest {
-            communities.add(COMMUNITY, "Kyra Labs", chatIds = listOf(2))
+            communities.add(COMMUNITY, "Bonki Labs", chatIds = listOf(2))
             communities.joinedAnswered.value = false
             val viewModel = viewModel()
             send(viewModel, ChatListEvent.SelectFolder(WORK))
