@@ -211,9 +211,22 @@ internal fun JumpButtonSlot(
     attachMenu: AttachMenuState? = null,
 ) {
     val hasRoom = attachMenu?.crowdsJumpButtons != true
+    // A hold on "@" puts it away for a while ([HIDDEN_MILLIS]) or until a new mention arrives, so it stops covering the
+    // conversation while the user reads.
+    var mentionsHidden by remember { mutableStateOf(false) }
+    LaunchedEffect(mentionsHidden) {
+        if (mentionsHidden) {
+            delay(HIDDEN_MILLIS)
+            mentionsHidden = false
+        }
+    }
+    LaunchedEffect(state.unreadMentionCount) {
+        // Another mention: "@" comes back.
+        mentionsHidden = false
+    }
     // "Jump to mention" above the jump button (`docs/DESIGN_SYSTEM.md` §13.5), so the jump button never moves as
     // mentions come and go; while "@" shows, the jump button's room stays, so "@" never moves as it comes and goes.
-    val mentions = hasRoom && content is ChatContent.Content && state.unreadMentionCount > 0
+    val mentions = hasRoom && content is ChatContent.Content && state.unreadMentionCount > 0 && !mentionsHidden
     Column(
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -222,6 +235,7 @@ internal fun JumpButtonSlot(
             visible = mentions,
             count = state.unreadMentionCount,
             onClick = { onEvent(ChatEvent.JumpToMention) },
+            onHide = { mentionsHidden = true },
         )
         Box(
             modifier = if (mentions) Modifier.heightIn(min = ButtonDefaults.MediumContainerHeight) else Modifier,
@@ -241,15 +255,15 @@ internal fun JumpButtonSlot(
  * "Jump to mention" (§13.5): a round `FloatingActionButton` in `primary` / `onPrimary` with "@", while unread
  * messages mention the user; screen readers hear how many. It grows in and out as the jump button does.
  *
- * Held down, it jumps to the next mention again every [HOLD_REPEAT_MILLIS], after the long-press [HOLD_START_MILLIS],
- * for as long as the finger stays: the chat walks through the mentions one after the other. A tap jumps once, as
- * before.
+ * A tap jumps to the next mention. Held down for [HOLD_START_MILLIS], it calls [onHide] instead: the button goes away
+ * for a while, or until another mention arrives, so it stops sitting over the conversation.
  */
 @Composable
 private fun JumpToMentionButton(
     visible: Boolean,
     count: Int,
     onClick: () -> Unit,
+    onHide: () -> Unit,
 ) {
     val motionScheme = MaterialTheme.motionScheme
     AnimatedVisibility(
@@ -271,10 +285,7 @@ private fun JumpToMentionButton(
                 held = false
                 delay(HOLD_START_MILLIS)
                 held = true
-                while (true) {
-                    onClick()
-                    delay(HOLD_REPEAT_MILLIS)
-                }
+                onHide()
             }
         }
         FloatingActionButton(
@@ -318,5 +329,5 @@ private val PREVIEW_UNREAD = listOf(0, 3, 1_234)
 /** How long the "@" button is held before it starts walking through the mentions. */
 private const val HOLD_START_MILLIS = 400L
 
-/** How often it jumps to the next mention while the finger stays on it. */
-private const val HOLD_REPEAT_MILLIS = 700L
+/** How long "@" stays hidden after a hold, unless another mention arrives first. */
+private const val HIDDEN_MILLIS = 30_000L
