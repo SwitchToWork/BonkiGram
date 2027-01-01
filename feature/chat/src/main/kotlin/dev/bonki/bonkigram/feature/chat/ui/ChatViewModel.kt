@@ -617,7 +617,7 @@ class ChatViewModel internal constructor(
             messages = messageRepository,
             attachments = thread.attachments(attachmentRepository),
             linkPreviews = linkPreviews,
-            zalgo = zalgoFilterOn,
+            zalgoFilter = zalgoFilterOn,
         )
 
     private val files = ChatFiles(fileRepository, viewModelScope) { effectChannel.trySend(ChatEffect.ShowError(it)) }
@@ -1219,7 +1219,7 @@ class ChatViewModel internal constructor(
     /** What the user did; what would send to the chat during a slow mode's wait is held back ([ChatSendWait]). */
     fun onEvent(event: ChatEvent) {
         val isEditing = composer.mode.value is ComposerMode.Editing
-        if (!sendWait.refuses(event, isEditing, botKeyboard::sendsText)) dispatch(event)
+        if (!sendWait.refuses(event, isEditing, botKeyboard::sendsText)) dispatch(event.ghosted())
     }
 
     /** Ghost mode (entinyGram FE001/FE016): while it is on, every message goes out without sound. */
@@ -1241,8 +1241,7 @@ class ChatViewModel internal constructor(
             }
         }
 
-    private fun dispatch(rawEvent: ChatEvent) {
-        val event = rawEvent.ghosted()
+    private fun dispatch(event: ChatEvent) {
         when (event) {
             ChatEvent.Started -> setOpen(true)
             ChatEvent.Stopped -> setOpen(false)

@@ -68,7 +68,7 @@ internal class ChatComposerParts(
             log = log,
             previews = linkPreview,
             captionLengths = repositories.attachments.captionLengthMax,
-            zalgoFilter = repositories.zalgo.enabled,
+            zalgoFilter = repositories.zalgoFilter,
         )
 
     /** The messages the composer replies to or edits that the history does not hold, fetched for its bar. */
