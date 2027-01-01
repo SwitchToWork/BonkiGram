@@ -397,6 +397,8 @@ class ChatViewModel internal constructor(
     private val ghostModeOn: Flow<Boolean> = flowOf(false),
     /** Hide sponsored messages (entinyGram FE012): on while no sponsored message is placed. */
     private val hideSponsoredOn: Flow<Boolean> = flowOf(false),
+    /** Zalgo filter (entinyGram FE114): on while glitch text is stripped from what is sent. */
+    private val zalgoFilterOn: Flow<Boolean> = flowOf(false),
 ) : ViewModel() {
     @AssistedInject
     constructor(
@@ -510,6 +512,7 @@ class ChatViewModel internal constructor(
         pictures = pictures,
         ghostModeOn = ghostMode.ghostMode,
         hideSponsoredOn = hideSponsored.hidden,
+        zalgoFilterOn = zalgoFilter.enabled,
     )
 
     /**
@@ -614,7 +617,7 @@ class ChatViewModel internal constructor(
             messages = messageRepository,
             attachments = thread.attachments(attachmentRepository),
             linkPreviews = linkPreviews,
-            zalgo = zalgoFilter,
+            zalgo = zalgoFilterOn,
         )
 
     private val files = ChatFiles(fileRepository, viewModelScope) { effectChannel.trySend(ChatEffect.ShowError(it)) }
@@ -1238,8 +1241,9 @@ class ChatViewModel internal constructor(
             }
         }
 
-    private fun dispatch(event: ChatEvent) {
-        when (event.ghosted()) {
+    private fun dispatch(rawEvent: ChatEvent) {
+        val event = rawEvent.ghosted()
+        when (event) {
             ChatEvent.Started -> setOpen(true)
             ChatEvent.Stopped -> setOpen(false)
             is ListEvent -> event.dispatch(window)
