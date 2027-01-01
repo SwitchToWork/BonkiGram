@@ -9,6 +9,8 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,10 +30,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
@@ -50,6 +55,7 @@ import dev.bonki.bonkigram.core.ui.theme.spacing
 import dev.bonki.bonkigram.feature.chat.R
 import dev.bonki.bonkigram.feature.chat.ui.attach.AttachMenuState
 import dev.bonki.bonkigram.feature.chat.ui.preview.ChatPreviewData
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import dev.bonki.bonkigram.core.ui.R as UiR
 
@@ -234,6 +240,10 @@ internal fun JumpButtonSlot(
 /**
  * "Jump to mention" (§13.5): a round `FloatingActionButton` in `primary` / `onPrimary` with "@", while unread
  * messages mention the user; screen readers hear how many. It grows in and out as the jump button does.
+ *
+ * Held down, it jumps to the next mention again every [HOLD_REPEAT_MILLIS], after the long-press [HOLD_START_MILLIS],
+ * for as long as the finger stays: the chat walks through the mentions one after the other. A tap jumps once, as
+ * before.
  */
 @Composable
 private fun JumpToMentionButton(
@@ -250,8 +260,26 @@ private fun JumpToMentionButton(
         val label = stringResource(R.string.chat_jump_to_mention)
         val mentions = pluralStringResource(R.plurals.chat_unread_mentions, count, count)
         val resources = LocalResources.current
+        val interaction = remember { MutableInteractionSource() }
+        val pressed by interaction.collectIsPressedAsState()
+        // True once the press has become a hold, so the release that ends it does not jump once more.
+        var held by remember { mutableStateOf(false) }
+        LaunchedEffect(pressed) {
+            if (pressed) {
+                // A new press: not a hold yet. The flag stays until then, so the release that ends a hold does not
+                // jump once more through the button's own click.
+                held = false
+                delay(HOLD_START_MILLIS)
+                held = true
+                while (true) {
+                    onClick()
+                    delay(HOLD_REPEAT_MILLIS)
+                }
+            }
+        }
         FloatingActionButton(
-            onClick = onClick,
+            onClick = { if (!held) onClick() },
+            interactionSource = interaction,
             modifier = Modifier.semantics { contentDescription = spokenList(resources, listOf(label, mentions)) },
             shape = CircleShape,
             containerColor = MaterialTheme.colorScheme.primary,
@@ -286,3 +314,9 @@ private fun JumpButtonsPreview() {
 }
 
 private val PREVIEW_UNREAD = listOf(0, 3, 1_234)
+
+/** How long the "@" button is held before it starts walking through the mentions. */
+private const val HOLD_START_MILLIS = 400L
+
+/** How often it jumps to the next mention while the finger stays on it. */
+private const val HOLD_REPEAT_MILLIS = 700L
