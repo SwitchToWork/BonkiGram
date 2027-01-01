@@ -62,17 +62,17 @@
         <item quantity="other">%1$d of %2$d files saved to Downloads</item>
     </plurals>
     <!-- The folder chosen for Downloads could not be reached (deleted, or its access taken back), so the one file
-         went into Download/Pingogram instead: %1$s is the folder's name. -->
-    <string name="save_fell_back">Couldn\'t reach %1$s; saved to Download/Pingogram</string>
+         went into Download/BonkiGram instead: %1$s is the folder's name. -->
+    <string name="save_fell_back">Couldn\'t reach %1$s; saved to Download/BonkiGram</string>
     <!-- As above, for several files: %1$s is the folder's name, %2$d how many were saved. -->
     <plurals name="save_fell_back_many">
-        <item quantity="one">Couldn\'t reach %1$s; %2$d file saved to Download/Pingogram</item>
-        <item quantity="other">Couldn\'t reach %1$s; %2$d files saved to Download/Pingogram</item>
+        <item quantity="one">Couldn\'t reach %1$s; %2$d file saved to Download/BonkiGram</item>
+        <item quantity="other">Couldn\'t reach %1$s; %2$d files saved to Download/BonkiGram</item>
     </plurals>
     <!-- As above, where some could not be saved at all: %2$d were saved, of %3$d. -->
     <plurals name="save_fell_back_partial">
-        <item quantity="one">Couldn\'t reach %1$s; %2$d of %3$d file saved to Download/Pingogram</item>
-        <item quantity="other">Couldn\'t reach %1$s; %2$d of %3$d files saved to Download/Pingogram</item>
+        <item quantity="one">Couldn\'t reach %1$s; %2$d of %3$d file saved to Download/BonkiGram</item>
+        <item quantity="other">Couldn\'t reach %1$s; %2$d of %3$d files saved to Download/BonkiGram</item>
     </plurals>
     <!-- Photos and videos of the selected messages were saved to the gallery: %d is how many. -->
     <plurals name="save_gallery_done">
@@ -86,7 +86,7 @@
     </plurals>
     <string name="save_gallery_failed">Couldn\'t save to the gallery</string>
     <!-- Android 8 and 9 only: why saving needs the storage permission, before the system asks for it. -->
-    <string name="save_storage_rationale">To save files to Downloads, Pingogram needs access to your storage</string>
+    <string name="save_storage_rationale">To save files to Downloads, BonkiGram needs access to your storage</string>
     <string name="save_storage_continue">Continue</string>
     <string name="save_storage_denied">Saving to Downloads needs access to your storage</string>
     <string name="save_storage_settings">Settings</string>

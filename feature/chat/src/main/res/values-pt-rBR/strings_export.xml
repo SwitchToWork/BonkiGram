@@ -66,7 +66,7 @@
     <string name="chat_export_no_folder_app">Nenhum app neste telefone abre pastas</string>
     <string name="chat_export_again">Exportar novamente</string>
     <string name="chat_export_failed_title">Não foi possível exportar a conversa</string>
-    <string name="chat_export_folder_unavailable">A pasta não existe mais ou o Pingogram pode não ter mais permissão para gravar nela. Escolha outra pasta.</string>
+    <string name="chat_export_folder_unavailable">A pasta não existe mais ou o BonkiGram pode não ter mais permissão para gravar nela. Escolha outra pasta.</string>
     <string name="chat_export_storage_full">O armazenamento está cheio. Libere espaço ou exclua algumas mídias.</string>
     <string name="chat_export_try_again">Tentar novamente</string>
     <string name="chat_export_folder_unusable">Não é possível usar esta pasta. Escolha outra.</string>

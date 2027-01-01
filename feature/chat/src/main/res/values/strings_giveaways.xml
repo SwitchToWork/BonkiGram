@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Giveaways channels run (td_api.tl messageGiveaway, messageGiveawayWinners, giveawayInfo): Pingogram shows them
+<!-- Giveaways channels run (td_api.tl messageGiveaway, messageGiveawayWinners, giveawayInfo): BonkiGram shows them
      and never enters or buys anything (REQUIREMENTS.md §1.2). -->
 <resources>
     <!-- The small label over the prize, shown in capitals. -->
@@ -87,7 +87,7 @@
         <item quantity="one">%1$d of %2$d winners took their prize.</item>
         <item quantity="other">%1$d of %2$d winners took their prize.</item>
     </plurals>
-    <string name="giveaway_info_note">Pingogram shows giveaways and never enters or buys anything for you.</string>
+    <string name="giveaway_info_note">BonkiGram shows giveaways and never enters or buys anything for you.</string>
     <string name="giveaway_info_error">Telegram couldn\'t tell about this giveaway.</string>
     <string name="giveaway_info_retry">Try again</string>
     <string name="giveaway_info_close">Close</string>

@@ -25,8 +25,8 @@
     <string name="content_no_app_for_file">Nenhum app pode abrir este arquivo</string>
     <string name="content_file_unavailable">Este arquivo não está disponível</string>
     <string name="content_no_maps_app">Nenhum app neste dispositivo pode mostrar este local</string>
-    <string name="content_unsupported_body">Esta versão do Pingogram ainda não pode mostrar esta mensagem.</string>
-    <string name="content_update_app">Atualizar o Pingogram</string>
+    <string name="content_unsupported_body">Esta versão do BonkiGram ainda não pode mostrar esta mensagem.</string>
+    <string name="content_update_app">Atualizar o BonkiGram</string>
     <string name="content_playback_failed">Não é possível reproduzir</string>
     <plurals name="content_album_photos">
         <item quantity="one">%1$d foto</item>

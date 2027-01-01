@@ -136,12 +136,12 @@
         <item quantity="other">Enviar mensagem ao canal, %d Telegram Stars por mensagem</item>
     </plurals>
     <plurals name="composer_channel_charges">
-        <item quantity="one">Este canal cobra %d ★ por mensagem. O Pingogram ainda não pode pagar.</item>
-        <item quantity="many">Este canal cobra %d ★ por mensagem. O Pingogram ainda não pode pagar.</item>
-        <item quantity="other">Este canal cobra %d ★ por mensagem. O Pingogram ainda não pode pagar.</item>
+        <item quantity="one">Este canal cobra %d ★ por mensagem. O BonkiGram ainda não pode pagar.</item>
+        <item quantity="many">Este canal cobra %d ★ por mensagem. O BonkiGram ainda não pode pagar.</item>
+        <item quantity="other">Este canal cobra %d ★ por mensagem. O BonkiGram ainda não pode pagar.</item>
     </plurals>
     <string name="composer_join_request_sent">Solicitação enviada. Você poderá entrar quando um administrador aceitá-la.</string>
-    <string name="composer_join_refused">Você não pode entrar neste chat pelo Pingogram.</string>
+    <string name="composer_join_refused">Você não pode entrar neste chat pelo BonkiGram.</string>
     <string name="composer_format_bold">Negrito</string>
     <string name="composer_format_italic">Itálico</string>
     <string name="composer_format_underline">Sublinhado</string>
@@ -205,9 +205,9 @@
         <item quantity="many">%1$s, %2$d resultados</item>
         <item quantity="other">%1$s, %2$d resultados</item>
     </plurals>
-    <string name="inline_games_unsupported">O Pingogram ainda não pode jogar jogos</string>
+    <string name="inline_games_unsupported">O BonkiGram ainda não pode jogar jogos</string>
     <string name="inline_location_title">Compartilhar sua localização com %1$s?</string>
-    <string name="inline_location_body">%1$s quer saber onde você está para mostrar resultados próximos. Sua localização será enviada a este bot junto com o que você digitar para ele, e a mais ninguém. O Pingogram perguntará novamente quando for reiniciado.</string>
+    <string name="inline_location_body">%1$s quer saber onde você está para mostrar resultados próximos. Sua localização será enviada a este bot junto com o que você digitar para ele, e a mais ninguém. O BonkiGram perguntará novamente quando for reiniciado.</string>
     <string name="inline_location_share">Compartilhar localização</string>
     <string name="bot_intro_title">O que este bot pode fazer?</string>
     <string name="panel_open">Emojis e figurinhas</string>
@@ -275,7 +275,7 @@
     <string name="transcription_failed">Não foi possível transcrever esta mensagem.</string>
     <string name="transcription_try_again">Tentar novamente</string>
     <string name="transcription_a11y_text">Texto, transcrito neste celular: %1$s</string>
-    <string name="transcription_permission_rationale">O Android permite que os apps usem o reconhecimento de fala somente com a permissão do microfone. O Pingogram não grava nada para isso.</string>
+    <string name="transcription_permission_rationale">O Android permite que os apps usem o reconhecimento de fala somente com a permissão do microfone. O BonkiGram não grava nada para isso.</string>
     <string name="transcription_permission_allow">Permitir</string>
     <string name="transcription_permission_denied">Permita o acesso ao microfone nas Configurações para transcrever mensagens de voz</string>
     <string name="transcription_permission_settings">Configurações</string>
@@ -325,9 +325,9 @@
     <string name="attach_remove">Remover %1$s</string>
     <string name="attach_cancel_upload">Cancelar envio</string>
     <string name="location_title">Enviar localização</string>
-    <string name="location_permission_body">O Pingogram usa sua localização somente para enviá-la neste chat e apenas enquanto esta tela estiver aberta.</string>
+    <string name="location_permission_body">O BonkiGram usa sua localização somente para enviá-la neste chat e apenas enquanto esta tela estiver aberta.</string>
     <string name="location_permission_continue">Continuar</string>
-    <string name="location_permission_denied_body">Para enviar sua localização, permita que o Pingogram a use nas configurações do app.</string>
+    <string name="location_permission_denied_body">Para enviar sua localização, permita que o BonkiGram a use nas configurações do app.</string>
     <string name="location_permission_settings">Abrir configurações</string>
     <string name="location_not_now">Agora não</string>
     <string name="location_searching">Encontrando sua localização…</string>
@@ -586,9 +586,9 @@
         <item quantity="many">%d botões</item>
         <item quantity="other">%d botões</item>
     </plurals>
-    <string name="bot_unsupported_game">Pingogram ainda não consegue abrir jogos</string>
-    <string name="bot_unsupported_payment">Pingogram ainda não consegue fazer pagamentos</string>
-    <string name="bot_unsupported_inline_link">Pingogram ainda não consegue abrir este botão</string>
+    <string name="bot_unsupported_game">BonkiGram ainda não consegue abrir jogos</string>
+    <string name="bot_unsupported_payment">BonkiGram ainda não consegue fazer pagamentos</string>
+    <string name="bot_unsupported_inline_link">BonkiGram ainda não consegue abrir este botão</string>
     <string name="bot_alert_ok">OK</string>
     <string name="bot_link_title">Abrir este link?</string>
     <string name="bot_link_open">Abrir</string>
@@ -634,7 +634,7 @@
     <string name="search_no_messages_for_day">Não há mensagens neste dia nem antes dele</string>
     <string name="chat_bubble_search_match">corresponde à sua pesquisa</string>
     <string name="chat_bubble_keyword_match">contém uma palavra dos seus alertas de palavras-chave</string>
-    <string name="bot_unsupported_managed_bot">Pingogram ainda não consegue criar bots</string>
+    <string name="bot_unsupported_managed_bot">BonkiGram ainda não consegue criar bots</string>
     <string name="bot_keyboard_show">Mostrar teclado do bot</string>
     <string name="bot_keyboard_hide">Mostrar teclado</string>
     <string name="bot_keyboard_pane">Teclado do bot</string>

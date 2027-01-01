@@ -13,7 +13,7 @@
     </plurals>
     <!-- %1$s is an amount of Toncoin, e.g. "1.50". -->
     <string name="suggested_post_offers_toncoin">Offers %1$s TON.</string>
-    <string name="suggested_post_answer_elsewhere">Pingogram can\'t take payments: answer it in another Telegram app.</string>
+    <string name="suggested_post_answer_elsewhere">BonkiGram can\'t take payments: answer it in another Telegram app.</string>
     <string name="suggested_post_approve">Approve</string>
     <string name="suggested_post_decline">Decline</string>
     <string name="suggested_post_approve_action">Approve suggested post</string>

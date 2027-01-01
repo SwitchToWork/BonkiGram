@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Rich messages, as channels post them: headings, collapsible sections, photos, lists and tables. -->
 <resources>
-    <!-- In place of a part of a rich message Pingogram cannot show yet (a map, an embedded page, a file). -->
+    <!-- In place of a part of a rich message BonkiGram cannot show yet (a map, an embedded page, a file). -->
     <string name="rich_unsupported_block">This part can\'t be shown yet</string>
     <!-- The button under a long rich message that shows the rest of it. -->
     <string name="rich_show_more">Show more</string>

@@ -37,16 +37,16 @@
         <item quantity="many">%1$d de %2$d arquivos salvos em Downloads</item>
         <item quantity="other">%1$d de %2$d arquivos salvos em Downloads</item>
     </plurals>
-    <string name="save_fell_back">Não foi possível acessar %1$s; salvo em Download/Pingogram</string>
+    <string name="save_fell_back">Não foi possível acessar %1$s; salvo em Download/BonkiGram</string>
     <plurals name="save_fell_back_many">
-        <item quantity="one">Não foi possível acessar %1$s; %2$d arquivo salvo em Download/Pingogram</item>
-        <item quantity="many">Não foi possível acessar %1$s; %2$d arquivos salvos em Download/Pingogram</item>
-        <item quantity="other">Não foi possível acessar %1$s; %2$d arquivos salvos em Download/Pingogram</item>
+        <item quantity="one">Não foi possível acessar %1$s; %2$d arquivo salvo em Download/BonkiGram</item>
+        <item quantity="many">Não foi possível acessar %1$s; %2$d arquivos salvos em Download/BonkiGram</item>
+        <item quantity="other">Não foi possível acessar %1$s; %2$d arquivos salvos em Download/BonkiGram</item>
     </plurals>
     <plurals name="save_fell_back_partial">
-        <item quantity="one">Não foi possível acessar %1$s; %2$d de %3$d arquivo salvo em Download/Pingogram</item>
-        <item quantity="many">Não foi possível acessar %1$s; %2$d de %3$d arquivos salvos em Download/Pingogram</item>
-        <item quantity="other">Não foi possível acessar %1$s; %2$d de %3$d arquivos salvos em Download/Pingogram</item>
+        <item quantity="one">Não foi possível acessar %1$s; %2$d de %3$d arquivo salvo em Download/BonkiGram</item>
+        <item quantity="many">Não foi possível acessar %1$s; %2$d de %3$d arquivos salvos em Download/BonkiGram</item>
+        <item quantity="other">Não foi possível acessar %1$s; %2$d de %3$d arquivos salvos em Download/BonkiGram</item>
     </plurals>
     <plurals name="save_gallery_done">
         <item quantity="one">%d foto ou vídeo salvo na galeria</item>
@@ -59,7 +59,7 @@
         <item quantity="other">%1$d de %2$d fotos e vídeos salvos na galeria</item>
     </plurals>
     <string name="save_gallery_failed">Não foi possível salvar na galeria</string>
-    <string name="save_storage_rationale">Para salvar arquivos em Downloads, o Pingogram precisa acessar seu armazenamento</string>
+    <string name="save_storage_rationale">Para salvar arquivos em Downloads, o BonkiGram precisa acessar seu armazenamento</string>
     <string name="save_storage_continue">Continuar</string>
     <string name="save_storage_denied">Para salvar em Downloads, é necessário acessar seu armazenamento</string>
     <string name="save_storage_settings">Configurações</string>

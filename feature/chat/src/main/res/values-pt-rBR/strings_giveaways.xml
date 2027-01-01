@@ -62,7 +62,7 @@
         <item quantity="many">%1$d de %2$d vencedores resgataram o prêmio.</item>
         <item quantity="other">%1$d de %2$d vencedores resgataram o prêmio.</item>
     </plurals>
-    <string name="giveaway_info_note">O Pingogram mostra sorteios e nunca participa nem compra nada por você.</string>
+    <string name="giveaway_info_note">O BonkiGram mostra sorteios e nunca participa nem compra nada por você.</string>
     <string name="giveaway_info_error">O Telegram não conseguiu fornecer informações sobre este sorteio.</string>
     <string name="giveaway_info_retry">Tentar novamente</string>
     <string name="giveaway_info_close">Fechar</string>

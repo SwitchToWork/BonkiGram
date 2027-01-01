@@ -21,7 +21,7 @@
         <item quantity="many">%1$d fotos e vídeos</item>
         <item quantity="other">%1$d fotos e vídeos</item>
     </plurals>
-    <string name="paid_media_note">O Pingogram ainda não pode pagar. Abra esta publicação em outro app do Telegram para desbloqueá-la.</string>
+    <string name="paid_media_note">O BonkiGram ainda não pode pagar. Abra esta publicação em outro app do Telegram para desbloqueá-la.</string>
     <string name="paid_media_bought">Comprado · %1$s</string>
     <string name="paid_media_bought_description">Comprado por %1$s</string>
     <string name="paid_media_locked_description">Mídia paga, %1$s, %2$s</string>

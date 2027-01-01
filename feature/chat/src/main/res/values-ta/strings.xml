@@ -126,11 +126,11 @@
         <item quantity="other">சேனலுக்குச் செய்தி, ஒவ்வொரு செய்திக்கும் %d Telegram Stars</item>
     </plurals>
     <plurals name="composer_channel_charges">
-        <item quantity="one">இந்தச் சேனல் ஒவ்வொரு செய்திக்கும் %d ★ வசூலிக்கிறது. Pingogram-ஆல் இன்னும் செலுத்த முடியாது.</item>
-        <item quantity="other">இந்தச் சேனல் ஒவ்வொரு செய்திக்கும் %d ★ வசூலிக்கிறது. Pingogram-ஆல் இன்னும் செலுத்த முடியாது.</item>
+        <item quantity="one">இந்தச் சேனல் ஒவ்வொரு செய்திக்கும் %d ★ வசூலிக்கிறது. BonkiGram-ஆல் இன்னும் செலுத்த முடியாது.</item>
+        <item quantity="other">இந்தச் சேனல் ஒவ்வொரு செய்திக்கும் %d ★ வசூலிக்கிறது. BonkiGram-ஆல் இன்னும் செலுத்த முடியாது.</item>
     </plurals>
     <string name="composer_join_request_sent">கோரிக்கை அனுப்பப்பட்டது. நிர்வாகி ஏற்றுக்கொண்டதும் சேரலாம்.</string>
-    <string name="composer_join_refused">இந்த அரட்டையில் Pingogram-இலிருந்து சேர முடியாது.</string>
+    <string name="composer_join_refused">இந்த அரட்டையில் BonkiGram-இலிருந்து சேர முடியாது.</string>
     <string name="composer_format_bold">தடிமன்</string>
     <string name="composer_format_italic">சாய்வு</string>
     <string name="composer_format_underline">அடிக்கோடு</string>
@@ -191,9 +191,9 @@
         <item quantity="one">%1$s, %2$d முடிவு</item>
         <item quantity="other">%1$s, %2$d முடிவுகள்</item>
     </plurals>
-    <string name="inline_games_unsupported">Pingogram-ஆல் இன்னும் கேம்களை விளையாட முடியாது</string>
+    <string name="inline_games_unsupported">BonkiGram-ஆல் இன்னும் கேம்களை விளையாட முடியாது</string>
     <string name="inline_location_title">உங்கள் இருப்பிடத்தை %1$s உடன் பகிரவா?</string>
-    <string name="inline_location_body">%1$s அருகிலுள்ள முடிவுகளைக் காட்ட நீங்கள் எங்கே இருக்கிறீர்கள் என்று கேட்கிறது. உங்கள் இருப்பிடம் நீங்கள் தட்டச்சு செய்வதுடன் இந்த போட்டுக்கு மட்டுமே செல்லும், வேறு யாருக்கும் செல்லாது. Pingogram மீண்டும் தொடங்கிய பிறகு மீண்டும் கேட்கும்.</string>
+    <string name="inline_location_body">%1$s அருகிலுள்ள முடிவுகளைக் காட்ட நீங்கள் எங்கே இருக்கிறீர்கள் என்று கேட்கிறது. உங்கள் இருப்பிடம் நீங்கள் தட்டச்சு செய்வதுடன் இந்த போட்டுக்கு மட்டுமே செல்லும், வேறு யாருக்கும் செல்லாது. BonkiGram மீண்டும் தொடங்கிய பிறகு மீண்டும் கேட்கும்.</string>
     <string name="inline_location_share">இருப்பிடத்தைப் பகிர்</string>
     <string name="bot_intro_title">இந்த போட் என்ன செய்யும்?</string>
     <string name="panel_open">எமோஜியும் ஸ்டிக்கர்களும்</string>
@@ -261,7 +261,7 @@
     <string name="transcription_failed">இந்தச் செய்தியை எழுத்தாக்க முடியவில்லை.</string>
     <string name="transcription_try_again">மீண்டும் முயற்சிக்கவும்</string>
     <string name="transcription_a11y_text">உரை, இந்த ஃபோனில் எழுத்தாக்கப்பட்டது: %1$s</string>
-    <string name="transcription_permission_rationale">Android தன் பேச்சு அறிதலை மைக்ரோஃபோன் அனுமதியுடன் மட்டுமே பயன்படுத்த அனுமதிக்கிறது. இதற்காக Pingogram எதையும் பதிவுசெய்வதில்லை.</string>
+    <string name="transcription_permission_rationale">Android தன் பேச்சு அறிதலை மைக்ரோஃபோன் அனுமதியுடன் மட்டுமே பயன்படுத்த அனுமதிக்கிறது. இதற்காக BonkiGram எதையும் பதிவுசெய்வதில்லை.</string>
     <string name="transcription_permission_allow">அனுமதி</string>
     <string name="transcription_permission_denied">குரல் செய்திகளை எழுத்தாக்க, அமைப்புகளில் மைக்ரோஃபோனை அனுமதிக்கவும்</string>
     <string name="transcription_permission_settings">அமைப்புகள்</string>
@@ -307,9 +307,9 @@
     <string name="attach_remove">%1$s-ஐ அகற்று</string>
     <string name="attach_cancel_upload">பதிவேற்றத்தை ரத்துசெய்</string>
     <string name="location_title">இருப்பிடத்தை அனுப்பு</string>
-    <string name="location_permission_body">இந்த அரட்டையில் அனுப்புவதற்கு மட்டுமே, இந்தத் தாள் திறந்திருக்கும்போது மட்டுமே Pingogram உங்கள் இருப்பிடத்தைப் பயன்படுத்தும்.</string>
+    <string name="location_permission_body">இந்த அரட்டையில் அனுப்புவதற்கு மட்டுமே, இந்தத் தாள் திறந்திருக்கும்போது மட்டுமே BonkiGram உங்கள் இருப்பிடத்தைப் பயன்படுத்தும்.</string>
     <string name="location_permission_continue">தொடர்</string>
-    <string name="location_permission_denied_body">உங்கள் இருப்பிடத்தை அனுப்ப, செயலியின் அமைப்புகளில் Pingogram அதைப் பயன்படுத்த அனுமதிக்கவும்.</string>
+    <string name="location_permission_denied_body">உங்கள் இருப்பிடத்தை அனுப்ப, செயலியின் அமைப்புகளில் BonkiGram அதைப் பயன்படுத்த அனுமதிக்கவும்.</string>
     <string name="location_permission_settings">அமைப்புகளைத் திற</string>
     <string name="location_not_now">இப்போது வேண்டாம்</string>
     <string name="location_searching">உங்கள் இருப்பிடத்தைக் கண்டறிகிறது…</string>
@@ -551,9 +551,9 @@
         <item quantity="one">%d பொத்தான்</item>
         <item quantity="other">%d பொத்தான்கள்</item>
     </plurals>
-    <string name="bot_unsupported_game">Pingogram-ஆல் இன்னும் கேம்களைத் திறக்க முடியாது</string>
-    <string name="bot_unsupported_payment">Pingogram-ஆல் இன்னும் பணம் செலுத்த முடியாது</string>
-    <string name="bot_unsupported_inline_link">இந்தப் பொத்தானை Pingogram-ஆல் இன்னும் திறக்க முடியாது</string>
+    <string name="bot_unsupported_game">BonkiGram-ஆல் இன்னும் கேம்களைத் திறக்க முடியாது</string>
+    <string name="bot_unsupported_payment">BonkiGram-ஆல் இன்னும் பணம் செலுத்த முடியாது</string>
+    <string name="bot_unsupported_inline_link">இந்தப் பொத்தானை BonkiGram-ஆல் இன்னும் திறக்க முடியாது</string>
     <string name="bot_alert_ok">சரி</string>
     <string name="bot_link_title">இந்த இணைப்பைத் திறக்கவா?</string>
     <string name="bot_link_open">திற</string>
@@ -598,7 +598,7 @@
     <string name="search_no_messages_for_day">இந்த நாளிலும் அதற்கு முன்பும் செய்திகள் இல்லை</string>
     <string name="chat_bubble_search_match">உங்கள் தேடலுக்குப் பொருந்துகிறது</string>
     <string name="chat_bubble_keyword_match">உங்கள் முக்கியச்சொல் எச்சரிக்கைகளில் உள்ள சொல் இதில் உள்ளது</string>
-    <string name="bot_unsupported_managed_bot">Pingogram-ஆல் இன்னும் போட்களை உருவாக்க முடியாது</string>
+    <string name="bot_unsupported_managed_bot">BonkiGram-ஆல் இன்னும் போட்களை உருவாக்க முடியாது</string>
     <string name="bot_keyboard_show">போட் விசைப்பலகையைக் காட்டு</string>
     <string name="bot_keyboard_hide">விசைப்பலகையைக் காட்டு</string>
     <string name="bot_keyboard_pane">போட் விசைப்பலகை</string>

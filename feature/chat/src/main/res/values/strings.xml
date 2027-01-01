@@ -199,11 +199,11 @@
         <item quantity="other">Message channel, %d Telegram Stars per message</item>
     </plurals>
     <plurals name="composer_channel_charges">
-        <item quantity="one">This channel charges %d ★ per message. Pingogram can\'t pay yet.</item>
-        <item quantity="other">This channel charges %d ★ per message. Pingogram can\'t pay yet.</item>
+        <item quantity="one">This channel charges %d ★ per message. BonkiGram can\'t pay yet.</item>
+        <item quantity="other">This channel charges %d ★ per message. BonkiGram can\'t pay yet.</item>
     </plurals>
     <string name="composer_join_request_sent">Request sent. You can join once an admin accepts it.</string>
-    <string name="composer_join_refused">You can\'t join this chat from Pingogram.</string>
+    <string name="composer_join_refused">You can\'t join this chat from BonkiGram.</string>
     <!-- Formatting of selected text, in the text selection menu. -->
     <string name="composer_format_bold">Bold</string>
     <string name="composer_format_italic">Italic</string>
@@ -282,9 +282,9 @@
         <item quantity="one">%1$s, %2$d result</item>
         <item quantity="other">%1$s, %2$d results</item>
     </plurals>
-    <string name="inline_games_unsupported">Pingogram can\'t play games yet</string>
+    <string name="inline_games_unsupported">BonkiGram can\'t play games yet</string>
     <string name="inline_location_title">Share your location with %1$s?</string>
-    <string name="inline_location_body">%1$s asks where you are to show results nearby. Your location goes to this bot with what you type to it, and to no one else. Pingogram asks again after it restarts.</string>
+    <string name="inline_location_body">%1$s asks where you are to show results nearby. Your location goes to this bot with what you type to it, and to no one else. BonkiGram asks again after it restarts.</string>
     <string name="inline_location_share">Share location</string>
     <string name="bot_intro_title">What can this bot do?</string>
 
@@ -384,7 +384,7 @@
     <!-- What screen readers hear of a transcript, after the voice message: "Text, transcribed on this phone: …". -->
     <string name="transcription_a11y_text">Text, transcribed on this phone: %1$s</string>
     <!-- Snackbar at a tap on Transcribe without the microphone permission, with an action that asks for it. -->
-    <string name="transcription_permission_rationale">Android lets apps use its speech recognition only with the microphone permission. Pingogram records nothing for it.</string>
+    <string name="transcription_permission_rationale">Android lets apps use its speech recognition only with the microphone permission. BonkiGram records nothing for it.</string>
     <string name="transcription_permission_allow">Allow</string>
     <!-- Snackbar after the microphone permission was refused, with an action that opens the app's settings. -->
     <string name="transcription_permission_denied">Allow the microphone in Settings to transcribe voice messages</string>
@@ -479,10 +479,10 @@
     <!-- The sheet that sends the device's location (the attach menu's "Location") -->
     <string name="location_title">Send location</string>
     <!-- Before Android asks for the location permission. -->
-    <string name="location_permission_body">Pingogram uses your location only to send it in this chat, and only while this sheet is open.</string>
+    <string name="location_permission_body">BonkiGram uses your location only to send it in this chat, and only while this sheet is open.</string>
     <string name="location_permission_continue">Continue</string>
     <!-- After the user refused the permission for good: it can only be allowed in the system settings. -->
-    <string name="location_permission_denied_body">To send your location, allow Pingogram to use it in the app\'s settings.</string>
+    <string name="location_permission_denied_body">To send your location, allow BonkiGram to use it in the app\'s settings.</string>
     <string name="location_permission_settings">Open settings</string>
     <string name="location_not_now">Not now</string>
     <string name="location_searching">Finding your location…</string>
@@ -835,9 +835,9 @@
         <item quantity="one">%d button</item>
         <item quantity="other">%d buttons</item>
     </plurals>
-    <string name="bot_unsupported_game">Pingogram can\'t open games yet</string>
-    <string name="bot_unsupported_payment">Pingogram can\'t make payments yet</string>
-    <string name="bot_unsupported_inline_link">Pingogram can\'t open this button yet</string>
+    <string name="bot_unsupported_game">BonkiGram can\'t open games yet</string>
+    <string name="bot_unsupported_payment">BonkiGram can\'t make payments yet</string>
+    <string name="bot_unsupported_inline_link">BonkiGram can\'t open this button yet</string>
     <string name="bot_alert_ok">OK</string>
     <string name="bot_link_title">Open this link?</string>
     <string name="bot_link_open">Open</string>
@@ -896,7 +896,7 @@
     <!-- Screen readers hear this in the description of the message the search shows. -->
     <string name="chat_bubble_search_match">matches your search</string>
     <string name="chat_bubble_keyword_match">has a word of your keyword alerts</string>
-    <string name="bot_unsupported_managed_bot">Pingogram can\'t create bots yet</string>
+    <string name="bot_unsupported_managed_bot">BonkiGram can\'t create bots yet</string>
     <string name="bot_keyboard_show">Show bot keyboard</string>
     <string name="bot_keyboard_hide">Show keyboard</string>
     <string name="bot_keyboard_pane">Bot keyboard</string>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pingogram's own "bot commands" symbol: a slash in a rounded square, drawn to match Material Symbols Rounded
+<!-- BonkiGram's own "bot commands" symbol: a slash in a rounded square, drawn to match Material Symbols Rounded
      (wght 400, opsz 24, FILL 0) on its 960 grid, for the composer's commands button; Material Symbols has no slash. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
