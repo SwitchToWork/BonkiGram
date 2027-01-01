@@ -1663,6 +1663,8 @@
     <string name="settings_birthdays_row_summary">Shows your contacts\' birthdays these days at the top of Contacts. Reminders you set still ring.</string>
     <string name="settings_clean_links">Remove tracking from links</string>
     <string name="settings_clean_links_summary">Links you send and open lose the parts that only tell sites where you came from, such as utm_source</string>
+    <string name="settings_hide_online_indicator">Hide online indicator</string>
+    <string name="settings_hide_online_indicator_summary">Chats show no online dot</string>
     <string name="settings_unread_chats_first">Unread chats first</string>
     <string name="settings_unread_chats_first_summary">Chats with unread messages are listed above the rest</string>
     <string name="settings_hide_sponsored_messages">Hide sponsored messages</string>

@@ -52,6 +52,8 @@ internal class RowSnapshot(
     val mutes: MessageMutes? = null,
     /** Hide every row's last message preview (entinyGram FE014). */
     val hidePreview: Boolean = false,
+    /** Hide the online dot in every row (entinyGram FE068). */
+    val hideOnline: Boolean = false,
 ) {
     /** The current user, looked up once for every row. */
     val me: User? = myUserId?.let(users::get)
@@ -138,6 +140,7 @@ private data class RowInputs(
     val me: User?,
     val isLastMessageMuted: Boolean = false,
     val hidePreview: Boolean = false,
+    val hideOnline: Boolean = false,
 ) {
     /** Whether these are the inputs [chat] has in [sources] ([inputsOf]), found without building those. */
     fun matches(
@@ -156,6 +159,7 @@ private data class RowInputs(
             // The same message, muted words and user: the same answer, without matching again.
             mutes === snapshot.mutes &&
             hidePreview == snapshot.hidePreview &&
+            hideOnline == snapshot.hideOnline &&
             me == snapshot.me &&
             sameAround(chat, sources)
     }
@@ -203,6 +207,7 @@ private fun RowSources.inputsOf(chat: Chat): RowInputs {
         me = snapshot.me,
         isLastMessageMuted = snapshot.isLastMessageMuted(chat),
         hidePreview = snapshot.hidePreview,
+        hideOnline = snapshot.hideOnline,
     )
 }
 
@@ -242,7 +247,7 @@ private fun RowInputs.toItem(sources: RowSources): ChatListItemModel {
                 isSavedMessages = isSavedMessages,
             ),
         isSavedMessages = isSavedMessages,
-        isOnline = !isSavedMessages && user?.showsOnlineAt(now) == true,
+        isOnline = !isSavedMessages && !hideOnline && user?.showsOnlineAt(now) == true,
         badge = titleBadge(user, supergroup),
         emojiStatusId = user?.takeUnless { isSavedMessages || isDeletedAccount }?.emojiStatusId ?: 0,
         isSecret = chat.type is ChatType.Secret,

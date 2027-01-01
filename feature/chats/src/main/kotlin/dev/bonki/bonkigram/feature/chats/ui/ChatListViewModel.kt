@@ -33,6 +33,7 @@ import dev.bonki.bonkigram.core.domain.repository.ForumTopicRepository
 import dev.bonki.bonkigram.core.domain.repository.GroupRepository
 import dev.bonki.bonkigram.core.domain.repository.LocalChatNamesRepository
 import dev.bonki.bonkigram.core.domain.repository.MentionRepository
+import dev.bonki.bonkigram.core.domain.repository.HideOnlineRepository
 import dev.bonki.bonkigram.core.domain.repository.LastMessagePreviewRepository
 import dev.bonki.bonkigram.core.domain.repository.MutedWordsRepository
 import dev.bonki.bonkigram.core.domain.repository.SecretChatRepository
@@ -48,6 +49,7 @@ import dev.bonki.bonkigram.feature.chats.ui.catchup.CatchUpChats
 import dev.bonki.bonkigram.feature.chats.ui.keyword.KeywordAlertChats
 import dev.bonki.bonkigram.feature.chats.ui.unanswered.UnansweredChats
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -150,6 +152,7 @@ class ChatListViewModel internal constructor(
     private val dispatcher: CoroutineDispatcher,
     private val locale: () -> Locale,
     private val previewHidden: Flow<Boolean> = flowOf(false),
+    private val hideOnline: Flow<Boolean> = flowOf(false),
 ) : ViewModel() {
     @AssistedInject
     constructor(
@@ -175,6 +178,7 @@ class ChatListViewModel internal constructor(
         localChatNames: LocalChatNamesRepository,
         mutedWords: MutedWordsRepository,
         previewHidden: LastMessagePreviewRepository,
+        hideOnline: HideOnlineRepository,
         clock: WallClock,
         timePatterns: TimePatterns,
         @Dispatcher(Default) dispatcher: CoroutineDispatcher,
@@ -205,6 +209,7 @@ class ChatListViewModel internal constructor(
         dispatcher,
         Locale::getDefault,
         previewHidden.hidden,
+        hideOnline.hidden,
     )
 
     /** Creates the view model of the Chats tab or of the archive. */
@@ -344,9 +349,10 @@ class ChatListViewModel internal constructor(
                 // One function per settings: rows compare it by identity.
                 mutedWords.settings.distinctUntilChanged().map { MutedWords(it)::mutes },
                 previewHidden,
-                ::Triple,
+                hideOnline,
+                ::RowSettings,
             ),
-        ) { (users, supergroups, secretChats), actions, myUserId, now, (localNames, muted, hidePreview) ->
+        ) { (users, supergroups, secretChats), actions, myUserId, now, settings ->
             RowSnapshot(
                 users,
                 supergroups,
@@ -354,9 +360,10 @@ class ChatListViewModel internal constructor(
                 actions,
                 myUserId,
                 now,
-                localNames,
-                muted,
-                hidePreview,
+                settings.names,
+                settings.muted,
+                settings.hidePreview,
+                settings.hideOnline,
             )
         }.sharedIn(viewModelScope, dispatcher)
 
@@ -1004,3 +1011,11 @@ private fun FolderNeighbourList.onMainList(
     hasLockedChats: Boolean,
 ): FolderNeighbourList =
     if (folderId != null) this else copy(state = state.copy(archive = archiveRow, hasLockedChats = hasLockedChats))
+
+/** The settings a row is built with, kept in one value so the combine stays readable. */
+private class RowSettings(
+    val names: ImmutableMap<Long, String>,
+    val muted: MessageMutes,
+    val hidePreview: Boolean,
+    val hideOnline: Boolean,
+)
