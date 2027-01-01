@@ -19,9 +19,7 @@ internal fun SettingsGroupScope.stickerPowerItem(heldStill: Boolean?) =
                 Text(
                     when (heldStill) {
                         null -> stringResource(R.string.settings_stickers_power_unknown)
-
                         true -> stringResource(R.string.settings_stickers_power_held)
-
                         false -> stringResource(R.string.settings_stickers_power_play)
                     },
                 )
