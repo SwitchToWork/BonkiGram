@@ -1,22 +1,44 @@
 package dev.bonki.bonkigram.core.data.repository
 
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.data.di.AccountScoped
+import dev.bonki.bonkigram.core.domain.model.FileRef
 import dev.bonki.bonkigram.core.domain.model.Sticker
+import dev.bonki.bonkigram.core.domain.model.StickerFormat
+import dev.bonki.bonkigram.core.domain.model.Thumbnail
+import dev.bonki.bonkigram.core.domain.model.ThumbnailFormat
 import dev.bonki.bonkigram.core.domain.repository.RecentStickersRepository
+import dev.bonki.bonkigram.core.tdlib.AccountSlot
+import dev.bonki.bonkigram.core.tdlib.TdlibDirectories
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
 import javax.inject.Inject
 
 /**
- * [RecentStickersRepository] kept in this account's memory: the 200 stickers the user sent, newest first, for as long
- * as the account is on the device. Telegram's own list stays 30; this one goes ahead of it in the sticker panel.
+ * [RecentStickersRepository] kept in this account's own directory (`recent_stickers.json`, beside TDLib's files): the
+ * 200 stickers the user sent, newest first, across restarts. Telegram's own list stops at 30; this one goes ahead of it
+ * in the sticker panel (inugram's "show all recent stickers", entinyGram I036).
  */
 @AccountScoped
 class LocalRecentStickersRepository
     @Inject
-    constructor() : RecentStickersRepository {
-        private val stickers = MutableStateFlow<List<Sticker>>(emptyList())
+    constructor(
+        @ApplicationContext context: Context,
+        slot: AccountSlot,
+        @Dispatcher(IO) private val io: CoroutineDispatcher,
+    ) : RecentStickersRepository {
+        private val file = TdlibDirectories.of(context.filesDir, slot).root.resolve(FILE_NAME)
+
+        private val stickers = MutableStateFlow(read())
 
         override val recent: Flow<List<Sticker>> = stickers
 
@@ -24,5 +46,80 @@ class LocalRecentStickersRepository
             stickers.update { list ->
                 (listOf(sticker) + list.filterNot { it.file.id == sticker.file.id }).take(RecentStickersRepository.MAX)
             }
+            withContext(io) { write(stickers.value) }
+        }
+
+        /** What was kept last time; an unreadable file is no list. */
+        private fun read(): List<Sticker> =
+            try {
+                if (!file.exists()) {
+                    emptyList()
+                } else {
+                    val array = JSONArray(file.readText())
+                    (0 until array.length()).mapNotNull { index -> array.optJSONObject(index)?.toSticker() }
+                }
+            } catch (_: Exception) {
+                emptyList()
+            }
+
+        private fun write(list: List<Sticker>) {
+            try {
+                file.parentFile?.mkdirs()
+                val array = JSONArray()
+                list.forEach { array.put(it.toJson()) }
+                file.writeText(array.toString())
+            } catch (_: Exception) {
+                // A list that cannot be written is kept in memory for the session.
+            }
+        }
+
+        private companion object {
+            const val FILE_NAME = "recent_stickers.json"
         }
     }
+
+private fun Sticker.toJson(): JSONObject =
+    JSONObject().apply {
+        put("setId", setId)
+        put("width", width)
+        put("height", height)
+        put("emoji", emoji)
+        put("format", format.name)
+        put("file", JSONObject().apply { put("id", file.id); put("size", file.size) })
+        put("customEmojiId", customEmojiId)
+        thumbnail?.let { thumb ->
+            put(
+                "thumbnail",
+                JSONObject().apply {
+                    put("format", thumb.format.name)
+                    put("width", thumb.width)
+                    put("height", thumb.height)
+                    put("file", JSONObject().apply { put("id", thumb.file.id); put("size", thumb.file.size) })
+                },
+            )
+        }
+    }
+
+private fun JSONObject.toSticker(): Sticker? {
+    val file = optJSONObject("file")?.toFile() ?: return null
+    val format = StickerFormat.entries.firstOrNull { it.name == optString("format") } ?: return null
+    val thumb =
+        optJSONObject("thumbnail")?.let { thumb ->
+            val thumbFile = thumb.optJSONObject("file")?.toFile() ?: return@let null
+            val thumbFormat =
+                ThumbnailFormat.entries.firstOrNull { it.name == thumb.optString("format") } ?: return@let null
+            Thumbnail(thumbFormat, thumb.optInt("width"), thumb.optInt("height"), thumbFile)
+        }
+    return Sticker(
+        setId = optLong("setId"),
+        width = optInt("width"),
+        height = optInt("height"),
+        emoji = optString("emoji"),
+        format = format,
+        thumbnail = thumb,
+        file = file,
+        customEmojiId = optLong("customEmojiId"),
+    )
+}
+
+private fun JSONObject.toFile(): FileRef = FileRef(id = optInt("id"), size = optLong("size"))
