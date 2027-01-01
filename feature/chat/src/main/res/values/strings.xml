@@ -75,7 +75,7 @@
     <!-- Before the time of a message that was edited. -->
     <string name="chat_edited">edited</string>
     <string name="chat_deleted_archive">Deleted messages</string>
-    <string name="chat_deleted_archive_empty">No deleted messages are kept in this chat. Messages deleted here stay while "Keep deleted messages" is on.</string>
+    <string name="chat_deleted_archive_empty">No deleted messages are kept in this chat. Messages deleted here stay while \"Keep deleted messages\" is on.</string>
     <string name="chat_deleted_archive_media">Media</string>
     <string name="chat_deleted_archive_forget">Delete for good</string>
     <string name="chat_menu_deleted_messages">Deleted messages</string>
