@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "emoji_food_beverage" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M200-120q-17 0-28.5-11.5t-11.5-28.5t11.5-28.5t28.5-11.5h560q17 0 28.5 11.5t11.5 28.5t-11.5 28.5t-28.5 11.5ZM320-280q-66 0-113-47t-47-113v-311q0-37 26-63t63-26h551q33 0 56.5 23.5t23.5 56.5v120q0 33-23.5 56.5t-56.5 23.5h-80v120q0 66-47 113t-113 47ZM720-640h80v-120h-80ZM560-360q33 0 56.5-23.5t23.5-56.5v-320h-240v16l72 58q2 2 8 16v170q0 8-6 14t-14 6h-160q-8 0-14-6t-6-14v-170q0-2 8-16l72-58v-16h-120v320q0 33 23.5 56.5t56.5 23.5Z" />
+    </group>
+</vector>

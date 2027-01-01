@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "fitness_center" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M282-622l-114 114q-11 11-27.5 11.5t-28.5-11.5q-11-11-11.5-27.5t10.5-28.5l29-30l-28-28q-12-12-12-28t12-28l56-56l-29-30q-11-11-11-27.5t12-28.5q11-11 27.5-11.5t28.5 10.5l30 29l56-56q12-12 28-12t28 12l28 28l30-29q11-11 27.5-11t28.5 12q11 11 11 28t-11 28l-114 114l340 340l114-114q11-11 27.5-11.5t28.5 11.5q11 11 11.5 27.5t-10.5 28.5l-29 30l28 28q12 12 12 28t-12 28l-56 56l29 30q11 11 11 27.5t-12 28.5q-11 11-27.5 11.5t-28.5-10.5l-30-29l-56 56q-12 12-28 12t-28-12l-28-28l-30 29q-11 11-27.5 11t-28.5-12q-11-11-11-28t11-28l114-114Z" />
+    </group>
+</vector>

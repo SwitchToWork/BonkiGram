@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "rotate_left" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M170-478q-21 0-33.5-15t-7.5-35q6-25 16-48t23-45q10-17 29.5-19t34.5 12q9 9 11 22.5t-5 24.5q-10 17-17.5 35.5t-12.5 37.5q-3 13-14.5 21.5t-23.5 8.5ZM438-130q0 22-15 34t-35 7q-24-7-47-16.5t-46-22.5q-17-10-19-29.5t12-34.5q9-9 22.5-11t24.5 5q17 10 35.5 17.5t37.5 12.5q13 3 21.5 14.5t8.5 23.5ZM232-248q-15 14-34.5 12t-29.5-19q-13-23-22.5-46t-16.5-47q-5-20 7-35t34-15q13 0 24 8.5t14 21.5q5 19 12.5 37.5t17.5 35.5q7 11 5 25t-11 22ZM567-90q-20 5-34.5-7t-14.5-33q0-13 8.5-24t21.5-14q92-24 151-98.5t59-171.5q0-117-81.5-198.5t-198.5-81.5h-8l36 36q11 11 11 28t-11 28t-28 11t-28-11l-104-104q-6-6-8.5-13t-2.5-15t2.5-15t8.5-13l103-104q12-11 29-11t28 11q12 12 12 29t-11 28l-35 35h6q150 0 255 105t105 255q0 124-76 220t-195 128Z" />
+    </group>
+</vector>

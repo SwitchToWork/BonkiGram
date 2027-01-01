@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "switch_account" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M680-640q0-50-35-85t-85-35t-85 35t-35 85t35 85t85 35t85-35t35-85ZM320-330q45-53 108-81.5t132-28.5t132 28.5t108 81.5v-470h-480ZM320-240q-33 0-56.5-23.5t-23.5-56.5v-480q0-33 23.5-56.5t56.5-23.5h480q33 0 56.5 23.5t23.5 56.5v480q0 33-23.5 56.5t-56.5 23.5ZM160-80q-33 0-56.5-23.5t-23.5-56.5v-520q0-17 11.5-28.5t28.5-11.5t28.5 11.5t11.5 28.5v520h520q17 0 28.5 11.5t11.5 28.5t-11.5 28.5t-28.5 11.5ZM531.5-611.5q-11.5-11.5-11.5-28.5t11.5-28.5t28.5-11.5t28.5 11.5t11.5 28.5t-11.5 28.5t-28.5 11.5t-28.5-11.5ZM428-320h264q-29-20-63-30t-69-10t-69 10t-63 30Z" />
+    </group>
+</vector>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "auto_awesome" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M706-706l-70-32q-6-3-8.5-8t-2.5-10t2.5-10t8.5-8l70-32l32-70q3-6 8-9t10-3t10 3t8 9l32 70l70 32q6 3 9 8t3 10t-3 10t-9 8l-70 32l-32 70q-3 6-8 8.5t-10 2.5t-10-2.5t-8-8.5ZM260-380l-160-73q-9-4-13-11.5t-4-15.5t4-15.5t13-11.5l160-73l73-160q4-9 11.5-13t15.5-4t15.5 4t11.5 13l73 160l160 73q9 4 13 11.5t4 15.5t-4 15.5t-13 11.5l-160 73l-73 160q-4 9-11.5 13t-15.5 4t-15.5-4t-11.5-13ZM360-354l40-86l86-40l-86-40l-40-86l-40 86l-86 40l86 40ZM710-150l-70-32q-6-3-9-8t-3-10t3-10t9-8l70-32l32-70q3-6 8-9t10-3t10 3t8 9l32 70l70 32q6 3 9 8t3 10t-3 10t-9 8l-70 32l-32 70q-3 6-8 9t-10 3t-10-3t-8-9Z" />
+    </group>
+</vector>

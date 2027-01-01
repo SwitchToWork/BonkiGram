@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "replay_10" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M360-500h-30q-13 0-21.5-8.5t-8.5-21.5t8.5-21.5t21.5-8.5h60q13 0 21.5 8.5t8.5 21.5v180q0 13-8.5 21.5t-21.5 8.5t-21.5-8.5t-8.5-21.5ZM500-320q-17 0-28.5-11.5t-11.5-28.5v-160q0-17 11.5-28.5t28.5-11.5h80q17 0 28.5 11.5t11.5 28.5v160q0 17-11.5 28.5t-28.5 11.5ZM520-380h40v-120h-40ZM120-440q0-17 11.5-28.5t28.5-11.5t28.5 11.5t11.5 28.5q0 117 81.5 198.5t198.5 81.5t198.5-81.5t81.5-198.5t-81.5-198.5t-198.5-81.5h-6l34 34q12 12 11.5 28t-11.5 28q-12 12-28.5 12.5t-28.5-11.5l-103-103q-12-12-12-28t12-28l103-103q12-12 28.5-11.5t28.5 12.5q11 12 11.5 28t-11.5 28l-34 34h6q75 0 140.5 28.5t114 77t77 114t28.5 140.5t-28.5 140.5t-77 114t-114 77t-140.5 28.5t-140.5-28.5t-114-77t-77-114t-28.5-140.5Z" />
+    </group>
+</vector>

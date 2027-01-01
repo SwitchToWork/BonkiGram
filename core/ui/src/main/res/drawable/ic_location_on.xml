@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "location_on" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M480-186q122-112 181-203.5t59-162.5q0-109-69.5-178.5t-170.5-69.5t-170.5 69.5t-69.5 178.5q0 71 59 162.5t181 203.5ZM427-127q-65-60-115-117t-83.5-110.5t-51-103t-17.5-94.5q0-150 96.5-239t223.5-89t223.5 89t96.5 239q0 45-17.5 94.5t-51 103t-83.5 110.5t-115 117q-11 10-25 15t-28 5t-28-5t-25-15ZM536.5-503.5q23.5-23.5 23.5-56.5t-23.5-56.5t-56.5-23.5t-56.5 23.5t-23.5 56.5t23.5 56.5t56.5 23.5t56.5-23.5Z" />
+    </group>
+</vector>

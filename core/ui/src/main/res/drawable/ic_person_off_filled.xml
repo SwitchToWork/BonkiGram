@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "person_off" (wght 400, GRAD 0, opsz 24, FILL 1), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M763-84l-77-76h-446q-33 0-56.5-23.5t-23.5-56.5v-32q0-34 17.5-62.5t46.5-43.5q45-23 91.5-37t94.5-21l-327-327q-12-12-11.5-28.5t12.5-28.5t28.5-12t28.5 12l679 680q12 12 12 28t-12 28t-28.5 12t-28.5-12ZM240-240h366l-120-120q-2 0-3 0t-3 0q-56 0-111 13.5t-109 40.5q-9 5-14.5 14t-5.5 20ZM736-378q29 14 46 42.5t18 61.5l-134-134q18 7 35.5 14t34.5 16ZM568-506l-59-59q23-9 37-29.5t14-45.5q0-33-23.5-56.5t-56.5-23.5q-25 0-45.5 14t-29.5 37l-59-59q23-34 58-53t76-19q66 0 113 47t47 113q0 41-19 76t-53 58ZM606-240h-366v-32q0-11 5.5-20t14.5-14q27-14 54-24t55-16.5t55.5-10t55.5-3.5q2 0 3 0t3 0ZM480-720q33 0 56.5 23.5t23.5 56.5q0 25-14 45.5t-37 29.5l-104-104q9-23 29.5-37t45.5-14Z" />
+    </group>
+</vector>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "sports_soccer" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M480-80q-83 0-156-31.5t-127-85.5t-85.5-127t-31.5-156t31.5-156t85.5-127t127-85.5t156-31.5t156 31.5t127 85.5t85.5 127t31.5 156t-31.5 156t-85.5 127t-127 85.5t-156 31.5ZM680-580l54-18l16-54q-32-48-77-82.5t-99-51.5l-54 38v56ZM280-580l160-112v-56l-54-38q-54 17-99 51.5t-77 82.5l16 54ZM238-272l46-4l30-54l-58-174l-56-20l-40 30q0 65 18 118.5t60 103.5ZM580-176l28-60l-26-44h-204l-26 44l28 60q24 8 49 12t51 4t51-4t49-12ZM390-360h180l56-160l-146-102l-144 102ZM722-272q42-50 60-103.5t18-118.5l-40-28l-56 18l-58 174l30 54Z" />
+    </group>
+</vector>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "photo_camera" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M480-260q75 0 127.5-52.5t52.5-127.5t-52.5-127.5t-127.5-52.5t-127.5 52.5t-52.5 127.5t52.5 127.5t127.5 52.5ZM480-340q-42 0-71-29t-29-71t29-71t71-29t71 29t29 71t-29 71t-71 29ZM160-120q-33 0-56.5-23.5t-23.5-56.5v-480q0-33 23.5-56.5t56.5-23.5h126l50-54q11-12 26.5-19t32.5-7h170q17 0 32.5 7t26.5 19l50 54h126q33 0 56.5 23.5t23.5 56.5v480q0 33-23.5 56.5t-56.5 23.5ZM160-200h640v-480h-162l-73-80h-170l-73 80h-162Z" />
+    </group>
+</vector>

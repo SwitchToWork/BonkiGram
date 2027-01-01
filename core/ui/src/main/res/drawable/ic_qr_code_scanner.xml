@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "qr_code_scanner" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M120-680q-17 0-28.5-11.5t-11.5-28.5v-120q0-17 11.5-28.5t28.5-11.5h120q17 0 28.5 11.5t11.5 28.5t-11.5 28.5t-28.5 11.5h-80v80q0 17-11.5 28.5t-28.5 11.5ZM120-80q-17 0-28.5-11.5t-11.5-28.5v-120q0-17 11.5-28.5t28.5-11.5t28.5 11.5t11.5 28.5v80h80q17 0 28.5 11.5t11.5 28.5t-11.5 28.5t-28.5 11.5ZM720-80q-17 0-28.5-11.5t-11.5-28.5t11.5-28.5t28.5-11.5h80v-80q0-17 11.5-28.5t28.5-11.5t28.5 11.5t11.5 28.5v120q0 17-11.5 28.5t-28.5 11.5ZM800-720v-80h-80q-17 0-28.5-11.5t-11.5-28.5t11.5-28.5t28.5-11.5h120q17 0 28.5 11.5t11.5 28.5v120q0 17-11.5 28.5t-28.5 11.5t-28.5-11.5t-11.5-28.5ZM700-200v-60h60v60ZM700-320v-60h60v60ZM640-260v-60h60v60ZM580-200v-60h60v60ZM520-260v-60h60v60ZM640-380v-60h60v60ZM580-320v-60h60v60ZM520-380v-60h60v60ZM560-520q-17 0-28.5-11.5t-11.5-28.5v-160q0-17 11.5-28.5t28.5-11.5h160q17 0 28.5 11.5t11.5 28.5v160q0 17-11.5 28.5t-28.5 11.5ZM240-200q-17 0-28.5-11.5t-11.5-28.5v-160q0-17 11.5-28.5t28.5-11.5h160q17 0 28.5 11.5t11.5 28.5v160q0 17-11.5 28.5t-28.5 11.5ZM240-520q-17 0-28.5-11.5t-11.5-28.5v-160q0-17 11.5-28.5t28.5-11.5h160q17 0 28.5 11.5t11.5 28.5v160q0 17-11.5 28.5t-28.5 11.5ZM260-260h120v-120h-120ZM260-580h120v-120h-120ZM580-580h120v-120h-120Z" />
+    </group>
+</vector>

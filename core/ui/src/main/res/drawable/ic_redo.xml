@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "redo" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M648-560h-252q-63 0-109.5 40t-46.5 100t46.5 100t109.5 40h244q17 0 28.5 11.5t11.5 28.5t-11.5 28.5t-28.5 11.5h-244q-97 0-166.5-63t-69.5-157t69.5-157t166.5-63h252l-76-76q-11-11-11-28t11-28t28-11t28 11l144 144q6 6 8.5 13t2.5 15t-2.5 15t-8.5 13l-144 144q-11 11-28 11t-28-11t-11-28t11-28Z" />
+    </group>
+</vector>

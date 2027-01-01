@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "grid_view" (wght 400, GRAD 0, opsz 24, FILL 0), Apache License 2.0:
+     https://fonts.google.com/icons. Generated from the variable font's glyph at those axes (Material Symbols
+     2.975, google/material-design-icons); the group moves its viewBox (0 -960 960 960) to 0,0.
+     A bot's keyboard, beside the composer's emoji button. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M200-520q-33 0-56.5-23.5t-23.5-56.5v-160q0-33 23.5-56.5t56.5-23.5h160q33 0 56.5 23.5t23.5 56.5v160q0 33-23.5 56.5t-56.5 23.5ZM200-120q-33 0-56.5-23.5t-23.5-56.5v-160q0-33 23.5-56.5t56.5-23.5h160q33 0 56.5 23.5t23.5 56.5v160q0 33-23.5 56.5t-56.5 23.5ZM600-520q-33 0-56.5-23.5t-23.5-56.5v-160q0-33 23.5-56.5t56.5-23.5h160q33 0 56.5 23.5t23.5 56.5v160q0 33-23.5 56.5t-56.5 23.5ZM600-120q-33 0-56.5-23.5t-23.5-56.5v-160q0-33 23.5-56.5t56.5-23.5h160q33 0 56.5 23.5t23.5 56.5v160q0 33-23.5 56.5t-56.5 23.5ZM200-600h160v-160h-160ZM600-600h160v-160h-160ZM600-200h160v-160h-160ZM200-200h160v-160h-160Z" />
+    </group>
+</vector>
