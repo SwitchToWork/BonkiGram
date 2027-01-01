@@ -75,7 +75,7 @@
     <string name="contacts_sync_not_now">இப்போது வேண்டாம்</string>
     <string name="contacts_sync_turn_on">ஆன் செய்</string>
     <string name="contacts_sync_paused_title">தொடர்பு ஒத்திசைவு இடைநிறுத்தப்பட்டுள்ளது</string>
-    <string name="contacts_sync_paused_body">உங்கள் ஃபோனின் தொடர்புகளை Pingogram-ஆல் இனி படிக்க முடியாது. ஒத்திசைவைத் தொடர மீண்டும் அனுமதிக்கவும் அல்லது ஒத்திசைவை ஆஃப் செய்யவும்.</string>
+    <string name="contacts_sync_paused_body">உங்கள் ஃபோனின் தொடர்புகளை BonkiGram-ஆல் இனி படிக்க முடியாது. ஒத்திசைவைத் தொடர மீண்டும் அனுமதிக்கவும் அல்லது ஒத்திசைவை ஆஃப் செய்யவும்.</string>
     <string name="contacts_sync_turn_off">ஆஃப் செய்</string>
     <string name="contacts_sync_allow">அனுமதி</string>
     <string name="contacts_sync_open_settings">அமைப்புகளைத் திற</string>

@@ -77,7 +77,7 @@
     <string name="contacts_sync_not_now">Agora não</string>
     <string name="contacts_sync_turn_on">Ativar</string>
     <string name="contacts_sync_paused_title">A sincronização de contatos está pausada</string>
-    <string name="contacts_sync_paused_body">O Pingogram não pode mais acessar seus contatos do celular. Permita o acesso novamente para continuar sincronizando ou desative a sincronização.</string>
+    <string name="contacts_sync_paused_body">O BonkiGram não pode mais acessar seus contatos do celular. Permita o acesso novamente para continuar sincronizando ou desative a sincronização.</string>
     <string name="contacts_sync_turn_off">Desativar</string>
     <string name="contacts_sync_allow">Permitir</string>
     <string name="contacts_sync_open_settings">Abrir configurações</string>
