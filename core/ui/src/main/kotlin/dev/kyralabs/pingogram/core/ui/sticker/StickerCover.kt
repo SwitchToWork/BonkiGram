@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
@@ -40,7 +41,7 @@ fun StickerCover(
 ) {
     val picture = sticker?.stillPicture()
     val animated = LocalAnimatedStickers.current?.takeIf { animate && sticker?.format == StickerFormat.Tgs }
-    Box(modifier.size(size), contentAlignment = Alignment.Center) {
+    Box(modifier.size(size).clip(MaterialTheme.shapes.large), contentAlignment = Alignment.Center) {
         when {
             sticker == null -> {
                 Box(

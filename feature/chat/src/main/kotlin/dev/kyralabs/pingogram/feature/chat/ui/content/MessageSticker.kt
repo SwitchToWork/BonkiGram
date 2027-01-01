@@ -14,6 +14,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -158,7 +159,7 @@ internal fun StickerImage(
     val hiddenByAnimation = Modifier.graphicsLayer { alpha = 1f - animationShown.floatValue }
     // The emoji and the thumbnail go once the animation covers them, not kept at alpha 0 under it.
     val standInsShow by remember(animationShown) { derivedStateOf { animationShown.floatValue < 1f } }
-    Box(modifier.size(displaySize), contentAlignment = Alignment.Center) {
+    Box(modifier.size(displaySize).clip(MaterialTheme.shapes.large), contentAlignment = Alignment.Center) {
         if (standInsShow) {
             if (pictureId == null) {
                 StickerStandIn(sticker.emoji, displaySize, hiddenByAnimation)

@@ -318,7 +318,12 @@ private fun StickerImage(
                 .size(sizePx)
                 .build()
         }
-    AsyncImage(model = request, contentDescription = null, modifier = modifier, contentScale = ContentScale.Fit)
+    AsyncImage(
+        model = request,
+        contentDescription = null,
+        modifier = modifier.clip(MaterialTheme.shapes.large),
+        contentScale = ContentScale.Fit,
+    )
 }
 
 private const val COLUMNS = 3
