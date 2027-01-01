@@ -283,27 +283,37 @@ private fun canDelete(
     messages: List<Message>,
     properties: List<MessageProperties>,
 ): Boolean =
-    properties.all { it.canBeDeletedOnlyForSelf || it.canBeDeletedForAllUsers } || messages.all { it.isDeleted }
+    messages.zip(properties).all { (message, property) ->
+        property.canBeDeletedOnlyForSelf || property.canBeDeletedForAllUsers || message.isDeleted
+    }
 
-/** Whether the selection may be copied: where the chat lets it be saved, or every message is kept deleted. */
+/**
+ * Whether the selection may be copied: every message the chat lets be saved, or kept as deleted on this device
+ * (entinyGram FE002) — a selection of both works, each message on its own terms.
+ */
 private fun canCopy(
     messages: List<Message>,
     properties: List<MessageProperties>,
 ): Boolean =
-    (properties.all { it.canBeSaved } || messages.all { it.isDeleted }) &&
+    messages.zip(properties).all { (message, property) -> property.canBeSaved || message.isDeleted } &&
         messages.any { it.textOrCaption.text.isNotEmpty() }
 
-/** Whether the selection may be forwarded: where TDLib allows it, or every message is kept deleted (a copy goes). */
+/**
+ * Whether the selection may be forwarded: every message TDLib forwards, or kept as deleted with text, which goes to
+ * the target chat as a copy.
+ */
 private fun canForward(
     messages: List<Message>,
     properties: List<MessageProperties>,
 ): Boolean =
-    properties.all { it.canBeForwarded } ||
-        (messages.all { it.isDeleted } && messages.all { it.textOrCaption.text.isNotBlank() })
+    messages.zip(properties).all { (message, property) ->
+        property.canBeForwarded || (message.isDeleted && message.textOrCaption.text.isNotBlank())
+    }
 
-/** Whether the selection's files may be saved to Downloads: where the chat lets it be saved, or kept deleted. */
+/** Whether the selection's files may be saved to Downloads: every message the chat lets be saved, or kept deleted. */
 private fun canSave(
     messages: List<Message>,
     properties: List<MessageProperties>,
 ): Boolean =
-    (properties.all { it.canBeSaved } || messages.all { it.isDeleted }) && messages.all { it.downloadsFile != null }
+    messages.zip(properties).all { (message, property) -> property.canBeSaved || message.isDeleted } &&
+        messages.all { it.downloadsFile != null }
