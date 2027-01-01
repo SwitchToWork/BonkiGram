@@ -15,11 +15,14 @@ import dev.bonki.bonkigram.core.domain.repository.CleanLinksRepository
 import dev.bonki.bonkigram.core.domain.repository.ComposerSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.ContactSyncSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.DeviceContactsRepository
+import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
+import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.repository.KeywordAlertsRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.LockedChatIdsRepository
 import dev.bonki.bonkigram.core.domain.repository.PasscodeRepository
 import dev.bonki.bonkigram.core.domain.repository.PushTokenSource
+import dev.bonki.bonkigram.core.domain.repository.UnreadFirstRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import java.util.Optional
 
@@ -73,4 +76,13 @@ interface AccountDependencies {
 
     /** The other accounts' users, which an account's push registration names. */
     fun signedInUsers(): SignedInUsers
+
+    /** Ghost mode (entinyGram FE001): whether read receipts, presence and typing are hidden. */
+    fun ghostModeRepository(): GhostModeRepository
+
+    /** Keep deleted messages (entinyGram FE002): whether a deleted message stays in the chat. */
+    fun keepDeletedMessagesRepository(): KeepDeletedMessagesRepository
+
+    /** Unread chats first (entinyGram): whether the chat list puts unread chats above the rest. */
+    fun unreadFirstRepository(): UnreadFirstRepository
 }

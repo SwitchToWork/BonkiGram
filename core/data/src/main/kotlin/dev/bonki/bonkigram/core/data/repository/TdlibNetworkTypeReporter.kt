@@ -59,12 +59,12 @@ class TdlibNetworkTypeReporter internal constructor(
         // Created where the flow is collected, on the scope's dispatcher: the repository asks Android for the network
         // and registers its callbacks as it is created, binder calls that would otherwise run in Application.onCreate.
         flow { emitAll(networks.get().defaultNetwork) },
-        ghostMode.ghostMode,
         ProcessLifecycleOwner
             .get()
             .lifecycle.currentStateFlow
             .map { it.isAtLeast(Lifecycle.State.STARTED) },
         scope,
+        ghostMode.ghostMode,
     )
 
     private val started = AtomicBoolean(false)

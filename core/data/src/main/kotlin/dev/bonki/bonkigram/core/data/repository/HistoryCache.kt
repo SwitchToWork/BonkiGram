@@ -306,6 +306,12 @@ internal data class HistoryWindow(
                     replied.removingAll(change.messageIds)
                 }
 
+                is HistoryChange.MarkDeleted -> {
+                    change.messageIds.fold(replied) { map, id ->
+                        map[id]?.let { map.putting(id, it.copy(isDeleted = true)) } ?: map
+                    }
+                }
+
                 is HistoryChange.ReplacePoll -> {
                     replied.replacingPoll(change.poll)
                 }
