@@ -445,7 +445,8 @@ internal class ChatComposer(
         options: SendOptions,
         replyTo: ReplyTarget?,
     ) {
-        val content = text.content
+        // Calculator in messages (entinyGram FE184): `=2+2*3` goes out as `2+2*3 = 8`.
+        val content = withCalculator(text.content)
         if (content.text.isBlank()) return
         val chosen = previews.optionsFor(content)
         // A scheduled message shows no bubble in the conversation.
