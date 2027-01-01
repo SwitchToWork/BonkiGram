@@ -30,6 +30,7 @@ internal fun BonkiFeaturesRoute(
     hideOnlineViewModel: HideOnlineViewModel = hiltViewModel(),
     zalgoFilterViewModel: ZalgoFilterViewModel = hiltViewModel(),
     hideEditedMarkViewModel: HideEditedMarkViewModel = hiltViewModel(),
+    localPremiumViewModel: LocalPremiumViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     SwitchErrors(
@@ -42,6 +43,7 @@ internal fun BonkiFeaturesRoute(
         hideOnlineViewModel.errors,
         zalgoFilterViewModel.errors,
         hideEditedMarkViewModel.errors,
+        localPremiumViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -63,6 +65,8 @@ internal fun BonkiFeaturesRoute(
         onZalgoFilterChange = zalgoFilterViewModel::onCheckedChange,
         hideEditedMark = hideEditedMarkViewModel.hidden.collectAsStateWithLifecycle().value,
         onHideEditedMarkChange = hideEditedMarkViewModel::onCheckedChange,
+        localPremium = localPremiumViewModel.enabled.collectAsStateWithLifecycle().value,
+        onLocalPremiumChange = localPremiumViewModel::onCheckedChange,
     )
 }
 
@@ -99,6 +103,8 @@ internal fun BonkiFeaturesScreen(
     onZalgoFilterChange: (Boolean) -> Unit = {},
     hideEditedMark: Boolean? = null,
     onHideEditedMarkChange: (Boolean) -> Unit = {},
+    localPremium: Boolean? = null,
+    onLocalPremiumChange: (Boolean) -> Unit = {},
 ) {
     SettingsPageScaffold(
         title = stringResource(R.string.settings_bonki_features),
@@ -115,6 +121,7 @@ internal fun BonkiFeaturesScreen(
             hideOnline?.let { hideOnlineItem(it, onHideOnlineChange) }
             zalgoFilter?.let { zalgoFilterItem(it, onZalgoFilterChange) }
             hideEditedMark?.let { hideEditedMarkItem(it, onHideEditedMarkChange) }
+            localPremium?.let { localPremiumItem(it, onLocalPremiumChange) }
         }
     }
 }

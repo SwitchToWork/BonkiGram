@@ -1667,6 +1667,8 @@
     <string name="settings_birthdays_row_summary">Shows your contacts\' birthdays these days at the top of Contacts. Reminders you set still ring.</string>
     <string name="settings_clean_links">Remove tracking from links</string>
     <string name="settings_clean_links_summary">Links you send and open lose the parts that only tell sites where you came from, such as utm_source</string>
+    <string name="settings_local_premium">Local Telegram Premium</string>
+    <string name="settings_local_premium_summary">The account counts as Premium on this device: the premium badge and the account limit</string>
     <string name="settings_hide_edited_mark">Hide edited mark</string>
     <string name="settings_hide_edited_mark_summary">Bubbles show no "edited" beside the time</string>
     <string name="settings_zalgo_filter">Zalgo filter</string>

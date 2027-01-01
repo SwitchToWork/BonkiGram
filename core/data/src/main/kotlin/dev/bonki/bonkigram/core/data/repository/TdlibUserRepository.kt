@@ -7,6 +7,8 @@ import dev.bonki.bonkigram.core.data.di.AccountScoped
 import dev.bonki.bonkigram.core.data.mapper.toUser
 import dev.bonki.bonkigram.core.data.mapper.toUserStatus
 import dev.bonki.bonkigram.core.domain.model.User
+import dev.bonki.bonkigram.core.domain.repository.LocalPremiumOff
+import dev.bonki.bonkigram.core.domain.repository.LocalPremiumRepository
 import dev.bonki.bonkigram.core.domain.repository.UserRepository
 import dev.bonki.bonkigram.core.domain.repository.pick
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
@@ -20,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
 import kotlin.reflect.KClass
@@ -38,9 +41,20 @@ class TdlibUserRepository
     constructor(
         private val client: TdlibClient,
         @ApplicationScope scope: CoroutineScope,
+        // Off where the setting is not wired; the app always has one.
+        private val localPremium: LocalPremiumRepository = LocalPremiumOff,
     ) : UserRepository,
         TdlibUpdateCache {
         private val store = UpdateStore(client, scope, USER_UPDATES, UserCache(), UserCache::reduce)
+
+        init {
+            // Local Telegram Premium (AyuGram, entinyGram E047): the user counts as premium on this device.
+            scope.launch {
+                localPremium.enabled.collect { on ->
+                    store.update { cache -> cache.copy(localPremium = on).applyingLocalPremium() }
+                }
+            }
+        }
 
         override val myUserId: StateFlow<Long?> =
             store.state.map { it.myUserId }.stateIn(scope, SharingStarted.Eagerly, initialValue = null)
@@ -73,11 +87,25 @@ private data class UserCache(
     val myUserId: Long? = null,
     /** [users] as of each one's last profile change: a status change does not touch it ([UserRepository.profiles]). */
     val profiles: PersistentMap<Long, User> = persistentMapOf(),
+    /** Local Telegram Premium (AyuGram, entinyGram E047): the user counts as premium on this device. */
+    val localPremium: Boolean = false,
 ) {
+    /**
+     * [users] and [profiles] with the logged-in user as premium while [localPremium] is on: the app's own premium
+     * checks (the account limit, the badge) follow it; Telegram's server-side limits do not.
+     */
+    fun applyingLocalPremium(): UserCache {
+        val id = myUserId ?: return this
+        val user = users[id] ?: return this
+        if (!localPremium || user.isPremium) return this
+        val premium = user.copy(isPremium = true)
+        return copy(users = users.putting(id, premium), profiles = profiles.putting(id, premium))
+    }
+
     fun reduce(update: TdApi.Update): UserCache =
         when (update) {
             is TdApi.UpdateUser -> {
-                withUser(update.user.toUser())
+                withUser(update.user.toUser()).applyingLocalPremium()
             }
 
             is TdApi.UpdateUserStatus -> {
@@ -89,7 +117,7 @@ private data class UserCache(
             is TdApi.UpdateOption -> {
                 if (update.name != MY_ID_OPTION) return this
                 // OptionValueEmpty once the option is gone.
-                copy(myUserId = (update.value as? TdApi.OptionValueInteger)?.value)
+                copy(myUserId = (update.value as? TdApi.OptionValueInteger)?.value).applyingLocalPremium()
             }
 
             else -> {

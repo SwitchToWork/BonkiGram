@@ -19,6 +19,7 @@ import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
 import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.repository.KeywordAlertsRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewSettingsRepository
+import dev.bonki.bonkigram.core.domain.repository.LocalPremiumRepository
 import dev.bonki.bonkigram.core.domain.repository.LockedChatIdsRepository
 import dev.bonki.bonkigram.core.domain.repository.PasscodeRepository
 import dev.bonki.bonkigram.core.domain.repository.PushTokenSource
@@ -85,4 +86,7 @@ interface AccountDependencies {
 
     /** Unread chats first (entinyGram): whether the chat list puts unread chats above the rest. */
     fun unreadFirstRepository(): UnreadFirstRepository
+
+    /** Local Telegram Premium (AyuGram, entinyGram E047): whether the user counts as premium on this device. */
+    fun localPremiumRepository(): LocalPremiumRepository
 }

@@ -183,6 +183,7 @@ internal val BackedUpSettings: Set<String> =
         "chats.unread_first",
         "chats.zalgo_filter",
         "chats.hide_edited_mark",
+        "bonki.local_premium",
         "proxy.auto_switch",
         "share.chats_shown_first",
         "stickers.suggestions",
