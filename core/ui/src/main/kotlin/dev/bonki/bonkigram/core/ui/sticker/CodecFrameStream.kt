@@ -19,9 +19,10 @@ import java.nio.BufferOverflowException
 internal class CodecFrameStream private constructor(
     width: Int,
     height: Int,
+    decoder: String,
 ) : VideoFrameStream {
     private val codec =
-        MediaCodec.createByCodecName(DECODER).apply {
+        MediaCodec.createByCodecName(decoder).apply {
             val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_VP9, width, height)
             format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
             configure(format, null, null, 0)
@@ -110,6 +111,9 @@ internal class CodecFrameStream private constructor(
 
     companion object {
         const val DECODER = "c2.android.vp9.decoder"
+
+        /** A sticker's side in pixels (512 × 512), the size the VP9 decoder is asked for. */
+        private const val STICKER_SIDE = 512
         private const val FRAME_TIMEOUT_US = 500_000L
         private const val POLL_US = 5_000L
         private const val NANOS_PER_MICRO = 1_000L
@@ -121,9 +125,10 @@ internal class CodecFrameStream private constructor(
         fun open(
             width: Int,
             height: Int,
-        ): CodecFrameStream? =
-            try {
-                CodecFrameStream(width, height)
+        ): CodecFrameStream? {
+            val decoder = decoderName() ?: return null
+            return try {
+                CodecFrameStream(width, height, decoder)
             } catch (_: IOException) {
                 null
             } catch (_: IllegalArgumentException) {
@@ -132,14 +137,24 @@ internal class CodecFrameStream private constructor(
                 // MediaCodec.CodecException is one: the decoder refused the format.
                 null
             }
+        }
+
+        /**
+         * The VP9 decoder this device plays stickers on: the platform's software one ([DECODER]) where it has it, else
+         * whatever decoder the device offers for VP9, hardware or not (some ROMs list no software one). Null where it
+         * has none.
+         */
+        private fun decoderName(): String? {
+            val codecs = MediaCodecList(MediaCodecList.REGULAR_CODECS)
+            val software = codecs.codecInfos.firstOrNull { !it.isEncoder && it.name == DECODER }
+            val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_VP9, STICKER_SIDE, STICKER_SIDE)
+            return software?.name ?: codecs.findDecoderForFormat(format)
+        }
 
         /**
          * Whether video stickers play here: Android 10 or later, where [DECODER] is the platform's own, and the device
          * has it. Below that, or without it, each shows its still.
          */
-        val available: Boolean by lazy {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-                MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any { !it.isEncoder && it.name == DECODER }
-        }
+        val available: Boolean by lazy { Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && decoderName() != null }
     }
 }
