@@ -25,10 +25,13 @@ class TelegramSecretsTest {
     }
 
     @Test
-    fun `placeholders written by CI for fork pull requests are accepted`() {
+    fun `placeholders written by CI for fork pull requests fall back to the forks' credentials`() {
         val secrets = TelegramSecrets.parse(secretsFile(id = "0", hash = "0".repeat(32)))
 
-        assertEquals(0 to "0".repeat(32), secrets.apiId to secrets.apiHash)
+        assertEquals(
+            TelegramSecrets.FALLBACK_API_ID to TelegramSecrets.FALLBACK_API_HASH,
+            secrets.apiId to secrets.apiHash,
+        )
     }
 
     @Test
@@ -39,10 +42,13 @@ class TelegramSecretsTest {
     }
 
     @Test
-    fun `missing file points to the example and the setup doc`() {
-        val message = errorFor(null)
+    fun `missing file falls back to the forks' credentials`() {
+        val secrets = TelegramSecrets.parse(null)
 
-        assertTrue("secrets.properties.example" in message && "docs/OWNER_SETUP.md" in message, message)
+        assertEquals(
+            TelegramSecrets.FALLBACK_API_ID to TelegramSecrets.FALLBACK_API_HASH,
+            secrets.apiId to secrets.apiHash,
+        )
     }
 
     @Test
