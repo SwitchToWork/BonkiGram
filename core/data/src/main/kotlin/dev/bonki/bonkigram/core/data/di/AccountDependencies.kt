@@ -20,6 +20,7 @@ import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.repository.KeywordAlertsRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.LocalPremiumRepository
+import dev.bonki.bonkigram.core.domain.repository.SignUpPrivacyRepository
 import dev.bonki.bonkigram.core.domain.repository.LockedChatIdsRepository
 import dev.bonki.bonkigram.core.domain.repository.PasscodeRepository
 import dev.bonki.bonkigram.core.domain.repository.PushTokenSource
@@ -89,4 +90,7 @@ interface AccountDependencies {
 
     /** Local Telegram Premium (AyuGram, entinyGram E047): whether the user counts as premium on this device. */
     fun localPremiumRepository(): LocalPremiumRepository
+
+    /** Sign-up privacy (entinyGram FE009): whether registering asks Telegram not to tell contacts the user joined. */
+    fun signUpPrivacyRepository(): SignUpPrivacyRepository
 }
