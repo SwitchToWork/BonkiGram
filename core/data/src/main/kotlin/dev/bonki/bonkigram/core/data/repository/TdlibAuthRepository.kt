@@ -12,11 +12,14 @@ import dev.bonki.bonkigram.core.data.updates.updateRouter
 import dev.bonki.bonkigram.core.domain.model.AuthStep
 import dev.bonki.bonkigram.core.domain.model.PasskeyAssertion
 import dev.bonki.bonkigram.core.domain.repository.AuthRepository
+import dev.bonki.bonkigram.core.domain.repository.SignUpPrivacyOff
+import dev.bonki.bonkigram.core.domain.repository.SignUpPrivacyRepository
 import dev.bonki.bonkigram.core.tdlib.AuthState
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
@@ -40,13 +43,16 @@ class TdlibAuthRepository(
     scope: CoroutineScope,
     dispatcher: CoroutineDispatcher,
     timeSource: TimeSource.WithComparableMarks,
+    // Off where the setting is not wired; the app always has one.
+    private val signUpPrivacy: SignUpPrivacyRepository = SignUpPrivacyOff,
 ) : AuthRepository {
     @Inject
     constructor(
         client: TdlibClient,
         @ApplicationScope scope: CoroutineScope,
         @Dispatcher(Default) dispatcher: CoroutineDispatcher,
-    ) : this(client, scope, dispatcher, ElapsedRealtimeTimeSource)
+        signUpPrivacy: SignUpPrivacyRepository,
+    ) : this(client, scope, dispatcher, ElapsedRealtimeTimeSource, signUpPrivacy)
 
     private val firstSeen = FirstSeen(timeSource)
 
@@ -122,10 +128,17 @@ class TdlibAuthRepository(
         newHint: String,
     ): Outcome<Unit> = client.authRequest(TdApi.RecoverAuthenticationPassword(code, newPassword, newHint)).map {}
 
+    /**
+     * Finishes registration, asking Telegram not to tell the user's contacts that they joined while "Sign-up privacy"
+     * is on (entinyGram FE009): `registerUser`'s `disableNotification`.
+     */
     override suspend fun register(
         firstName: String,
         lastName: String,
-    ): Outcome<Unit> = client.authRequest(TdApi.RegisterUser(firstName, lastName, false)).map {}
+    ): Outcome<Unit> {
+        val quietly = signUpPrivacy.enabled.first()
+        return client.authRequest(TdApi.RegisterUser(firstName, lastName, quietly)).map {}
+    }
 
     override suspend fun setEmailAddress(emailAddress: String): Outcome<Unit> =
         client.authRequest(TdApi.SetAuthenticationEmailAddress(emailAddress)).map {}

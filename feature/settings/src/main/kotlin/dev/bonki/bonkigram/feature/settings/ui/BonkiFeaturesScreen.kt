@@ -34,6 +34,7 @@ internal fun BonkiFeaturesRoute(
     localPremiumViewModel: LocalPremiumViewModel = hiltViewModel(),
     googleTranslateViewModel: GoogleTranslateViewModel = hiltViewModel(),
     alwaysShowDownloadsViewModel: AlwaysShowDownloadsViewModel = hiltViewModel(),
+    signUpPrivacyViewModel: SignUpPrivacyViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -51,6 +52,7 @@ internal fun BonkiFeaturesRoute(
         localPremiumViewModel.errors,
         googleTranslateViewModel.errors,
         alwaysShowDownloadsViewModel.errors,
+        signUpPrivacyViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -78,6 +80,8 @@ internal fun BonkiFeaturesRoute(
         onGoogleTranslateChange = googleTranslateViewModel::onCheckedChange,
         alwaysShowDownloads = alwaysShowDownloadsViewModel.enabled.collectAsStateWithLifecycle().value,
         onAlwaysShowDownloadsChange = alwaysShowDownloadsViewModel::onCheckedChange,
+        signUpPrivacy = signUpPrivacyViewModel.enabled.collectAsStateWithLifecycle().value,
+        onSignUpPrivacyChange = signUpPrivacyViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
     )
 }
@@ -121,6 +125,8 @@ internal fun BonkiFeaturesScreen(
     onGoogleTranslateChange: (Boolean) -> Unit = {},
     alwaysShowDownloads: Boolean? = null,
     onAlwaysShowDownloadsChange: (Boolean) -> Unit = {},
+    signUpPrivacy: Boolean? = null,
+    onSignUpPrivacyChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
 ) {
     SettingsPageScaffold(
@@ -146,6 +152,7 @@ internal fun BonkiFeaturesScreen(
             localPremium?.let { localPremiumItem(it, onLocalPremiumChange) }
             googleTranslate?.let { googleTranslateItem(it, onGoogleTranslateChange) }
             alwaysShowDownloads?.let { alwaysShowDownloadsItem(it, onAlwaysShowDownloadsChange) }
+            signUpPrivacy?.let { signUpPrivacyItem(it, onSignUpPrivacyChange) }
             videoStickerCheckItem(videoStickerDecoder)
         }
     }

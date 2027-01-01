@@ -83,9 +83,9 @@ import dev.bonki.bonkigram.feature.chat.ui.translation.ShownMeta
 import dev.bonki.bonkigram.feature.chat.ui.translation.clipChange
 import dev.bonki.bonkigram.feature.chat.ui.translation.rememberShownBubble
 import dev.bonki.bonkigram.feature.chat.ui.translation.shapeOnTheWay
-import kotlin.math.max
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
+import kotlin.math.max
 
 /**
  * A message in the conversation (`REQUIREMENTS.md` FR-C2, FR-C4, `docs/DESIGN_SYSTEM.md` §2.2, §4, §9): its bubble at

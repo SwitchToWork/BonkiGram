@@ -1669,6 +1669,8 @@
     <string name="settings_birthdays_row_summary">Shows your contacts\' birthdays these days at the top of Contacts. Reminders you set still ring.</string>
     <string name="settings_clean_links">Remove tracking from links</string>
     <string name="settings_clean_links_summary">Links you send and open lose the parts that only tell sites where you came from, such as utm_source</string>
+    <string name="settings_sign_up_privacy">Sign-up privacy</string>
+    <string name="settings_sign_up_privacy_summary">When you register a new number, ask Telegram not to tell your contacts you joined</string>
     <string name="settings_always_show_downloads">Always show download</string>
     <string name="settings_always_show_downloads_summary">The download button stays next to the search button at the top of the chat list</string>
     <string name="settings_google_translate">Translate with Google</string>
