@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,7 +41,12 @@ fun StickerCover(
     animate: Boolean = false,
 ) {
     val picture = sticker?.stillPicture()
-    val animated = LocalAnimatedStickers.current?.takeIf { animate && sticker?.format == StickerFormat.Tgs }
+    val stickers = LocalAnimatedStickers.current
+    // A video (WebM) sticker plays as in a conversation, where the device can play it (AnimatedStickers.playsVideo).
+    val video = sticker?.format == StickerFormat.Webm
+    val videoPlays by produceState(false, stickers, video) { value = video && stickers?.playsVideo() == true }
+    val animated =
+        stickers?.takeIf { animate && (sticker?.format == StickerFormat.Tgs || videoPlays) }
     Box(modifier.size(size).clip(MaterialTheme.shapes.large), contentAlignment = Alignment.Center) {
         when {
             sticker == null -> {

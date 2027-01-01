@@ -147,7 +147,7 @@ private fun StickerCell(
     val sticker = result.sticker
     val side = cellSize - MaterialTheme.spacing.small * 2
     val display = remember(sticker.width, sticker.height, side) { fitInSquare(sticker.width, sticker.height, side) }
-    Box(Modifier.aspectRatio(1f), contentAlignment = Alignment.Center) { StickerImage(sticker, display) }
+    Box(Modifier.aspectRatio(1f), contentAlignment = Alignment.Center) { StickerImage(sticker, display, playVideo = true) }
 }
 
 /**

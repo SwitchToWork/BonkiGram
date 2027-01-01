@@ -60,7 +60,8 @@ internal fun PanelSticker(
                 .padding(padding),
         contentAlignment = Alignment.Center,
     ) {
-        StickerImage(sticker, displaySize)
+        // Video stickers play here too, as in messages, where the device can play them (entinyGram keeps them still).
+        StickerImage(sticker, displaySize, playVideo = true)
     }
 }
 
