@@ -1,6 +1,6 @@
 # Perfetto config for 3 minutes of a conference call (docs/PERFORMANCE.md §9, "Conference calls",
 # docs/adr/0025-conference-calls.md). Records every frame's trip to TDLib and back (the sections callEncrypt and
-# callDecrypt, on WebRTC's threads), the CPU time of every thread of Pingogram (TDLib's included), its memory once a
+# callDecrypt, on WebRTC's threads), the CPU time of every thread of BonkiGram (TDLib's included), its memory once a
 # second, the CPU frequencies and the battery current, for 3 minutes.
 # Run it with tools/perfetto/conference-call.sh (or conference-call.ps1). Nothing in it reads messages, names or the
 # call's media: the sections hold only their name and length.
@@ -29,7 +29,7 @@ data_sources {
       atrace_categories: "gfx"
       atrace_categories: "view"
       atrace_categories: "audio"
-      atrace_apps: "dev.kyralabs.pingogram"
+      atrace_apps: "dev.bonki.bonkigram"
       buffer_size_kb: 16384
       drain_period_ms: 250
     }

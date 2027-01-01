@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Records Pingogram's cold and warm starts on a phone connected with adb (docs/PERFORMANCE.md §2, §9).
+# Records BonkiGram's cold and warm starts on a phone connected with adb (docs/PERFORMANCE.md §2, §9).
 #
 #   tools/perfetto/startup.sh [output directory] [package] [starts]
 #
@@ -11,16 +11,16 @@
 #
 # It writes startup.perfetto-trace, starts.txt and device.txt into the output directory (default:
 # ./startup-<date>), and summary.txt where Perfetto's Python package is installed (pip install perfetto; summarize.py).
-# Open the trace in https://ui.perfetto.dev (read in the browser, not uploaded), or query it with tools/perfetto/startup.sql. The package defaults to dev.kyralabs.pingogram, the starts to 5.
+# Open the trace in https://ui.perfetto.dev (read in the browser, not uploaded), or query it with tools/perfetto/startup.sql. The package defaults to dev.bonki.bonkigram, the starts to 5.
 set -euo pipefail
 
 out="${1:-startup-$(date +%Y%m%d-%H%M%S)}"
-package="${2:-dev.kyralabs.pingogram}"
+package="${2:-dev.bonki.bonkigram}"
 starts="${3:-5}"
 here="$(cd "$(dirname "$0")" && pwd)"
-device_trace=/data/misc/perfetto-traces/pingogram-startup.perfetto-trace
-device_config=/data/local/tmp/pingogram-startup.pbtxt
-activity="$package/dev.kyralabs.pingogram.MainActivity"
+device_trace=/data/misc/perfetto-traces/bonkigram-startup.perfetto-trace
+device_config=/data/local/tmp/bonkigram-startup.pbtxt
+activity="$package/dev.bonki.bonkigram.MainActivity"
 # Each start gets this long to finish drawing and settle before the next one.
 settle=6
 
@@ -42,7 +42,7 @@ home() { adb shell input keyevent KEYCODE_HOME; sleep 2; }
 
 duration_ms=$(( (starts * 2 * (settle + 4) + 15) * 1000 ))
 echo "Recording $starts cold and $starts warm starts (about $(( duration_ms / 1000 )) s). Leave the phone alone."
-sed -e 's/dev\.kyralabs\.pingogram/'"$package"'/' -e "s/^duration_ms: .*/duration_ms: $duration_ms/" \
+sed -e 's/dev\.bonki\.bonkigram/'"$package"'/' -e "s/^duration_ms: .*/duration_ms: $duration_ms/" \
   "$here/startup.pbtxt" > "$out/startup.pbtxt"
 adb push "$out/startup.pbtxt" "$device_config" >/dev/null
 # In the background on the phone, so it records while this script starts the app; it stops after duration_ms.

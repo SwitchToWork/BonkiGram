@@ -14,17 +14,17 @@
 # It writes media-viewer.perfetto-trace and device.txt into the output directory (default: ./media-viewer-<date>),
 # and summary.txt where Perfetto's Python package is installed (pip install perfetto; summarize.py with
 # media-viewer.sql). Open the trace in https://ui.perfetto.dev (read in the browser, not uploaded) to look at the
-# frames inside the overlayEnter and overlayExit sections. The package defaults to dev.kyralabs.pingogram.
+# frames inside the overlayEnter and overlayExit sections. The package defaults to dev.bonki.bonkigram.
 set -euo pipefail
 
 out="${1:-media-viewer-$(date +%Y%m%d-%H%M%S)}"
-package="${2:-dev.kyralabs.pingogram}"
+package="${2:-dev.bonki.bonkigram}"
 openings="${3:-10}"
 tap_inset_dp="${4:-48}"
 here="$(cd "$(dirname "$0")" && pwd)"
-device_trace=/data/misc/perfetto-traces/pingogram-media-viewer.perfetto-trace
-device_config=/data/local/tmp/pingogram-media-viewer.pbtxt
-device_dump=/data/local/tmp/pingogram-ui.xml
+device_trace=/data/misc/perfetto-traces/bonkigram-media-viewer.perfetto-trace
+device_config=/data/local/tmp/bonkigram-media-viewer.pbtxt
+device_dump=/data/local/tmp/bonkigram-ui.xml
 # Each opening and each closing gets this long to finish its transition and settle.
 settle=2
 
@@ -65,7 +65,7 @@ echo "Photo bubble at [$left,$top][$right,$bottom]; tapping ($tap_x, $tap_y)."
 
 duration_ms=$(( (openings * 2 * (settle + 1) + 10) * 1000 ))
 echo "Recording $openings openings and closings (about $(( duration_ms / 1000 )) s). Leave the phone alone."
-sed -e 's/dev\.kyralabs\.pingogram/'"$package"'/' -e "s/^duration_ms: .*/duration_ms: $duration_ms/" \
+sed -e 's/dev\.bonki\.bonkigram/'"$package"'/' -e "s/^duration_ms: .*/duration_ms: $duration_ms/" \
   "$here/media-viewer.pbtxt" > "$out/media-viewer.pbtxt"
 adb push "$out/media-viewer.pbtxt" "$device_config" >/dev/null
 # In the background on the phone, so it records while this script drives the app; it stops after duration_ms.

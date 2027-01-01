@@ -1,5 +1,5 @@
 {
-  "name": "pingogram-emoji-catalog",
+  "name": "bonkigram-emoji-catalog",
   "version": "1.0.0",
   "private": true,
   "description": "Generates the emoji panel's catalog in core/data (res/raw/emoji_catalog.txt) from Unicode's emoji data.",

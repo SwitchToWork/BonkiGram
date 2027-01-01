@@ -4,16 +4,16 @@
 #   tools/perfetto/video-call.sh [output directory] [package]
 #
 # Start the video call first (both cameras on, the call screen in front), then run this. For 5 minutes it records a
-# Perfetto trace with tools/perfetto/video-call.pbtxt and, once a minute, `dumpsys meminfo` of Pingogram (PSS, the
+# Perfetto trace with tools/perfetto/video-call.pbtxt and, once a minute, `dumpsys meminfo` of BonkiGram (PSS, the
 # unit of the memory budgets). It writes video-call.perfetto-trace and meminfo.txt into the output directory
 # (default: ./video-call-<date>). Open the trace in https://ui.perfetto.dev (it is read in the browser, not uploaded)
-# or summarize it with tools/perfetto/video-call.sql. The package defaults to dev.kyralabs.pingogram.
+# or summarize it with tools/perfetto/video-call.sql. The package defaults to dev.bonki.bonkigram.
 set -euo pipefail
 
 out="${1:-video-call-$(date +%Y%m%d-%H%M%S)}"
-package="${2:-dev.kyralabs.pingogram}"
+package="${2:-dev.bonki.bonkigram}"
 here="$(cd "$(dirname "$0")" && pwd)"
-device_trace=/data/misc/perfetto-traces/pingogram-video-call.perfetto-trace
+device_trace=/data/misc/perfetto-traces/bonkigram-video-call.perfetto-trace
 
 command -v adb >/dev/null || { echo "adb is not on the PATH." >&2; exit 1; }
 adb get-state >/dev/null || { echo "No device: connect the phone with USB debugging on." >&2; exit 1; }
@@ -27,7 +27,7 @@ mkdir -p "$out"
 } > "$out/device.txt"
 
 echo "Recording for 5 minutes. Keep the call going with the call screen in front."
-sed 's/dev\.kyralabs\.pingogram/'"$package"'/' "$here/video-call.pbtxt" |
+sed 's/dev\.bonki\.bonkigram/'"$package"'/' "$here/video-call.pbtxt" |
   adb shell perfetto --txt -c - -o "$device_trace" &
 perfetto_pid=$!
 

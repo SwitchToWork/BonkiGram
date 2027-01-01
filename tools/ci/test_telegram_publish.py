@@ -34,7 +34,7 @@ CHANGELOG = """# Changelog
 ### Added
 - Older.
 
-[1.0.0]: https://github.com/kyra-labs/pingogram-android/compare/v0.6.0...v1.0.0
+[1.0.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.6.0...v1.0.0
 """
 
 
@@ -86,7 +86,7 @@ class ConversionTest(unittest.TestCase):
 
     def test_the_announcement_heads_with_the_version_and_date_and_ends_with_the_release(self):
         message = self.announcement("1.0.0")
-        self.assertTrue(message.startswith("<b>Pingogram 1.0.0</b>\nOctober 29, 2026\n\n<b>Added</b>"))
+        self.assertTrue(message.startswith("<b>BonkiGram 1.0.0</b>\nOctober 29, 2026\n\n<b>Added</b>"))
         self.assertNotIn("Beta", message)
         self.assertNotIn("CHANGELOG.md", message)
         self.assertTrue(
@@ -97,7 +97,7 @@ class ConversionTest(unittest.TestCase):
         )
 
     def test_pre_releases_say_beta(self):
-        self.assertTrue(self.announcement("0.6.0").startswith("<b>Pingogram 0.6.0</b>\nBeta\nOctober 26, 2026"))
+        self.assertTrue(self.announcement("0.6.0").startswith("<b>BonkiGram 0.6.0</b>\nBeta\nOctober 26, 2026"))
         self.assertTrue(tp.is_prerelease("1.1.0-rc.1"))
         self.assertFalse(tp.is_prerelease("1.0.0"))
 
@@ -128,7 +128,7 @@ class LengthTest(unittest.TestCase):
         url = "https://github.com/o/r/blob/v1.1.0/CHANGELOG.md#110---2026-11-02"
         self.assertEqual(
             message,
-            "<b>Pingogram 1.1.0</b>\nNovember 2, 2026\n\n"
+            "<b>BonkiGram 1.1.0</b>\nNovember 2, 2026\n\n"
             f'What\'s new: <a href="{url}">{url}</a>\n\n'
             'Release on GitHub: <a href="https://github.com/o/r/releases/tag/v1.1.0">'
             "https://github.com/o/r/releases/tag/v1.1.0</a>",
@@ -141,10 +141,10 @@ class LengthTest(unittest.TestCase):
 
 class FilesTest(unittest.TestCase):
     def test_file_names_on_github_and_in_telegram(self):
-        self.assertEqual(tp.asset_name("1.0.0", "arm64-v8a", "foss"), "pingogram-1.0.0-arm64-v8a.apk")
-        self.assertEqual(tp.asset_name("1.0.0", "universal", "gms"), "pingogram-1.0.0-universal-gms.apk")
-        self.assertEqual(tp.telegram_name("1.0.0", "arm64-v8a", "foss"), "pingogram-1.0.0-arm64-v8a-foss.apk")
-        self.assertEqual(tp.telegram_name("1.0.0", "x86_64", "gms"), "pingogram-1.0.0-x86_64-gms.apk")
+        self.assertEqual(tp.asset_name("1.0.0", "arm64-v8a", "foss"), "bonkigram-1.0.0-arm64-v8a.apk")
+        self.assertEqual(tp.asset_name("1.0.0", "universal", "gms"), "bonkigram-1.0.0-universal-gms.apk")
+        self.assertEqual(tp.telegram_name("1.0.0", "arm64-v8a", "foss"), "bonkigram-1.0.0-arm64-v8a-foss.apk")
+        self.assertEqual(tp.telegram_name("1.0.0", "x86_64", "gms"), "bonkigram-1.0.0-x86_64-gms.apk")
 
     def test_sizes_round_to_whole_megabytes_of_1048576_bytes(self):
         self.assertEqual(tp.size_in_megabytes(50 * 1_048_576), 50)
@@ -158,7 +158,7 @@ class FilesTest(unittest.TestCase):
 
     def test_the_longest_caption_stays_within_1024_characters(self):
         repository = "an-organization-with-a-long-name/" + "r" * 60
-        url = f"https://github.com/{repository}/releases/download/v10.20.30-rc.40/pingogram-10.20.30-rc.40-armeabi-v7a-gms.apk"
+        url = f"https://github.com/{repository}/releases/download/v10.20.30-rc.40/bonkigram-10.20.30-rc.40-armeabi-v7a-gms.apk"
         text = tp.caption(
             "10.20.30-rc.40", "armeabi-v7a", "older 32-bit phones", "GMS", tp.FLAVORS[1][2], 49_000_000, "f" * 64, url
         )
@@ -166,7 +166,7 @@ class FilesTest(unittest.TestCase):
         self.assertEqual(
             text.splitlines()[:4],
             [
-                "<b>Pingogram 10.20.30-rc.40</b> · armeabi-v7a · GMS",
+                "<b>BonkiGram 10.20.30-rc.40</b> · armeabi-v7a · GMS",
                 "Architecture: armeabi-v7a (older 32-bit phones)",
                 "Build: GMS, push notifications through Firebase Cloud Messaging",
                 "Size: 47 MB",
@@ -197,28 +197,28 @@ class ReleasePostsTest(unittest.TestCase):
         self.assertEqual(
             [post.file_name for post in files],
             [
-                f"pingogram-1.0.0-{architecture}-{flavor}.apk"
+                f"bonkigram-1.0.0-{architecture}-{flavor}.apk"
                 for flavor in ("foss", "gms")
                 for architecture in ("universal", "arm64-v8a", "armeabi-v7a", "x86_64")
             ],
         )
         self.assertTrue(all(post.silent and post.error is None for post in files))
         self.assertIn(
-            "Source: <a href=\"https://github.com/o/r/releases/download/v1.0.0/pingogram-1.0.0-universal-gms.apk\">",
+            "Source: <a href=\"https://github.com/o/r/releases/download/v1.0.0/bonkigram-1.0.0-universal-gms.apk\">",
             files[4].text,
         )
         self.assertFalse(any("SHA256SUMS" in str(post.file) for post in files))
 
     def test_a_checksum_mismatch_or_a_missing_file_skips_that_file_only(self):
-        (self.dist / "pingogram-1.0.0-x86_64.apk").write_bytes(b"changed")
-        (self.dist / "pingogram-1.0.0-universal-gms.apk").unlink()
+        (self.dist / "bonkigram-1.0.0-x86_64.apk").write_bytes(b"changed")
+        (self.dist / "bonkigram-1.0.0-universal-gms.apk").unlink()
         errors = {post.file_name: post.error for post in self.posts() if post.file is not None}
-        self.assertIn("does not match SHA256SUMS.txt", errors.pop("pingogram-1.0.0-x86_64-foss.apk"))
-        self.assertIn("is not in", errors.pop("pingogram-1.0.0-universal-gms.apk"))
+        self.assertIn("does not match SHA256SUMS.txt", errors.pop("bonkigram-1.0.0-x86_64-foss.apk"))
+        self.assertIn("is not in", errors.pop("bonkigram-1.0.0-universal-gms.apk"))
         self.assertTrue(all(error is None for error in errors.values()))
 
     def test_the_dry_run_prints_everything_and_fails_on_a_skipped_file(self):
-        (self.dist / "pingogram-1.0.0-x86_64.apk").write_bytes(b"changed")
+        (self.dist / "bonkigram-1.0.0-x86_64.apk").write_bytes(b"changed")
         changelog = self.dist / "CHANGELOG.md"
         changelog.write_text(CHANGELOG)
         out = io.StringIO()
@@ -229,7 +229,7 @@ class ReleasePostsTest(unittest.TestCase):
                 environment={"TELEGRAM_BOT_TOKEN": "123:secret-token"},
             )
         self.assertEqual(status, 1)
-        self.assertIn("NOT POSTED: pingogram-1.0.0-x86_64.apk's SHA-256 does not match", out.getvalue())
+        self.assertIn("NOT POSTED: bonkigram-1.0.0-x86_64.apk's SHA-256 does not match", out.getvalue())
         self.assertNotIn("secret-token", out.getvalue())
 
 
@@ -254,11 +254,11 @@ class SecretsTest(unittest.TestCase):
     def test_a_debug_build_is_never_posted_when_both_channels_are_one(self):
         status, out = self.run_main(
             {"TELEGRAM_BOT_TOKEN": "t", "TELEGRAM_API_ID": "1", "TELEGRAM_API_HASH": "h",
-             "TELEGRAM_CHANNEL_ID": "@Pingogram_Releases", "TELEGRAM_DEBUG_CHANNEL_ID": "@pingogram_releases"}
+             "TELEGRAM_CHANNEL_ID": "@BonkiGram_Releases", "TELEGRAM_DEBUG_CHANNEL_ID": "@bonkigram_releases"}
         )
         self.assertEqual(status, 1)
         self.assertIn("TELEGRAM_DEBUG_CHANNEL_ID names the releases channel", out)
-        self.assertNotIn("pingogram_releases", out.lower())  # the values are never printed
+        self.assertNotIn("bonkigram_releases", out.lower())  # the values are never printed
         self.assertTrue(tp.same_reference(-1001234567, -1001234567))
         self.assertFalse(tp.same_reference("a_channel", -1001234567))
 
@@ -272,9 +272,9 @@ class SecretsTest(unittest.TestCase):
         self.assertIsNone(tp.credentials({}))
 
     def test_channels_are_usernames_or_marked_ids(self):
-        self.assertEqual(tp.channel_reference("@pingogram_builds"), "pingogram_builds")
+        self.assertEqual(tp.channel_reference("@bonkigram_builds"), "bonkigram_builds")
         self.assertEqual(tp.channel_reference(" -1001234567890 "), -1001234567890)
-        for bad in ("1234567890", "pingogram", "@ab", "-100", "https://t.me/x"):
+        for bad in ("1234567890", "bonkigram", "@ab", "-100", "https://t.me/x"):
             with self.assertRaises(ValueError):
                 tp.channel_reference(bad)
 
@@ -288,7 +288,7 @@ class SecretsTest(unittest.TestCase):
 
     def test_the_debug_post_is_plain_with_every_abi_universal_first(self):
         posts = tp.debug_posts("0123456789abcdef", "fix: x", "https://run", Path("/nowhere"))
-        self.assertEqual(posts[0].text, "Pingogram debug 0123456\nfix: x\nhttps://run")
+        self.assertEqual(posts[0].text, "BonkiGram debug 0123456\nfix: x\nhttps://run")
         self.assertFalse(posts[0].html or posts[0].silent)
         self.assertEqual(
             [post.file_name for post in posts[1:]],
@@ -365,7 +365,7 @@ class SendingTest(unittest.TestCase):
     def posts(self):
         return [
             tp.Post("<b>News</b>", silent=False),
-            tp.Post("a", file=Path("a.apk"), file_name="pingogram-1.0.0-universal-foss.apk"),
+            tp.Post("a", file=Path("a.apk"), file_name="bonkigram-1.0.0-universal-foss.apk"),
             tp.Post("b", file=Path("b.apk"), file_name="b.apk", error="b.apk's SHA-256 does not match"),
             tp.Post("c", file=Path("c.apk"), file_name="c.apk"),
         ]
@@ -381,7 +381,7 @@ class SendingTest(unittest.TestCase):
         self.assertEqual((message["parse_mode"], message["link_preview"], message["silent"]), ("html", False, False))
         self.assertEqual(
             (file["file"], file["force_document"], file["silent"], file["attributes"]),
-            ("a.apk", True, True, [("filename", "pingogram-1.0.0-universal-foss.apk")]),
+            ("a.apk", True, True, [("filename", "bonkigram-1.0.0-universal-foss.apk")]),
         )
         self.assertEqual(file["mime_type"], "application/vnd.android.package-archive")
 
@@ -415,7 +415,7 @@ class SendingTest(unittest.TestCase):
 
     def test_plain_posts_are_not_parsed(self):
         telethon = FakeTelethon([])
-        telethon.run([tp.Post("Pingogram debug *abc*", html=False, silent=False)])
+        telethon.run([tp.Post("BonkiGram debug *abc*", html=False, silent=False)])
         self.assertIsNone(telethon.sent[0][1]["parse_mode"])
 
 

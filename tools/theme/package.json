@@ -1,5 +1,5 @@
 {
-  "name": "pingogram-theme-generator",
+  "name": "bonkigram-theme-generator",
   "version": "1.0.0",
   "private": true,
   "description": "Generates the brand color schemes in core/ui (Color.kt) from the seed color with material-color-utilities.",

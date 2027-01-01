@@ -117,8 +117,8 @@ class RunTest(unittest.TestCase):
 class SamePathTest(unittest.TestCase):
     def test_the_tests_read_the_photo_where_the_script_puts_it(self):
         for path in (
-            "benchmark/src/main/kotlin/dev/kyralabs/pingogram/benchmark/BenchmarkPhotoProvider.kt",
-            "core/data/src/androidTest/kotlin/dev/kyralabs/pingogram/core/data/attachment/PhotoExportMemoryTest.kt",
+            "benchmark/src/main/kotlin/dev/bonki/bonkigram/benchmark/BenchmarkPhotoProvider.kt",
+            "core/data/src/androidTest/kotlin/dev/bonki/bonkigram/core/data/attachment/PhotoExportMemoryTest.kt",
         ):
             with open(os.path.join(photo_editor.ROOT, path), encoding="utf-8") as f:
                 self.assertIn('"%s"' % photo_editor.PHONE_PHOTO, f.read(), path)

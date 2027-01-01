@@ -10,16 +10,16 @@ from pathlib import Path
 import check_updater as cu
 
 VERSION = "2.10.0"
-STORES = ("pingogram-2.10.0-appgallery.apk", "pingogram-2.10.0-galaxy-store.apk")
+STORES = ("bonkigram-2.10.0-appgallery.apk", "bonkigram-2.10.0-galaxy-store.apk")
 
 
 def dump(updater):
     """`aapt2 dump permissions` of an APK with or without the updater."""
     lines = [
-        "package: dev.kyralabs.pingogram",
+        "package: dev.bonki.bonkigram",
         "uses-permission: name='android.permission.INTERNET'",
         "uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'",
-        "permission: dev.kyralabs.pingogram.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "permission: dev.bonki.bonkigram.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
     ]
     return "\n".join(lines + [f"uses-permission: name='{cu.PERMISSION}'"] * updater) + "\n"
 
@@ -35,7 +35,7 @@ class CheckUpdaterTest(unittest.TestCase):
         self.stores.mkdir()
         for suffix in ("", "-gms"):
             for abi in ("arm64-v8a", "armeabi-v7a", "x86_64", "universal"):
-                (self.dist / f"pingogram-{VERSION}-{abi}{suffix}.apk").write_text(dump(updater=True))
+                (self.dist / f"bonkigram-{VERSION}-{abi}{suffix}.apk").write_text(dump(updater=True))
         for name in STORES:
             (self.stores / name).write_text(dump(updater=False))
 
@@ -51,12 +51,12 @@ class CheckUpdaterTest(unittest.TestCase):
         found = self.problems()
         self.assertEqual(8, len(found))
         for problem in found:
-            self.assertRegex(problem, r"^pingogram-2\.10\.0-\S+\.apk has no updater")
+            self.assertRegex(problem, r"^bonkigram-2\.10\.0-\S+\.apk has no updater")
 
     def test_names_one_github_apk_that_lost_the_updater(self):
-        (self.dist / "pingogram-2.10.0-x86_64-gms.apk").write_text(dump(updater=False))
+        (self.dist / "bonkigram-2.10.0-x86_64-gms.apk").write_text(dump(updater=False))
         self.assertEqual(
-            ["pingogram-2.10.0-x86_64-gms.apk has no updater: its users would never get another update"],
+            ["bonkigram-2.10.0-x86_64-gms.apk has no updater: its users would never get another update"],
             self.problems(),
         )
 
@@ -68,22 +68,22 @@ class CheckUpdaterTest(unittest.TestCase):
                 (self.stores / name).write_text(dump(updater=False))
 
     def test_refuses_an_apk_whose_permissions_it_cannot_read(self):
-        (self.stores / STORES[0]).write_text("package: dev.kyralabs.pingogram\n")
+        (self.stores / STORES[0]).write_text("package: dev.bonki.bonkigram\n")
         self.assertIn("names no permission", self.problems()[0])
 
     def test_takes_no_other_permission_for_the_updaters(self):
         near = dump(updater=True).replace(cu.PERMISSION, cu.PERMISSION + "_LATER")
-        (self.dist / "pingogram-2.10.0-universal.apk").write_text(near)
+        (self.dist / "bonkigram-2.10.0-universal.apk").write_text(near)
         self.assertEqual(1, len(self.problems()))
 
     def test_refuses_missing_and_unexpected_apks(self):
-        (self.dist / "pingogram-2.10.0-universal.apk").unlink()
+        (self.dist / "bonkigram-2.10.0-universal.apk").unlink()
         (self.stores / STORES[1]).rename(self.dist / STORES[1])
         self.assertEqual(
             [
-                "pingogram-2.10.0-universal.apk is missing",
-                "pingogram-2.10.0-galaxy-store.apk is unexpected",
-                "pingogram-2.10.0-galaxy-store.apk is missing",
+                "bonkigram-2.10.0-universal.apk is missing",
+                "bonkigram-2.10.0-galaxy-store.apk is unexpected",
+                "bonkigram-2.10.0-galaxy-store.apk is missing",
             ],
             self.problems(),
         )

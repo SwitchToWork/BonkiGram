@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the update file of a release, which Pingogram's in-app updater reads (docs/RELEASE.md, "In-app updates").
+"""Writes the update file of a release, which BonkiGram's in-app updater reads (docs/RELEASE.md, "In-app updates").
 
     update_file.py --version 2.10.0 --dist dist --changelog CHANGELOG.md [--aapt2 <path>]
 

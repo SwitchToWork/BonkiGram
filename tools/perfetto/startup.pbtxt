@@ -1,4 +1,4 @@
-# Perfetto config for Pingogram's start (docs/PERFORMANCE.md §2, §9): cold and warm starts, as tools/perfetto/startup.sh
+# Perfetto config for BonkiGram's start (docs/PERFORMANCE.md §2, §9): cold and warm starts, as tools/perfetto/startup.sh
 # drives them. Records the scheduling and CPU frequencies, the framework's startup slices (activityStart, bindApplication,
 # Choreographer#doFrame, reportFullyDrawn), binder calls, class loading and the app's own sections (app.inject,
 # app.tdlibStart, app.starters, main.onCreate, main.awaitSettings, openChat). Nothing in it reads messages or names.
@@ -34,7 +34,7 @@ data_sources {
       atrace_categories: "dalvik"
       atrace_categories: "res"
       atrace_categories: "pm"
-      atrace_apps: "dev.kyralabs.pingogram"
+      atrace_apps: "dev.bonki.bonkigram"
       buffer_size_kb: 16384
       drain_period_ms: 250
     }

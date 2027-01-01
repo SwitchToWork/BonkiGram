@@ -14,7 +14,7 @@ SELECT
   ROUND((SELECT ttfd.time_to_full_display FROM android_startup_time_to_display AS ttfd
          WHERE ttfd.startup_id = s.startup_id) / 1e6, 1) AS to_fully_drawn_ms
 FROM android_startups AS s
-WHERE s.package LIKE 'dev.kyralabs.pingogram%'
+WHERE s.package LIKE 'dev.bonki.bonkigram%'
 ORDER BY s.ts;
 
 -- When each start called reportFullyDrawn (the chat list's first content), from the start, in ms: the first query's
@@ -25,7 +25,7 @@ SELECT
   ROUND((MIN(slice.ts) - s.ts) / 1e6, 1) AS fully_drawn_ms
 FROM android_startups AS s
 JOIN slice ON slice.name LIKE '%reportFullyDrawn%' AND slice.ts >= s.ts AND slice.ts < s.ts + 10e9
-WHERE s.package LIKE 'dev.kyralabs.pingogram%'
+WHERE s.package LIKE 'dev.bonki.bonkigram%'
 GROUP BY s.startup_id
 ORDER BY s.ts;
 
@@ -57,7 +57,7 @@ frame AS (
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN thread USING (utid)
   JOIN process USING (upid)
-  WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+  WHERE process.name LIKE 'dev.bonki.bonkigram%'
     AND slice.depth = 0
     AND ((thread.is_main_thread AND slice.name LIKE 'Choreographer#doFrame%')
       OR (thread.name = 'RenderThread' AND slice.name LIKE 'DrawFrame%'))
@@ -85,7 +85,7 @@ FROM slice
 JOIN thread_track ON slice.track_id = thread_track.id
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
   AND thread.is_main_thread
   AND slice.depth <= 1
 GROUP BY slice.name
@@ -99,11 +99,11 @@ SELECT
   thread_state.state,
   ROUND(SUM(thread_state.dur) / 1e6, 1) AS ms
 FROM android_startups AS s
-JOIN process ON process.name LIKE 'dev.kyralabs.pingogram%'
+JOIN process ON process.name LIKE 'dev.bonki.bonkigram%'
 JOIN thread ON thread.upid = process.upid AND thread.is_main_thread
 JOIN thread_state ON thread_state.utid = thread.utid
   AND thread_state.ts >= s.ts AND thread_state.ts < s.ts + s.dur
-WHERE s.package LIKE 'dev.kyralabs.pingogram%'
+WHERE s.package LIKE 'dev.bonki.bonkigram%'
 GROUP BY s.startup_id, thread_state.state
 ORDER BY s.startup_id, ms DESC;
 
@@ -114,7 +114,7 @@ SELECT
   thread.name AS thread,
   slice.name,
   ROUND((slice.ts - (SELECT MAX(s.ts) FROM android_startups AS s
-                     WHERE s.ts <= slice.ts AND s.package LIKE 'dev.kyralabs.pingogram%')) / 1e6, 1) AS after_start_ms,
+                     WHERE s.ts <= slice.ts AND s.package LIKE 'dev.bonki.bonkigram%')) / 1e6, 1) AS after_start_ms,
   ROUND(slice.dur / 1e6, 1) AS ms
 FROM slice
 JOIN thread_track ON slice.track_id = thread_track.id

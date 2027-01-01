@@ -26,7 +26,7 @@ data_sources {
       ftrace_events: "task/task_newtask"
       ftrace_events: "task/task_rename"
       ftrace_events: "power/cpu_frequency"
-      atrace_apps: "dev.kyralabs.pingogram"
+      atrace_apps: "dev.bonki.bonkigram"
       buffer_size_kb: 8192
       drain_period_ms: 250
     }

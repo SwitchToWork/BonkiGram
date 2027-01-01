@@ -51,7 +51,7 @@ GROUP BY slice.name, thread.name
 ORDER BY count DESC
 LIMIT 20;
 
--- Pingogram's CPU time per thread, as a share of one core over the trace (100% = one core all the time).
+-- BonkiGram's CPU time per thread, as a share of one core over the trace (100% = one core all the time).
 SELECT
   thread.name AS thread,
   ROUND(SUM(sched.dur) / 1e9, 1) AS cpu_seconds,
@@ -59,20 +59,20 @@ SELECT
 FROM sched
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
 GROUP BY thread.name
 ORDER BY cpu_seconds DESC
 LIMIT 25;
 
--- Pingogram's CPU time in all, the same way.
+-- BonkiGram's CPU time in all, the same way.
 SELECT
   ROUND(100.0 * SUM(sched.dur) / (SELECT MAX(ts + dur) - MIN(ts) FROM sched), 1) AS percent_of_one_core
 FROM sched
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%';
+WHERE process.name LIKE 'dev.bonki.bonkigram%';
 
--- Pingogram's memory, sampled once a second (MB).
+-- BonkiGram's memory, sampled once a second (MB).
 SELECT
   track.name AS counter,
   ROUND(MIN(counter.value) / 1048576, 1) AS min_mb,
@@ -81,7 +81,7 @@ SELECT
 FROM counter
 JOIN process_counter_track AS track ON counter.track_id = track.id
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
   AND track.name IN ('mem.rss', 'mem.rss.anon', 'mem.rss.file', 'mem.swap')
 GROUP BY track.name;
 

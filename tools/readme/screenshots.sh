@@ -11,12 +11,12 @@ out="$root/docs/screenshots"
 phone_width=540  # compact goldens are 1233 px wide (411 dp at xxhdpi)
 wide_width=1080  # expanded goldens are 2520 px wide (840 dp), same density
 
-auth="feature/auth/src/test/snapshots/dev.kyralabs.pingogram.feature.auth.ui"
-chats="feature/chats/src/test/snapshots/dev.kyralabs.pingogram.feature.chats.ui"
-chat="feature/chat/src/test/snapshots/dev.kyralabs.pingogram.feature.chat.ui"
-settings="feature/settings/src/test/snapshots/dev.kyralabs.pingogram.feature.settings.ui"
-contacts="feature/contacts/src/test/snapshots/dev.kyralabs.pingogram.feature.contacts.ui"
-app="app/src/test/snapshots/dev.kyralabs.pingogram.ui"
+auth="feature/auth/src/test/snapshots/dev.bonki.bonkigram.feature.auth.ui"
+chats="feature/chats/src/test/snapshots/dev.bonki.bonkigram.feature.chats.ui"
+chat="feature/chat/src/test/snapshots/dev.bonki.bonkigram.feature.chat.ui"
+settings="feature/settings/src/test/snapshots/dev.bonki.bonkigram.feature.settings.ui"
+contacts="feature/contacts/src/test/snapshots/dev.bonki.bonkigram.feature.contacts.ui"
+app="app/src/test/snapshots/dev.bonki.bonkigram.ui"
 
 # output name | width | navigation bar | golden (relative to the repository root)
 # The navigation bar's handle is drawn over the bottom 24 dp where the screen's content scrolls under it (overlay),

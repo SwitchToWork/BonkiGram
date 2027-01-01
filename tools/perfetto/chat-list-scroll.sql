@@ -20,7 +20,7 @@ WITH frames AS (
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN thread USING (utid)
   JOIN process USING (upid)
-  WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+  WHERE process.name LIKE 'dev.bonki.bonkigram%'
     AND slice.depth = 0
     AND ((thread.is_main_thread AND slice.name LIKE 'Choreographer#doFrame%')
       OR (thread.name = 'RenderThread' AND slice.name GLOB 'DrawFrame*'))
@@ -53,7 +53,7 @@ FROM slice
 JOIN thread_track ON slice.track_id = thread_track.id
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
   AND thread.name = 'RenderThread'
   AND slice.depth BETWEEN 1 AND 4
 GROUP BY slice.name, slice.depth
@@ -71,7 +71,7 @@ FROM slice
 JOIN thread_track ON slice.track_id = thread_track.id
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
   AND thread.is_main_thread
   AND slice.depth BETWEEN 1 AND 4
 GROUP BY slice.name
@@ -91,7 +91,7 @@ WITH late AS (
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN thread USING (utid)
   JOIN process USING (upid)
-  WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+  WHERE process.name LIKE 'dev.bonki.bonkigram%'
     AND slice.depth = 0
     AND slice.dur > 16.6e6
     AND ((thread.is_main_thread AND slice.name LIKE 'Choreographer#doFrame%')
@@ -133,7 +133,7 @@ LEFT JOIN slice AS p2 ON p2.id = p1.parent_id
 LEFT JOIN slice AS p3 ON p3.id = p2.parent_id
 LEFT JOIN slice AS frame ON frame.track_id = upload.track_id AND frame.depth = 0
   AND upload.ts >= frame.ts AND upload.ts < frame.ts + frame.dur
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
   AND thread.name = 'RenderThread'
   AND upload.name GLOB 'Texture upload*'
 GROUP BY size, under
@@ -153,7 +153,7 @@ WITH frame AS (
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN thread USING (utid)
   JOIN process USING (upid)
-  WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+  WHERE process.name LIKE 'dev.bonki.bonkigram%'
     AND thread.is_main_thread
     AND slice.depth = 0
     AND slice.name LIKE 'Choreographer#doFrame%'
@@ -205,7 +205,7 @@ JOIN thread USING (utid)
 JOIN process USING (upid)
 JOIN slice AS child ON child.track_id = frame.track_id AND child.depth > 0
   AND child.ts >= frame.ts AND child.ts < frame.ts + frame.dur
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
   AND thread.is_main_thread
   AND frame.depth = 0
   AND frame.name LIKE 'Choreographer#doFrame%'
@@ -225,7 +225,7 @@ WITH first_frame AS (
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN thread USING (utid)
   JOIN process USING (upid)
-  WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+  WHERE process.name LIKE 'dev.bonki.bonkigram%'
     AND thread.is_main_thread
     AND slice.depth = 0
     AND slice.name LIKE 'Choreographer#doFrame%'
@@ -236,7 +236,7 @@ spikes AS (
   JOIN thread_track ON slice.track_id = thread_track.id
   JOIN thread USING (utid)
   JOIN process USING (upid)
-  WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+  WHERE process.name LIKE 'dev.bonki.bonkigram%'
     AND slice.name = 'compose:lazy:cache_window:keepAroundItems'
     AND slice.dur > 2e6
 )

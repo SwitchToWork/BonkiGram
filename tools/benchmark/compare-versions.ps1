@@ -1,4 +1,4 @@
-# Measures the start of an older and a newer Pingogram on the account and database already on the phone
+# Measures the start of an older and a newer BonkiGram on the account and database already on the phone
 # (docs/PERFORMANCE.md §9), to tell the code's share of a slower start from the database's growth.
 #
 #   powershell -ExecutionPolicy Bypass -File tools\benchmark\compare-versions.ps1 [-Old v2.3.0] [-New v2.5.0]
@@ -8,7 +8,7 @@
 # while Old ran. Builds without -Pversion are all version 0.0.0-dev (versionCode 1) and signed with this computer's
 # debug key, so each benchmarkRelease installs over the one before as a replacement: the session and TDLib's database
 # stay, and every version starts on today's account and database. Run it with the phone connected and a
-# benchmarkRelease or nonMinifiedRelease of Pingogram signed in (not a release from GitHub or a store, which is signed
+# benchmarkRelease or nonMinifiedRelease of BonkiGram signed in (not a release from GitHub or a store, which is signed
 # with another key), and with secrets.properties in the repository, which each worktree gets a copy of.
 #
 # Nothing of the account leaves the phone: the only files kept are the benchmarks' *-benchmarkData.json (times, the
@@ -29,9 +29,9 @@ if (-not (Test-Path "secrets.properties")) {
 # Messenger, a work profile) is one the shell may not read ("Shell does not have permission to access user 150").
 $user = "$(adb shell am get-current-user)".Trim()
 if ($user -notmatch '^\d+$') { $user = "0" }
-$installed = adb shell pm list packages --user $user dev.kyralabs.pingogram
-if (-not ($installed | Select-String -Pattern '^package:dev\.kyralabs\.pingogram$')) {
-    throw "Pingogram is not installed: .\gradlew.bat :app:installFossBenchmarkRelease, then sign in on the phone."
+$installed = adb shell pm list packages --user $user dev.bonki.bonkigram
+if (-not ($installed | Select-String -Pattern '^package:dev\.bonki\.bonkigram$')) {
+    throw "BonkiGram is not installed: .\gradlew.bat :app:installFossBenchmarkRelease, then sign in on the phone."
 }
 
 foreach ($tag in @($Old, $New)) {
@@ -67,7 +67,7 @@ try {
         $tag = $runs[$i]
         if (-not $worktrees.ContainsKey($tag)) {
             # Beside the repository, at its depth: the build's paths stay as short as the repository's own.
-            $tree = Join-Path (Split-Path -Parent $root) "pingogram-$tag"
+            $tree = Join-Path (Split-Path -Parent $root) "bonkigram-$tag"
             if ((Test-Path -LiteralPath $tree) -and -not (Remove-Worktree $tree)) {
                 throw "$tree is left from an earlier run and could not be removed: delete it, then git worktree prune."
             }
@@ -87,7 +87,7 @@ try {
             # Installs this version over the one on the phone, keeping its data, and leaves it there.
             & .\gradlew.bat :benchmark:connectedBenchmarkReleaseAndroidTest `
                 "-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true" `
-                "-Pandroid.testInstrumentationRunnerArguments.class=dev.kyralabs.pingogram.benchmark.StartupBenchmark"
+                "-Pandroid.testInstrumentationRunnerArguments.class=dev.bonki.bonkigram.benchmark.StartupBenchmark"
             if ($LASTEXITCODE -ne 0) { throw "StartupBenchmark failed on $tag." }
         } finally {
             Pop-Location

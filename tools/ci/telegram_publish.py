@@ -193,7 +193,7 @@ def announcement(version, changelog, release_url, changelog_url, today=None):
     """One message: the version, "Beta" for a pre-release, the date, the CHANGELOG section and the release's link. A
     section that does not fit in a message is left out for a link to it in [changelog_url]'s CHANGELOG.md."""
     heading, date, body = changelog_section(changelog, version)
-    lines = [f"<b>Pingogram {escape(version)}</b>"]
+    lines = [f"<b>BonkiGram {escape(version)}</b>"]
     if is_prerelease(version):
         lines.append("Beta")
     lines.append(human_date(date or today or datetime.date.today()))
@@ -217,11 +217,11 @@ def link(url):
 
 def asset_name(version, architecture, flavor):
     """The file's name on the GitHub Release, which Obtainium, SHA256SUMS.txt, the README and the website rely on."""
-    return f"pingogram-{version}-{architecture}{'' if flavor == 'foss' else '-' + flavor}.apk"
+    return f"bonkigram-{version}-{architecture}{'' if flavor == 'foss' else '-' + flavor}.apk"
 
 
 def telegram_name(version, architecture, flavor):
-    return f"pingogram-{version}-{architecture}-{flavor}.apk"
+    return f"bonkigram-{version}-{architecture}-{flavor}.apk"
 
 
 def size_in_megabytes(size):
@@ -249,7 +249,7 @@ def sha256_of(path):
 
 def caption(version, architecture, description, flavor_label, build, size, sha256, url):
     lines = [
-        f"<b>Pingogram {escape(version)}</b> · {architecture} · {flavor_label}",
+        f"<b>BonkiGram {escape(version)}</b> · {architecture} · {flavor_label}",
         f"Architecture: {architecture} ({description})",
         f"Build: {build}",
         f"Size: {size_in_megabytes(size)} MB",
@@ -294,10 +294,10 @@ def release_posts(version, dist, changelog, repository, server="https://github.c
 
 def debug_posts(sha, subject, run_url, apk_dir):
     short = sha[:7]
-    posts = [Post(f"Pingogram debug {short}\n{subject}\n{run_url}", html=False, silent=False)]
+    posts = [Post(f"BonkiGram debug {short}\n{subject}\n{run_url}", html=False, silent=False)]
     for architecture, _ in ARCHITECTURES:
         path = apk_dir / f"app-foss-{architecture}-debug.apk"
-        post = Post(f"Pingogram debug {short} · {architecture}", html=False, file=path, file_name=path.name)
+        post = Post(f"BonkiGram debug {short} · {architecture}", html=False, file=path, file_name=path.name)
         if not path.is_file():
             post.error = f"{path.name} is not in {apk_dir}"
         posts.append(post)

@@ -12,7 +12,7 @@ CREATE VIEW mv_slice AS
 SELECT slice.id, slice.ts, slice.dur, slice.name, slice.depth, slice.track_id, thread.is_main_thread AS main,
   thread.name AS tname
 FROM slice JOIN thread_track AS tt ON slice.track_id = tt.id JOIN thread USING (utid) JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND (thread.is_main_thread OR thread.name = 'RenderThread');
+WHERE process.name LIKE 'dev.bonki.bonkigram%' AND (thread.is_main_thread OR thread.name = 'RenderThread');
 
 DROP VIEW IF EXISTS mv_gap;
 CREATE VIEW mv_gap AS
@@ -37,7 +37,7 @@ DROP TABLE IF EXISTS mv_main_frames;
 CREATE TABLE mv_main_frames AS
 SELECT s.id, s.ts, s.dur, SUBSTR(s.name, 23) AS vsync
 FROM slice AS s JOIN thread_track AS tt ON s.track_id = tt.id JOIN thread USING (utid) JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.is_main_thread AND s.depth = 0
+WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.is_main_thread AND s.depth = 0
   AND s.name LIKE 'Choreographer#doFrame %';
 
 DROP TABLE IF EXISTS mv_draws;
@@ -45,14 +45,14 @@ CREATE TABLE mv_draws AS
 SELECT s.id, s.ts, s.dur, s.track_id, CASE WHEN INSTR(s.name, ' ') > 0 THEN SUBSTR(s.name, INSTR(s.name, ' ') + 1) END
   AS vsync
 FROM slice AS s JOIN thread_track AS tt ON s.track_id = tt.id JOIN thread USING (utid) JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.name = 'RenderThread' AND s.depth = 0
+WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.name = 'RenderThread' AND s.depth = 0
   AND s.name GLOB 'DrawFrame*';
 
 DROP TABLE IF EXISTS mv_frame_verdicts;
 CREATE TABLE mv_frame_verdicts AS
 SELECT a.name AS vsync, MAX(a.dur) AS dur, GROUP_CONCAT(DISTINCT a.jank_type) AS jank_type
 FROM actual_frame_timeline_slice AS a JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
 GROUP BY a.name;
 
 -- Each transform once: its gap, its section's start and end, and the start of frame -1 (the main-thread frame it
@@ -194,7 +194,7 @@ FROM mv_gap AS g
 JOIN sched ON sched.ts < g.transform_ts + 100000000 AND sched.ts + sched.dur > g.input_ts
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
 GROUP BY g.kind, thread.name
 HAVING cpu_ms >= 2
 ORDER BY g.kind, cpu_ms DESC
@@ -209,7 +209,7 @@ FROM mv_gap AS g
 JOIN thread_state AS ts ON ts.ts < g.transform_ts + 100000000 AND ts.ts + ts.dur > g.input_ts
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.is_main_thread
+WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.is_main_thread
 GROUP BY g.kind, ts.state
 ORDER BY g.kind, ms DESC;
 

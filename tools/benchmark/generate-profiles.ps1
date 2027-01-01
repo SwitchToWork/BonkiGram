@@ -6,15 +6,15 @@
 # Quote each -P argument, or Windows PowerShell splits it at its dots. The full command (one line):
 #   powershell -ExecutionPolicy Bypass -File tools\benchmark\generate-profiles.ps1
 #     "-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true"
-#     "-Pandroid.testInstrumentationRunnerArguments.class=dev.kyralabs.pingogram.benchmark.BaselineProfileGenerator"
+#     "-Pandroid.testInstrumentationRunnerArguments.class=dev.bonki.bonkigram.benchmark.BaselineProfileGenerator"
 #
-# Start from a clean install (docs/PERFORMANCE.md §2, §9): uninstall Pingogram, install nonMinifiedRelease and sign in
+# Start from a clean install (docs/PERFORMANCE.md §2, §9): uninstall BonkiGram, install nonMinifiedRelease and sign in
 # again. During collection Android seeds the profile from the one it keeps next to the installed app, from earlier
 # installs and runs, and only an uninstall removes it; without that, every regeneration carries the last profile
 # forward and the Startup Profile holds everything the Baseline Profile does. This deletes the committed
 # profiles and the plugin's per-test files, runs `.\gradlew.bat :app:generateBaselineProfile` with the arguments given
 # (for instance -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true, §9), and restores the committed
-# profiles with git if the run fails. Run it with the phone connected and Pingogram signed in.
+# profiles with git if the run fails. Run it with the phone connected and BonkiGram signed in.
 $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "..\..")

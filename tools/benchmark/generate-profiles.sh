@@ -3,13 +3,13 @@
 #
 #   tools/benchmark/generate-profiles.sh [extra Gradle arguments]
 #
-# Start from a clean install (docs/PERFORMANCE.md §2, §9): uninstall Pingogram, install nonMinifiedRelease and sign in
+# Start from a clean install (docs/PERFORMANCE.md §2, §9): uninstall BonkiGram, install nonMinifiedRelease and sign in
 # again. During collection Android seeds the profile from the one it keeps next to the installed app, from earlier
 # installs and runs, and only an uninstall removes it; without that, every regeneration carries the last profile
 # forward and the Startup Profile holds everything the Baseline Profile does. This deletes the committed
 # profiles and the plugin's per-test files, runs `./gradlew :app:generateBaselineProfile` with the arguments given (for
 # instance -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true, §9), and restores the committed profiles
-# with git if the run fails. Run it from anywhere in the repository, with the phone connected and Pingogram signed in.
+# with git if the run fails. Run it from anywhere in the repository, with the phone connected and BonkiGram signed in.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"

@@ -8,7 +8,7 @@ where no gallery looks, and runs PhotoEditorBenchmark (opening the editor and dr
 PhotoExportMemoryTest (the export's memory, in a test app of its own). Then it checks the results with compare.py.
 The photo is removed from the phone at the end, also when a run fails or is stopped with Ctrl+C.
 
-Run it with the phone connected and unlocked, in English, and a benchmarkRelease or nonMinifiedRelease of Pingogram
+Run it with the phone connected and unlocked, in English, and a benchmarkRelease or nonMinifiedRelease of BonkiGram
 signed in. It sends no message: the photo gets as far as Saved Messages' attach preview.
 
 Only the Python standard library; nothing is sent anywhere.
@@ -27,20 +27,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 WIDTH, HEIGHT = 8160, 6120
 
 # Where the tests read the photo: BenchmarkPhotoProvider.kt and PhotoExportMemoryTest.kt name the same path.
-PHONE_PHOTO = "/data/local/tmp/pingogram-benchmark-photo.jpg"
+PHONE_PHOTO = "/data/local/tmp/bonkigram-benchmark-photo.jpg"
 
 GRADLEW = os.path.join(ROOT, "gradlew.bat" if os.name == "nt" else "gradlew")
 TEST_CLASS = "-Pandroid.testInstrumentationRunnerArguments.class="
 RUNS = [
     [
         ":benchmark:connectedBenchmarkReleaseAndroidTest",
-        # Without it, Gradle uninstalls Pingogram after the run and the next one starts signed out.
+        # Without it, Gradle uninstalls BonkiGram after the run and the next one starts signed out.
         "-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true",
-        TEST_CLASS + "dev.kyralabs.pingogram.benchmark.PhotoEditorBenchmark",
+        TEST_CLASS + "dev.bonki.bonkigram.benchmark.PhotoEditorBenchmark",
     ],
     [
         ":core:data:connectedDebugAndroidTest",
-        TEST_CLASS + "dev.kyralabs.pingogram.core.data.attachment.PhotoExportMemoryTest",
+        TEST_CLASS + "dev.bonki.bonkigram.core.data.attachment.PhotoExportMemoryTest",
     ],
 ]
 RESULTS = [

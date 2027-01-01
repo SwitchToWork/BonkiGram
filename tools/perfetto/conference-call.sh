@@ -7,13 +7,13 @@
 # in front, then run this. It records a Perfetto trace with tools/perfetto/conference-call.pbtxt and writes
 # conference-call.perfetto-trace and device.txt into the output directory (default: ./conference-call-<date>), and
 # summary.txt where Perfetto's Python package is installed (pip install perfetto; summarize.py). The package defaults
-# to dev.kyralabs.pingogram.
+# to dev.bonki.bonkigram.
 set -euo pipefail
 
 out="${1:-conference-call-$(date +%Y%m%d-%H%M%S)}"
-package="${2:-dev.kyralabs.pingogram}"
+package="${2:-dev.bonki.bonkigram}"
 here="$(cd "$(dirname "$0")" && pwd)"
-device_trace=/data/misc/perfetto-traces/pingogram-conference-call.perfetto-trace
+device_trace=/data/misc/perfetto-traces/bonkigram-conference-call.perfetto-trace
 
 command -v adb >/dev/null || { echo "adb is not on the PATH." >&2; exit 1; }
 adb get-state >/dev/null || { echo "No device: connect the phone with USB debugging on." >&2; exit 1; }
@@ -28,7 +28,7 @@ mkdir -p "$out"
 } > "$out/device.txt"
 
 echo "Recording for 3 minutes. Keep the call going with its screen in front."
-sed 's/dev\.kyralabs\.pingogram/'"$package"'/' "$here/conference-call.pbtxt" |
+sed 's/dev\.bonki\.bonkigram/'"$package"'/' "$here/conference-call.pbtxt" |
   adb shell perfetto --txt -c - -o "$device_trace"
 adb pull "$device_trace" "$out/conference-call.perfetto-trace" >/dev/null
 adb shell rm -f "$device_trace"

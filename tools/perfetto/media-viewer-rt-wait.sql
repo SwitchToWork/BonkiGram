@@ -21,7 +21,7 @@ SELECT
   ROW_NUMBER() OVER (PARTITION BY s.name ORDER BY s.ts) AS n,
   COALESCE((SELECT MAX(i.ts) FROM slice AS i JOIN thread_track AS tt ON i.track_id = tt.id JOIN thread USING (utid)
             JOIN process USING (upid)
-            WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.is_main_thread
+            WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.is_main_thread
               AND i.name LIKE 'deliverInputEvent%' AND i.ts <= s.ts AND i.ts > s.ts - 300000000), s.ts) AS start_ts,
   COALESCE((SELECT t.ts + t.dur FROM slice AS t
             WHERE t.name = CASE s.name WHEN 'openMedia' THEN 'overlayEnter' ELSE 'overlayExit' END
@@ -58,7 +58,7 @@ JOIN slice AS e ON e.ts >= w.start_ts AND e.ts < w.end_ts
 JOIN thread_track AS tt ON e.track_id = tt.id
 JOIN thread USING (utid)
 JOIN process USING (upid)
-WHERE process.name LIKE 'dev.kyralabs.pingogram%'
+WHERE process.name LIKE 'dev.bonki.bonkigram%'
   AND ((thread.is_main_thread AND e.name = 'postAndWait')
     OR e.name = 'CreateGraphicsPipeline'
     OR e.name GLOB 'Texture upload*'

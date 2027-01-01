@@ -30,29 +30,29 @@ SELECT
   ROUND(s.dur / 1e6, 1) AS section_ms,
   (SELECT COUNT(*) FROM slice AS f JOIN thread_track AS tt ON f.track_id = tt.id JOIN thread USING (utid)
    JOIN process USING (upid)
-   WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.is_main_thread
+   WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.is_main_thread
      AND f.name LIKE 'Choreographer#doFrame%' AND f.depth = 0
      AND f.ts < s.ts + s.dur AND f.ts + f.dur > s.ts) AS main_frames,
   ROUND((SELECT MAX(f.dur) FROM slice AS f JOIN thread_track AS tt ON f.track_id = tt.id JOIN thread USING (utid)
    JOIN process USING (upid)
-   WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.is_main_thread
+   WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.is_main_thread
      AND f.name LIKE 'Choreographer#doFrame%' AND f.depth = 0
      AND f.ts < s.ts + s.dur AND f.ts + f.dur > s.ts) / 1e6, 1) AS main_frame_max_ms,
   ROUND((SELECT MIN(ranked.dur) FROM (
      SELECT f.dur, PERCENT_RANK() OVER (ORDER BY f.dur) AS rank
      FROM slice AS f JOIN thread_track AS tt ON f.track_id = tt.id JOIN thread USING (utid) JOIN process USING (upid)
-     WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.is_main_thread
+     WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.is_main_thread
        AND f.name LIKE 'Choreographer#doFrame%' AND f.depth = 0
        AND f.ts < s.ts + s.dur AND f.ts + f.dur > s.ts) AS ranked WHERE ranked.rank >= 0.9) / 1e6, 1)
     AS main_frame_p90_ms,
   (SELECT COUNT(*) FROM slice AS d JOIN thread_track AS tt ON d.track_id = tt.id JOIN thread USING (utid)
    JOIN process USING (upid)
-   WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.name = 'RenderThread'
+   WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.name = 'RenderThread'
      AND d.name GLOB 'DrawFrame*' AND d.depth = 0
      AND d.ts < s.ts + s.dur AND d.ts + d.dur > s.ts) AS render_frames,
   ROUND((SELECT MAX(d.dur) FROM slice AS d JOIN thread_track AS tt ON d.track_id = tt.id JOIN thread USING (utid)
    JOIN process USING (upid)
-   WHERE process.name LIKE 'dev.kyralabs.pingogram%' AND thread.name = 'RenderThread'
+   WHERE process.name LIKE 'dev.bonki.bonkigram%' AND thread.name = 'RenderThread'
      AND d.name GLOB 'DrawFrame*' AND d.depth = 0
      AND d.ts < s.ts + s.dur AND d.ts + d.dur > s.ts) / 1e6, 1) AS render_frame_max_ms
 FROM slice AS s
@@ -72,7 +72,7 @@ FROM slice AS s
 JOIN actual_frame_timeline_slice AS f ON f.ts < s.ts + s.dur AND f.ts + f.dur > s.ts
 JOIN process ON f.upid = process.upid
 WHERE s.name IN ('openMedia', 'overlayEnter', 'closeMedia', 'overlayExit')
-  AND process.name LIKE 'dev.kyralabs.pingogram%'
+  AND process.name LIKE 'dev.bonki.bonkigram%'
 GROUP BY s.name
 ORDER BY s.name;
 
@@ -92,7 +92,7 @@ JOIN thread_track AS tt ON f.track_id = tt.id
 JOIN thread USING (utid)
 JOIN process USING (upid)
 WHERE s.name IN ('openMedia', 'overlayEnter', 'closeMedia', 'overlayExit')
-  AND process.name LIKE 'dev.kyralabs.pingogram%'
+  AND process.name LIKE 'dev.bonki.bonkigram%'
   AND thread.is_main_thread
   AND f.depth BETWEEN 1 AND 3
   AND f.name NOT LIKE 'Choreographer#doFrame%'
@@ -115,7 +115,7 @@ JOIN thread_track AS tt ON d.track_id = tt.id
 JOIN thread USING (utid)
 JOIN process USING (upid)
 WHERE s.name IN ('openMedia', 'overlayEnter', 'closeMedia', 'overlayExit')
-  AND process.name LIKE 'dev.kyralabs.pingogram%'
+  AND process.name LIKE 'dev.bonki.bonkigram%'
   AND thread.name = 'RenderThread'
   AND d.depth BETWEEN 0 AND 2
 GROUP BY s.name, d.name
@@ -134,7 +134,7 @@ JOIN sched ON sched.ts < s.ts + s.dur AND sched.ts + sched.dur > s.ts
 JOIN thread USING (utid)
 JOIN process USING (upid)
 WHERE s.name IN ('openMedia', 'overlayEnter', 'closeMedia', 'overlayExit')
-  AND process.name LIKE 'dev.kyralabs.pingogram%'
+  AND process.name LIKE 'dev.bonki.bonkigram%'
 GROUP BY s.name, thread.name
 HAVING cpu_ms >= 1
 ORDER BY s.name, cpu_ms DESC
@@ -148,7 +148,7 @@ SELECT
   thread_state.state,
   ROUND(SUM(MIN(thread_state.ts + thread_state.dur, s.ts + s.dur) - MAX(thread_state.ts, s.ts)) / 1e6, 1) AS ms
 FROM slice AS s
-JOIN process ON process.name LIKE 'dev.kyralabs.pingogram%'
+JOIN process ON process.name LIKE 'dev.bonki.bonkigram%'
 JOIN thread ON thread.upid = process.upid AND thread.is_main_thread
 JOIN thread_state ON thread_state.utid = thread.utid
   AND thread_state.ts < s.ts + s.dur AND thread_state.ts + thread_state.dur > s.ts

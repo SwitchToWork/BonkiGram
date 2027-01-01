@@ -13,14 +13,14 @@
 # measure-first.sql).
 param(
     [string]$Out = "measure-first-$(Get-Date -Format 'yyyyMMdd-HHmmss')",
-    [string]$Package = "dev.kyralabs.pingogram",
+    [string]$Package = "dev.bonki.bonkigram",
     [int]$Seconds = 120
 )
 $ErrorActionPreference = "Stop"
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$deviceTrace = "/data/misc/perfetto-traces/pingogram-measure-first.perfetto-trace"
-$deviceConfig = "/data/local/tmp/pingogram-measure-first.pbtxt"
+$deviceTrace = "/data/misc/perfetto-traces/bonkigram-measure-first.perfetto-trace"
+$deviceConfig = "/data/local/tmp/bonkigram-measure-first.pbtxt"
 
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { throw "adb is not on the PATH." }
 adb get-state | Out-Null
@@ -41,7 +41,7 @@ $packageInfo = adb shell dumpsys package $Package
 ) | Set-Content -Path (Join-Path $Out "device.txt")
 
 $config = (Get-Content -Raw -Path (Join-Path $here "measure-first.pbtxt")) `
-    -replace "dev\.kyralabs\.pingogram", $Package `
+    -replace "dev\.bonki\.bonkigram", $Package `
     -replace "(?m)^duration_ms: .*$", "duration_ms: $($Seconds * 1000)"
 $localConfig = Join-Path (Resolve-Path -LiteralPath $Out).Path "measure-first.pbtxt"
 # Unix line ends: Perfetto reads the file on the phone.

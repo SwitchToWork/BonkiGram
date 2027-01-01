@@ -38,7 +38,7 @@ def dump_permissions(aapt2, apk):
 def problems(version, dist, stores, dump):
     """What is wrong with the release's APKs, one line each; [dump] gives `aapt2 dump permissions` for an APK's path."""
     github = {asset_name(version, abi, flavor) for flavor in FLAVORS for abi in ABIS}
-    for_stores = {f"pingogram-{version}-{store}.apk" for store in STORES}
+    for_stores = {f"bonkigram-{version}-{store}.apk" for store in STORES}
     found = []
     for directory, expected, updates_itself in ((dist, github, True), (stores, for_stores, False)):
         present = {path.name for path in directory.glob("*.apk")}
@@ -47,7 +47,7 @@ def problems(version, dist, stores, dump):
         for name in sorted(expected & present):
             permissions = requested_permissions(dump(directory / name))
             if not permissions:
-                found.append(f"aapt2 names no permission of {name}, though Pingogram requests some")
+                found.append(f"aapt2 names no permission of {name}, though BonkiGram requests some")
             elif updates_itself and PERMISSION not in permissions:
                 found.append(f"{name} has no updater: its users would never get another update")
             elif not updates_itself and PERMISSION in permissions:

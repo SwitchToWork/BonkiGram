@@ -11,15 +11,15 @@
 #
 # It writes measure-first.perfetto-trace and device.txt into the output directory (default: ./measure-first-<date>),
 # and summary.txt where Perfetto's Python package is installed (pip install perfetto; summarize.py with
-# measure-first.sql). The package defaults to dev.kyralabs.pingogram.
+# measure-first.sql). The package defaults to dev.bonki.bonkigram.
 set -euo pipefail
 
 out="${1:-measure-first-$(date +%Y%m%d-%H%M%S)}"
-package="${2:-dev.kyralabs.pingogram}"
+package="${2:-dev.bonki.bonkigram}"
 seconds="${3:-120}"
 here="$(cd "$(dirname "$0")" && pwd)"
-device_trace=/data/misc/perfetto-traces/pingogram-measure-first.perfetto-trace
-device_config=/data/local/tmp/pingogram-measure-first.pbtxt
+device_trace=/data/misc/perfetto-traces/bonkigram-measure-first.perfetto-trace
+device_config=/data/local/tmp/bonkigram-measure-first.pbtxt
 
 command -v adb >/dev/null || { echo "adb is not on the PATH." >&2; exit 1; }
 adb get-state >/dev/null || { echo "No device: connect the phone with USB debugging on." >&2; exit 1; }
@@ -36,7 +36,7 @@ mkdir -p "$out"
   echo "battery saver: $(adb shell settings get global low_power | tr -d '\r')"
 } > "$out/device.txt"
 
-sed -e 's/dev\.kyralabs\.pingogram/'"$package"'/' -e "s/^duration_ms: .*/duration_ms: $(( seconds * 1000 ))/" \
+sed -e 's/dev\.bonki\.bonkigram/'"$package"'/' -e "s/^duration_ms: .*/duration_ms: $(( seconds * 1000 ))/" \
   "$here/measure-first.pbtxt" > "$out/measure-first.pbtxt"
 adb push "$out/measure-first.pbtxt" "$device_config" >/dev/null
 # In the background on the phone, so it records while you use the app; it stops after duration_ms.

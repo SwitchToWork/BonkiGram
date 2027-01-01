@@ -24,7 +24,7 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
-        // The TDLib AAR, and nothing else from here: the pingogram.tdlib plugin (build-logic PrebuiltAar.TDLIB)
+        // The TDLib AAR, and nothing else from here: the bonkigram.tdlib plugin (build-logic PrebuiltAar.TDLIB)
         // downloads it into this git-ignored directory when :core:tdlib's dependencies are resolved (docs/TDLIB.md).
         exclusiveContent {
             forRepository {
@@ -35,7 +35,7 @@ dependencyResolutionManagement {
             }
             filter { includeGroup("org.drinkless") }
         }
-        // The call engine's AAR (NTgCalls), and nothing else from here: the pingogram.ntgcalls plugin (build-logic
+        // The call engine's AAR (NTgCalls), and nothing else from here: the bonkigram.ntgcalls plugin (build-logic
         // PrebuiltAar.NTGCALLS) installs it like TDLib's; its group never comes from Maven Central
         // (docs/adr/0015-call-media-engine.md).
         exclusiveContent {
@@ -50,9 +50,9 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "pingogram"
+rootProject.name = "bonkigram"
 
-// Also a regular included build, so `libs.pingogram.detekt.rules` resolves to build-logic/detekt-rules.
+// Also a regular included build, so `libs.bonkigram.detekt.rules` resolves to build-logic/detekt-rules.
 includeBuild("build-logic")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")

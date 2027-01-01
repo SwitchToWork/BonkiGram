@@ -36,7 +36,7 @@ data_sources {
       atrace_categories: "am"
       atrace_categories: "input"
       atrace_categories: "binder_driver"
-      atrace_apps: "dev.kyralabs.pingogram"
+      atrace_apps: "dev.bonki.bonkigram"
       buffer_size_kb: 16384
       drain_period_ms: 250
     }

@@ -62,10 +62,10 @@ lottie = "6.7.1"
 # FCM push in the gms flavor only (REQUIREMENTS.md FR-N3, approved by the owner; docs/adr/0004-push-delivery.md): the BOM
 # pins firebase-messaging and the Firebase and Play services libraries it brings. No other Firebase product.
 firebaseBom = "35.0.2"
-# detekt-cli runs in its own JVM (pingogram.detekt), so its embedded Kotlin compiler never meets ours.
+# detekt-cli runs in its own JVM (bonkigram.detekt), so its embedded Kotlin compiler never meets ours.
 detekt = "1.23.8"
 # The Google Services plugin turns the owner's git-ignored google-services.json into the resources Firebase reads;
-# :app applies it only when the file exists (pingogram.android.gms, docs/adr/0004-push-delivery.md).
+# :app applies it only when the file exists (bonkigram.android.gms, docs/adr/0004-push-delivery.md).
 googleServices = "4.5.0"
 gradleVersionsPlugin = "0.67.0"
 # Gradle Play Publisher: the optional upload of release.yml's Play bundle (docs/PLAY_STORE.md §7).
@@ -80,7 +80,7 @@ kotlinxCollectionsImmutable = "0.5.2"
 kotlinxCoroutines = "1.11.0"
 kotlinxSerialization = "1.13.0"
 ksp = "2.3.14"
-# ktlint engine used by the ktlint Gradle plugin (pingogram.ktlint)
+# ktlint engine used by the ktlint Gradle plugin (bonkigram.ktlint)
 ktlint = "1.8.0"
 ktlintGradlePlugin = "14.2.0"
 # Not the BOM's: its material3 1.4.0 keeps the Expressive API (MotionScheme.expressive(), MaterialShapes,
@@ -96,20 +96,20 @@ material3 = "1.5.0"
 media3 = "1.11.1"
 # pytgcalls/ntgcalls commit (NTgCalls 3.0.5), the call engine (docs/adr/0015-call-media-engine.md); keep in sync with
 # .github/workflows/ntgcalls.yml → NTGCALLS_COMMIT
-ntgcalls = "e8ab467185017827625f664d024824947b5c5d5f-pingogram2"
+ntgcalls = "e8ab467185017827625f664d024824947b5c5d5f-bonkigram2"
 # SHA-256 of ntgcalls-<first 10 chars of the commit>.aar from SHA256SUMS.txt of that GitHub release, verified by
-# build-logic (pingogram.ntgcalls) like tdlibAarSha256; pingogram.ntgcalls.aar replaces it with a self-built AAR.
+# build-logic (bonkigram.ntgcalls) like tdlibAarSha256; bonkigram.ntgcalls.aar replaces it with a self-built AAR.
 ntgcallsAarSha256 = "a39e38fc92828f48d7978aa88592b384ed00257ca1d1922036e28f835a333a74"
 robolectric = "4.17"
 roborazzi = "1.78.0"
 # tdlib/td commit (TDLib 1.8.70); keep in sync with .github/workflows/tdlib.yml → TDLIB_COMMIT
 tdlib = "23383aef218a3123f02b744bfa91bde21056a814"
 # SHA-256 of tdlib-<first 10 chars of the commit>.aar from SHA256SUMS.txt of that GitHub release (docs/TDLIB.md).
-# Not a dependency version: build-logic (pingogram.tdlib) verifies the downloaded AAR against it. "unpinned" (the
-# catalog allows no empty value) fails the build with instructions, unless pingogram.tdlib.aar is set.
+# Not a dependency version: build-logic (bonkigram.tdlib) verifies the downloaded AAR against it. "unpinned" (the
+# catalog allows no empty value) fails the build with instructions, unless bonkigram.tdlib.aar is set.
 tdlibAarSha256 = "3e970c026c8776c8f0dd19d78c5a32b649439a25b62d645baf54a74f3c81f7af"
 turbine = "1.2.1"
-# QR codes on the device: the encoder for the codes Pingogram shows (core:ui) and the decoder of the QR code scanner
+# QR codes on the device: the encoder for the codes BonkiGram shows (core:ui) and the decoder of the QR code scanner
 # (feature:scanner). Pure Java, no Android or network code; R8 keeps only what is used.
 zxing = "3.5.4"
 
@@ -194,9 +194,9 @@ roborazzi-compose = { group = "io.github.takahirom.roborazzi", name = "roborazzi
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 
-# Static analysis: detekt CLI run by pingogram.detekt, and our own rule set from build-logic/detekt-rules (no version)
+# Static analysis: detekt CLI run by bonkigram.detekt, and our own rule set from build-logic/detekt-rules (no version)
 detekt-cli = { group = "io.gitlab.arturbosch.detekt", name = "detekt-cli", version.ref = "detekt" }
-pingogram-detekt-rules = { group = "dev.kyralabs.pingogram.buildlogic", name = "detekt-rules" }
+bonkigram-detekt-rules = { group = "dev.bonki.bonkigram.buildlogic", name = "detekt-rules" }
 
 # Build-logic dependencies (compileOnly in build-logic/convention)
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "androidGradlePlugin" }
@@ -230,20 +230,20 @@ ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradlePlug
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 
 # Convention plugins defined in build-logic (no versions)
-pingogram-android-application = { id = "pingogram.android.application" }
-pingogram-android-compose = { id = "pingogram.android.compose" }
-pingogram-android-feature = { id = "pingogram.android.feature" }
-pingogram-android-gms = { id = "pingogram.android.gms" }
-pingogram-android-hilt = { id = "pingogram.android.hilt" }
-pingogram-android-library = { id = "pingogram.android.library" }
-pingogram-android-licenses = { id = "pingogram.android.licenses" }
-pingogram-android-locales = { id = "pingogram.android.locales" }
-pingogram-android-lint = { id = "pingogram.android.lint" }
-pingogram-android-roborazzi = { id = "pingogram.android.roborazzi" }
-pingogram-android-test = { id = "pingogram.android.test" }
-pingogram-detekt = { id = "pingogram.detekt" }
-pingogram-jvm-library = { id = "pingogram.jvm.library" }
-pingogram-kotlin-warnings = { id = "pingogram.kotlin.warnings" }
-pingogram-ktlint = { id = "pingogram.ktlint" }
-pingogram-ntgcalls = { id = "pingogram.ntgcalls" }
-pingogram-tdlib = { id = "pingogram.tdlib" }
+bonkigram-android-application = { id = "bonkigram.android.application" }
+bonkigram-android-compose = { id = "bonkigram.android.compose" }
+bonkigram-android-feature = { id = "bonkigram.android.feature" }
+bonkigram-android-gms = { id = "bonkigram.android.gms" }
+bonkigram-android-hilt = { id = "bonkigram.android.hilt" }
+bonkigram-android-library = { id = "bonkigram.android.library" }
+bonkigram-android-licenses = { id = "bonkigram.android.licenses" }
+bonkigram-android-locales = { id = "bonkigram.android.locales" }
+bonkigram-android-lint = { id = "bonkigram.android.lint" }
+bonkigram-android-roborazzi = { id = "bonkigram.android.roborazzi" }
+bonkigram-android-test = { id = "bonkigram.android.test" }
+bonkigram-detekt = { id = "bonkigram.detekt" }
+bonkigram-jvm-library = { id = "bonkigram.jvm.library" }
+bonkigram-kotlin-warnings = { id = "bonkigram.kotlin.warnings" }
+bonkigram-ktlint = { id = "bonkigram.ktlint" }
+bonkigram-ntgcalls = { id = "bonkigram.ntgcalls" }
+bonkigram-tdlib = { id = "bonkigram.tdlib" }

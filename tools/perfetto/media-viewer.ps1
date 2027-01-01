@@ -17,16 +17,16 @@
 # frames inside the overlayEnter and overlayExit sections.
 param(
     [string]$Out = "media-viewer-$(Get-Date -Format 'yyyyMMdd-HHmmss')",
-    [string]$Package = "dev.kyralabs.pingogram",
+    [string]$Package = "dev.bonki.bonkigram",
     [int]$Openings = 10,
     [int]$TapInsetDp = 48
 )
 $ErrorActionPreference = "Stop"
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$deviceTrace = "/data/misc/perfetto-traces/pingogram-media-viewer.perfetto-trace"
-$deviceConfig = "/data/local/tmp/pingogram-media-viewer.pbtxt"
-$deviceDump = "/data/local/tmp/pingogram-ui.xml"
+$deviceTrace = "/data/misc/perfetto-traces/bonkigram-media-viewer.perfetto-trace"
+$deviceConfig = "/data/local/tmp/bonkigram-media-viewer.pbtxt"
+$deviceDump = "/data/local/tmp/bonkigram-ui.xml"
 # Each opening and each closing gets this long to finish its transition and settle.
 $settle = 2
 
@@ -74,7 +74,7 @@ Write-Host "Photo bubble at [$($photo.Left),$($photo.Top)][$($photo.Right),$($ph
 $durationMs = ($Openings * 2 * ($settle + 1) + 10) * 1000
 Write-Host "Recording $Openings openings and closings (about $($durationMs / 1000) s). Leave the phone alone."
 $config = (Get-Content -Raw -Path (Join-Path $here "media-viewer.pbtxt")) `
-    -replace "dev\.kyralabs\.pingogram", $Package `
+    -replace "dev\.bonki\.bonkigram", $Package `
     -replace "(?m)^duration_ms: .*$", "duration_ms: $durationMs"
 $localConfig = Join-Path (Resolve-Path -LiteralPath $Out).Path "media-viewer.pbtxt"
 # Unix line ends: Perfetto reads the file on the phone.

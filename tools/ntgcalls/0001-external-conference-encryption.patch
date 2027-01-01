@@ -16,7 +16,7 @@ index 940692d..a38fb11 100644
 +        void forward_participant_requests();
 +
          std::shared_ptr<e2e::Session> session_;
-+        // Pingogram: set instead of session_ when TDLib keeps the call's blockchain and encrypts (init_external).
++        // BonkiGram: set instead of session_ when TDLib keeps the call's blockchain and encrypts (init_external).
 +        std::unique_ptr<ExternalEncryptor> external_, external_presentation_;
          wrtc::utils::synchronized_callback<void(wrtc::models::ParticipantsRequest)> request_participants_callback_;
  
@@ -37,7 +37,7 @@ index 0000000..42e1854
 +++ b/ntgcalls/include/ntgcalls/instances/external_encryptor.hpp
 @@ -0,0 +1,30 @@
 +//
-+// Pingogram: an encryptor whose work is done outside NTgCalls (TDLib), for conference calls that TDLib runs.
++// BonkiGram: an encryptor whose work is done outside NTgCalls (TDLib), for conference calls that TDLib runs.
 +//
 +
 +#pragma once
@@ -74,7 +74,7 @@ index 332384a..3bf3fb7 100644
  
          [[ntg::async]] p2p::ConferenceJoinParams init_conference(int64_t chat_id, int64_t user_id, const std::optional<bytes::binary>& last_block);
  
-+        // Pingogram: a conference call whose blockchain and encryption TDLib keeps (ExternalEncryptor). Turns the chat's
++        // BonkiGram: a conference call whose blockchain and encryption TDLib keeps (ExternalEncryptor). Turns the chat's
 +        // one-to-one call into it when there is one; returns the join payload.
 +        [[ntg::async]] std::string init_external_conference(int64_t chat_id);
 +
@@ -203,7 +203,7 @@ index 0000000..21e7234
 +++ b/ntgcalls/src/instances/external_encryptor.cpp
 @@ -0,0 +1,38 @@
 +//
-+// Pingogram: an encryptor whose work is done outside NTgCalls (TDLib).
++// BonkiGram: an encryptor whose work is done outside NTgCalls (TDLib).
 +//
 +
 +#include <mutex>
@@ -278,7 +278,7 @@ index 0000000..11ff6ae
 +package io.github.pytgcalls;
 +
 +/**
-+ * Pingogram: the encryption of conference calls started with {@code initExternalConference}, done outside NTgCalls.
++ * BonkiGram: the encryption of conference calls started with {@code initExternalConference}, done outside NTgCalls.
 + * NTgCalls calls {@link Handler} on WebRTC's threads for every frame it sends and receives, and waits for the answer;
 + * an empty or null answer drops the frame. Set the handler after the native library is loaded (after the first
 + * {@code new NTgCalls()}).
@@ -332,7 +332,7 @@ index 0000000..d9c7f3d
 +++ b/targets/android/app/src/main/jni/external_encryption_jni.cpp
 @@ -0,0 +1,68 @@
 +//
-+// Pingogram: hands a conference call's frames to Java (ExternalEncryption), which has TDLib encrypt and decrypt them.
++// BonkiGram: hands a conference call's frames to Java (ExternalEncryption), which has TDLib encrypt and decrypt them.
 +//
 +
 +#include <jni.h>

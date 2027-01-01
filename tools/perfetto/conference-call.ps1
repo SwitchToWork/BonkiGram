@@ -9,13 +9,13 @@
 # summary.txt where Perfetto's Python package is installed (py -m pip install perfetto; summarize.py).
 param(
     [string]$Out = "conference-call-$(Get-Date -Format 'yyyyMMdd-HHmmss')",
-    [string]$Package = "dev.kyralabs.pingogram"
+    [string]$Package = "dev.bonki.bonkigram"
 )
 $ErrorActionPreference = "Stop"
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$deviceTrace = "/data/misc/perfetto-traces/pingogram-conference-call.perfetto-trace"
-$deviceConfig = "/data/local/tmp/pingogram-conference-call.pbtxt"
+$deviceTrace = "/data/misc/perfetto-traces/bonkigram-conference-call.perfetto-trace"
+$deviceConfig = "/data/local/tmp/bonkigram-conference-call.pbtxt"
 
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) { throw "adb is not on the PATH." }
 adb get-state | Out-Null
@@ -33,7 +33,7 @@ $packageInfo = adb shell dumpsys package $Package
 ) | Set-Content -Path (Join-Path $Out "device.txt")
 
 Write-Host "Recording for 3 minutes. Keep the call going with its screen in front."
-$config = (Get-Content -Raw -Path (Join-Path $here "conference-call.pbtxt")) -replace "dev\.kyralabs\.pingogram", $Package
+$config = (Get-Content -Raw -Path (Join-Path $here "conference-call.pbtxt")) -replace "dev\.bonki\.bonkigram", $Package
 $localConfig = Join-Path (Resolve-Path -LiteralPath $Out).Path "conference-call.pbtxt"
 # Unix line ends: Perfetto reads the file on the phone.
 [System.IO.File]::WriteAllText($localConfig, $config.Replace("`r`n", "`n"))

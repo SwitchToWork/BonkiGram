@@ -63,7 +63,7 @@ A sentence before the first heading.
 
 def badging(version=VERSION, code=2100000, min_sdk="minSdkVersion:'26'"):
     return (
-        f"package: name='dev.kyralabs.pingogram' versionCode='{code}' versionName='{version}' "
+        f"package: name='dev.bonki.bonkigram' versionCode='{code}' versionName='{version}' "
         f"platformBuildVersionName='17' compileSdkVersion='37'\n{min_sdk}\ntargetSdkVersion:'36'\n"
     )
 
@@ -78,7 +78,7 @@ class UpdateFileTest(unittest.TestCase):
     def add_apks(self, version):
         for suffix in ("", "-gms"):
             for abi in ("arm64-v8a", "armeabi-v7a", "x86_64", "universal"):
-                name = f"pingogram-{version}-{abi}{suffix}.apk"
+                name = f"bonkigram-{version}-{abi}{suffix}.apk"
                 (self.dist / name).write_bytes(name.encode() * 3)
 
     def build(self, changelog=CHANGELOG, version=VERSION, output=None):
@@ -90,7 +90,7 @@ class UpdateFileTest(unittest.TestCase):
         uf.update_file(VERSION, self.dist, CHANGELOG, lambda apk: asked.append(apk.name) or badging())
         document = self.build(output=badging(min_sdk="sdkVersion:'28'"))
 
-        self.assertEqual(asked, ["pingogram-2.10.0-universal.apk"])
+        self.assertEqual(asked, ["bonkigram-2.10.0-universal.apk"])
         self.assertEqual(
             list(document), ["format", "versionName", "versionCode", "minSdk", "date", "notes", "files"]
         )
@@ -106,7 +106,7 @@ class UpdateFileTest(unittest.TestCase):
         self.assertEqual(
             [(file["flavor"], file["abi"], file["name"]) for file in files],
             [
-                (flavor, abi, f"pingogram-2.10.0-{abi}{suffix}.apk")
+                (flavor, abi, f"bonkigram-2.10.0-{abi}{suffix}.apk")
                 for flavor, suffix in (("foss", ""), ("gms", "-gms"))
                 for abi in ("arm64-v8a", "armeabi-v7a", "x86_64", "universal")
             ],
@@ -118,17 +118,17 @@ class UpdateFileTest(unittest.TestCase):
 
     def test_other_files_beside_the_apks_do_not_matter(self):
         (self.dist / "SHA256SUMS.txt").write_text("")
-        (self.dist / "pingogram-2.10.0-gmsRelease.aab").write_text("")
+        (self.dist / "bonkigram-2.10.0-gmsRelease.aab").write_text("")
 
         self.assertEqual(len(self.build()["files"]), 8)
 
     def test_fails_when_a_file_is_missing_or_unexpected(self):
-        (self.dist / "pingogram-2.10.0-x86_64-gms.apk").rename(self.dist / "pingogram-2.10.0-x86-gms.apk")
+        (self.dist / "bonkigram-2.10.0-x86_64-gms.apk").rename(self.dist / "bonkigram-2.10.0-x86-gms.apk")
 
         with self.assertRaises(uf.UpdateFileError) as error:
             self.build()
-        self.assertIn("pingogram-2.10.0-x86_64-gms.apk is missing", str(error.exception))
-        self.assertIn("pingogram-2.10.0-x86-gms.apk is unexpected", str(error.exception))
+        self.assertIn("bonkigram-2.10.0-x86_64-gms.apk is missing", str(error.exception))
+        self.assertIn("bonkigram-2.10.0-x86-gms.apk is unexpected", str(error.exception))
 
     def test_fails_when_the_apk_is_not_the_versions(self):
         for output in (badging(code=2100002), badging(code=2090100), badging(version="2.9.0"), "nothing"):
@@ -220,7 +220,7 @@ class UpdateFileTest(unittest.TestCase):
             self.assertFalse((self.dist / "update.json").exists())
             self.assertEqual(uf.main([*arguments, VERSION]), 0)
 
-        self.assertIn("::error::pingogram-2.11.0-arm64-v8a.apk is missing", output.getvalue())
+        self.assertIn("::error::bonkigram-2.11.0-arm64-v8a.apk is missing", output.getvalue())
         self.assertEqual(json.loads((self.dist / "update.json").read_text())["versionCode"], 2100000)
 
 

@@ -1,4 +1,4 @@
-# Records Pingogram's cold and warm starts on a phone connected with adb (docs/PERFORMANCE.md §2, §9): the PowerShell
+# Records BonkiGram's cold and warm starts on a phone connected with adb (docs/PERFORMANCE.md §2, §9): the PowerShell
 # twin of startup.sh, for Windows.
 #
 #   powershell -ExecutionPolicy Bypass -File tools\perfetto\startup.ps1 [-Out <directory>] [-Package <id>] [-Starts <n>]
@@ -14,15 +14,15 @@
 # in https://ui.perfetto.dev (read in the browser, not uploaded), or query it with tools\perfetto\startup.sql.
 param(
     [string]$Out = "startup-$(Get-Date -Format 'yyyyMMdd-HHmmss')",
-    [string]$Package = "dev.kyralabs.pingogram",
+    [string]$Package = "dev.bonki.bonkigram",
     [int]$Starts = 5
 )
 $ErrorActionPreference = "Stop"
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$deviceTrace = "/data/misc/perfetto-traces/pingogram-startup.perfetto-trace"
-$deviceConfig = "/data/local/tmp/pingogram-startup.pbtxt"
-$activity = "$Package/dev.kyralabs.pingogram.MainActivity"
+$deviceTrace = "/data/misc/perfetto-traces/bonkigram-startup.perfetto-trace"
+$deviceConfig = "/data/local/tmp/bonkigram-startup.pbtxt"
+$activity = "$Package/dev.bonki.bonkigram.MainActivity"
 # Each start gets this long to finish drawing and settle before the next one.
 $settle = 6
 
@@ -58,7 +58,7 @@ function Invoke-Start([string]$label, [string[]]$flags = @()) {
 $durationMs = ($Starts * 2 * ($settle + 4) + 15) * 1000
 Write-Host "Recording $Starts cold and $Starts warm starts (about $($durationMs / 1000) s). Leave the phone alone."
 $config = (Get-Content -Raw -Path (Join-Path $here "startup.pbtxt")) `
-    -replace "dev\.kyralabs\.pingogram", $Package `
+    -replace "dev\.bonki\.bonkigram", $Package `
     -replace "(?m)^duration_ms: .*$", "duration_ms: $durationMs"
 $localConfig = Join-Path (Resolve-Path -LiteralPath $Out).Path "startup.pbtxt"
 # Unix line ends: Perfetto reads the file on the phone.
