@@ -1,7 +1,7 @@
 import com.android.build.api.dsl.LibraryExtension
 import dev.bonki.bonkigram.buildlogic.BonkiGramAndroid
-import dev.bonki.bonkigram.buildlogic.configureKotlinAndroid
 import dev.bonki.bonkigram.buildlogic.bonkigramNamespace
+import dev.bonki.bonkigram.buildlogic.configureKotlinAndroid
 import dev.bonki.bonkigram.buildlogic.registerIconSourcesCheck
 import org.gradle.api.Plugin
 import org.gradle.api.Project

@@ -10,9 +10,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.bonki.bonkigram.core.common.ApplicationScope
+import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
 import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.FirstFrameGate
-import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
 import dev.bonki.bonkigram.core.domain.focus.FocusGate
 import dev.bonki.bonkigram.core.domain.model.ActiveNotifications
 import dev.bonki.bonkigram.core.domain.model.AuthStep

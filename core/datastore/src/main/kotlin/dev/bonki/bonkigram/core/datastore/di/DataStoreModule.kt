@@ -13,8 +13,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.datastore.DataStoreAccountNotificationsRepository
 import dev.bonki.bonkigram.core.datastore.DataStoreAppearanceRepository
 import dev.bonki.bonkigram.core.datastore.DataStoreAutoDownloadRepository

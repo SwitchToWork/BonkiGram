@@ -28,8 +28,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.bonki.bonkigram.core.domain.model.EmojiCategory
 import dev.bonki.bonkigram.core.domain.model.EmojiGroup
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import dev.bonki.bonkigram.feature.settings.R

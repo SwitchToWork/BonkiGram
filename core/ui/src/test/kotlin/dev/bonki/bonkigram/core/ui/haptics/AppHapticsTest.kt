@@ -23,8 +23,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import dev.bonki.bonkigram.core.testing.RecordingHaptics
-import dev.bonki.bonkigram.core.ui.component.ComponentActivityRegistration
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.ComponentActivityRegistration
 import dev.bonki.bonkigram.core.ui.theme.BonkiGramDarkTheme
 import dev.bonki.bonkigram.core.ui.theme.BonkiGramTheme
 import org.junit.Assert.assertEquals

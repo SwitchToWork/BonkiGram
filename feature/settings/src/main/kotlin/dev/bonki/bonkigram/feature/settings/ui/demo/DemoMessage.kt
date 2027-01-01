@@ -16,8 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import dev.bonki.bonkigram.core.ui.theme.VividAvatarPalette
-import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
+import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing
 

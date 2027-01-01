@@ -50,8 +50,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics
 import dev.bonki.bonkigram.core.ui.link.rememberAppUriHandler
 import dev.bonki.bonkigram.core.ui.text.bidiIsolated

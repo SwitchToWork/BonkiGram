@@ -1,7 +1,7 @@
 import com.android.build.api.dsl.TestExtension
 import dev.bonki.bonkigram.buildlogic.BonkiGramAndroid
-import dev.bonki.bonkigram.buildlogic.configureAndroidCompilation
 import dev.bonki.bonkigram.buildlogic.bonkigramNamespace
+import dev.bonki.bonkigram.buildlogic.configureAndroidCompilation
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply

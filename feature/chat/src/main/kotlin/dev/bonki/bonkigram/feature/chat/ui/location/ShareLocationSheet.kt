@@ -50,8 +50,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import dev.bonki.bonkigram.core.domain.model.DeviceLocation
 import dev.bonki.bonkigram.core.domain.model.SendOptions
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics
 import dev.bonki.bonkigram.core.ui.text.numericContent
 import dev.bonki.bonkigram.core.ui.theme.sizes

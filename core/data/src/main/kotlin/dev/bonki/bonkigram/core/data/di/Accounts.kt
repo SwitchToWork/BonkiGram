@@ -3,8 +3,8 @@ package dev.bonki.bonkigram.core.data.di
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.bonki.bonkigram.core.common.ApplicationScope
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.data.account.AccountRegistry
 import dev.bonki.bonkigram.core.data.account.AccountRegistryFile

@@ -2,8 +2,8 @@ package dev.bonki.bonkigram.core.notifications
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.domain.repository.AccountGraphs
 import dev.bonki.bonkigram.core.domain.repository.AccountRepositories
 import dev.bonki.bonkigram.core.domain.repository.AppearanceRepository

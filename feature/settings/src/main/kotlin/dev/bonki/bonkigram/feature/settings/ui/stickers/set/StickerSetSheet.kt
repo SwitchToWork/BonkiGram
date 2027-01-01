@@ -59,8 +59,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.domain.model.Sticker
 import dev.bonki.bonkigram.core.domain.model.StickerSetKind
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.sticker.StickerCover
 import dev.bonki.bonkigram.core.ui.text.errorMessage
 import dev.bonki.bonkigram.core.ui.text.isDebuggable

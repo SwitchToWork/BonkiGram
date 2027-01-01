@@ -2,8 +2,8 @@ package dev.bonki.bonkigram.core.tdlib
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.Default
+import dev.bonki.bonkigram.core.common.Dispatcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope

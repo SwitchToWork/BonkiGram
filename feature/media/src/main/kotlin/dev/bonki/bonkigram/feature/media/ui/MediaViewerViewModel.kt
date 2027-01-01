@@ -7,8 +7,8 @@ import androidx.media3.common.Player
 import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.bonki.bonkigram.core.common.ApplicationScope
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.Default
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.common.result.map

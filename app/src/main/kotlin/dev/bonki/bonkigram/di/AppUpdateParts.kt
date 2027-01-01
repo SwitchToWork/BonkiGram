@@ -3,8 +3,8 @@ package dev.bonki.bonkigram.di
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.bonki.bonkigram.BuildConfig
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.time.WallClock
 import dev.bonki.bonkigram.core.data.update.AppUpdater
 import dev.bonki.bonkigram.core.datastore.AppUpdateStoreFactory

@@ -3,8 +3,8 @@ package dev.bonki.bonkigram.feature.chat.ui.panel
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

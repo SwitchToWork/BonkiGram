@@ -40,8 +40,8 @@ import dev.bonki.bonkigram.core.ui.text.UiText
 import dev.bonki.bonkigram.core.ui.text.resolve
 import dev.bonki.bonkigram.core.ui.text.userContent
 import dev.bonki.bonkigram.core.ui.theme.BubbleColors
-import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
+import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.theme.senderNameColor
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing

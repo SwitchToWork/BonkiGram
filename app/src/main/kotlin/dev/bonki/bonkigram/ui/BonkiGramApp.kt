@@ -97,8 +97,8 @@ import dev.bonki.bonkigram.feature.feedback.navigation.navigateToFeedback
 import dev.bonki.bonkigram.feature.media.navigation.navigateToPhotoEditor
 import dev.bonki.bonkigram.feature.profile.navigation.navigateToPollStatistics
 import dev.bonki.bonkigram.link.LinkDispatcher
-import dev.bonki.bonkigram.navigation.ChatToOpen
 import dev.bonki.bonkigram.navigation.BonkiGramNavHost
+import dev.bonki.bonkigram.navigation.ChatToOpen
 import dev.bonki.bonkigram.navigation.TopLevelDestination
 import dev.bonki.bonkigram.navigation.isFullScreen
 import dev.bonki.bonkigram.navigation.isInHierarchy

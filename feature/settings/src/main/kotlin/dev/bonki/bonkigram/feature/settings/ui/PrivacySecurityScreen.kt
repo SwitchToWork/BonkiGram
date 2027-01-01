@@ -44,6 +44,7 @@ import dev.bonki.bonkigram.core.ui.R as UiR
  * with the page it opens; [onBack] leaves the page.
  */
 @Composable
+@Suppress("LongMethod") // The page's state and events, its switches' and the cloud drafts'.
 internal fun PrivacySecurityRoute(
     onOpen: (PrivacySecurityPage) -> Unit,
     onBack: () -> Unit,
@@ -172,7 +173,7 @@ internal fun PrivacySecurityRoute(
  * - Account: the login email, the self-destruct timer of new chats, "Delete cloud drafts" ([drafts], after a
  *   destructive confirmation) and "Delete account" with how long the account may stay unused.
  */
-@Suppress("LongParameterList") // The page's state and events, its switches' and the cloud drafts'.
+@Suppress("LongParameterList", "LongMethod") // The page's state and events, its switches' and the cloud drafts'.
 @Composable
 internal fun PrivacySecurityScreen(
     state: PrivacySecurityUiState,
@@ -349,6 +350,7 @@ private fun PrivacySection(
 }
 
 /** The Privacy group's switches after its settings; each one null, and not shown, until it is read. */
+@Suppress("LongParameterList") // Every switch of the page, each null until read.
 private class PrivacySwitches(
     val cleanLinks: Boolean?,
     val onCleanLinksChange: (Boolean) -> Unit,

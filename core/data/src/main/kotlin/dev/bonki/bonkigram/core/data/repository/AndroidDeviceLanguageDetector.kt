@@ -9,8 +9,8 @@ import android.view.textclassifier.TextLanguage
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.domain.model.LanguageDetection
 import dev.bonki.bonkigram.core.domain.repository.DeviceLanguageDetector
 import kotlinx.coroutines.CoroutineDispatcher

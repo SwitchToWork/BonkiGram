@@ -35,8 +35,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.domain.model.AttachmentThumbnail
 import dev.bonki.bonkigram.feature.chat.ui.voice.amplitudeLevel
 import kotlinx.coroutines.CompletableDeferred

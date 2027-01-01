@@ -62,8 +62,8 @@ import coil3.request.ImageRequest
 import dev.bonki.bonkigram.core.domain.model.Attachment
 import dev.bonki.bonkigram.core.domain.model.AttachmentKind
 import dev.bonki.bonkigram.core.domain.model.SendOptions
-import dev.bonki.bonkigram.core.ui.component.CheckSwitch
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.CheckSwitch
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews

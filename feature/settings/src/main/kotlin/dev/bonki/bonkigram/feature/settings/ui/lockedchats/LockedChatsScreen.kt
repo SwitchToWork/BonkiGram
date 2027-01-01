@@ -24,8 +24,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.bonki.bonkigram.core.ui.component.Avatar
-import dev.bonki.bonkigram.core.ui.component.LocalChatLauncher
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.LocalChatLauncher
 import dev.bonki.bonkigram.core.ui.component.StateCrossfade
 import dev.bonki.bonkigram.core.ui.component.animateItem
 import dev.bonki.bonkigram.core.ui.text.bidiIsolated

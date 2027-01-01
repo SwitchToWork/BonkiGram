@@ -1,8 +1,8 @@
 package dev.bonki.bonkigram.core.data.attachment
 
 import dev.bonki.bonkigram.core.common.ApplicationScope
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.data.di.AccountScoped
 import dev.bonki.bonkigram.core.data.repository.TdlibUpdateCache
 import dev.bonki.bonkigram.core.data.updates.updateRouter

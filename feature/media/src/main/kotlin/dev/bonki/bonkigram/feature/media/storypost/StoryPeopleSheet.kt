@@ -56,8 +56,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.bonki.bonkigram.core.ui.component.Avatar
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.animateItem
 import dev.bonki.bonkigram.core.ui.component.performToggle
 import dev.bonki.bonkigram.core.ui.component.rememberItemMotion

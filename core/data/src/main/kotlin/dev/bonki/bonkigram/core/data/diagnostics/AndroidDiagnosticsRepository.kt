@@ -3,8 +3,8 @@ package dev.bonki.bonkigram.core.data.diagnostics
 import android.content.Context
 import android.os.Build
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.domain.model.AppInfo
 import dev.bonki.bonkigram.core.domain.model.CrashReport
 import dev.bonki.bonkigram.core.domain.model.DiagnosticReport

@@ -29,8 +29,8 @@ import dagger.hilt.android.testing.HiltTestApplication
 import dagger.hilt.android.testing.UninstallModules
 import dev.bonki.bonkigram.MainActivityUiState
 import dev.bonki.bonkigram.core.common.ApplicationScope
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.navigation.ChatsRoute
 import dev.bonki.bonkigram.core.navigation.MediaViewerRoute
 import dev.bonki.bonkigram.core.tdlib.AuthState

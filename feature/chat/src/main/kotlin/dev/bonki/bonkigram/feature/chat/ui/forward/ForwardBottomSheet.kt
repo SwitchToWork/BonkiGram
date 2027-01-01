@@ -49,9 +49,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.TextAlign
 import dev.bonki.bonkigram.core.common.result.DomainError
+import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.LoadMoreEffect
-import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.RefusalLine
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview

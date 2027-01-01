@@ -37,8 +37,8 @@ import dev.bonki.bonkigram.core.ui.component.StateCrossfade
 import dev.bonki.bonkigram.core.ui.sticker.EmojiStatus
 import dev.bonki.bonkigram.core.ui.text.resolve
 import dev.bonki.bonkigram.core.ui.text.userContent
-import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
+import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import dev.bonki.bonkigram.feature.chat.R

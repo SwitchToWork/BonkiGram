@@ -9,8 +9,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.Default
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.common.result.map

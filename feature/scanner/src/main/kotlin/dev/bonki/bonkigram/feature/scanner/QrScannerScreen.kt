@@ -78,9 +78,9 @@ import dev.bonki.bonkigram.core.domain.model.LinkTarget
 import dev.bonki.bonkigram.core.ui.component.StateCrossfade
 import dev.bonki.bonkigram.core.ui.component.performToggle
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics
+import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
 import dev.bonki.bonkigram.core.ui.theme.effectsEnter
 import dev.bonki.bonkigram.core.ui.theme.effectsExit
-import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import kotlinx.coroutines.launch

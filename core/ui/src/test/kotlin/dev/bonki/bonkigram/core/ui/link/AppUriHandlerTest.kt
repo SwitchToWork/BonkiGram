@@ -15,8 +15,8 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
-import dev.bonki.bonkigram.core.ui.component.ComponentActivityRegistration
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.ComponentActivityRegistration
 import dev.bonki.bonkigram.core.ui.theme.BonkiGramTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule

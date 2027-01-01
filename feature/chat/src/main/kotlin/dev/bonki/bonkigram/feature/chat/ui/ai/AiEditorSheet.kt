@@ -47,9 +47,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.CheckSwitch
 import dev.bonki.bonkigram.core.ui.component.GrowingVisibility
-import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.StateCrossfade
 import dev.bonki.bonkigram.core.ui.component.performToggle
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics

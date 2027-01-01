@@ -53,10 +53,10 @@ import dev.bonki.bonkigram.core.domain.usecase.OfferedChats
 import dev.bonki.bonkigram.core.navigation.WidgetChatPickerRoute
 import dev.bonki.bonkigram.core.ui.component.Avatar
 import dev.bonki.bonkigram.core.ui.component.AvatarShape
+import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.LoadMoreEffect
 import dev.bonki.bonkigram.core.ui.component.NoDialogWindowDim
-import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.SheetDialogProperties
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
 import dev.bonki.bonkigram.core.ui.text.errorText

@@ -65,8 +65,8 @@ import dev.bonki.bonkigram.core.ui.component.windowMargin
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
 import dev.bonki.bonkigram.core.ui.text.userContent
-import dev.bonki.bonkigram.core.ui.theme.experimentalTypography
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
+import dev.bonki.bonkigram.core.ui.theme.experimentalTypography
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import dev.bonki.bonkigram.feature.contacts.R

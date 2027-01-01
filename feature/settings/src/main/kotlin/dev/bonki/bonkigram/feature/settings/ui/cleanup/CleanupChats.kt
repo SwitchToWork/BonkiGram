@@ -1,7 +1,7 @@
 package dev.bonki.bonkigram.feature.settings.ui.cleanup
 
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.Default
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.common.time.WallClock
 import dev.bonki.bonkigram.core.domain.model.Chat

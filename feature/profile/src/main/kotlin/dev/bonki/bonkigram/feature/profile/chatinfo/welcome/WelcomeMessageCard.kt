@@ -42,8 +42,8 @@ import dev.bonki.bonkigram.core.ui.text.rememberFormattedTextStyles
 import dev.bonki.bonkigram.core.ui.text.spokenList
 import dev.bonki.bonkigram.core.ui.text.toAnnotatedString
 import dev.bonki.bonkigram.core.ui.text.userContent
-import dev.bonki.bonkigram.core.ui.theme.isAmoledBlack
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
+import dev.bonki.bonkigram.core.ui.theme.isAmoledBlack
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import dev.bonki.bonkigram.feature.profile.R

@@ -3,8 +3,8 @@ package dev.bonki.bonkigram.widget
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.bonki.bonkigram.core.common.ApplicationScope
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.domain.keyword.MutedWords
 import dev.bonki.bonkigram.core.domain.model.AuthStep
 import dev.bonki.bonkigram.core.domain.model.Chat

@@ -12,8 +12,8 @@ import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
 import dagger.hilt.android.testing.UninstallModules
 import dev.bonki.bonkigram.core.common.ApplicationScope
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
 import dev.bonki.bonkigram.core.tdlib.di.TdlibModule
 import dev.bonki.bonkigram.core.ui.transition.MediaFlight

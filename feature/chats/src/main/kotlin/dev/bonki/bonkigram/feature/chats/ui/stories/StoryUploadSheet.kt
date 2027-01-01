@@ -21,9 +21,9 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.ButtonPair
 import dev.bonki.bonkigram.core.ui.component.ButtonPairLabel
-import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.text.countStringResource
 import dev.bonki.bonkigram.core.ui.text.errorText
 import dev.bonki.bonkigram.core.ui.theme.spacing

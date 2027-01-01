@@ -7,8 +7,8 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.Default
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.common.result.map
@@ -31,10 +31,10 @@ import dev.bonki.bonkigram.core.domain.repository.CommunityRepository
 import dev.bonki.bonkigram.core.domain.repository.ConnectionRepository
 import dev.bonki.bonkigram.core.domain.repository.ForumTopicRepository
 import dev.bonki.bonkigram.core.domain.repository.GroupRepository
-import dev.bonki.bonkigram.core.domain.repository.LocalChatNamesRepository
-import dev.bonki.bonkigram.core.domain.repository.MentionRepository
 import dev.bonki.bonkigram.core.domain.repository.HideOnlineRepository
 import dev.bonki.bonkigram.core.domain.repository.LastMessagePreviewRepository
+import dev.bonki.bonkigram.core.domain.repository.LocalChatNamesRepository
+import dev.bonki.bonkigram.core.domain.repository.MentionRepository
 import dev.bonki.bonkigram.core.domain.repository.MutedWordsRepository
 import dev.bonki.bonkigram.core.domain.repository.SecretChatRepository
 import dev.bonki.bonkigram.core.domain.repository.ShownChatListRepository

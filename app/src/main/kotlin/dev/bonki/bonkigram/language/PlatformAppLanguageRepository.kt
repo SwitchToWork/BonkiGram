@@ -10,8 +10,8 @@ import androidx.annotation.XmlRes
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.bonki.bonkigram.R
 import dev.bonki.bonkigram.core.common.ApplicationScope
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.datastore.DataStoreLanguagePreference
 import dev.bonki.bonkigram.core.domain.repository.AppLanguageRepository

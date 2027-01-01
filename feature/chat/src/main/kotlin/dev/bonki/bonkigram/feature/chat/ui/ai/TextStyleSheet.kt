@@ -36,9 +36,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.domain.model.TextCompositionExample
+import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.GrowingVisibility
-import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.ReservedProgressLine
 import dev.bonki.bonkigram.core.ui.component.StateCrossfade
 import dev.bonki.bonkigram.core.ui.text.errorText

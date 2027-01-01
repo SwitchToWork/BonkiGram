@@ -4,8 +4,8 @@ import android.content.Context
 import android.graphics.Paint
 import androidx.core.graphics.PaintCompat
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.Default
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.data.R
 import dev.bonki.bonkigram.core.domain.model.EmojiCategory
 import dev.bonki.bonkigram.core.domain.model.EmojiGroup

@@ -22,8 +22,8 @@ import androidx.compose.ui.zIndex
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.bonki.bonkigram.core.domain.model.Photo
-import dev.bonki.bonkigram.core.ui.theme.isDarkTheme
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
+import dev.bonki.bonkigram.core.ui.theme.isDarkTheme
 import dev.bonki.bonkigram.core.ui.transition.LocalAnimationsPaused
 import dev.bonki.bonkigram.core.ui.transition.LocalMediaFlight
 import dev.bonki.bonkigram.core.ui.transition.ShownPicture

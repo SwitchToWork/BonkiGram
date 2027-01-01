@@ -18,8 +18,8 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.bonki.bonkigram.core.domain.model.ThemeMode
 import dev.bonki.bonkigram.core.domain.model.ThemePalette
 import dev.bonki.bonkigram.core.ui.R
-import dev.bonki.bonkigram.core.ui.theme.CategoryHue
 import dev.bonki.bonkigram.core.ui.theme.BonkiGramTheme
+import dev.bonki.bonkigram.core.ui.theme.CategoryHue
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import org.junit.Test

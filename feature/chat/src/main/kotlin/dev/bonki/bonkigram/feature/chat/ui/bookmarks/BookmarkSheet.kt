@@ -50,9 +50,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.ButtonPair
 import dev.bonki.bonkigram.core.ui.component.ButtonPairLabel
-import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.text.resolve
 import dev.bonki.bonkigram.core.ui.text.userContent
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors

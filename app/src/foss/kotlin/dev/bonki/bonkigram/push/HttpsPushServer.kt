@@ -1,7 +1,7 @@
 package dev.bonki.bonkigram.push
 
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers
+import dev.bonki.bonkigram.core.common.Dispatcher
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.runInterruptible
 import java.io.IOException

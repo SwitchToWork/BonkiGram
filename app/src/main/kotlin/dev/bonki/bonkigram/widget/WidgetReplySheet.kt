@@ -50,9 +50,9 @@ import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.navigation.WidgetReplyRoute
 import dev.bonki.bonkigram.core.ui.component.Avatar
 import dev.bonki.bonkigram.core.ui.component.AvatarShape
+import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.LocalLockedChatGate
 import dev.bonki.bonkigram.core.ui.component.NoDialogWindowDim
-import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
 import dev.bonki.bonkigram.core.ui.component.SheetDialogProperties
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview

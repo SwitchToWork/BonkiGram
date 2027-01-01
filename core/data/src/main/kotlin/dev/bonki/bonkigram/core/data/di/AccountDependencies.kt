@@ -2,9 +2,9 @@ package dev.bonki.bonkigram.core.data.di
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.Default
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.time.WallClock
 import dev.bonki.bonkigram.core.data.account.SignedInUsers
 import dev.bonki.bonkigram.core.data.attachment.UploadFiles

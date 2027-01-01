@@ -7,8 +7,8 @@ import android.view.textclassifier.TextClassifier
 import android.view.textclassifier.TextLinks
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
+import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.domain.model.TextFindings
 import dev.bonki.bonkigram.core.domain.repository.DeviceTextFinder
 import kotlinx.coroutines.CoroutineDispatcher

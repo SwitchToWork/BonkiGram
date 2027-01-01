@@ -59,8 +59,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import dev.bonki.bonkigram.core.domain.model.GroupKind
 import dev.bonki.bonkigram.core.domain.model.MessageSender
 import dev.bonki.bonkigram.core.ui.component.Avatar
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.haptics.LocalAppHaptics
 import dev.bonki.bonkigram.core.ui.haptics.performChoice
 import dev.bonki.bonkigram.core.ui.text.bidiIsolated

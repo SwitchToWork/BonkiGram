@@ -40,8 +40,8 @@ import dev.bonki.bonkigram.core.domain.model.mediaContents
 import dev.bonki.bonkigram.core.domain.model.richMediaId
 import dev.bonki.bonkigram.core.ui.component.clipCorners
 import dev.bonki.bonkigram.core.ui.image.BlurredMinithumbnail
-import dev.bonki.bonkigram.core.ui.theme.BubbleColors
 import dev.bonki.bonkigram.core.ui.theme.BonkiGramTheme
+import dev.bonki.bonkigram.core.ui.theme.BubbleColors
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing

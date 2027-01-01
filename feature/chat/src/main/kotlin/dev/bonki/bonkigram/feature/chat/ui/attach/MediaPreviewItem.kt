@@ -37,9 +37,9 @@ import dev.bonki.bonkigram.core.domain.model.Attachment
 import dev.bonki.bonkigram.core.ui.component.EditFailedMark
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
+import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
 import dev.bonki.bonkigram.core.ui.theme.effectsEnter
 import dev.bonki.bonkigram.core.ui.theme.effectsExit
-import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
 import dev.bonki.bonkigram.core.ui.theme.sizes
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import dev.bonki.bonkigram.feature.chat.R

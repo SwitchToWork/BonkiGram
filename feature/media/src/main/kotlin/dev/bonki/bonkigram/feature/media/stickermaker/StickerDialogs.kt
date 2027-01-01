@@ -49,8 +49,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import dev.bonki.bonkigram.core.domain.model.EmojiCategory
 import dev.bonki.bonkigram.core.domain.model.EmojiGroup
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.haptics.WindowHaptics
 import dev.bonki.bonkigram.core.ui.text.userContent
 import dev.bonki.bonkigram.core.ui.theme.sizes

@@ -21,8 +21,8 @@ import dev.bonki.bonkigram.core.ui.text.toAnnotatedString
 import dev.bonki.bonkigram.core.ui.theme.BubbleColors
 import dev.bonki.bonkigram.core.ui.theme.MessageBubbleShapes
 import dev.bonki.bonkigram.core.ui.theme.SenderHues
-import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
+import dev.bonki.bonkigram.core.ui.theme.chatStyle
 import dev.bonki.bonkigram.core.ui.trace.OpenChatTrace
 import dev.bonki.bonkigram.feature.chat.ui.drop.MessageDragOut
 import dev.bonki.bonkigram.feature.chat.ui.rich.RichTextCache

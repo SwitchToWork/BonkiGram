@@ -28,8 +28,8 @@ import androidx.compose.ui.text.style.TextAlign
 import dev.bonki.bonkigram.core.domain.model.GiveawayInfo
 import dev.bonki.bonkigram.core.domain.model.GiveawayParticipantStatus
 import dev.bonki.bonkigram.core.domain.model.GiveawayPrize
-import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.component.BonkiGramBottomSheet
+import dev.bonki.bonkigram.core.ui.component.DelayedLoadingIndicator
 import dev.bonki.bonkigram.core.ui.text.errorText
 import dev.bonki.bonkigram.core.ui.text.userContent
 import dev.bonki.bonkigram.core.ui.theme.spacing

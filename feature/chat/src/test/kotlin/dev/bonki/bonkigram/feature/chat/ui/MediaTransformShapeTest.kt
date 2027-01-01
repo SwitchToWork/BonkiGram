@@ -10,8 +10,8 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.unit.IntRect
 import dev.bonki.bonkigram.core.ui.text.UiText
-import dev.bonki.bonkigram.core.ui.theme.MessageBubbleShapes
 import dev.bonki.bonkigram.core.ui.theme.BonkiGramTheme
+import dev.bonki.bonkigram.core.ui.theme.MessageBubbleShapes
 import dev.bonki.bonkigram.core.ui.transition.LocalSharedMediaShapes
 import dev.bonki.bonkigram.core.ui.transition.ProvideNavAnimatedVisibilityScope
 import dev.bonki.bonkigram.core.ui.transition.ProvideSharedTransitionScope

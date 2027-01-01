@@ -33,9 +33,9 @@ import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import dev.bonki.bonkigram.account.AccountMenuViewModel
 import dev.bonki.bonkigram.account.AccountRestart
+import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
 import dev.bonki.bonkigram.core.common.Dispatcher
 import dev.bonki.bonkigram.core.common.FirstFrameGate
-import dev.bonki.bonkigram.core.common.BonkiGramDispatchers.IO
 import dev.bonki.bonkigram.core.data.di.Accounts
 import dev.bonki.bonkigram.core.domain.model.AppearanceSettings
 import dev.bonki.bonkigram.core.domain.repository.AppUpdateRepository
@@ -86,9 +86,9 @@ import dev.bonki.bonkigram.startup.StartupTrace
 import dev.bonki.bonkigram.startup.doOnFirstDraw
 import dev.bonki.bonkigram.tile.FocusTile
 import dev.bonki.bonkigram.tile.PrivacyScreenTile
+import dev.bonki.bonkigram.ui.BonkiGramApp
 import dev.bonki.bonkigram.ui.DemoFrame
 import dev.bonki.bonkigram.ui.LockableApp
-import dev.bonki.bonkigram.ui.BonkiGramApp
 import dev.bonki.bonkigram.ui.rememberLinkUriHandler
 import dev.bonki.bonkigram.widget.ConversationWidgetSetup
 import dev.bonki.bonkigram.widget.WidgetReply

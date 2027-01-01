@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.bonki.bonkigram.core.ui.component.LocalUpdateLauncher
-import dev.bonki.bonkigram.core.ui.theme.BubbleColors
 import dev.bonki.bonkigram.core.ui.theme.BonkiGramTheme
+import dev.bonki.bonkigram.core.ui.theme.BubbleColors
 import dev.bonki.bonkigram.core.ui.theme.bonkigramColors
 import dev.bonki.bonkigram.core.ui.theme.spacing
 import dev.bonki.bonkigram.feature.chat.R
