@@ -20,10 +20,10 @@ import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.repository.KeywordAlertsRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.LocalPremiumRepository
-import dev.bonki.bonkigram.core.domain.repository.SignUpPrivacyRepository
 import dev.bonki.bonkigram.core.domain.repository.LockedChatIdsRepository
 import dev.bonki.bonkigram.core.domain.repository.PasscodeRepository
 import dev.bonki.bonkigram.core.domain.repository.PushTokenSource
+import dev.bonki.bonkigram.core.domain.repository.SignUpPrivacyRepository
 import dev.bonki.bonkigram.core.domain.repository.UnreadFirstRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import java.util.Optional
