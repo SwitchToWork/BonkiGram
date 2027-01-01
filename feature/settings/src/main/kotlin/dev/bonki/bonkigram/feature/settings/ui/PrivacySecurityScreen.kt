@@ -58,13 +58,6 @@ internal fun PrivacySecurityRoute(
     incognitoKeyboardViewModel: IncognitoKeyboardViewModel = hiltViewModel(),
     cleanLinksViewModel: CleanLinksViewModel = hiltViewModel(),
     typingStatusViewModel: TypingStatusViewModel = hiltViewModel(),
-    ghostModeViewModel: GhostModeViewModel = hiltViewModel(),
-    lastMessagePreviewViewModel: LastMessagePreviewViewModel = hiltViewModel(),
-    keepDeletedMessagesViewModel: KeepDeletedMessagesViewModel = hiltViewModel(),
-    hideSponsoredViewModel: HideSponsoredViewModel = hiltViewModel(),
-    unreadFirstViewModel: UnreadFirstViewModel = hiltViewModel(),
-    hideOnlineViewModel: HideOnlineViewModel = hiltViewModel(),
-    zalgoFilterViewModel: ZalgoFilterViewModel = hiltViewModel(),
     sharePhoneNumberViewModel: SharePhoneNumberViewModel = hiltViewModel(),
     birthdaysRowViewModel: BirthdaysRowViewModel = hiltViewModel(),
     directShareViewModel: DirectShareViewModel = hiltViewModel(),
@@ -89,13 +82,6 @@ internal fun PrivacySecurityRoute(
         incognitoKeyboardViewModel.errors,
         cleanLinksViewModel.errors,
         typingStatusViewModel.errors,
-        ghostModeViewModel.errors,
-        lastMessagePreviewViewModel.errors,
-        keepDeletedMessagesViewModel.errors,
-        hideSponsoredViewModel.errors,
-        unreadFirstViewModel.errors,
-        hideOnlineViewModel.errors,
-        zalgoFilterViewModel.errors,
         sharePhoneNumberViewModel.errors,
         privacyScreenViewModel.errors,
     )
@@ -123,20 +109,6 @@ internal fun PrivacySecurityRoute(
         onCleanLinksChange = cleanLinksViewModel::onCheckedChange,
         typingStatus = typingStatusViewModel.enabled.collectAsStateWithLifecycle().value,
         onTypingStatusChange = typingStatusViewModel::onCheckedChange,
-        ghostMode = ghostModeViewModel.ghostMode.collectAsStateWithLifecycle().value,
-        onGhostModeChange = ghostModeViewModel::onCheckedChange,
-        hidePreview = lastMessagePreviewViewModel.hidden.collectAsStateWithLifecycle().value,
-        onHidePreviewChange = lastMessagePreviewViewModel::onCheckedChange,
-        keepDeleted = keepDeletedMessagesViewModel.keepDeleted.collectAsStateWithLifecycle().value,
-        onKeepDeletedChange = keepDeletedMessagesViewModel::onCheckedChange,
-        hideSponsored = hideSponsoredViewModel.hidden.collectAsStateWithLifecycle().value,
-        onHideSponsoredChange = hideSponsoredViewModel::onCheckedChange,
-        unreadFirst = unreadFirstViewModel.unreadFirst.collectAsStateWithLifecycle().value,
-        onUnreadFirstChange = unreadFirstViewModel::onCheckedChange,
-        hideOnline = hideOnlineViewModel.hidden.collectAsStateWithLifecycle().value,
-        onHideOnlineChange = hideOnlineViewModel::onCheckedChange,
-        zalgoFilter = zalgoFilterViewModel.enabled.collectAsStateWithLifecycle().value,
-        onZalgoFilterChange = zalgoFilterViewModel::onCheckedChange,
         sharesPhoneNumber = sharePhoneNumberViewModel.enabled.collectAsStateWithLifecycle().value,
         onSharesPhoneNumberChange = sharePhoneNumberViewModel::onCheckedChange,
         showsBirthdays = birthdaysRowViewModel.enabled.collectAsStateWithLifecycle().value,
@@ -198,20 +170,6 @@ internal fun PrivacySecurityScreen(
     onCleanLinksChange: (Boolean) -> Unit = {},
     typingStatus: Boolean? = null,
     onTypingStatusChange: (Boolean) -> Unit = {},
-    ghostMode: Boolean? = null,
-    onGhostModeChange: (Boolean) -> Unit = {},
-    hidePreview: Boolean? = null,
-    onHidePreviewChange: (Boolean) -> Unit = {},
-    keepDeleted: Boolean? = null,
-    onKeepDeletedChange: (Boolean) -> Unit = {},
-    hideSponsored: Boolean? = null,
-    onHideSponsoredChange: (Boolean) -> Unit = {},
-    unreadFirst: Boolean? = null,
-    onUnreadFirstChange: (Boolean) -> Unit = {},
-    hideOnline: Boolean? = null,
-    onHideOnlineChange: (Boolean) -> Unit = {},
-    zalgoFilter: Boolean? = null,
-    onZalgoFilterChange: (Boolean) -> Unit = {},
     sharesPhoneNumber: Boolean? = null,
     onSharesPhoneNumberChange: (Boolean) -> Unit = {},
     showsBirthdays: Boolean? = null,
@@ -252,20 +210,6 @@ internal fun PrivacySecurityScreen(
                         onCleanLinksChange,
                         typingStatus,
                         onTypingStatusChange,
-                        ghostMode,
-                        onGhostModeChange,
-                        hidePreview,
-                        onHidePreviewChange,
-                        keepDeleted,
-                        onKeepDeletedChange,
-                        hideSponsored,
-                        onHideSponsoredChange,
-                        unreadFirst,
-                        onUnreadFirstChange,
-                        hideOnline,
-                        onHideOnlineChange,
-                        zalgoFilter,
-                        onZalgoFilterChange,
                     ),
                 )
                 ContactsSection(
@@ -339,13 +283,6 @@ private fun PrivacySection(
         }
         switches.cleanLinks?.let { cleanLinksItem(it, switches.onCleanLinksChange) }
         switches.typingStatus?.let { typingStatusItem(it, switches.onTypingStatusChange) }
-        switches.ghostMode?.let { ghostModeItem(it, switches.onGhostModeChange) }
-        switches.hidePreview?.let { hidePreviewItem(it, switches.onHidePreviewChange) }
-        switches.keepDeleted?.let { keepDeletedItem(it, switches.onKeepDeletedChange) }
-        switches.hideSponsored?.let { hideSponsoredItem(it, switches.onHideSponsoredChange) }
-        switches.unreadFirst?.let { unreadFirstItem(it, switches.onUnreadFirstChange) }
-        switches.hideOnline?.let { hideOnlineItem(it, switches.onHideOnlineChange) }
-        switches.zalgoFilter?.let { zalgoFilterItem(it, switches.onZalgoFilterChange) }
     }
 }
 
@@ -356,20 +293,6 @@ private class PrivacySwitches(
     val onCleanLinksChange: (Boolean) -> Unit,
     val typingStatus: Boolean?,
     val onTypingStatusChange: (Boolean) -> Unit,
-    val ghostMode: Boolean?,
-    val onGhostModeChange: (Boolean) -> Unit,
-    val hidePreview: Boolean?,
-    val onHidePreviewChange: (Boolean) -> Unit,
-    val keepDeleted: Boolean?,
-    val onKeepDeletedChange: (Boolean) -> Unit,
-    val hideSponsored: Boolean?,
-    val onHideSponsoredChange: (Boolean) -> Unit,
-    val unreadFirst: Boolean?,
-    val onUnreadFirstChange: (Boolean) -> Unit,
-    val hideOnline: Boolean?,
-    val onHideOnlineChange: (Boolean) -> Unit,
-    val zalgoFilter: Boolean?,
-    val onZalgoFilterChange: (Boolean) -> Unit,
 )
 
 /** The key of the "Messages" row among the privacy settings' rows. */

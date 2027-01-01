@@ -121,8 +121,25 @@ internal val OnThisPhoneGroup: HomeGroup =
  * (2026-11-15); no "More" group, Devices with the alerts and privacy, Language in App, and Recent calls only on the
  * Contacts tab (2026-11-19).
  */
+/** "Bonky features": the switches ported from entinyGram and NagramXF, on a page of their own. */
+internal val BonkyFeaturesGroup: HomeGroup =
+    HomeGroup(
+        R.string.settings_bonky_features,
+        listOf(
+            page(
+                SettingsPage.BonkyFeatures,
+                R.string.settings_bonky_features,
+                R.string.settings_bonky_features_summary,
+                UiR.drawable.ic_auto_awesome,
+            ),
+        ),
+        category = CategoryHue.Pink,
+        footer = R.string.settings_bonky_features_footer,
+    )
+
 internal val HomeGroups: List<HomeGroup> =
     listOf(
+        BonkyFeaturesGroup,
         OnThisPhoneGroup,
         HomeGroup(
             R.string.settings_home_make_it_yours,

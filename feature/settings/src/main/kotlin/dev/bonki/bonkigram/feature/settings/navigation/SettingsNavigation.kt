@@ -18,6 +18,7 @@ import dev.bonki.bonkigram.core.navigation.ActiveSessionsRoute
 import dev.bonki.bonkigram.core.navigation.AppearanceRoute
 import dev.bonki.bonkigram.core.navigation.AutoDownloadRoute
 import dev.bonki.bonkigram.core.navigation.BackupRoute
+import dev.bonki.bonkigram.core.navigation.BonkyFeaturesRoute
 import dev.bonki.bonkigram.core.navigation.BlockedUsersRoute
 import dev.bonki.bonkigram.core.navigation.ChatAppearanceRoute
 import dev.bonki.bonkigram.core.navigation.ChatFolderEditRoute
@@ -88,6 +89,7 @@ import dev.bonki.bonkigram.feature.settings.ui.OpenSourceLibraryRoute as OpenSou
 import dev.bonki.bonkigram.feature.settings.ui.OpenSourceLicensesRoute as OpenSourceLicensesScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.PowerSavingRoute as PowerSavingScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.backup.BackupRoute as BackupScreenRoute
+import dev.bonki.bonkigram.feature.settings.ui.BonkyFeaturesRoute as BonkyFeaturesScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.chatlist.SwipeActionsRoute as SwipeActionsScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.folders.ChatFolderEditRoute as ChatFolderEditScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.folders.ChatFoldersRoute as ChatFoldersScreenRoute
@@ -261,6 +263,7 @@ fun NavGraphBuilder.settingsPages(
     settingsPage<KeywordAlertsRoute> { KeywordAlertsScreenRoute(onBack = onBack) }
     settingsPage<LanguageRoute> { LanguageScreenRoute(onBack = onBack) }
     settingsPage<RemindersRoute> { RemindersScreenRoute(onBack = onBack) }
+    settingsPage<BonkyFeaturesRoute> { BonkyFeaturesScreenRoute(onBack = onBack) }
     settingsPage<BackupRoute> { BackupScreenRoute(onBack, restore = it.toRoute<BackupRoute>().restore) }
     aboutPages(onOpen, onBack)
     privacyPages(onOpen, onBack)
@@ -401,6 +404,7 @@ internal val SettingsPage.route: Any
             SettingsPage.KeywordAlerts -> KeywordAlertsRoute
             SettingsPage.Reminders -> RemindersRoute
             SettingsPage.Backup -> BackupRoute()
+            SettingsPage.BonkyFeatures -> BonkyFeaturesRoute
         }
 
 private val NotificationSettingsPage.route: Any

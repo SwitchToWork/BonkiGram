@@ -591,8 +591,9 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `on this phone comes first`() {
-        assertEquals(OnThisPhoneGroup, HomeGroups.first())
+    fun `bonky features comes first, then on this phone`() {
+        assertEquals(BonkyFeaturesGroup, HomeGroups.first())
+        assertEquals(OnThisPhoneGroup, HomeGroups[1])
     }
 
     @Test
@@ -638,7 +639,7 @@ class SettingsHomeTest {
     @Test
     fun `the groups after On this phone hold their pages in order, with no More group`() {
         val pages =
-            HomeGroups.drop(1).map { group ->
+            HomeGroups.drop(2).map { group ->
                 string(group.title) to group.entries.map { (it.destination as HomeDestination.Page).page }
             }
         assertEquals(
@@ -672,7 +673,7 @@ class SettingsHomeTest {
 
     @Test
     fun `Chats follows Appearance in Make it yours`() {
-        val pages = HomeGroups[1].entries.map { (it.destination as HomeDestination.Page).page }
+        val pages = HomeGroups[2].entries.map { (it.destination as HomeDestination.Page).page }
         assertEquals(SettingsPage.Chats, pages[pages.indexOf(SettingsPage.Appearance) + 1])
     }
 

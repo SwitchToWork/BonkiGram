@@ -1018,6 +1018,10 @@ data object ProfileColorRoute
 @Serializable
 data object FocusRoute
 
+/** "Bonky features": the switches ported from entinyGram and NagramXF, one page in Settings. */
+@Serializable
+data object BonkyFeaturesRoute
+
 /**
  * A Focus profile's editor, pushed above [FocusRoute]: profile [profileId], or a new one (0) started from [template]
  * (one of `FocusTemplate`'s names in `:feature:settings`; none: from scratch).

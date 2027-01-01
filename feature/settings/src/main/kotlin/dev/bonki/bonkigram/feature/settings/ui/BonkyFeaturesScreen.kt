@@ -1,0 +1,148 @@
+package dev.bonki.bonkigram.feature.settings.ui
+
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
+import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
+import dev.bonki.bonkigram.feature.settings.R
+
+/**
+ * "Bonky features": the switches BonkiGram ported from entinyGram and NagramXF, gathered on one page of their own so
+ * they are easy to find. Each switch keeps the store it had in Privacy and security, and a change that cannot be saved
+ * is a snackbar.
+ */
+@Composable
+@Suppress("LongParameterList", "LongMethod") // The page's switches, each its own view model.
+internal fun BonkyFeaturesRoute(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    ghostModeViewModel: GhostModeViewModel = hiltViewModel(),
+    lastMessagePreviewViewModel: LastMessagePreviewViewModel = hiltViewModel(),
+    keepDeletedMessagesViewModel: KeepDeletedMessagesViewModel = hiltViewModel(),
+    hideSponsoredViewModel: HideSponsoredViewModel = hiltViewModel(),
+    unreadFirstViewModel: UnreadFirstViewModel = hiltViewModel(),
+    hideOnlineViewModel: HideOnlineViewModel = hiltViewModel(),
+    zalgoFilterViewModel: ZalgoFilterViewModel = hiltViewModel(),
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    SwitchErrors(
+        snackbarHostState,
+        ghostModeViewModel.errors,
+        lastMessagePreviewViewModel.errors,
+        keepDeletedMessagesViewModel.errors,
+        hideSponsoredViewModel.errors,
+        unreadFirstViewModel.errors,
+        hideOnlineViewModel.errors,
+        zalgoFilterViewModel.errors,
+    )
+    BonkyFeaturesScreen(
+        onBack = onBack,
+        modifier = modifier,
+        snackbarHostState = snackbarHostState,
+        ghostMode = ghostModeViewModel.ghostMode.collectAsStateWithLifecycle().value,
+        onGhostModeChange = ghostModeViewModel::onCheckedChange,
+        hidePreview = lastMessagePreviewViewModel.hidden.collectAsStateWithLifecycle().value,
+        onHidePreviewChange = lastMessagePreviewViewModel::onCheckedChange,
+        keepDeleted = keepDeletedMessagesViewModel.keepDeleted.collectAsStateWithLifecycle().value,
+        onKeepDeletedChange = keepDeletedMessagesViewModel::onCheckedChange,
+        hideSponsored = hideSponsoredViewModel.hidden.collectAsStateWithLifecycle().value,
+        onHideSponsoredChange = hideSponsoredViewModel::onCheckedChange,
+        unreadFirst = unreadFirstViewModel.unreadFirst.collectAsStateWithLifecycle().value,
+        onUnreadFirstChange = unreadFirstViewModel::onCheckedChange,
+        hideOnline = hideOnlineViewModel.hidden.collectAsStateWithLifecycle().value,
+        onHideOnlineChange = hideOnlineViewModel::onCheckedChange,
+        zalgoFilter = zalgoFilterViewModel.enabled.collectAsStateWithLifecycle().value,
+        onZalgoFilterChange = zalgoFilterViewModel::onCheckedChange,
+    )
+}
+
+/**
+ * "Bonky features": one group of the switches entinyGram and NagramXF brought, each null, and not shown, until it is
+ * read:
+ * - "Ghost mode" ([ghostMode]): reading, presence and typing stay on this device;
+ * - "Hide last message preview" ([hidePreview]): the chat list shows no last message;
+ * - "Keep deleted messages" ([keepDeleted]): a deleted message stays, marked deleted;
+ * - "Hide sponsored messages" ([hideSponsored]): no sponsored message is placed;
+ * - "Unread chats first" ([unreadFirst]): chats with unread messages are listed above the rest;
+ * - "Hide online indicator" ([hideOnline]): the chat list shows no online dot;
+ * - "Zalgo filter" ([zalgoFilter]): stacked combining marks are stripped from what is sent.
+ */
+@Composable
+@Suppress("LongParameterList") // The page's switches.
+internal fun BonkyFeaturesScreen(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    ghostMode: Boolean? = null,
+    onGhostModeChange: (Boolean) -> Unit = {},
+    hidePreview: Boolean? = null,
+    onHidePreviewChange: (Boolean) -> Unit = {},
+    keepDeleted: Boolean? = null,
+    onKeepDeletedChange: (Boolean) -> Unit = {},
+    hideSponsored: Boolean? = null,
+    onHideSponsoredChange: (Boolean) -> Unit = {},
+    unreadFirst: Boolean? = null,
+    onUnreadFirstChange: (Boolean) -> Unit = {},
+    hideOnline: Boolean? = null,
+    onHideOnlineChange: (Boolean) -> Unit = {},
+    zalgoFilter: Boolean? = null,
+    onZalgoFilterChange: (Boolean) -> Unit = {},
+) {
+    SettingsPageScaffold(
+        title = stringResource(R.string.settings_bonky_features),
+        onBack = onBack,
+        modifier = modifier,
+        snackbarHostState = snackbarHostState,
+    ) {
+        SettingsGroup(title = stringResource(R.string.settings_section_bonky_features)) {
+            ghostMode?.let { ghostModeItem(it, onGhostModeChange) }
+            hidePreview?.let { hidePreviewItem(it, onHidePreviewChange) }
+            keepDeleted?.let { keepDeletedItem(it, onKeepDeletedChange) }
+            hideSponsored?.let { hideSponsoredItem(it, onHideSponsoredChange) }
+            unreadFirst?.let { unreadFirstItem(it, onUnreadFirstChange) }
+            hideOnline?.let { hideOnlineItem(it, onHideOnlineChange) }
+            zalgoFilter?.let { zalgoFilterItem(it, onZalgoFilterChange) }
+        }
+    }
+}
+
+@BonkiGramPreviews
+@Composable
+private fun BonkyFeaturesScreenPreview() {
+    BonkiGramPreview {
+        BonkyFeaturesScreen(
+            onBack = {},
+            ghostMode = true,
+            hidePreview = true,
+            keepDeleted = false,
+            hideSponsored = true,
+            unreadFirst = true,
+            hideOnline = false,
+            zalgoFilter = true,
+        )
+    }
+}
+
+@Preview(name = "Bonky features · every switch on")
+@Composable
+private fun BonkyFeaturesScreenOnPreview() {
+    BonkyGramPreview {
+        BonkyFeaturesScreen(
+            onBack = {},
+            ghostMode = true,
+            hidePreview = true,
+            keepDeleted = true,
+            hideSponsored = true,
+            unreadFirst = true,
+            hideOnline = true,
+            zalgoFilter = true,
+        )
+    }
+}

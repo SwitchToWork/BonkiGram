@@ -353,6 +353,10 @@
     <!-- Spoken by screen readers for the progress indicator while the page loads. -->
     <string name="settings_privacy_security_loading">Loading privacy and security settings</string>
     <string name="settings_section_privacy">Privacy</string>
+    <string name="settings_bonky_features">Bonky features</string>
+    <string name="settings_bonky_features_summary">Ghost mode, hidden previews, deleted messages and the rest ported from entinyGram</string>
+    <string name="settings_bonky_features_footer">The switches BonkiGram brought from entinyGram and NagramXF, all in one place.</string>
+    <string name="settings_section_bonky_features">Bonky features</string>
     <string name="settings_section_security">Security</string>
     <string name="settings_section_contacts">Contacts</string>
     <!-- Contacts sync (docs/adr/0011-contacts-sync.md): the summaries say honestly what it sends. -->
