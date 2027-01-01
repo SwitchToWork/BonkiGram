@@ -214,6 +214,8 @@ interface AccountRepositories {
 
     fun stickerRepository(): StickerRepository
 
+    fun recentStickersRepository(): RecentStickersRepository
+
     fun emojiSearchRepository(): EmojiSearchRepository
 
     fun savedGifRepository(): SavedGifRepository

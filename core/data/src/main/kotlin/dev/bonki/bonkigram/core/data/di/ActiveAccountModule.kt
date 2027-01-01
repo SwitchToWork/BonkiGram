@@ -97,6 +97,7 @@ import dev.bonki.bonkigram.core.domain.repository.ProxyRepository
 import dev.bonki.bonkigram.core.domain.repository.PushRepository
 import dev.bonki.bonkigram.core.domain.repository.QuickReactionRepository
 import dev.bonki.bonkigram.core.domain.repository.ReactionNotificationRepository
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersRepository
 import dev.bonki.bonkigram.core.domain.repository.ReminderRepository
 import dev.bonki.bonkigram.core.domain.repository.SavedGifRepository
 import dev.bonki.bonkigram.core.domain.repository.SavedMessagesTagRepository
@@ -470,6 +471,10 @@ object ActiveAccountModule {
 
     @Provides
     fun stickerRepository(accounts: Accounts): StickerRepository = accounts.active.stickerRepository()
+
+    @Provides
+    fun recentStickersRepository(accounts: Accounts): RecentStickersRepository =
+        accounts.active.recentStickersRepository()
 
     @Provides
     fun emojiSearchRepository(accounts: Accounts): EmojiSearchRepository = accounts.active.emojiSearchRepository()

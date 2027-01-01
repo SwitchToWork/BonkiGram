@@ -51,7 +51,8 @@ class TdlibAuthRepository(
         client: TdlibClient,
         @ApplicationScope scope: CoroutineScope,
         @Dispatcher(Default) dispatcher: CoroutineDispatcher,
-        signUpPrivacy: SignUpPrivacyRepository,
+        // Off where the setting is not wired; the app always has one.
+        signUpPrivacy: SignUpPrivacyRepository = SignUpPrivacyOff,
     ) : this(client, scope, dispatcher, ElapsedRealtimeTimeSource, signUpPrivacy)
 
     private val firstSeen = FirstSeen(timeSource)

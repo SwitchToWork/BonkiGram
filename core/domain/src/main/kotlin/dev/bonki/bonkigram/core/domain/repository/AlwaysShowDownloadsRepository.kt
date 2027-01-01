@@ -9,7 +9,10 @@ import kotlinx.coroutines.flow.flowOf
  * whether or not a download runs. Off by default, and kept on this device.
  */
 interface AlwaysShowDownloadsRepository {
-    /** Whether the header's Downloads button always shows, then every change. Never fails: unreadable settings read as off. */
+    /**
+     * Whether the header's Downloads button always shows, then every change. Never fails: unreadable settings read
+     * as off.
+     */
     val enabled: Flow<Boolean>
 
     /** Saves it; fails with `DomainError.Unknown` if it cannot be written (a full disk). */
