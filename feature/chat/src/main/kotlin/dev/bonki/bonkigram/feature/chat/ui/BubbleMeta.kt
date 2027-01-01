@@ -148,7 +148,9 @@ private fun MetaRow(
         bubble.schedule?.let { ScheduleMark(it, color, style) }
         // The views of a channel post, after the visibility symbol (docs/DESIGN_SYSTEM.md §13.7).
         if (bubble.views > 0) PostViews(bubble.views, color, style)
-        if (bubble.isEdited) Text(stringResource(R.string.chat_edited), color = color, style = style)
+        if (bubble.isEdited && !LocalHideEditedMark.current) {
+            Text(stringResource(R.string.chat_edited), color = color, style = style)
+        }
         if (bubble.isDeleted) Text(stringResource(R.string.chat_deleted), color = color, style = style)
         // The message's reminder, before the time (the owner's board 29c).
         LocalReminderChips.current?.let { chips ->

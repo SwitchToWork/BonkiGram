@@ -182,6 +182,7 @@ internal val BackedUpSettings: Set<String> =
         "privacy.hide_online_indicator",
         "chats.unread_first",
         "chats.zalgo_filter",
+        "chats.hide_edited_mark",
         "proxy.auto_switch",
         "share.chats_shown_first",
         "stickers.suggestions",

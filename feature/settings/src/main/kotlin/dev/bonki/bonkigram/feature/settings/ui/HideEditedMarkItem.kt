@@ -1,0 +1,36 @@
+package dev.bonki.bonkigram.feature.settings.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
+import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
+import dev.bonki.bonkigram.feature.settings.R
+
+/**
+ * "Hide edited mark": a switch row, [checked] while message bubbles show no "edited" beside the time (AyuGram's custom
+ * marks).
+ */
+internal fun SettingsGroupScope.hideEditedMarkItem(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) = item(key = HIDE_EDITED_MARK) { shapes ->
+    SwitchItem(
+        title = stringResource(R.string.settings_hide_edited_mark),
+        summary = stringResource(R.string.settings_hide_edited_mark_summary),
+        checked = checked,
+        shapes = shapes,
+        onCheckedChange = onCheckedChange,
+    )
+}
+
+private const val HIDE_EDITED_MARK = "hide_edited_mark"
+
+@BonkiGramPreviews
+@Composable
+private fun HideEditedMarkItemPreview() {
+    BonkiGramPreview {
+        SettingsGroup(title = stringResource(R.string.settings_section_bonky_features)) {
+            hideEditedMarkItem(checked = true, onCheckedChange = {})
+        }
+    }
+}

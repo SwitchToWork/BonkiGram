@@ -208,6 +208,7 @@ internal fun ConversationRoute(
         }
     val connectionViewModel: ChatConnectionViewModel = hiltViewModel()
     val sendKeysViewModel: SendKeysViewModel = hiltViewModel()
+    val editedMarkViewModel: EditedMarkViewModel = hiltViewModel()
     val doubleTapViewModel: DoubleTapViewModel = hiltViewModel()
     val messageMenuViewModel: MessageMenuViewModel = hiltViewModel()
     val swipeToReplyViewModel: SwipeToReplyViewModel = hiltViewModel()
@@ -294,6 +295,7 @@ internal fun ConversationRoute(
     val sendKeys by sendKeysViewModel.sendKeys.collectAsStateWithLifecycle()
     val sendsSilently by sendKeysViewModel.sendsSilently.collectAsStateWithLifecycle()
     val showsUndoRedo by sendKeysViewModel.showsUndoRedo.collectAsStateWithLifecycle()
+    val hidesEditedMark by editedMarkViewModel.hidden.collectAsStateWithLifecycle()
     val doubleTap by doubleTapViewModel.doubleTap.collectAsStateWithLifecycle()
     val messageMenu by messageMenuViewModel.style.collectAsStateWithLifecycle()
     val switchedOffActions by messageMenuViewModel.switchedOff.collectAsStateWithLifecycle()
@@ -394,6 +396,7 @@ internal fun ConversationRoute(
         LocalSendKeys provides sendKeys,
         LocalSendsSilently provides sendsSilently,
         LocalShowsUndoRedo provides showsUndoRedo,
+        LocalHideEditedMark provides hidesEditedMark,
         LocalDoubleTapReaction provides doubleTap,
         LocalMessageMenuStyle provides messageMenu,
         LocalSwitchedOffActions provides switchedOffActions,
