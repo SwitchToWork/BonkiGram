@@ -7,14 +7,12 @@
 
 <h3>A fast, private Telegram client for Android, in Material 3 Expressive.</h3>
 
-<a href="https://play.google.com/store/apps/details?id=dev.bonki.bonkigram"><img src="docs/images/google-play-badge.png" height="54" alt="Get it on Google Play"></a>
 <a href="https://github.com/SwitchToWork/BonkiGram/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="Get it on GitHub"></a>
-<a href="https://url.cloud.huawei.com/CXKdcPQ1DW"><img src="docs/images/appgallery-badge.png" height="54" alt="Explore it on AppGallery"></a>
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/SwitchToWork/BonkiGram"><img src="docs/images/obtainium-badge.png" height="54" alt="Get it on Obtainium"></a>
 
 <sub><a href="#highlights">Highlights</a> · <a href="#screenshots">Screenshots</a> ·
 <a href="#download-and-install">Download</a> · <a href="CHANGELOG.md">What's new</a> ·
-<a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://hosted.weblate.org/engage/bonkigram/">Translate</a> · <a href="README_zh_CN.md">中文</a></sub>
+<a href="docs/ROADMAP.md">Roadmap</a> · <a href="#bonky-features">Bonky features</a> · <a href="README_zh_CN.md">中文</a></sub>
 
 <!-- Generated from the Roborazzi goldens; regenerate with tools/readme/screenshots.sh -->
 <picture>
@@ -31,6 +29,61 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 > [!NOTE]
 > BonkiGram is an independent project, **not** affiliated with Telegram. It uses Telegram's official client library
 > and follows the [Telegram API Terms of Service](https://core.telegram.org/api/terms).
+
+BonkiGram is a fork of [Pingogram](https://github.com/kyra-labs/pingogram-android) (GPL-3.0) that adds the **Bonky
+features**: switches taken from the Telegram Android forks [entinyGram](https://github.com/entinyGram/android),
+[inugram](https://github.com/teidesu/inugram), [NagramXF](https://github.com/Keeperorowner/NagramXF),
+[AyuGram](https://github.com/AyuGram/AyuGram4A), [exteraGram](https://github.com/exteraSquad/exteraGram) and
+[TenSeiGram](https://github.com/Koustubh12345/TenseiGram), in one page of their own: Settings → **Bonky features**.
+
+## Bonky features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Ghost mode</b><br>
+      Reading, presence and typing stay on this device: no read receipts, no online status, no typing, and messages go
+      without sound.
+    </td>
+    <td width="50%" valign="top">
+      <b>Keep deleted messages</b><br>
+      A message someone deletes stays in the chat, marked deleted, whether the chat was open or not — and can be
+      copied, forwarded, saved or deleted for good from its menu.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Hide last message preview</b><br>
+      The chat list shows no last message, so nothing leaks from a chat someone looks at over your shoulder.
+    </td>
+    <td width="50%" valign="top">
+      <b>Hide sponsored messages</b><br>
+      No sponsored message is placed, in the chat list or anywhere else.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Unread chats first</b><br>
+      Chats with unread messages are listed above the rest, each group in TDLib's own order.
+    </td>
+    <td width="50%" valign="top">
+      <b>Hide online indicator</b><br>
+      The chat list shows no online dot.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Zalgo filter and calculator</b><br>
+      Stacked combining marks (glitch text) are stripped from what you send, and a message typed as
+      <code>=2+2*3</code> goes out as <code>2+2*3 = 8</code>.
+    </td>
+    <td width="50%" valign="top">
+      <b>Hide edited mark, video stickers, 16 accounts</b><br>
+      No "edited" beside a bubble's time, video stickers play in the sticker panel and in sets too, and the device
+      holds up to 16 accounts.
+    </td>
+  </tr>
+</table>
 
 ## Highlights
 
@@ -254,22 +307,20 @@ BonkiGram needs Android 8.0 or newer and installs alongside other Telegram apps.
 
 | Get it from | New messages while BonkiGram is closed |
 |---|---|
-| **[Google Play](https://play.google.com/store/apps/details?id=dev.bonki.bonkigram)**<br>For phones with Google Play services | Google's push service, as other apps use; nothing to set up |
 | **[GitHub](https://github.com/SwitchToWork/BonkiGram/releases/latest), plain APK**<br>Without Google's services | Settings → Notifications → **Push through UnifiedPush**, with a push app such as [ntfy](https://ntfy.sh), or **Keep connected** |
 | **[GitHub](https://github.com/SwitchToWork/BonkiGram/releases/latest), `-gms` APK**<br>For phones with Google Play services, outside the store | Google's push service, as other apps use; nothing to set up |
-| **[AppGallery](https://url.cloud.huawei.com/CXKdcPQ1DW)**<br>For Huawei phones | The plain build: UnifiedPush or Keep connected |
 | **[Obtainium](https://github.com/ImranR98/Obtainium)**<br>Updates straight from GitHub | The build its APK filter picks: `arm64-v8a\.apk$` plain, `arm64-v8a-gms\.apk$` with Google's push |
 
 - The plain and `-gms` APKs are the same app: one replaces the other and keeps your data.
 - Use `-universal.apk` unless you know your phone's ABI, and check it against `SHA256SUMS.txt`.
 - A BonkiGram you downloaded from GitHub yourself updates itself: it looks for a new version once a day and tells you,
   and downloads it only after a tap. In Settings → About → **Check for updates** you can check by hand or turn that off.
-- AppGallery offers BonkiGram in every country it serves except India.
 
 ## Translations
 
-BonkiGram is translated on [Hosted Weblate](https://hosted.weblate.org/engage/bonkigram/). A language ships once 80% of
-the app is translated; [docs/TRANSLATING.md](docs/TRANSLATING.md) explains how to help.
+The translations come from upstream Pingogram's
+[Hosted Weblate](https://hosted.weblate.org/engage/pingogram/) project; BonkiGram's own strings are English for now
+([docs/TRANSLATING.md](docs/TRANSLATING.md)).
 
 ## Building
 
@@ -280,8 +331,9 @@ cp secrets.properties.example secrets.properties   # add your api_id / api_hash 
 ```
 
 Requirements: JDK 17+, an Android SDK with platform 37 (compileSdk), Android Studio (latest stable).
-`secrets.properties` is git-ignored; the build stops with a clear message if it is missing or malformed. The TDLib AAR
-is downloaded from this repository's `tdlib-*` releases and checked against a pinned SHA-256
+`secrets.properties` is git-ignored. Without it, or with CI's placeholder (`0` and 32 zeroes), the build uses the
+credentials the forks ship with (entinyGram's `BuildVars.APP_ID` / `APP_HASH`); a malformed file stops the build. The
+TDLib AAR is downloaded from this repository's `tdlib-*` releases and checked against a pinned SHA-256
 ([docs/TDLIB.md](docs/TDLIB.md)).
 
 <details>
@@ -308,18 +360,16 @@ is downloaded from this repository's `tdlib-*` releases and checked against a pi
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Commits must be signed off (DCO).
 Report security issues as described in [SECURITY.md](SECURITY.md).
 
-## Support BonkiGram
-
-BonkiGram is free and has no ads of its own. If you like it, you can
-[buy me a coffee](https://buymeacoffee.com/bonki). It doesn't unlock anything: everyone gets the same app. If you'd
-like to be named here, say so in your message.
-
-<a href="https://buymeacoffee.com/bonki"><img src="docs/images/buy-me-a-coffee.png" height="48" alt="Buy me a coffee"></a>
-
 ## Credits
 
 BonkiGram is built on the work of others. Thank you:
 
+- [Pingogram](https://github.com/kyra-labs/pingogram-android), by Kyra Labs, which BonkiGram is a fork of: GPL-3.0.
+- [entinyGram](https://github.com/entinyGram/android), [inugram](https://github.com/teidesu/inugram),
+  [NagramXF](https://github.com/Keeperorowner/NagramXF), [AyuGram](https://github.com/AyuGram/AyuGram4A),
+  [exteraGram](https://github.com/exteraSquad/exteraGram) and
+  [TenSeiGram](https://github.com/Koustubh12345/TenseiGram), the Telegram Android forks whose features the Bonky
+  features come from, each under its own license.
 - [TDLib](https://github.com/tdlib/td), the Telegram Database Library, by Aliaksei Levin and Arseny Smirnov: Boost
   Software License 1.0.
 - [NTgCalls](https://github.com/pytgcalls/ntgcalls), the call engine, by Laky-64 and the NTgCalls contributors:
@@ -333,9 +383,8 @@ BonkiGram is built on the work of others. Thank you:
 - [Unicode emoji data](https://www.unicode.org/emoji/), by Unicode, Inc.: Unicode License v3.
 - Every other library the app uses (Kotlin, AndroidX, Jetpack Compose, Media3 and the rest) is listed with its
   license in the app, under Settings → About → Open-source licenses, generated from the app's dependencies.
-- The store badges and the coffee button: see [docs/images/CREDITS.md](docs/images/CREDITS.md).
-- The translators on [Hosted Weblate](https://hosted.weblate.org/engage/bonkigram/): odbsalt and Rafael (Brazilian
-  Portuguese), Gamerplayhdn (Russian, in progress), and everyone else who helps there.
+- The store badges: see [docs/images/CREDITS.md](docs/images/CREDITS.md).
+- The translators of the upstream Pingogram project on [Hosted Weblate](https://hosted.weblate.org/engage/pingogram/).
 
 ## License
 
@@ -344,5 +393,4 @@ services and Firebase libraries, which the `gms` build uses for push notificatio
 ([LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md)). The components above keep their own licenses.
 
 "Telegram" is a trademark of Telegram FZ-LLC; BonkiGram is an independent project, not affiliated with Telegram.
-Google Play and the Google Play logo are trademarks of Google LLC. HUAWEI and AppGallery are trademarks of Huawei
-Technologies Co., Ltd.; GitHub is a trademark of GitHub, Inc.; Google Sans Flex and Material Symbols are Google's.
+GitHub is a trademark of GitHub, Inc.; Google Sans Flex and Material Symbols are Google's.
