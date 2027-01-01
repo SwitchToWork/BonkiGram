@@ -8,7 +8,7 @@ import java.util.Properties
  * `:app` as `BuildConfig.TELEGRAM_API_ID` / `TELEGRAM_API_HASH` (`docs/ARCHITECTURE.md`, Build & modules).
  *
  * A missing file, or the placeholder CI writes when the repository has no secrets (`0` and 32 zeroes), falls back to
- * the credentials the forks ship with (NagramXF's `BuildVars.APP_ID` / `APP_HASH`), as those forks do. A malformed
+ * the credentials the forks ship with (entinyGram's `BuildVars.APP_ID` / `APP_HASH`), as those forks do. A malformed
  * file still fails the build. Errors name the offending key but never echo a value (CLAUDE.md rule 1).
  */
 class TelegramSecrets private constructor(
@@ -23,11 +23,11 @@ class TelegramSecrets private constructor(
         private const val WHERE_TO_GET =
             "with the api_id and api_hash from https://my.telegram.org (see docs/OWNER_SETUP.md)"
 
-        /** NagramXF's `BuildVars.APP_ID`, the credentials the forks ship with; 0 in a file means "none given". */
-        const val FALLBACK_API_ID = 4
+        /** entinyGram's `BuildVars.APP_ID`, the credentials the fork ships with; 0 in a file means "none given". */
+        const val FALLBACK_API_ID = 38159064
 
-        /** NagramXF's `BuildVars.APP_HASH`, the credentials the forks ship with. */
-        const val FALLBACK_API_HASH = "014b35b6184100b085b0d0572f9b5103"
+        /** entinyGram's `BuildVars.APP_HASH`, the credentials the fork ships with. */
+        const val FALLBACK_API_HASH = "d0372642fc663849324f887acf9a64c5"
 
         private val NON_NEGATIVE_INT = Regex("[0-9]+")
         private val HEX_32 = Regex("[0-9a-fA-F]{32}")
