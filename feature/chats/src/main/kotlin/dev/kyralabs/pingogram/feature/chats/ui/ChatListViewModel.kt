@@ -33,6 +33,7 @@ import dev.kyralabs.pingogram.core.domain.repository.ForumTopicRepository
 import dev.kyralabs.pingogram.core.domain.repository.GroupRepository
 import dev.kyralabs.pingogram.core.domain.repository.LocalChatNamesRepository
 import dev.kyralabs.pingogram.core.domain.repository.MentionRepository
+import dev.kyralabs.pingogram.core.domain.repository.LastMessagePreviewRepository
 import dev.kyralabs.pingogram.core.domain.repository.MutedWordsRepository
 import dev.kyralabs.pingogram.core.domain.repository.SecretChatRepository
 import dev.kyralabs.pingogram.core.domain.repository.ShownChatListRepository
@@ -148,6 +149,7 @@ class ChatListViewModel internal constructor(
     private val timePatterns: TimePatterns,
     private val dispatcher: CoroutineDispatcher,
     private val locale: () -> Locale,
+    private val previewHidden: Flow<Boolean> = flowOf(false),
 ) : ViewModel() {
     @AssistedInject
     constructor(
@@ -172,6 +174,7 @@ class ChatListViewModel internal constructor(
         shownLists: ShownChatListRepository,
         localChatNames: LocalChatNamesRepository,
         mutedWords: MutedWordsRepository,
+        previewHidden: LastMessagePreviewRepository,
         clock: WallClock,
         timePatterns: TimePatterns,
         @Dispatcher(Default) dispatcher: CoroutineDispatcher,
@@ -201,6 +204,7 @@ class ChatListViewModel internal constructor(
         timePatterns,
         dispatcher,
         Locale::getDefault,
+        previewHidden.hidden,
     )
 
     /** Creates the view model of the Chats tab or of the archive. */
@@ -339,10 +343,21 @@ class ChatListViewModel internal constructor(
                 localChatNames.names,
                 // One function per settings: rows compare it by identity.
                 mutedWords.settings.distinctUntilChanged().map { MutedWords(it)::mutes },
-                ::Pair,
+                previewHidden,
+                ::Triple,
             ),
-        ) { (users, supergroups, secretChats), actions, myUserId, now, (localNames, muted) ->
-            RowSnapshot(users, supergroups, secretChats, actions, myUserId, now, localNames, muted)
+        ) { (users, supergroups, secretChats), actions, myUserId, now, (localNames, muted, hidePreview) ->
+            RowSnapshot(
+                users,
+                supergroups,
+                secretChats,
+                actions,
+                myUserId,
+                now,
+                localNames,
+                muted,
+                hidePreview,
+            )
         }.sharedIn(viewModelScope, dispatcher)
 
     private val sources = ChatListSources(chatRepository, chatLock, keywordChats, viewModelScope, dispatcher)

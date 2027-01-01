@@ -50,6 +50,8 @@ internal class RowSnapshot(
     val now: Instant,
     val localNames: ImmutableMap<Long, String> = persistentMapOf(),
     val mutes: MessageMutes? = null,
+    /** Hide every row's last message preview (entinyGram FE014). */
+    val hidePreview: Boolean = false,
 ) {
     /** The current user, looked up once for every row. */
     val me: User? = myUserId?.let(users::get)
@@ -135,6 +137,7 @@ private data class RowInputs(
     val mutes: MessageMutes?,
     val me: User?,
     val isLastMessageMuted: Boolean = false,
+    val hidePreview: Boolean = false,
 ) {
     /** Whether these are the inputs [chat] has in [sources] ([inputsOf]), found without building those. */
     fun matches(
@@ -152,6 +155,7 @@ private data class RowInputs(
             localName == snapshot.localNameOf(chat) &&
             // The same message, muted words and user: the same answer, without matching again.
             mutes === snapshot.mutes &&
+            hidePreview == snapshot.hidePreview &&
             me == snapshot.me &&
             sameAround(chat, sources)
     }
@@ -198,6 +202,7 @@ private fun RowSources.inputsOf(chat: Chat): RowInputs {
         mutes = snapshot.mutes,
         me = snapshot.me,
         isLastMessageMuted = snapshot.isLastMessageMuted(chat),
+        hidePreview = snapshot.hidePreview,
     )
 }
 
@@ -332,6 +337,10 @@ private fun RowInputs.preview(
 
         draft != null -> {
             ChatPreview.Draft(draftPreviewText(draft.content))
+        }
+
+        message != null && hidePreview -> {
+            ChatPreview.Message(senderPrefix(message, name), UiText.resource(R.string.preview_hidden), null)
         }
 
         message != null && isLastMessageMuted -> {

@@ -58,6 +58,7 @@ internal fun PrivacySecurityRoute(
     cleanLinksViewModel: CleanLinksViewModel = hiltViewModel(),
     typingStatusViewModel: TypingStatusViewModel = hiltViewModel(),
     ghostModeViewModel: GhostModeViewModel = hiltViewModel(),
+    lastMessagePreviewViewModel: LastMessagePreviewViewModel = hiltViewModel(),
     sharePhoneNumberViewModel: SharePhoneNumberViewModel = hiltViewModel(),
     birthdaysRowViewModel: BirthdaysRowViewModel = hiltViewModel(),
     directShareViewModel: DirectShareViewModel = hiltViewModel(),
@@ -83,6 +84,7 @@ internal fun PrivacySecurityRoute(
         cleanLinksViewModel.errors,
         typingStatusViewModel.errors,
         ghostModeViewModel.errors,
+        lastMessagePreviewViewModel.errors,
         sharePhoneNumberViewModel.errors,
         privacyScreenViewModel.errors,
     )
@@ -112,6 +114,8 @@ internal fun PrivacySecurityRoute(
         onTypingStatusChange = typingStatusViewModel::onCheckedChange,
         ghostMode = ghostModeViewModel.ghostMode.collectAsStateWithLifecycle().value,
         onGhostModeChange = ghostModeViewModel::onCheckedChange,
+        hidePreview = lastMessagePreviewViewModel.hidden.collectAsStateWithLifecycle().value,
+        onHidePreviewChange = lastMessagePreviewViewModel::onCheckedChange,
         sharesPhoneNumber = sharePhoneNumberViewModel.enabled.collectAsStateWithLifecycle().value,
         onSharesPhoneNumberChange = sharePhoneNumberViewModel::onCheckedChange,
         showsBirthdays = birthdaysRowViewModel.enabled.collectAsStateWithLifecycle().value,
@@ -175,6 +179,8 @@ internal fun PrivacySecurityScreen(
     onTypingStatusChange: (Boolean) -> Unit = {},
     ghostMode: Boolean? = null,
     onGhostModeChange: (Boolean) -> Unit = {},
+    hidePreview: Boolean? = null,
+    onHidePreviewChange: (Boolean) -> Unit = {},
     sharesPhoneNumber: Boolean? = null,
     onSharesPhoneNumberChange: (Boolean) -> Unit = {},
     showsBirthdays: Boolean? = null,
@@ -217,6 +223,8 @@ internal fun PrivacySecurityScreen(
                         onTypingStatusChange,
                         ghostMode,
                         onGhostModeChange,
+                        hidePreview,
+                        onHidePreviewChange,
                     ),
                 )
                 ContactsSection(
@@ -291,6 +299,7 @@ private fun PrivacySection(
         switches.cleanLinks?.let { cleanLinksItem(it, switches.onCleanLinksChange) }
         switches.typingStatus?.let { typingStatusItem(it, switches.onTypingStatusChange) }
         switches.ghostMode?.let { ghostModeItem(it, switches.onGhostModeChange) }
+        switches.hidePreview?.let { hidePreviewItem(it, switches.onHidePreviewChange) }
     }
 }
 
@@ -302,6 +311,8 @@ private class PrivacySwitches(
     val onTypingStatusChange: (Boolean) -> Unit,
     val ghostMode: Boolean?,
     val onGhostModeChange: (Boolean) -> Unit,
+    val hidePreview: Boolean?,
+    val onHidePreviewChange: (Boolean) -> Unit,
 )
 
 /** The key of the "Messages" row among the privacy settings' rows. */
