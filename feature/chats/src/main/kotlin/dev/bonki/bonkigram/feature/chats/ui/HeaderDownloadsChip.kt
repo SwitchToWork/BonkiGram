@@ -85,7 +85,7 @@ internal fun HeaderDownloadsChip(onClick: () -> Unit) {
 /** The symbol, or the check once done, in a ring at [downloads]' progress, at the inline progress size. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun DownloadsRing(downloads: () -> HeaderDownloads) {
+internal fun DownloadsRing(downloads: () -> HeaderDownloads) {
     val reduced = isReducedMotion()
     val done by remember(downloads) { derivedStateOf { downloads() == HeaderDownloads.Done } }
     val progress = remember { Animatable(downloads().ringValue) }

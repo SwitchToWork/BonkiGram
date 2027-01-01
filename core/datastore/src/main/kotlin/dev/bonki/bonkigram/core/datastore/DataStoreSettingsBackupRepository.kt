@@ -185,6 +185,7 @@ internal val BackedUpSettings: Set<String> =
         "chats.hide_edited_mark",
         "bonki.local_premium",
         "bonki.google_translate",
+        "bonki.always_show_downloads",
         "proxy.auto_switch",
         "share.chats_shown_first",
         "stickers.suggestions",

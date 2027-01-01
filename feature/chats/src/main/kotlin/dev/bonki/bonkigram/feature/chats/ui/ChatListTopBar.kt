@@ -213,6 +213,8 @@ internal fun ChatListTopBar(
                 navigationIcon = { if (selectedCount != null) ClearSelectionButton(onClearSelection) },
                 actions = {
                     if (selectedCount == null) {
+                        // "Always show download" (Settings → Bonki features): the Downloads button beside search.
+                        if (LocalChatSwipes.current.alwaysShowDownloads) HeaderDownloadsButton(actions)
                         HeaderSearchButton(actions)
                         HeaderAccountButton(summary, actions)
                     }

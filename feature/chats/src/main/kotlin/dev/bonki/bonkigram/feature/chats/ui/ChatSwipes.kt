@@ -5,6 +5,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.bonki.bonkigram.core.domain.repository.AlwaysShowDownloadsOff
+import dev.bonki.bonkigram.core.domain.repository.AlwaysShowDownloadsRepository
 import dev.bonki.bonkigram.core.domain.repository.ChatListSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.CompactChatListRepository
 import dev.bonki.bonkigram.core.domain.repository.FolderTabStyle
@@ -43,6 +45,8 @@ data class ChatSwipes(
     val folderTabsAtBottom: Boolean = false,
     val draftsButton: Boolean = true,
     val compact: Boolean = false,
+    /** The header keeps a Downloads button next to the search button (Settings → Bonki features, off by default). */
+    val alwaysShowDownloads: Boolean = false,
 )
 
 /**
@@ -61,9 +65,15 @@ class ChatSwipesViewModel
     constructor(
         repository: ChatListSettingsRepository,
         compactRepository: CompactChatListRepository,
+        // Off where the setting is not wired; the app always has one.
+        alwaysShowDownloads: AlwaysShowDownloadsRepository = AlwaysShowDownloadsOff,
     ) : ViewModel() {
         val swipes: StateFlow<ChatSwipes> =
-            combine(repository.settings, compactRepository.enabled) { settings, compact ->
+            combine(
+                repository.settings,
+                compactRepository.enabled,
+                alwaysShowDownloads.enabled,
+            ) { settings, compact, downloads ->
                 ChatSwipes(
                     start = settings.startSwipe,
                     end = settings.endSwipe,
@@ -76,6 +86,7 @@ class ChatSwipesViewModel
                     folderTabsAtBottom = settings.folderTabsAtBottom,
                     draftsButton = settings.showDraftsButton,
                     compact = compact,
+                    alwaysShowDownloads = downloads,
                 )
             }.distinctUntilChanged()
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), ChatSwipes())

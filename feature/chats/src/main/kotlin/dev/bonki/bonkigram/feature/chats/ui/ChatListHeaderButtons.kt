@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -65,6 +66,31 @@ internal fun HeaderSearchButton(actions: ChatListHeaderActions?) {
             )
         }
     }
+}
+
+/**
+ * The header's Downloads button, while "Always show download" is on (Settings → Bonki features): a [TopBarAction]
+ * with the download symbol next to the search button, which opens the Downloads page
+ * ([ChatListHeaderActions.openDownloads]) as the Downloads chip does. While downloads run it shows the ring at their progress and, once they are done, the
+ * check, as the chip does ([LocalHeaderDownloads]); with none it is the plain symbol.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun HeaderDownloadsButton(actions: ChatListHeaderActions?) {
+    val label = stringResource(R.string.downloads_title)
+    val downloads = LocalHeaderDownloads.current
+    TopBarAction(
+        label = label,
+        onClick = { actions?.openDownloads?.invoke() },
+        icon = {
+            val shown by remember(downloads) { derivedStateOf { downloads() != HeaderDownloads.Hidden } }
+            if (shown) {
+                DownloadsRing(downloads)
+            } else {
+                Icon(painterResource(UiR.drawable.ic_download), contentDescription = null)
+            }
+        },
+    )
 }
 
 /**

@@ -33,6 +33,7 @@ internal fun BonkiFeaturesRoute(
     hideEditedMarkViewModel: HideEditedMarkViewModel = hiltViewModel(),
     localPremiumViewModel: LocalPremiumViewModel = hiltViewModel(),
     googleTranslateViewModel: GoogleTranslateViewModel = hiltViewModel(),
+    alwaysShowDownloadsViewModel: AlwaysShowDownloadsViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -49,6 +50,7 @@ internal fun BonkiFeaturesRoute(
         hideEditedMarkViewModel.errors,
         localPremiumViewModel.errors,
         googleTranslateViewModel.errors,
+        alwaysShowDownloadsViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -74,6 +76,8 @@ internal fun BonkiFeaturesRoute(
         onLocalPremiumChange = localPremiumViewModel::onCheckedChange,
         googleTranslate = googleTranslateViewModel.enabled.collectAsStateWithLifecycle().value,
         onGoogleTranslateChange = googleTranslateViewModel::onCheckedChange,
+        alwaysShowDownloads = alwaysShowDownloadsViewModel.enabled.collectAsStateWithLifecycle().value,
+        onAlwaysShowDownloadsChange = alwaysShowDownloadsViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
     )
 }
@@ -115,6 +119,8 @@ internal fun BonkiFeaturesScreen(
     onLocalPremiumChange: (Boolean) -> Unit = {},
     googleTranslate: Boolean? = null,
     onGoogleTranslateChange: (Boolean) -> Unit = {},
+    alwaysShowDownloads: Boolean? = null,
+    onAlwaysShowDownloadsChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
 ) {
     SettingsPageScaffold(
@@ -134,6 +140,7 @@ internal fun BonkiFeaturesScreen(
             hideEditedMark?.let { hideEditedMarkItem(it, onHideEditedMarkChange) }
             localPremium?.let { localPremiumItem(it, onLocalPremiumChange) }
             googleTranslate?.let { googleTranslateItem(it, onGoogleTranslateChange) }
+            alwaysShowDownloads?.let { alwaysShowDownloadsItem(it, onAlwaysShowDownloadsChange) }
             videoStickerCheckItem(videoStickerDecoder)
         }
     }
