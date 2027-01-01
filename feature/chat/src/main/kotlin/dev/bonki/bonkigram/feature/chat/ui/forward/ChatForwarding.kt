@@ -283,12 +283,25 @@ internal class ChatForwarding(
         options: ForwardOptions,
     ): Outcome<Unit> {
         val live = request.messageIds.isNotEmpty()
-        if (live) {
-            val forwarded = actions.forward(fromChatId, request.messageIds, target, text, options)
-            if (forwarded is Outcome.Failure || request.copies.isEmpty()) return forwarded
+        val forwarded =
+            if (live) {
+                actions.forward(fromChatId, request.messageIds, target, text, options)
+            } else {
+                Outcome.Success(Unit)
+            }
+        return when {
+            forwarded is Outcome.Failure -> {
+                forwarded
+            }
+
+            request.copies.isEmpty() -> {
+                forwarded
+            }
+
+            else -> {
+                actions.sendCopies(target, request.copies, if (live) null else text, options)
+            }
         }
-        if (request.copies.isEmpty()) return Outcome.Success(Unit)
-        return actions.sendCopies(target, request.copies, if (live) null else text, options)
     }
 
     /** The sheet for [request]: its targets as the query and the chats change, with the user's choices. */

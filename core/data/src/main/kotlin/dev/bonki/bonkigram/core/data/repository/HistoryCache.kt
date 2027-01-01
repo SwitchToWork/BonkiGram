@@ -48,6 +48,7 @@ private const val MAX_RECENT_CHATS = 200
  * poll it carries replaces the poll of every message that shows it, in every window, as a poll can be in several
  * messages (forwarded, in other chats).
  */
+@Suppress("TooManyFunctions") // The cache's own changes, each one small.
 internal data class HistoryCache(
     val windows: PersistentMap<HistoryKey, HistoryWindow> = persistentMapOf(),
     val clock: Long = 0,
@@ -113,15 +114,26 @@ internal data class HistoryCache(
         val chatId = message.chatId
         val known = recent[chatId]?.messages.orEmpty()
         val put = message.toMessage()
-        if (known.any { it.id == put.id }) return this
-        val messages = (persistentListOf(put) + known).take(RECENT_PER_CHAT).toPersistentList()
+        val oldest = recent.entries.minByOrNull { it.value.lastUsed }?.key
         val within =
-            if (chatId in recent || recent.size < MAX_RECENT_CHATS) {
-                recent
-            } else {
-                val oldest = recent.entries.minByOrNull { it.value.lastUsed }?.key ?: return this
-                recent.removing(oldest)
+            when {
+                known.any { it.id == put.id } -> {
+                    return this
+                }
+
+                chatId in recent || recent.size < MAX_RECENT_CHATS -> {
+                    recent
+                }
+
+                oldest != null -> {
+                    recent.removing(oldest)
+                }
+
+                else -> {
+                    recent
+                }
             }
+        val messages = (persistentListOf(put) + known).take(RECENT_PER_CHAT).toPersistentList()
         return copy(recent = within.putting(chatId, RecentMessages(messages, clock + 1)), clock = clock + 1)
     }
 
@@ -140,6 +152,15 @@ internal data class HistoryCache(
         val fromRecent = recent[chatId]?.messages.orEmpty().filter { it.id in ids }
         val found = (fromWindows + fromRecent).distinctBy { it.id }
         if (found.isEmpty()) return this
+        return kept(chatId, ids, found)
+    }
+
+    /** Keeps [found] (deleted now) with what was kept of [chatId] before, marked deleted. */
+    private fun kept(
+        chatId: Long,
+        ids: Set<Long>,
+        found: List<Message>,
+    ): HistoryCache {
         val marked = found.map { if (it.isDeleted) it else it.copy(isDeleted = true) }
         val kept =
             (marked + keptDeleted[chatId].orEmpty())
@@ -269,10 +290,6 @@ internal fun HistoryCache.windowsOf(chatId: Long): List<HistoryWindow> =
     windows.filterKeys { it.chatId == chatId }.values.toList()
 
 /**
- * Which history a [HistoryWindow] holds: chat [chatId]'s own (every message of it), or that of its forum topic or
- * message thread [topic].
- */
-/**
  * The newest messages of one chat seen ([HistoryCache.recent]), with the [lastUsed] use of the chat so the least
  * recently seen chats are forgotten first.
  */
@@ -281,6 +298,10 @@ internal data class RecentMessages(
     val lastUsed: Long,
 )
 
+/**
+ * Which history a [HistoryWindow] holds: chat [chatId]'s own (every message of it), or that of its forum topic or
+ * message thread [topic].
+ */
 internal data class HistoryKey(
     val chatId: Long,
     val topic: MessageTopic? = null,

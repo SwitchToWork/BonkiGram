@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions") // One function per action of the sheet, and the two that every action runs through.
+
 package dev.bonki.bonkigram.feature.chat.ui
 
 import dev.bonki.bonkigram.core.common.result.Outcome
