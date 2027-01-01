@@ -38,6 +38,8 @@ import dev.bonki.bonkigram.core.domain.model.UnreadMessageCount
 import dev.bonki.bonkigram.core.domain.repository.ChatRepository
 import dev.bonki.bonkigram.core.domain.repository.GhostModeOff
 import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
+import dev.bonki.bonkigram.core.domain.repository.UnreadFirstOff
+import dev.bonki.bonkigram.core.domain.repository.UnreadFirstRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentMap
@@ -52,6 +54,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
@@ -91,6 +94,7 @@ class TdlibChatRepository
         @Dispatcher(Default) private val dispatcher: CoroutineDispatcher,
         private val openChats: OpenChats,
         private val ghostMode: GhostModeRepository = GhostModeOff,
+        private val unreadFirst: UnreadFirstRepository = UnreadFirstOff,
     ) : ChatRepository,
         TdlibUpdateCache {
         private val store = UpdateStore(client, scope, CHAT_UPDATES, ChatCache(), ChatCache::reduce)
@@ -103,11 +107,14 @@ class TdlibChatRepository
 
         override fun chatList(list: ChatListType): Flow<ImmutableList<Chat>> =
             lists.computeIfAbsent(list) {
-                store.state
-                    .map { it.chats }
-                    // A new map is a changed chat; a changed folder or count keeps the map.
-                    .distinctUntilChanged { old, new -> old === new }
-                    .map { chats -> chats.sortedIn(list) }
+                combine(
+                    store.state
+                        .map { it.chats }
+                        // A new map is a changed chat; a changed folder or count keeps the map.
+                        .distinctUntilChanged { old, new -> old === new },
+                    // Unread chats first (entinyGram): a setting, off by default.
+                    unreadFirst.unreadFirst,
+                ) { chats, unreadFirstOn -> chats.sortedIn(list, unreadFirstOn) }
                     .distinctUntilChanged()
                     .flowOn(dispatcher)
                     // Sorted while anyone collects it, and forgotten when no one does, so it is never stale.
@@ -567,10 +574,13 @@ private fun Chat.withList(
 }
 
 /** The chats in [list], sorted as TDLib requires. */
-private fun Map<Long, CachedChat>.sortedIn(list: ChatListType): ImmutableList<Chat> =
+private fun Map<Long, CachedChat>.sortedIn(
+    list: ChatListType,
+    unreadFirst: Boolean = false,
+): ImmutableList<Chat> =
     values
         .mapNotNull { cached -> cached.chat.positionIn(list)?.let { ListedChat(it.order, cached.chat) } }
-        .sortedWith(TDLIB_ORDER)
+        .sortedWith(if (unreadFirst) UNREAD_FIRST_ORDER else TDLIB_ORDER)
         .map { it.chat }
         .toImmutableList()
 
@@ -578,6 +588,14 @@ private class ListedChat(
     val order: Long,
     val chat: Chat,
 )
+
+/** Unread chats first (entinyGram), each group in [TDLIB_ORDER]. */
+private val UNREAD_FIRST_ORDER =
+    Comparator<ListedChat> { a, b ->
+        val aUnread = a.chat.unreadCount > 0 || a.chat.isMarkedAsUnread
+        val bUnread = b.chat.unreadCount > 0 || b.chat.isMarkedAsUnread
+        if (aUnread == bUnread) TDLIB_ORDER.compare(a, b) else if (aUnread) -1 else 1
+    }
 
 /** By (order, chat id), both descending (td_api.tl `chatPosition`); compares primitives, so nothing is boxed. */
 private val TDLIB_ORDER =

@@ -61,6 +61,7 @@ internal fun PrivacySecurityRoute(
     lastMessagePreviewViewModel: LastMessagePreviewViewModel = hiltViewModel(),
     keepDeletedMessagesViewModel: KeepDeletedMessagesViewModel = hiltViewModel(),
     hideSponsoredViewModel: HideSponsoredViewModel = hiltViewModel(),
+    unreadFirstViewModel: UnreadFirstViewModel = hiltViewModel(),
     sharePhoneNumberViewModel: SharePhoneNumberViewModel = hiltViewModel(),
     birthdaysRowViewModel: BirthdaysRowViewModel = hiltViewModel(),
     directShareViewModel: DirectShareViewModel = hiltViewModel(),
@@ -89,6 +90,7 @@ internal fun PrivacySecurityRoute(
         lastMessagePreviewViewModel.errors,
         keepDeletedMessagesViewModel.errors,
         hideSponsoredViewModel.errors,
+        unreadFirstViewModel.errors,
         sharePhoneNumberViewModel.errors,
         privacyScreenViewModel.errors,
     )
@@ -124,6 +126,8 @@ internal fun PrivacySecurityRoute(
         onKeepDeletedChange = keepDeletedMessagesViewModel::onCheckedChange,
         hideSponsored = hideSponsoredViewModel.hidden.collectAsStateWithLifecycle().value,
         onHideSponsoredChange = hideSponsoredViewModel::onCheckedChange,
+        unreadFirst = unreadFirstViewModel.unreadFirst.collectAsStateWithLifecycle().value,
+        onUnreadFirstChange = unreadFirstViewModel::onCheckedChange,
         sharesPhoneNumber = sharePhoneNumberViewModel.enabled.collectAsStateWithLifecycle().value,
         onSharesPhoneNumberChange = sharePhoneNumberViewModel::onCheckedChange,
         showsBirthdays = birthdaysRowViewModel.enabled.collectAsStateWithLifecycle().value,
@@ -193,6 +197,8 @@ internal fun PrivacySecurityScreen(
     onKeepDeletedChange: (Boolean) -> Unit = {},
     hideSponsored: Boolean? = null,
     onHideSponsoredChange: (Boolean) -> Unit = {},
+    unreadFirst: Boolean? = null,
+    onUnreadFirstChange: (Boolean) -> Unit = {},
     sharesPhoneNumber: Boolean? = null,
     onSharesPhoneNumberChange: (Boolean) -> Unit = {},
     showsBirthdays: Boolean? = null,
@@ -241,6 +247,8 @@ internal fun PrivacySecurityScreen(
                         onKeepDeletedChange,
                         hideSponsored,
                         onHideSponsoredChange,
+                        unreadFirst,
+                        onUnreadFirstChange,
                     ),
                 )
                 ContactsSection(
@@ -318,6 +326,7 @@ private fun PrivacySection(
         switches.hidePreview?.let { hidePreviewItem(it, switches.onHidePreviewChange) }
         switches.keepDeleted?.let { keepDeletedItem(it, switches.onKeepDeletedChange) }
         switches.hideSponsored?.let { hideSponsoredItem(it, switches.onHideSponsoredChange) }
+        switches.unreadFirst?.let { unreadFirstItem(it, switches.onUnreadFirstChange) }
     }
 }
 
@@ -335,6 +344,8 @@ private class PrivacySwitches(
     val onKeepDeletedChange: (Boolean) -> Unit,
     val hideSponsored: Boolean?,
     val onHideSponsoredChange: (Boolean) -> Unit,
+    val unreadFirst: Boolean?,
+    val onUnreadFirstChange: (Boolean) -> Unit,
 )
 
 /** The key of the "Messages" row among the privacy settings' rows. */

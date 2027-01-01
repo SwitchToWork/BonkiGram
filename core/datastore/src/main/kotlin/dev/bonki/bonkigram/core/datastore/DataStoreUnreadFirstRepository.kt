@@ -1,0 +1,45 @@
+package dev.bonki.bonkigram.core.datastore
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import dev.bonki.bonkigram.core.common.result.DomainError
+import dev.bonki.bonkigram.core.common.result.Outcome
+import dev.bonki.bonkigram.core.domain.repository.UnreadFirstRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * [UnreadFirstRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). A file that cannot be
+ * read and a missing key read as off.
+ */
+@Singleton
+class DataStoreUnreadFirstRepository
+    @Inject
+    constructor(
+        @param:SettingsDataStore private val dataStore: DataStore<Preferences>,
+    ) : UnreadFirstRepository {
+        override val unreadFirst: Flow<Boolean> =
+            dataStore.data
+                .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
+                .map { it[UNREAD_FIRST] ?: false }
+                .distinctUntilChanged()
+
+        override suspend fun setUnreadFirst(enabled: Boolean): Outcome<Unit> =
+            try {
+                dataStore.edit { it[UNREAD_FIRST] = enabled }
+                Outcome.Success(Unit)
+            } catch (error: IOException) {
+                Outcome.Failure(DomainError.Unknown(code = 0, message = "Settings not saved: ${error.message}"))
+            }
+    }
+
+// The key in the settings file; renaming it loses what users saved under it.
+private val UNREAD_FIRST = booleanPreferencesKey("chats.unread_first")
