@@ -21,7 +21,7 @@ internal fun paletteColorScheme(
     val index = contrast.ordinal + if (dark) 3 else 0
     val argb =
         when (palette) {
-            ThemePalette.BonkiGram -> bonkigramArgb(index)
+            ThemePalette.BonkiGram -> bonkiGramArgb(index)
             ThemePalette.Blue -> blueArgb(index)
             ThemePalette.Teal -> tealArgb(index)
             ThemePalette.Green -> greenArgb(index)
@@ -112,7 +112,7 @@ private fun colorSchemeOf(argb: IntArray): ColorScheme =
     )
 
 /** BonkiGram: #2563EB, SchemeVibrant. */
-private fun bonkigramArgb(index: Int): IntArray =
+private fun bonkiGramArgb(index: Int): IntArray =
     when (index) {
         0 -> {
             intArrayOf(
