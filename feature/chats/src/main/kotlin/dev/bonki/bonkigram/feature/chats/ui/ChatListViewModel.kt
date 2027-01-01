@@ -122,10 +122,9 @@ import java.util.Locale
  * that tests replace, hence `LongParameterList` is suppressed. The Chats tab and the archive create it with their
  * [kind] through [Factory].
  */
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "LargeClass") // One view model for the chat list, its folders and its rows.
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel(assistedFactory = ChatListViewModel.Factory::class)
-@Suppress("LargeClass") // One view model for the chat list, its folders and its rows.
 class ChatListViewModel internal constructor(
     private val kind: ChatListKind,
     private val savedStateHandle: SavedStateHandle,

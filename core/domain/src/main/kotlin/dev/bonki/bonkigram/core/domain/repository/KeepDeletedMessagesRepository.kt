@@ -15,7 +15,10 @@ interface KeepDeletedMessagesRepository {
     suspend fun setKeepDeleted(keep: Boolean): Outcome<Unit>
 }
 
-/** A [KeepDeletedMessagesRepository] that is always off: the default of code built without the setting (previews, tests). */
+/**
+ * A [KeepDeletedMessagesRepository] that is always off: the default of code built without the setting (previews,
+ * tests).
+ */
 object KeepDeletedMessagesOff : KeepDeletedMessagesRepository {
     override val keepDeleted: Flow<Boolean> = kotlinx.coroutines.flow.flowOf(false)
 
