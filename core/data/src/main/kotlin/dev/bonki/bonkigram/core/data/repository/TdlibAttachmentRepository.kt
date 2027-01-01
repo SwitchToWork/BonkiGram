@@ -9,6 +9,7 @@ import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.common.result.Outcome
 import dev.bonki.bonkigram.core.common.result.getOrNull
 import dev.bonki.bonkigram.core.common.result.map
+import dev.bonki.bonkigram.core.common.result.onSuccess
 import dev.bonki.bonkigram.core.data.attachment.AndroidContentSource
 import dev.bonki.bonkigram.core.data.attachment.AndroidMediaProcessor
 import dev.bonki.bonkigram.core.data.attachment.AttachmentPreparer
@@ -50,6 +51,8 @@ import dev.bonki.bonkigram.core.domain.photoedit.PhotoEdit
 import dev.bonki.bonkigram.core.domain.photoedit.SavedPhotoEdit
 import dev.bonki.bonkigram.core.domain.photoedit.savedSize
 import dev.bonki.bonkigram.core.domain.repository.AttachmentRepository
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersOff
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -86,6 +89,8 @@ class TdlibAttachmentRepository internal constructor(
     private val sendDefaults: SendDefaults? = null,
     // Null where captions go as written; the app always has one.
     private val outgoingLinks: OutgoingLinkCleaner? = null,
+    // Nothing kept where the local recent stickers are not wired; the app always has one.
+    private val recentStickers: RecentStickersRepository = RecentStickersOff,
 ) : AttachmentRepository {
     @Inject
     constructor(
@@ -95,6 +100,7 @@ class TdlibAttachmentRepository internal constructor(
         @Dispatcher(IO) io: CoroutineDispatcher,
         @ApplicationScope scope: CoroutineScope,
         outgoing: OutgoingRules,
+        recentStickers: RecentStickersRepository,
     ) : this(
         client,
         files,
@@ -104,6 +110,7 @@ class TdlibAttachmentRepository internal constructor(
         scope,
         outgoing.sendDefaults,
         outgoing.links,
+        recentStickers,
     )
 
     /** This caption as it is sent: without its links' tracking while the setting says so ([OutgoingLinkCleaner]). */
@@ -281,7 +288,11 @@ class TdlibAttachmentRepository internal constructor(
         sticker: Sticker,
         options: SendOptions,
         replyTo: ReplyTarget?,
-    ): Outcome<Unit> = sendContent(chatId, sticker.toInputMessageSticker(), options, replyTo)
+    ): Outcome<Unit> =
+        sendContent(chatId, sticker.toInputMessageSticker(), options, replyTo).onSuccess {
+            // The recent stickers kept on this device (up to 200): Telegram's own list stops at 30.
+            recentStickers.remember(sticker)
+        }
 
     /** [AttachmentPreparer.hasTransparency] of [uri] on [io]. */
     override suspend fun isStickerImage(uri: String): Boolean = withContext(io) { preparer.hasTransparency(uri) }

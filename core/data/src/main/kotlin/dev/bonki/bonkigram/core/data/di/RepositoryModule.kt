@@ -25,6 +25,7 @@ import dev.bonki.bonkigram.core.data.repository.FileReminderRepository
 import dev.bonki.bonkigram.core.data.repository.FileSnippetRepository
 import dev.bonki.bonkigram.core.data.repository.FileTranscriptRepository
 import dev.bonki.bonkigram.core.data.repository.FileUnansweredDismissalRepository
+import dev.bonki.bonkigram.core.data.repository.LocalRecentStickersRepository
 import dev.bonki.bonkigram.core.data.repository.TdlibAccentColorRepository
 import dev.bonki.bonkigram.core.data.repository.TdlibAccountFreezeRepository
 import dev.bonki.bonkigram.core.data.repository.TdlibAccountRepository
@@ -235,6 +236,7 @@ import dev.bonki.bonkigram.core.domain.repository.ProxyRepository
 import dev.bonki.bonkigram.core.domain.repository.PushRepository
 import dev.bonki.bonkigram.core.domain.repository.QuickReactionRepository
 import dev.bonki.bonkigram.core.domain.repository.ReactionNotificationRepository
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersRepository
 import dev.bonki.bonkigram.core.domain.repository.ReminderRepository
 import dev.bonki.bonkigram.core.domain.repository.SavedGifRepository
 import dev.bonki.bonkigram.core.domain.repository.SavedMessagesTagRepository
@@ -590,6 +592,9 @@ interface RepositoryModule {
 
     @Binds
     fun stickerRepository(repository: TdlibStickerRepository): StickerRepository
+
+    @Binds
+    fun recentStickersRepository(repository: LocalRecentStickersRepository): RecentStickersRepository
 
     @Binds
     fun emojiSearchRepository(repository: TdlibEmojiSearchRepository): EmojiSearchRepository

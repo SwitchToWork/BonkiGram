@@ -11,10 +11,13 @@ import dev.bonki.bonkigram.core.data.updates.updateRouter
 import dev.bonki.bonkigram.core.domain.model.Sticker
 import dev.bonki.bonkigram.core.domain.model.StickerSetKind
 import dev.bonki.bonkigram.core.domain.model.StickerSetSummary
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersOff
+import dev.bonki.bonkigram.core.domain.repository.RecentStickersRepository
 import dev.bonki.bonkigram.core.domain.repository.StickerRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
@@ -35,6 +38,8 @@ class TdlibStickerRepository
     constructor(
         private val client: TdlibClient,
         @ApplicationScope private val scope: CoroutineScope,
+        // Nothing kept where the local list is not wired; the app always has one.
+        private val localRecent: RecentStickersRepository = RecentStickersOff,
     ) : StickerRepository {
         override fun installedSets(): Flow<Outcome<List<StickerSetSummary>>> =
             client.updateRouter(scope).readOn(setOf(TdApi.UpdateInstalledStickerSets::class), { it.isRegular() }) {
@@ -43,9 +48,18 @@ class TdlibStickerRepository
                 }
             }
 
+        /**
+         * Telegram's recent stickers (30 at most) with the [RecentStickersRepository] kept on this device ahead of them
+         * (up to 200, inugram's "show all recent stickers"): what the user sent here first, then Telegram's others.
+         */
         override fun recentStickers(): Flow<Outcome<List<Sticker>>> =
-            client.updateRouter(scope).readOn(setOf(TdApi.UpdateRecentStickers::class), { it.isSent() }) {
-                client.request(TdApi.GetRecentStickers(false)).map { it.toStickers() }
+            combine(
+                client.updateRouter(scope).readOn(setOf(TdApi.UpdateRecentStickers::class), { it.isSent() }) {
+                    client.request(TdApi.GetRecentStickers(false)).map { it.toStickers() }
+                },
+                localRecent.recent,
+            ) { remote, local ->
+                remote.map { list -> mergedRecent(local, list) }
             }
 
         override fun favoriteStickers(): Flow<Outcome<List<Sticker>>> =
@@ -144,4 +158,13 @@ private fun TdApi.Update.isSent() = this is TdApi.UpdateRecentStickers && !isAtt
 /** Marks the point of subscription in [readOn]: the first read; never sent by TDLib. */
 private object ReadNow : TdApi.Update() {
     override fun getConstructor() = 0
+}
+
+/** [local] (newest first) ahead of Telegram's [remote], without repeats, at most [RecentStickersRepository.MAX]. */
+private fun mergedRecent(
+    local: List<Sticker>,
+    remote: List<Sticker>,
+): List<Sticker> {
+    val seen = local.mapTo(mutableSetOf()) { it.file.id }
+    return (local + remote.filter { it.file.id !in seen }).take(RecentStickersRepository.MAX)
 }
