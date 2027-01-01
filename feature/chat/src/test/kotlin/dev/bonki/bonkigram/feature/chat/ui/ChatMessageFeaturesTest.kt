@@ -1,6 +1,7 @@
 package dev.bonki.bonkigram.feature.chat.ui
 
 import dev.bonki.bonkigram.core.domain.model.ChatHistory
+import dev.bonki.bonkigram.core.domain.repository.TextTranslationOff
 import dev.bonki.bonkigram.feature.chat.ui.ChatFixtures.PRIVATE_CHAT
 import dev.bonki.bonkigram.feature.chat.ui.dates.DateTimeSheet
 import dev.bonki.bonkigram.feature.chat.ui.translation.TranslationRepositories
@@ -38,6 +39,7 @@ class ChatMessageFeaturesTest : ChatViewModelHarness() {
                             languageDetector,
                             appLanguage,
                             hiddenTranslateBars,
+                            TextTranslationOff,
                         ),
                     transcription = null,
                     polls = polls,

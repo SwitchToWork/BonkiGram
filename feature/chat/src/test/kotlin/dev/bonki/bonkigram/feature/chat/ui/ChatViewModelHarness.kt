@@ -15,6 +15,7 @@ import dev.bonki.bonkigram.core.domain.model.MessageTopic
 import dev.bonki.bonkigram.core.domain.repository.ForumTopicRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewRepository
 import dev.bonki.bonkigram.core.domain.repository.MessageRepository
+import dev.bonki.bonkigram.core.domain.repository.TextTranslationOff
 import dev.bonki.bonkigram.core.testing.FakeAppLanguageRepository
 import dev.bonki.bonkigram.core.testing.FakeChatLockRepository
 import dev.bonki.bonkigram.core.testing.FakeChatsShownFirstRepository
@@ -190,7 +191,7 @@ abstract class ChatViewModelHarness {
     protected val appLanguage = FakeAppLanguageRepository()
     protected val hiddenTranslateBars = FakeHiddenTranslateBarsRepository()
     private val translation get() =
-        TranslationRepositories(translations, languageDetector, appLanguage, hiddenTranslateBars)
+        TranslationRepositories(translations, languageDetector, appLanguage, hiddenTranslateBars, TextTranslationOff)
     internal val chatSearch = FakeChatSearchRepository()
     internal val groupMembers = FakeGroupInfoRepository()
     protected val customEmoji = FakeCustomEmojiRepository()

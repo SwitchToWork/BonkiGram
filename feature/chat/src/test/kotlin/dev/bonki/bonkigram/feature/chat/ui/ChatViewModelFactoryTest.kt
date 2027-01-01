@@ -3,6 +3,7 @@ package dev.bonki.bonkigram.feature.chat.ui
 import androidx.lifecycle.SavedStateHandle
 import dev.bonki.bonkigram.core.data.usecase.DefaultCheckMiniApp
 import dev.bonki.bonkigram.core.domain.model.AppInfo
+import dev.bonki.bonkigram.core.domain.repository.TextTranslationOff
 import dev.bonki.bonkigram.core.testing.FakeAppLanguageRepository
 import dev.bonki.bonkigram.core.testing.FakeComposerSettingsRepository
 import dev.bonki.bonkigram.core.testing.FakeCustomEmojiRepository
@@ -187,5 +188,6 @@ class ChatViewModelFactoryTest : ChatViewModelHarness() {
             FakeDeviceLanguageDetector(),
             FakeAppLanguageRepository(),
             FakeHiddenTranslateBarsRepository(),
+            TextTranslationOff,
         )
 }

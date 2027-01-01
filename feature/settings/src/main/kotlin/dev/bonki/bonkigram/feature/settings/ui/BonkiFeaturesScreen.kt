@@ -32,6 +32,7 @@ internal fun BonkiFeaturesRoute(
     zalgoFilterViewModel: ZalgoFilterViewModel = hiltViewModel(),
     hideEditedMarkViewModel: HideEditedMarkViewModel = hiltViewModel(),
     localPremiumViewModel: LocalPremiumViewModel = hiltViewModel(),
+    googleTranslateViewModel: GoogleTranslateViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -47,6 +48,7 @@ internal fun BonkiFeaturesRoute(
         zalgoFilterViewModel.errors,
         hideEditedMarkViewModel.errors,
         localPremiumViewModel.errors,
+        googleTranslateViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -70,6 +72,8 @@ internal fun BonkiFeaturesRoute(
         onHideEditedMarkChange = hideEditedMarkViewModel::onCheckedChange,
         localPremium = localPremiumViewModel.enabled.collectAsStateWithLifecycle().value,
         onLocalPremiumChange = localPremiumViewModel::onCheckedChange,
+        googleTranslate = googleTranslateViewModel.enabled.collectAsStateWithLifecycle().value,
+        onGoogleTranslateChange = googleTranslateViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
     )
 }
@@ -109,6 +113,8 @@ internal fun BonkiFeaturesScreen(
     onHideEditedMarkChange: (Boolean) -> Unit = {},
     localPremium: Boolean? = null,
     onLocalPremiumChange: (Boolean) -> Unit = {},
+    googleTranslate: Boolean? = null,
+    onGoogleTranslateChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
 ) {
     SettingsPageScaffold(
@@ -127,6 +133,7 @@ internal fun BonkiFeaturesScreen(
             zalgoFilter?.let { zalgoFilterItem(it, onZalgoFilterChange) }
             hideEditedMark?.let { hideEditedMarkItem(it, onHideEditedMarkChange) }
             localPremium?.let { localPremiumItem(it, onLocalPremiumChange) }
+            googleTranslate?.let { googleTranslateItem(it, onGoogleTranslateChange) }
             videoStickerCheckItem(videoStickerDecoder)
         }
     }

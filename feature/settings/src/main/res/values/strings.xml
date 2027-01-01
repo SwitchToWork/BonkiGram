@@ -1667,6 +1667,8 @@
     <string name="settings_birthdays_row_summary">Shows your contacts\' birthdays these days at the top of Contacts. Reminders you set still ring.</string>
     <string name="settings_clean_links">Remove tracking from links</string>
     <string name="settings_clean_links_summary">Links you send and open lose the parts that only tell sites where you came from, such as utm_source</string>
+    <string name="settings_google_translate">Translate with Google</string>
+    <string name="settings_google_translate_summary">Messages translate through Google: whole chats translate without Telegram Premium. Only the text of a message leaves the device</string>
     <string name="settings_video_stickers">Video stickers</string>
     <string name="settings_video_stickers_decoder">Playing on %1$s</string>
     <string name="settings_video_stickers_none">No VP9 decoder on this device: they stay still</string>

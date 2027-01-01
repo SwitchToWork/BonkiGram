@@ -101,6 +101,14 @@ internal class ChatTranslation(
     private val repository = repositories.translations
     private val detector = repositories.detector
     private val hiddenBars = repositories.hiddenBars
+    private val textTranslator = repositories.textTranslator
+
+    /**
+     * Translating with Google instead of Telegram (entinyGram FE040), while the setting is on: the chat translates
+     * without Telegram Premium, and the translate bar shows for a chat Telegram would not translate.
+     */
+    private val googleOn: StateFlow<Boolean> =
+        repositories.textTranslator.enabled.stateIn(scope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), false)
 
     /** The language translations go into and those the user reads; null where Telegram does not translate into it. */
     private val target: Flow<Target?> =
@@ -153,7 +161,9 @@ internal class ChatTranslation(
     /** The translate bar; null where it does not show. */
     val bar: Flow<TranslateBar?> =
         combine(
-            chat.map { it.isTranslatable }.distinctUntilChanged(),
+            combine(chat.map { it.isTranslatable }.distinctUntilChanged(), googleOn) { translatable, google ->
+                translatable || google
+            }.distinctUntilChanged(),
             hiddenBars.isHidden(chatId),
             target,
         ) { isTranslatable, isHidden, target ->
@@ -298,7 +308,14 @@ internal class ChatTranslation(
         job =
             scope.launch(start = CoroutineStart.LAZY) {
                 try {
-                    val result = requests.withPermit { repository.translateMessage(chatId, messageId, target.code) }
+                    val result =
+                        requests.withPermit {
+                            if (googleOn.value) {
+                                textTranslator.translate(text.text, target.code)
+                            } else {
+                                repository.translateMessage(chatId, messageId, target.code)
+                            }
+                        }
                     when (result) {
                         is Outcome.Success -> {
                             // An answer for a text the message no longer has is dropped.
