@@ -6,7 +6,7 @@ Status: accepted (camera permission and CameraX approved by the owner, 2026-10-2
 
 `REQUIREMENTS.md` FR-P5 asks for joining by QR code, and Telegram's desktop apps log in by a QR code that a phone
 already logged in scans ("Link desktop device", `confirmQrCodeAuthentication`). People also share their profile as a QR
-code. Pingogram had no camera code: it shows QR codes (QR login, a chat's link) with ZXing's encoder, but reads none.
+code. BonkiGram had no camera code: it shows QR codes (QR login, a chat's link) with ZXing's encoder, but reads none.
 
 Reading QR codes needs a camera pipeline and a decoder. The options:
 
@@ -36,7 +36,7 @@ Reading QR codes needs a camera pipeline and a decoder. The options:
   IO dispatcher, then ZXing's `RGBLuminanceSource`. It is also all a device without a camera has.
 - **Permission**: `CAMERA`, the scanner's only use, asked when the scanner opens, after a rationale on the screen; a
   refusal for good offers the app's settings. `android.hardware.camera.any`, `.camera` and `.camera.autofocus` are
-  declared optional, so devices without a camera install Pingogram (pinned by `AppManifestTest`).
+  declared optional, so devices without a camera install BonkiGram (pinned by `AppManifestTest`).
 - **Privacy**: frames are read on the device and dropped; nothing the camera sees is kept, logged or sent. A code's text
   goes to TDLib only when it is a Telegram link (`isTelegramLink`), through `LinkRepository.resolve`, which only reads
   (`docs/adr/0013-deep-links.md`); any other text stays on the screen, to copy.

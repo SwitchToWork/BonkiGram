@@ -11,9 +11,9 @@ it for linking to an app:
 - `obtainium-badge.png`: "Get it on Obtainium" from Obtainium's repository
   (https://github.com/ImranR98/Obtainium/tree/main/assets/graphics).
 - `appgallery-badge.png`: "Explore it on AppGallery" from the badge package Huawei AppGallery Connect gave for
-  Pingogram: the black badge, on the same transparent 646 × 250 canvas as the others so they line up.
+  BonkiGram: the black badge, on the same transparent 646 × 250 canvas as the others so they line up.
 
-The button in the README's "Support Pingogram" section, `buy-me-a-coffee.png`, is Buy Me a Coffee's own yellow website
+The button in the README's "Support BonkiGram" section, `buy-me-a-coffee.png`, is Buy Me a Coffee's own yellow website
 button (https://buymeacoffee.com/brand), used unchanged for linking to the project's page there. The name and the logo
 are Buy Me a Coffee's.
 

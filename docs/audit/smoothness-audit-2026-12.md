@@ -2,7 +2,7 @@
 
 Date: 2026-12-01 · Code at `83949a583` (`main`) · Read-only: no code, test, golden, budget or baseline was changed.
 
-Scope: everything that stops Pingogram from looking right and feeling at least as smooth as Telegram's Android app,
+Scope: everything that stops BonkiGram from looking right and feeling at least as smooth as Telegram's Android app,
 in five areas: Material 3 Expressive compliance, drawing and layout, performance in code, the chat / photo / video
 open paths, and a measured comparison with Telegram on one phone.
 
@@ -14,9 +14,9 @@ How to read the findings:
   user; **low** = polish.
 - "Verified" means the mechanism was read in the code (or seen in the golden, or measured). "Unverified" names what
   would confirm it. A finding whose *mechanism* is verified can still have an unverified *cost*; both are stated.
-- Paths are repo-relative. `…/chat/` stands for `feature/chat/src/main/kotlin/dev/kyralabs/pingogram/feature/chat/`,
-  and likewise for other modules; `core/ui/…/` for `core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/`;
-  `app/…/` for `app/src/main/kotlin/dev/kyralabs/pingogram/`.
+- Paths are repo-relative. `…/chat/` stands for `feature/chat/src/main/kotlin/dev/bonki/bonkigram/feature/chat/`,
+  and likewise for other modules; `core/ui/…/` for `core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/`;
+  `app/…/` for `app/src/main/kotlin/dev/bonki/bonkigram/`.
 
 ## 1. Summary
 
@@ -25,7 +25,7 @@ type, shape and motion rules hold almost everywhere, lists are keyed, UI state i
 is fast. On the phone, the non-debug build's chat-list frames take about half as long as Telegram's (P50 6 ms
 against 13 ms, P99 11 ms against 18 ms).
 
-Pingogram does **not** yet match Telegram in three places, all of them transitions:
+BonkiGram does **not** yet match Telegram in three places, all of them transitions:
 
 1. **Chat-list scrolling misses more frame deadlines**: 0.76% janky frames against Telegram's 0.15% (5 runs each,
    120 Hz), and above the project's own 0.5% budget.
@@ -65,9 +65,9 @@ Versions: material3 `1.5.0-rc01`, Compose BOM `2026.09.00` (`gradle/libs.version
 
 | ID | Sev | Screen / component | Evidence | Problem | Why it matters | Fix | Est. | Status |
 |---|---|---|---|---|---|---|---|---|
-| M3-01 | Medium | Channel feed, poll in a post card | `…/chats/ui/feed/FeedPostMedia.kt:200-206`; compare `…/chat/ui/content/MessagePoll.kt:161-171`, `core/ui/…/theme/PingogramColors.kt:284` | A plain `LinearProgressIndicator` with `primaryContainer` on `surfaceContainerHighest`; the conversation's poll uses the `pollBar` draw modifier, accent on `pingogramColors.track`, animated on `defaultSpatialSpec` | Two poll looks; both feed roles are container tones, so the bar may miss the 3:1 boundary contrast of §9 | Move `pollBar` to `core:ui` and use it in the feed | S | Code verified. Contrast unverified: needs light and dark goldens or a contrast calculation |
+| M3-01 | Medium | Channel feed, poll in a post card | `…/chats/ui/feed/FeedPostMedia.kt:200-206`; compare `…/chat/ui/content/MessagePoll.kt:161-171`, `core/ui/…/theme/BonkiGramColors.kt:284` | A plain `LinearProgressIndicator` with `primaryContainer` on `surfaceContainerHighest`; the conversation's poll uses the `pollBar` draw modifier, accent on `bonkigramColors.track`, animated on `defaultSpatialSpec` | Two poll looks; both feed roles are container tones, so the bar may miss the 3:1 boundary contrast of §9 | Move `pollBar` to `core:ui` and use it in the feed | S | Code verified. Contrast unverified: needs light and dark goldens or a contrast calculation |
 | M3-02 | Medium | Channel feed post card, TalkBack | `…/chats/ui/feed/FeedPostMedia.kt:71,129,164,208-214`; `FeedPostCard.kt:97,112-120` | All media is decorative and the card adds only `selected`; a post without caption reads as channel and time only; the chosen poll option is an unlabelled check icon | §9: merged semantics with the content; state carried by an icon alone | Describe the media kind on the card ("Photo", "Video, 0:14", "Album, 4 items"); add "your vote" | S | Verified in UI code. Unverified whether the mapper substitutes placeholder text |
-| M3-03 | Medium | Opacity constants in feature code | 23 private constants applied with `.copy(alpha = …)`: 0.32 scrim (`…/chat/ui/content/MessagePaidMedia.kt:292`, `…/chat/ui/videonote/RoundVideoPreview.kt:184`, `…/media/story/StoryPageParts.kt:145`); 0.38 disabled (`…/chat/ui/BubbleParts.kt:317`, `TypingDots.kt:113`, `…/voice/TrimWaveform.kt:233`, `…/interactions/MessageInteractionsSheet.kt:341`, `…/media/story/StoryChrome.kt:335`, `…/storypost/StoryComposeScreen.kt:262`, `…/settings/ui/profilecolor/ProfileColorScreen.kt:299`); 0.12 container (`…/settings/ui/LogOut.kt:69`, `PrivacyDataCards.kt:274`); 11 more. Grep `const val [A-Z_]*(ALPHA\|TINT\|OPACITY\|DIM)[A-Z_]* = ` under `feature/**/src/main` | Scrim, disabled and tint opacities are redefined per file; one-off values (0.5, 0.6, 0.9) exist | §2.2: extra semantic colors are derived in `pingogramColors()`; the lint rule cannot see these, so they drift | Add scrim, disabled-content and tint tokens to `PingogramColors`; replace the constants; flag `copy(alpha =` in features | M | Verified |
+| M3-03 | Medium | Opacity constants in feature code | 23 private constants applied with `.copy(alpha = …)`: 0.32 scrim (`…/chat/ui/content/MessagePaidMedia.kt:292`, `…/chat/ui/videonote/RoundVideoPreview.kt:184`, `…/media/story/StoryPageParts.kt:145`); 0.38 disabled (`…/chat/ui/BubbleParts.kt:317`, `TypingDots.kt:113`, `…/voice/TrimWaveform.kt:233`, `…/interactions/MessageInteractionsSheet.kt:341`, `…/media/story/StoryChrome.kt:335`, `…/storypost/StoryComposeScreen.kt:262`, `…/settings/ui/profilecolor/ProfileColorScreen.kt:299`); 0.12 container (`…/settings/ui/LogOut.kt:69`, `PrivacyDataCards.kt:274`); 11 more. Grep `const val [A-Z_]*(ALPHA\|TINT\|OPACITY\|DIM)[A-Z_]* = ` under `feature/**/src/main` | Scrim, disabled and tint opacities are redefined per file; one-off values (0.5, 0.6, 0.9) exist | §2.2: extra semantic colors are derived in `bonkigramColors()`; the lint rule cannot see these, so they drift | Add scrim, disabled-content and tint tokens to `BonkiGramColors`; replace the constants; flag `copy(alpha =` in features | M | Verified |
 | M3-04 | Medium | Connected single-choice rows | Hand-built in `…/contacts/ui/ContactFormParts.kt:162-190`, `…/chats/ui/create/ConnectedChoices.kt:137-150`, `…/chat/ui/attach/PollFormSettings.kt:186-200`, `…/chat/ui/ai/AiEditorSheet.kt:225-240`, `…/chat/ui/export/ChatExportForm.kt:153-168`, `…/settings/ui/AppearanceItems.kt` | The same `Row` + `ConnectedSpaceBetween` + `ToggleButton` + shapes copied six times; `ContactFormParts.kt:168-170` and `ConnectedChoices.kt:142` play no `SegmentTick` haptic | §5 requires the haptic; a composable used by two features belongs in `core:ui` | One `ConnectedChoiceRow` in `core:ui`; replace the six copies | M | Verified |
 | M3-05 | Medium | Feed filter sheet | `…/chats/ui/feed/FeedFilterSheet.kt:136-147`; `docs/DESIGN_SYSTEM.md:516` | `SingleChoiceSegmentedButtonRow` where every other single choice is a connected `ToggleButton` group; §6 "Channel feed" itself prescribes it | Inconsistent control for the same job | Use the row from M3-04 and correct §6 | S | Code verified. Whether segmented buttons are deprecated in Expressive is unverified: the Compose reference does not mark them deprecated, and the m3.material.io page did not render |
 | M3-06 | Low | Composer "send options" menu | `…/chat/ui/composer/ComposerButtons.kt:225` | Legacy `DropdownMenu`; 15+ other menus use `DropdownMenuPopup` + `DropdownMenuGroup` | The most-used menu lacks the expressive group shapes | Convert it like `…/chats/ui/feed/FeedPostMenu.kt:155` | S | Verified |
@@ -75,15 +75,15 @@ Versions: material3 `1.5.0-rc01`, Compose BOM `2026.09.00` (`gradle/libs.version
 | M3-08 | Low | Clickables without role or label | `…/chats/ui/feed/FeedAdCard.kt:88`; `…/media/stickermaker/StickerDialogs.kt:196`; `…/settings/ui/stickers/create/EmojiChoiceSheet.kt:108`; `…/profile/chatinfo/settings/DiscussionPickerSheet.kt:117`; `…/calls/history/StartCallSheet.kt:170` | Bare `.clickable`; `DiscussionPickerSheet` has no clip, so its ripple is square | §9: roles and labels on custom click targets | `role = Role.Button`, `onClickLabel`; clip the picker row | S | Verified |
 | M3-09 | Low | Emoji choice grid | `…/media/stickermaker/StickerDialogs.kt:182-198`; `…/settings/ui/stickers/create/EmojiChoiceSheet.kt:94-110` | The same grid written twice | Shared UI belongs in `core:ui` | Extract `EmojiChoiceGrid` | S | Verified |
 | M3-10 | Low | Home-screen widgets | `app/…/widget/ConversationWidgetContent.kt:344-346`, `RecentChatsWidgetContent.kt:280-282`, `UnreadCounterContent.kt:224-226`, `QuickComposeWidget.kt:191` | Four token objects with literal `sp`; label size differs (12 vs 11); `FontWeight.Bold` where the app's emphasis is 500–600 | Avoidable drift (the system font itself is a RemoteViews limit) | One shared `WidgetTokens`; `Medium` for emphasis | S | Verified; the Glance font limit was not checked against its docs |
-| M3-11 | Low | `:app` size literals | `app/…/ui/PingogramNavigationBar.kt:403`, `app/…/ui/NewChatButton.kt:235` | Literal dp; `:app` is outside `PingogramHardcodedToken` | Nothing guards these | Move to `MaterialTheme.sizes` or widen the rule to `app/src/main` minus `widget/` | S | Verified |
+| M3-11 | Low | `:app` size literals | `app/…/ui/BonkiGramNavigationBar.kt:403`, `app/…/ui/NewChatButton.kt:235` | Literal dp; `:app` is outside `BonkiGramHardcodedToken` | Nothing guards these | Move to `MaterialTheme.sizes` or widen the rule to `app/src/main` minus `widget/` | S | Verified |
 | M3-12 | Low | Docs: skeletons | `docs/DESIGN_SYSTEM.md:952` vs `:516`; `…/chats/ui/feed/FeedSkeleton.kt:47-80` | §11 forbids skeleton shimmers; §6 specifies pulsing skeleton cards | The doc contradicts itself | Reword §11 or name the feed as the exception | S | Verified |
 
-**What `PingogramHardcodedToken` does not catch** (read from
-`build-logic/detekt-rules/src/main/kotlin/dev/kyralabs/pingogram/detekt/PingogramHardcodedToken.kt`): it covers only
+**What `BonkiGramHardcodedToken` does not catch** (read from
+`build-logic/detekt-rules/src/main/kotlin/dev/bonki/bonkigram/detekt/BonkiGramHardcodedToken.kt`): it covers only
 `feature/*/src/<non-test>/`; it misses `.copy(alpha = CONST)`, `Modifier.alpha`, `lerp`, `compositeOver`; `TextStyle(…)`,
 `FontWeight.*`, `.em`; `RoundedCornerShape(variable)`, `GenericShape`; `Dp(n)`, `CONST.dp`; and no rule bans
-`LinearProgressIndicator`, `SegmentedButton` or legacy `DropdownMenu`. There is no `@Suppress("PingogramHardcodedToken")`
-and no detekt baseline. Two `@Suppress("PingogramMotionDefault")` exist, both justified (`…/media/ui/zoom/ZoomState.kt:203`,
+`LinearProgressIndicator`, `SegmentedButton` or legacy `DropdownMenu`. There is no `@Suppress("BonkiGramHardcodedToken")`
+and no detekt baseline. Two `@Suppress("BonkiGramMotionDefault")` exist, both justified (`…/media/ui/zoom/ZoomState.kt:203`,
 `app/…/SplashScreenExit.kt:27`).
 
 **Where an Expressive component would clearly help:** only the four above (M3-01, M3-05, M3-06, M3-07). Nowhere is
@@ -132,9 +132,9 @@ transient).
 
 ### 3.2 Goldens viewed
 
-`PingogramAppScreenshotTest` (compactLight, expandedLight, landscapeLight, narrowLargeFontLight);
+`BonkiGramAppScreenshotTest` (compactLight, expandedLight, landscapeLight, narrowLargeFontLight);
 `ChatsListDetailScreenshotTest` (chatOpenLight, threePanesProfileLight); `SettingsListDetailScreenshotTest.pageOpenLight`;
-`PingogramNavigationBarScreenshotTest.narrowFontScale200`; `AccountMenuScreenshotTest.fontScale200`;
+`BonkiGramNavigationBarScreenshotTest.narrowFontScale200`; `AccountMenuScreenshotTest.fontScale200`;
 `VoiceChatBarScreenshotTest.fontScale200`; `ChatListScreenScreenshotTest` (contentWithFolders light / fontScale200 /
 amoled, content.rtl, content.medium); `ChatListAdaptiveScreenshotTest.expandedLight`; `SearchScreenScreenshotTest.resultsExpanded`;
 `ChatScreenScreenshotTest.groupChat` (light, fontScale200, medium, rtl, highContrast); `PinnedMessagesScreenshotTest.many`
@@ -174,7 +174,7 @@ feature modules and `app` were not compiled with reports (static scan only: unve
 
 | ID | Sev | Area | Evidence | Problem | Why it matters | Fix | Est. | Status |
 |---|---|---|---|---|---|---|---|---|
-| P1 | High | Start-up, memory | `…/miniapp/web/MiniAppProfiles.kt:45-47,51-53`; started from `app/…/PingogramApplication.kt:246` | `start()` collects the accounts flow on `Dispatchers.Main` in every process; its first emission calls `WebViewFeature.isFeatureSupported(MULTI_PROFILE)`, `ProfileStore.getInstance()` and `allProfileNames`, which load the WebView provider on the main thread at cold start, in push-started processes too | Slower cold start and WebView memory in a process that may never open a Mini App; contradicts `docs/adr/0044-mini-apps.md:164` ("No effect on start-up"). Landed 2026-11-30, after the last baseline | Record the slots that left and delete their profiles when a Mini App next opens (in `use()`) | S | Call path verified. Cost unverified: cold-start Perfetto trace (`WebViewFactory.getProvider` on main) and `StartupBenchmark` before and after. The phone's log had rolled over, so it could not be confirmed there |
+| P1 | High | Start-up, memory | `…/miniapp/web/MiniAppProfiles.kt:45-47,51-53`; started from `app/…/BonkiGramApplication.kt:246` | `start()` collects the accounts flow on `Dispatchers.Main` in every process; its first emission calls `WebViewFeature.isFeatureSupported(MULTI_PROFILE)`, `ProfileStore.getInstance()` and `allProfileNames`, which load the WebView provider on the main thread at cold start, in push-started processes too | Slower cold start and WebView memory in a process that may never open a Mini App; contradicts `docs/adr/0044-mini-apps.md:164` ("No effect on start-up"). Landed 2026-11-30, after the last baseline | Record the slots that left and delete their profiles when a Mini App next opens (in `use()`) | S | Call path verified. Cost unverified: cold-start Perfetto trace (`WebViewFactory.getProvider` on main) and `StartupBenchmark` before and after. The phone's log had rolled over, so it could not be confirmed there |
 | P2 | Medium | Downloads, data, battery | `core/ui/…/image/TdlibFileFetcher.kt:77-82`; `…/chat/ui/content/MediaImage.kt:60-81`; `…/chat/ui/ChatAutoDownloads.kt:55,76-80` | Photos download through the Coil fetcher at visible priority; when Coil cancels the request nothing calls `cancelDownload` (`cancelStarted` covers only the files it started) | A fling through a photo-heavy chat leaves many downloads competing with what is on screen, and they continue after leaving. PERFORMANCE §3 requires the cancel | Track fetcher-started files per screen, ref-counted so a viewer is not cut off, and cancel unfinished ones | M | Code verified; extends W3 of `performance-review-2026-11.md`. Impact unverified: active downloads after a fling |
 | P3 | Medium | Budgets vs baseline | `benchmark/budgets.json`; `benchmark/baselines/galaxy-s24-ultra.json`; `tools/benchmark/compare.py:121-134` | The committed baseline already misses budgets on a flagship: chat-list `over32msFrames` 1 (budget 0); `CompilationNone` P90 9.33 ms (budget 8) and 4 frames over 32 ms; `openChatCompilationNone` 198 ms (budget 150) | The gate is red or ignored. §6 of this report measured 0.76% janky frames on the same phone | Decide whether budgets cover `CompilationNone` (split the keys if not); trace the over-32 ms frame | S–M | Verified from the files. A budget change is the owner's |
 | P4 | Low | Main-thread mapping | `…/media/story/StoryViewerViewModel.kt:231,252-262`; `…/settings/ui/lockedchats/LockedChatsViewModel.kt:130,149-156,242-244`; `…/shownfirst/ChatsShownFirstViewModel.kt:134,152-154,251-253`; `…/privacy/exceptions/PrivacyExceptionsViewModel.kt:107-109`; `…/folders/ChatFolderEditViewModel.kt:99-103,349-350`; `…/chats/ui/keyword/KeywordAlertChats.kt:64` | State pipelines without `flowOn` map the whole chat list on Main; the story viewer runs one store collector per poster | Dropped frames on large accounts | `.flowOn(dispatcher)`; use `chatRepository.chats(ids)` | S | Code verified; impact unverified (1000+ chat account) |
@@ -185,7 +185,7 @@ feature modules and `app` were not compiled with reports (static scan only: unve
 | P9 | Low | Main thread | `core/ui/…/image/BlurredMinithumbnail.kt:45,77-84` | Minithumbnail decode and blur in composition on a cache miss | A fraction of a millisecond per new media bubble in a fling | Pre-blur in the mapper | S | Verified; previously noted |
 | P10 | Low | Battery (by design) | `core/notifications/…/ShareTargetShortcuts.kt:137-151`; `core/data/…/repository/TdlibChatRepository.kt:94-104,502-507` | The always-on share shortcuts keep the main list subscribed and re-sorted in the background for 8 targets | Background CPU | Top N without a full sort, or foreground only | S | Documented design; cost unverified |
 | P11 | Low | Lazy lists | `…/chats/ui/SearchPeople.kt:57`; `…/feed/FeedSearch.kt:187`; `…/media/story/StoryViewersSheet.kt:233`; `…/storyalbum/StoryAlbumPickerScreen.kt:195`; `…/settings/ui/folders/FolderPickerSheet.kt:119,125,142`; `…/chat/ui/panel/PanelSections.kt:144`; 17 more | `items(...)` with `key` but no `contentType` (23 of 110 calls) | Less efficient slot reuse; §10 asks for both | Add `contentType` | S | Verified |
-| P12 | Low | Profiles, hygiene | `app/src/main/generated/baselineProfiles/startup-prof.txt`; repo-root `dev.kyralabs.pingogram-primary.prof.txt` | The startup profile holds 14,052 app rules, including 729 from `feature/settings`; the root file is a 10 MB untracked dump that is not git-ignored | Diluted dex layout; the dump could be committed by accident | Recheck at the next regeneration; delete or ignore the dump | S | Counts verified |
+| P12 | Low | Profiles, hygiene | `app/src/main/generated/baselineProfiles/startup-prof.txt`; repo-root `dev.bonki.bonkigram-primary.prof.txt` | The startup profile holds 14,052 app rules, including 729 from `feature/settings`; the root file is a 10 MB untracked dump that is not git-ignored | Diluted dex layout; the dump could be committed by accident | Recheck at the next regeneration; delete or ignore the dump | S | Counts verified |
 | P13 | Low | Lifecycle | `…/settings/ui/lockedchats/ChatUnlock.kt:54` | `collectAsState()` | Collects while stopped | `collectAsStateWithLifecycle()` | S | Verified |
 
 Still open from `performance-review-2026-11.md`, not re-verified line by line: M3–M5, M7, W4, W5.
@@ -197,8 +197,8 @@ Stack: Navigation Compose 2.10.2, Coil 3.6.3, Media3 1.11.1.
 ### 5.1 Opening a chat
 
 1. Row tap → `ChatListEvent.ChatClicked` (`…/chats/ui/ChatRow.kt:126`) → effect through a channel
-   (`ChatListViewModel.kt:575-579`, `ChatListRoute.kt:275-277`) → `navigate(ChatRoute)` (`app/…/navigation/PingogramNavHost.kt:223`).
-2. The `NavHost` runs shared-axis X on `defaultSpatialSpec` with fades (`PingogramNavHost.kt:128-134,151-173`). Both
+   (`ChatListViewModel.kt:575-579`, `ChatListRoute.kt:275-277`) → `navigate(ChatRoute)` (`app/…/navigation/BonkiGramNavHost.kt:223`).
+2. The `NavHost` runs shared-axis X on `defaultSpatialSpec` with fades (`BonkiGramNavHost.kt:128-134,151-173`). Both
    screens stay composed for the transition; there is no shared element between list and conversation.
 3. **First conversation frame:** `ConversationRoute` creates 20 Hilt view models (`…/chat/ui/ChatRoute.kt:181-240`);
    `ChatViewModel`'s constructor builds its collaborators and a 25-stage `combine` on the main thread
@@ -211,7 +211,7 @@ Stack: Navigation Compose 2.10.2, Coil 3.6.3, Media3 1.11.1.
    The anchor is placed in the first measure (`MessageJumpState.kt:158-201,263-311`): no visible jump.
 7. **During the transition:** the content frame; then pinned bar, roles, scheduled bar and sponsored messages each emit
    a new `ChatUiState`.
-8. **Close:** predictive back scales the conversation to 90% and fades it (`PingogramNavHost.kt:132-134`); the chat
+8. **Close:** predictive back scales the conversation to 90% and fades it (`BonkiGramNavHost.kt:132-134`); the chat
    list is composed anew, because Navigation keeps only its saved state.
 
 Done well: local-first history off the main thread; anchor in the first measure; mapping off the main thread; no
@@ -254,9 +254,9 @@ decoders in the list.
 
 | ID | Sev | Path | Evidence | Problem | Why it matters | Fix | Est. | Status |
 |---|---|---|---|---|---|---|---|---|
-| F1 | High | Chat | `…/chat/ui/ChatUiState.kt:73`; `ChatViewModel.kt:1232,1252`; `ChatWindow.kt:78-97`; `app/…/navigation/PingogramNavHost.kt:128` | The first frame is always `Loading`; nothing postpones the enter, so every visible bubble composes, lays out text and starts image requests in the middle of the slide | The heaviest frame coincides with the spring | Postpone the enter until first content or a short timeout, as `PostponeOverlayEnter` does for the viewer (`core/ui/…/navigation/OverlayNavigator.kt:364-372`), or start the load at tap | M | Code verified. Measured: open-chat P99 48 ms, worst run 65 ms (Telegram 34 / 36), §6 |
+| F1 | High | Chat | `…/chat/ui/ChatUiState.kt:73`; `ChatViewModel.kt:1232,1252`; `ChatWindow.kt:78-97`; `app/…/navigation/BonkiGramNavHost.kt:128` | The first frame is always `Loading`; nothing postpones the enter, so every visible bubble composes, lays out text and starts image requests in the middle of the slide | The heaviest frame coincides with the spring | Postpone the enter until first content or a short timeout, as `PostponeOverlayEnter` does for the viewer (`core/ui/…/navigation/OverlayNavigator.kt:364-372`), or start the load at tap | M | Code verified. Measured: open-chat P99 48 ms, worst run 65 ms (Telegram 34 / 36), §6 |
 | F2 | High (visual) | Photo | `…/media/ui/MediaImages.kt:61,73,121-124`; `MediaPage.kt:278,303,423-429`; `…/chat/ui/content/MediaSize.kt:48-60` | The full image's alpha starts at 0 and wraps the whole `AsyncImage`, so its `placeholderMemoryCacheKey` placeholder is never visible. The preview layer excludes the full file, and on a 3× phone the bubble usually shows the full file (the 1,280 px size) | The viewer side shows only the blurred minithumbnail until the full file is decoded again, while the sharp bubble side fades out: the animation dips to blur | When a cached copy of the full file exists, start the alpha at 1 and swap without a fade | S | Mechanism verified in code. Whether Coil misses the memory cache for the viewer's size rests on the repo's own comment (`MediaImages.kt:63-64`). Confirm with a 120 fps screen recording. Measured: open-photo P90/P95 14/22 ms (Telegram 9/12) |
-| F3 | High | Chat | `docs/PERFORMANCE.md` §4; `app/…/ui/ChatsListDetail.kt:134-312`; `PingogramNavHost.kt:132-134` | Back composes the whole Chats tab (header, folder tabs, story rings, rows) in the first frame of the pop or gesture | A hitch at the start of the back gesture | Defer rings, tabs and non-visible panes by a frame, or host the compact conversation so the list stays composed, as was done for the viewer | M–L | Code verified. Measured: close-chat P95/P99 18/40 ms (Telegram 15/29) |
+| F3 | High | Chat | `docs/PERFORMANCE.md` §4; `app/…/ui/ChatsListDetail.kt:134-312`; `BonkiGramNavHost.kt:132-134` | Back composes the whole Chats tab (header, folder tabs, story rings, rows) in the first frame of the pop or gesture | A hitch at the start of the back gesture | Defer rings, tabs and non-visible panes by a frame, or host the compact conversation so the list stays composed, as was done for the viewer | M–L | Code verified. Measured: close-chat P95/P99 18/40 ms (Telegram 15/29) |
 | F4 | Medium | Chat | `…/chat/ui/ChatRoute.kt:181-240`; `ChatViewModel.kt:500-1218` | 20 view models and `ChatViewModel` constructed in frame 1; most serve sheets that are closed | Delay between tap and the first transition frame | Create the sheet-only view models when first opened | M | Code verified; cost: main-thread slice of the first frame after the tap |
 | F5 | Medium | Chat (photo wallpapers) | `…/chat/ui/wallpaper/ChatWallpaperViewModel.kt:68-78`; `core/ui/…/theme/WallpaperColorsTheme.kt:39-56`; `…/chat/ui/BubbleTheme.kt:345-351` | The wallpaper seed map starts empty on every open, so the scheme snaps in a later frame and invalidates every cached `AnnotatedString` | Whole-screen recomposition and a colour flash mid-transition | Seed the initial value synchronously from a process-level cache | S | Code verified |
 | F6 | Medium | Chat | `core/data/…/repository/HistoryLoads.kt:108-113,183-188` | "Newest" accepts any non-empty local page | A never-opened chat can show one message, then re-lay-out when the server page lands | Accept the local page only if it fills about a viewport | S | Unverified: depends on how often TDLib has a single local message; log the first content's item count |
@@ -277,9 +277,9 @@ decoders in the list.
 No code was copied; each point is a description with its source. Paths are under
 `github.com/DrKLO/Telegram/blob/master/TMessagesProj/src/main/java/org/telegram/`.
 
-| Interaction | Telegram | Pingogram | Gap |
+| Interaction | Telegram | BonkiGram | Gap |
 |---|---|---|---|
-| Chat-list scroll | Each row is one custom View that paints text, counters and avatar onto the Canvas from text layouts built ahead of drawing (`ui/Cells/DialogCell.java`); the list subclasses RecyclerView and pauses "heavy operations" while scrolling (`ui/Components/RecyclerListView.java`) | Compose rows, keyed and typed, with cached text layouts and single-layer drawing | Pingogram's frames are shorter; it misses more deadlines (§6.3). Nothing pauses background work during a fling |
+| Chat-list scroll | Each row is one custom View that paints text, counters and avatar onto the Canvas from text layouts built ahead of drawing (`ui/Cells/DialogCell.java`); the list subclasses RecyclerView and pauses "heavy operations" while scrolling (`ui/Components/RecyclerListView.java`) | Compose rows, keyed and typed, with cached text layouts and single-layer drawing | BonkiGram's frames are shorter; it misses more deadlines (§6.3). Nothing pauses background work during a fling |
 | Open chat | A fragment stack with two alternating containers and a short slide (`ui/ActionBar/ActionBarLayout.java`). Fields there suggest the open animation is deferred until the screen is ready: inferred, not read | The enter starts at once and the messages arrive mid-transition (F1) | Deferring the enter is the missing piece |
 | Open photo | An in-house image pipeline: `ImageReceiver` draws into the host Canvas, applies a memory-cache hit immediately and crossfades thumbnail to full with an alpha ramp (`messenger/ImageReceiver.java`, `messenger/ImageLoader.java`); stripped thumbnails come inline with the message (core.telegram.org/api/files#stripped-thumbnails). The viewer's transition from the thumbnail's bounds was **not verified** from source | `sharedBounds` container transform; minithumbnail, preview and full layers | The cached copy is hidden behind alpha 0 (F2) |
 | Start video | Media3 ExoPlayer rendering to a `TextureView` or `SurfaceView`; a custom `DataSource` reads the partially downloaded file (`ui/Components/VideoPlayer.java`, `messenger/FileStreamLoadOperation.java`); streaming since 4.8 (telegram.org/blog/android-streaming); small videos autoplay muted (telegram.org/blog/autoplay) | The same architecture: Media3, `TextureView`, a blocking `DataSource`, thumbnail until first frame | The surface is created and resized during the transform (F8). Telegram's GIF was already playing inline, so its viewer has a frame at once |
@@ -294,8 +294,8 @@ technique: `minithumbnail`, `downloadFile` with `priority` / `offset`, `localFil
 
 - Phone: Samsung Galaxy S24 Ultra (SM-S928B), Android 17, 1440 × 3120, 120 Hz (active mode 120 Hz, adaptive 10–120),
   on USB power, battery 35–38 °C, battery saver off.
-- Apps: Telegram 13.4.0 (`org.telegram.messenger`); Pingogram non-debug (`dev.kyralabs.pingogram`, installed
-  2026-11-30, versionName `0.0.0-dev`, exact commit not known); Pingogram debug (`dev.kyralabs.pingogram.debug`,
+- Apps: Telegram 13.4.0 (`org.telegram.messenger`); BonkiGram non-debug (`dev.bonki.bonkigram`, installed
+  2026-11-30, versionName `0.0.0-dev`, exact commit not known); BonkiGram debug (`dev.bonki.bonkigram.debug`,
   `fossDebug` built from `83949a583` and installed for this audit).
 - Per run: `dumpsys gfxinfo <package> reset`, the gesture by `adb shell input`, a fixed wait, then
   `dumpsys gfxinfo <package> framestats`. Five runs per interaction and app. Percentiles are pooled from the runs'
@@ -309,41 +309,41 @@ technique: `minithumbnail`, `downloadFile` with `priority` / `offset`, `localFil
 
 ### 6.3 Results
 
-Frame times in ms. The comparison that matters is Telegram against Pingogram non-debug.
+Frame times in ms. The comparison that matters is Telegram against BonkiGram non-debug.
 
 | Interaction | App | Frames | Janky % (per-run range) | P50 | P90 | P95 | P99 | Worst-run P99 |
 |---|---|---|---|---|---|---|---|---|
 | Chat-list scroll | Telegram | 7,335 | 0.15 (0.1–0.4) | 13 | 16 | 16 | 18 | 20 |
-| | Pingogram non-debug | 6,597 | 0.76 (0.6–0.9) | 6 | 9 | 9 | 11 | 12 |
-| | Pingogram debug | 6,357 | 3.08 (1.7–7.6) | 7 | 12 | 15 | 29 | 48 |
+| | BonkiGram non-debug | 6,597 | 0.76 (0.6–0.9) | 6 | 9 | 9 | 11 | 12 |
+| | BonkiGram debug | 6,357 | 3.08 (1.7–7.6) | 7 | 12 | 15 | 29 | 48 |
 | Open chat | Telegram | 376 | 10.37 (6.3–13.6) | 10 | 13 | 16 | 34 | 36 |
-| | Pingogram non-debug | 347 | 8.65 (6.3–10.9) | 8 | 14 | 19 | 48 | 65 |
-| | Pingogram debug | 365 | 20.55 (18.1–25.0) | 9 | 44 | 97 | 250 | 300 |
+| | BonkiGram non-debug | 347 | 8.65 (6.3–10.9) | 8 | 14 | 19 | 48 | 65 |
+| | BonkiGram debug | 365 | 20.55 (18.1–25.0) | 9 | 44 | 97 | 250 | 300 |
 | Close chat (Back) | Telegram | 252 | 8.33 (4.9–21.2) | 6 | 12 | 15 | 29 | 42 |
-| | Pingogram non-debug | 313 | 7.35 (3.5–14.0) | 6 | 10 | 18 | 40 | 40 |
-| | Pingogram debug | 172 | 20.93 (17.1–32.4) | 10 | 36 | 101 | 109 | 113 |
+| | BonkiGram non-debug | 313 | 7.35 (3.5–14.0) | 6 | 10 | 18 | 40 | 40 |
+| | BonkiGram debug | 172 | 20.93 (17.1–32.4) | 10 | 36 | 101 | 109 | 113 |
 | Open photo | Telegram | 534 | 5.99 (3.7–9.2) | 6 | 9 | 12 | 36 | 109 |
-| | Pingogram non-debug | 572 | 4.72 (3.4–6.0) | 5 | 14 | 22 | 34 | 81 |
-| | Pingogram debug | 575 | 7.48 (4.3–11.6) | 8 | 20 | 29 | 44 | 46 |
+| | BonkiGram non-debug | 572 | 4.72 (3.4–6.0) | 5 | 14 | 22 | 34 | 81 |
+| | BonkiGram debug | 575 | 7.48 (4.3–11.6) | 8 | 20 | 29 | 44 | 46 |
 | Close photo | Telegram (4 runs) | 344 | 9.59 (4.6–15.1) | 8 | 14 | 17 | 21 | 26 |
-| | Pingogram non-debug | 469 | 5.33 (4.2–6.4) | 10 | 20 | 24 | 32 | 38 |
-| | Pingogram debug | 468 | 5.98 (5.3–6.4) | 10 | 25 | 31 | 48 | 61 |
+| | BonkiGram non-debug | 469 | 5.33 (4.2–6.4) | 10 | 20 | 24 | 32 | 38 |
+| | BonkiGram debug | 468 | 5.98 (5.3–6.4) | 10 | 25 | 31 | 48 | 61 |
 | Open GIF | Telegram | 785 | 5.48 (2.5–15.2) | 5 | 9 | 10 | 14 | 21 |
-| | Pingogram non-debug | 690 | 7.97 (4.3–12.3) | 5 | 10 | 11 | 21 | 22 |
-| | Pingogram debug | 657 | 5.48 (4.5–6.9) | 7 | 9 | 16 | 42 | 57 |
+| | BonkiGram non-debug | 690 | 7.97 (4.3–12.3) | 5 | 10 | 11 | 21 | 22 |
+| | BonkiGram debug | 657 | 5.48 (4.5–6.9) | 7 | 9 | 16 | 42 | 57 |
 | Close GIF | Telegram | 274 | 5.11 (3.7–5.6) | 8 | 13 | 16 | 23 | 27 |
-| | Pingogram non-debug | 481 | 2.49 (2.1–3.1) | 10 | 18 | 19 | 34 | 42 |
-| | Pingogram debug | 447 | 2.68 (1.1–4.5) | 9 | 12 | 17 | 48 | 101 |
+| | BonkiGram non-debug | 481 | 2.49 (2.1–3.1) | 10 | 18 | 19 | 34 | 42 |
+| | BonkiGram debug | 447 | 2.68 (1.1–4.5) | 9 | 12 | 17 | 48 | 101 |
 
 Reading them:
 
-- **Scroll.** Pingogram's frames are about twice as fast, but it misses five times as many deadlines (50 of 6,597
+- **Scroll.** BonkiGram's frames are about twice as fast, but it misses five times as many deadlines (50 of 6,597
   against 11 of 7,335) and exceeds the 0.5% budget. This matches the committed baseline's over-32 ms frame (P3).
-- **Open and close chat.** The janky share is similar; Pingogram's worst frames are longer (P99 48 and 40 ms against
+- **Open and close chat.** The janky share is similar; BonkiGram's worst frames are longer (P99 48 and 40 ms against
   34 and 29 ms). F1 and F3 are the code-level causes.
-- **Open and close photo.** Pingogram is slower through the body of both animations (P90 14 and 20 ms against 9 and
+- **Open and close photo.** BonkiGram is slower through the body of both animations (P90 14 and 20 ms against 9 and
   14 ms). F2 and the per-frame remeasure of the viewer side are the candidates.
-- **GIF.** Pingogram drops more frames on open (7.97% against 5.48%) and has longer frames on close (P90 18 ms
+- **GIF.** BonkiGram drops more frames on open (7.97% against 5.48%) and has longer frames on close (P90 18 ms
   against 13 ms). F8 is the candidate.
 - **Debug build.** Unusable as a yardstick: one frame in five is janky when opening a chat, with frames up to 300 ms.
   It also bundles LeakCanary.
@@ -357,10 +357,10 @@ Reading them:
 - No busy group chat was opened: the owner allowed Saved Messages only. A media-heavy group is the harder case and
   remains untested.
 - A GIF (MPEG-4 animation) stood in for a video: no regular video was within reach in Saved Messages. Telegram was
-  already playing it inline; Pingogram was not.
+  already playing it inline; BonkiGram was not.
 - The photo differed between the apps (different messages), and Telegram reopened Saved Messages at a saved position
-  while Pingogram opened at the newest message.
-- The two Pingogram builds use different settings (the debug app shows two-line rows and the Feed tab).
+  while BonkiGram opened at the newest message.
+- The two BonkiGram builds use different settings (the debug app shows two-line rows and the Feed tab).
 - In Telegram, five photo runs and one more were discarded: the taps had landed on a text message (its context menu)
   and on a sticker (its pack sheet). Both were dismissed with Back; nothing was selected, sent or changed.
 - No Perfetto trace and no macrobenchmark was run, so no finding's *cause* is confirmed by measurement; the numbers

@@ -5,7 +5,7 @@ Status: accepted (owner instruction, FR-N3) · Date: 2026-10-20 · Milestone: M3
 
 ## Context
 
-Pingogram learns about new messages from TDLib's connection to Telegram. While the app is in the background Android
+BonkiGram learns about new messages from TDLib's connection to Telegram. While the app is in the background Android
 freezes and eventually kills the process, so without help new messages only show when the user opens the app again.
 Telegram's apps solve this with push notifications: the server sends a small message through the phone's push service,
 which wakes the app. The owner asked to verify, **before adding Firebase**, whether this works for a third-party client
@@ -43,7 +43,7 @@ Other TDLib facts that shape the design (`td/telegram/DeviceTokenManager.cpp` at
 
 - TDLib keeps the token in its database and **re-registers it at every start by itself** (a token in state `Sync`
   becomes `Reregister` at start-up). Telegram recommends "to repeat this query at least once every 24 hours or when
-  restarting the application"; TDLib's start covers that, and Pingogram adds no periodic job (`docs/PERFORMANCE.md` §6).
+  restarting the application"; TDLib's start covers that, and BonkiGram adds no periodic job (`docs/PERFORMANCE.md` §6).
 - `registerDevice` with the token TDLib already has (same encryption, same other users) answers at once **without a
   request to Telegram**, so registering at every login and start is free.
 - A failed first registration leaves the token to be unregistered, so the next start registers it again.
@@ -55,7 +55,7 @@ Other TDLib facts that shape the design (`td/telegram/DeviceTokenManager.cpp` at
 
 Nothing in this repository can prove that pushes arrive: that needs the owner's `api_id` with uploaded credentials
 and a phone with Play services. `docs/OWNER_SETUP.md` §8b lists the steps: a Firebase project with Android apps for
-`dev.kyralabs.pingogram` (release and benchmark builds) and `dev.kyralabs.pingogram.debug` (debug builds), its
+`dev.bonki.bonkigram` (release and benchmark builds) and `dev.bonki.bonkigram.debug` (debug builds), its
 `google-services.json` locally and as the CI secret `GOOGLE_SERVICES_JSON_BASE64`, and the project's server
 credentials uploaded for the `api_id` at https://my.telegram.org/apps (FCM credentials). Google shut down FCM's legacy
 server keys in 2024, so the form presumably takes the HTTP v1 service-account JSON (Monogram, a TDLib-based client,
@@ -89,7 +89,7 @@ distributor picker in Settings, the connector dependency and testing against sev
    - Dependencies, `gms` only: `firebase-messaging` through `firebase-bom` (35.0.2 → 26.0.0), and
      `kotlinx-coroutines-play-services` for `Task.await()`. No other Firebase product: no Analytics, no Crashlytics.
      Their classes target Java 8 (class file version 52, `javap`), fine for JVM tests on JDK 17.
-   - Build: `pingogram.android.gms` (`build-logic`) applies the Google Services plugin (4.5.0) only when
+   - Build: `bonkigram.android.gms` (`build-logic`) applies the Google Services plugin (4.5.0) only when
      `app/src/gms/google-services.json` exists, telling it to ignore the variants without a file, so `foss` variants
      get no Firebase resources even then. Without the file, configuration, `./gradlew check` (CI has no file) and every
      `foss` build work; packaging a `gms` variant fails before anything runs, naming the file and the setup guide (the
@@ -105,7 +105,7 @@ distributor picker in Settings, the connector dependency and testing against sev
      `FLOOD_WAIT` is waited out (at most three attempts), other failures are dropped for the next start. At logout it
      deletes the FCM token (`FirebaseMessaging.deleteToken`), so no push reaches the device after it, whatever
      Telegram's server does with the ended session.
-   - `PingogramMessagingService` (`gms`, not exported) passes each push's fields to `TdlibPushRepository`, which builds
+   - `BonkiGramMessagingService` (`gms`, not exported) passes each push's fields to `TdlibPushRepository`, which builds
      the payload (`PushPayload`: the data fields plus `google.sent_time` and the sound) and calls
      `processPushNotification`, on Firebase's worker thread, waiting at most
      6 s for TDLib (its start included), then at most 3 s for held-back notifications (`updateHavePendingNotifications`)
@@ -124,7 +124,7 @@ distributor picker in Settings, the connector dependency and testing against sev
      not offered in `gms`, whose `BackgroundConnection` is the FCM registration.
 2. **`foss` keeps TDLib's own connection** for now (and the optional "Keep connected" service from the notification
    settings work). **UnifiedPush** came after M3: `docs/adr/0043-unifiedpush-for-foss.md` (Web Push as a wake-up,
-   Pingogram's own client of the protocol).
+   BonkiGram's own client of the protocol).
 
 ## Consequences
 

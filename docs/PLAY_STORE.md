@@ -7,29 +7,29 @@ the same PR (`docs/audit/v1-readiness.md` lists it as a release check).
 
 Samsung's Galaxy Store and Huawei's AppGallery reuse these answers (`docs/STORES.md`); keep both files in step. The
 `foss` build stays on GitHub (and later F-Droid and AppGallery). Both builds share the application id
-`dev.kyralabs.pingogram` and the signing key, so a phone moves between them without losing its data
+`dev.bonki.bonkigram` and the signing key, so a phone moves between them without losing its data
 (`docs/RELEASE.md`).
 
 ## 1. App details
 
 | Field | Value |
 |---|---|
-| App name | **Pingogram** (never "Telegram" in the name, `CLAUDE.md` rule 2) |
-| Package | `dev.kyralabs.pingogram` |
+| App name | **BonkiGram** (never "Telegram" in the name, `CLAUDE.md` rule 2) |
+| Package | `dev.bonki.bonkigram` |
 | Category | Communication |
 | Contact email | the owner's support address (Play shows it publicly) |
-| Website | `https://pingogram.kyralabs.dev` (what Play shows today) |
-| Privacy policy | `https://pingogram.kyralabs.dev/privacy/`, the Pingogram website's page made from `PRIVACY.md` (§2 in prose; update both together), the same URL the app links in Settings → About and on the Welcome screen (§8) |
-| Sign in details | Pingogram needs a Telegram account, and every login needs a one-time code Telegram sends to the account's phone, so review cannot be given credentials, and Play's reviewers cannot use accounts of their own. Review uses the demo instead (`docs/adr/0034-demo-mode-for-store-review.md`, `REQUIREMENTS.md` FR-A9): sample chats stored on the phone, without an account or the network. In App content → "Sign in details" (formerly App access), choose "All or some functionality is restricted", add these instructions (the field takes at most 500 characters) and tick the box saying they give access to all of the app's functionality (owner, 2026-11-01: the demo answers every screen of a signed-in session with sample data, calls included; what it cannot do is listed in the ADR): "This version has no Android Auto support, so no car testing or second account is needed. Pingogram is a client for Telegram accounts. Signing in needs a one-time code sent to the account's phone, so we can't share credentials. Use the demo instead: on the first screen, press and hold the picture at the top for a second, then tap Open. It shows sample chats stored on the device, without an account or the network. Every screen works with sample data, calls included." **The demo is permanent**: the stores review every update, so it must open in every release (`docs/RELEASE.md`, release checklist). Never remove it, move the picture or change the gesture without the owner's decision and these instructions updated in the same pull request |
+| Website | `https://bonkigram.bonki.dev` (what Play shows today) |
+| Privacy policy | `https://bonkigram.bonki.dev/privacy/`, the BonkiGram website's page made from `PRIVACY.md` (§2 in prose; update both together), the same URL the app links in Settings → About and on the Welcome screen (§8) |
+| Sign in details | BonkiGram needs a Telegram account, and every login needs a one-time code Telegram sends to the account's phone, so review cannot be given credentials, and Play's reviewers cannot use accounts of their own. Review uses the demo instead (`docs/adr/0034-demo-mode-for-store-review.md`, `REQUIREMENTS.md` FR-A9): sample chats stored on the phone, without an account or the network. In App content → "Sign in details" (formerly App access), choose "All or some functionality is restricted", add these instructions (the field takes at most 500 characters) and tick the box saying they give access to all of the app's functionality (owner, 2026-11-01: the demo answers every screen of a signed-in session with sample data, calls included; what it cannot do is listed in the ADR): "This version has no Android Auto support, so no car testing or second account is needed. BonkiGram is a client for Telegram accounts. Signing in needs a one-time code sent to the account's phone, so we can't share credentials. Use the demo instead: on the first screen, press and hold the picture at the top for a second, then tap Open. It shows sample chats stored on the device, without an account or the network. Every screen works with sample data, calls included." **The demo is permanent**: the stores review every update, so it must open in every release (`docs/RELEASE.md`, release checklist). Never remove it, move the picture or change the gesture without the owner's decision and these instructions updated in the same pull request |
 | Android Auto | **Not declared** (owner, 2026-12-02): Play's review of an app that declares Android Auto asks for two accounts its reviewers can sign in to and message each other with, which a Telegram client cannot give (`docs/ANDROID_AUTO.md`). Never declare it again without the owner's decision and an answer for that review |
-| Ads | **No ads.** Sponsored messages in channels are Telegram's, shown as Telegram requires (`REQUIREMENTS.md` §2), not ads Pingogram serves or earns from: answer "No, my app does not contain ads", and say so in the review notes |
-| Donations | **None in the store builds.** The owner's rule (2026-12-30): no donation link and no word about donations in Google Play's build, in its listing, in the files for AppGallery and Galaxy Store (`docs/STORES.md`), or on `pingogram.kyralabs.dev` and `kyralabs.dev`, because Play links to both sites. Voluntary donations that unlock nothing are linked only on GitHub (the README and the repository's Sponsor button) and in the APKs from GitHub (`docs/API_TERMS.md`, 3.1–3.2) |
+| Ads | **No ads.** Sponsored messages in channels are Telegram's, shown as Telegram requires (`REQUIREMENTS.md` §2), not ads BonkiGram serves or earns from: answer "No, my app does not contain ads", and say so in the review notes |
+| Donations | **None in the store builds.** The owner's rule (2026-12-30): no donation link and no word about donations in Google Play's build, in its listing, in the files for AppGallery and Galaxy Store (`docs/STORES.md`), or on `bonkigram.bonki.dev` and `bonki.dev`, because Play links to both sites. Voluntary donations that unlock nothing are linked only on GitHub (the README and the repository's Sponsor button) and in the APKs from GitHub (`docs/API_TERMS.md`, 3.1–3.2) |
 
 ## 2. Data safety form
 
 Google's terms: data is **collected** when the app transmits it off the device, whoever receives it; it is **shared**
 when it is transferred to a third party, except for transfers the user starts and expects (sending a message), to a
-service provider acting for the developer, or for legal reasons. Pingogram has no server: everything it sends goes to
+service provider acting for the developer, or for legal reasons. BonkiGram has no server: everything it sends goes to
 Telegram (through TDLib, `docs/TDLIB.md`), which the user signs in to and whose service the app is a client of, and,
 in the `gms` build only, a push token to Firebase Cloud Messaging. The developer receives nothing.
 
@@ -39,7 +39,7 @@ in the `gms` build only, a push token to Firebase Cloud Messaging. The developer
 |---|---|---|
 | Does your app collect or share any of the required user data types? | **Yes** | messages, contacts (opt-in), location (when sent), media, account details go to Telegram |
 | Is all of the user data collected by your app encrypted in transit? | **Yes** | MTProto 2.0 by TDLib to Telegram's data centers; FCM over TLS; `networkSecurityConfig` refuses cleartext (`REQUIREMENTS.md` §6.2) |
-| Do you provide a way for users to request that their data is deleted? | **Yes** | account deletion: in the app (Settings → Privacy and security → Delete account) and on the web. **Delete account URL** for the form: `https://pingogram.kyralabs.dev/delete-account/` (the Pingogram website's page, published from `docs/website/delete-account.md`); the page leads to Telegram's own `https://my.telegram.org/deactivate`. Telegram deletes the account's messages and contacts; Pingogram holds no account data. Opt-in contacts sync deletes the imported contacts when turned off (`docs/adr/0011-contacts-sync.md`) |
+| Do you provide a way for users to request that their data is deleted? | **Yes** | account deletion: in the app (Settings → Privacy and security → Delete account) and on the web. **Delete account URL** for the form: `https://bonkigram.bonki.dev/delete-account/` (the BonkiGram website's page, published from `docs/website/delete-account.md`); the page leads to Telegram's own `https://my.telegram.org/deactivate`. Telegram deletes the account's messages and contacts; BonkiGram holds no account data. Opt-in contacts sync deletes the imported contacts when turned off (`docs/adr/0011-contacts-sync.md`) |
 | Has your app successfully completed an independent security review (MASA)? | No | |
 
 ### 2.2 Data types
@@ -70,7 +70,7 @@ management by the developer.
 Not collected despite a permission: the camera (`CAMERA`) scans QR codes, decoded on the device, nothing kept or sent
 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`), in video calls is streamed to the other person, end-to-end
 encrypted, not collected, and opens the camera app for a photo the user sends in a chat or a story, or a video the
-user sends in a chat, which Pingogram sees only once the camera app hands it back; the microphone during calls is
+user sends in a chat, which BonkiGram sees only once the camera app hands it back; the microphone during calls is
 streamed, not collected
 (Google: data processed only in real time to provide the function and not stored is "processed ephemerally"; if the
 form asks about calls, answer audio and video "collected, processed ephemerally").
@@ -88,17 +88,17 @@ types). The texts are ready to paste; each feature also explains itself in the a
 
 | Permission | Play Console form | Justification to paste | Demo video shows |
 |---|---|---|---|
-| `USE_FULL_SCREEN_INTENT` | Full-screen intent (Android 14+) | "Pingogram is a messaging app with voice calls. When someone calls, a full-screen notification shows the incoming call over the lock screen so the user can answer or decline it, as phone apps do. It is used for incoming calls only, never for messages or other notifications." Category: **Calling** | an incoming call on a locked phone, answering with the slider |
+| `USE_FULL_SCREEN_INTENT` | Full-screen intent (Android 14+) | "BonkiGram is a messaging app with voice calls. When someone calls, a full-screen notification shows the incoming call over the lock screen so the user can answer or decline it, as phone apps do. It is used for incoming calls only, never for messages or other notifications." Category: **Calling** | an incoming call on a locked phone, answering with the slider |
 | `FOREGROUND_SERVICE_PHONE_CALL` (type `phoneCall`) | Foreground service | "Keeps a voice call the user started or answered running while the app is in the background or the screen is locked, with an ongoing call notification and Android's Telecom integration (self-managed ConnectionService through Jetpack core-telecom). It starts when a call rings or is placed and stops when it ends." | placing a call, leaving the app, the ongoing call notification, hanging up from it |
 | `FOREGROUND_SERVICE_MICROPHONE` (type `microphone`) | Foreground service | "During a voice call the user is talking in, the microphone keeps capturing their voice while the app is in the background or the screen is off. Only while a call is connected, never otherwise." | the same video, talking with the screen off |
 | `FOREGROUND_SERVICE_CAMERA` (type `camera`) | Foreground service | "During a video call, while the user has turned their camera on, the camera keeps sending their video to the other person when they leave the call screen (picture-in-picture, the lock screen). Only while the user's camera is on in a call, never otherwise." | a video call, turning the camera on, leaving the app with picture-in-picture |
 | `FOREGROUND_SERVICE_MEDIA_PROJECTION` (type `mediaProjection`) | Foreground service | "During a call, after the user taps Share screen and agrees in Android's screen capture dialog, the screen keeps being shared with the people in the call while the user goes to other apps, which is what sharing a screen is for. The notification and a "You're sharing your screen" pill say so, with Stop. Only while the user shares, never otherwise." (`docs/adr/0026-screen-sharing.md`) | a call, Share screen, Android's consent dialog, going to another app, Stop in the notification |
 | `FOREGROUND_SERVICE_DATA_SYNC` (type `dataSync`) | Foreground service | "Uploads of files the user sends and downloads the user taps continue when they leave the app, with a notification showing the progress and Cancel. It runs only while such a transfer is under way and stops 2 seconds after the last one; automatic downloads never start it." | sending a large file, leaving the app, the Transfers notification |
-| `REQUEST_INSTALL_PACKAGES` | Request install packages (App content → Sensitive app permissions) | "Pingogram is a messaging app whose users send each other files. When the user taps an app file (APK) that was sent to them in a chat and has downloaded, Pingogram hands it to Android's package installer, which asks the user before installing. Pingogram never downloads or installs apps on its own, and has no app store or updater." Core functionality: communication with file attachments | a chat with an APK file, tapping it after it downloaded, Android's install prompt |
-| `MANAGE_OWN_CALLS` | none (normal permission) | for the Data safety and review notes: "registers Pingogram's calls with Android's Telecom as a self-managed calling app, so headsets, cars and watches can answer and hang up, and a phone call puts a Pingogram call on hold." | |
+| `REQUEST_INSTALL_PACKAGES` | Request install packages (App content → Sensitive app permissions) | "BonkiGram is a messaging app whose users send each other files. When the user taps an app file (APK) that was sent to them in a chat and has downloaded, BonkiGram hands it to Android's package installer, which asks the user before installing. BonkiGram never downloads or installs apps on its own, and has no app store or updater." Core functionality: communication with file attachments | a chat with an APK file, tapping it after it downloaded, Android's install prompt |
+| `MANAGE_OWN_CALLS` | none (normal permission) | for the Data safety and review notes: "registers BonkiGram's calls with Android's Telecom as a self-managed calling app, so headsets, cars and watches can answer and hang up, and a phone call puts a BonkiGram call on hold." | |
 | `RECORD_AUDIO` | none; prominent disclosure in the app | voice messages and calls; the app explains before Android asks | |
 | `CAMERA` | none; prominent disclosure | the QR code scanner, video calls when the user turns the camera on, and opening the camera app to take a photo for a chat or a story or to record a video for a chat (Android requires the permission for it once the app declares it), asked when the user first taps the camera | |
-| `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Location permissions (App content; foreground only, **no** `ACCESS_BACKGROUND_LOCATION`): user-facing feature "One-time location sharing" only | precise location reason: "Pingogram is a messaging app (a client for Telegram accounts). The only feature that uses location is one-time location sharing: in a chat, the user taps Attach, then Location, and Pingogram reads the device's location once, while that screen is open, and sends it to the chat the user chose. Nothing is read in the background, there is no live tracking, and the location is not stored or used for anything else. Approximate location is not sufficient for this feature because the person receiving the location uses it to find the sender: to meet up, to get directions, or to know exactly where they are in an emergency. An approximate location can be off by up to a few kilometres, which would put the pin on the wrong street or in the wrong neighbourhood and make the shared location misleading. The user stays in control: Pingogram asks for both approximate and precise location together only when they tap Location, so on Android 12 and later they can choose 'Approximate' in the system dialog, and Pingogram then sends that approximate location instead. Users who deny location can use every other feature." A new use of location (a Mini App's location request adds "Browser location access") updates this declaration before its release ships; targeting API 37 also asks why Android's location button is not enough | none (no background location) |
+| `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Location permissions (App content; foreground only, **no** `ACCESS_BACKGROUND_LOCATION`): user-facing feature "One-time location sharing" only | precise location reason: "BonkiGram is a messaging app (a client for Telegram accounts). The only feature that uses location is one-time location sharing: in a chat, the user taps Attach, then Location, and BonkiGram reads the device's location once, while that screen is open, and sends it to the chat the user chose. Nothing is read in the background, there is no live tracking, and the location is not stored or used for anything else. Approximate location is not sufficient for this feature because the person receiving the location uses it to find the sender: to meet up, to get directions, or to know exactly where they are in an emergency. An approximate location can be off by up to a few kilometres, which would put the pin on the wrong street or in the wrong neighbourhood and make the shared location misleading. The user stays in control: BonkiGram asks for both approximate and precise location together only when they tap Location, so on Android 12 and later they can choose 'Approximate' in the system dialog, and BonkiGram then sends that approximate location instead. Users who deny location can use every other feature." A new use of location (a Mini App's location request adds "Browser location access") updates this declaration before its release ships; targeting API 37 also asks why Android's location button is not enough | none (no background location) |
 | `READ_CONTACTS` | none; prominent disclosure (Play's User Data policy) | opt-in contacts sync; the rationale sheet says what is sent before Android asks, and it is off by default | |
 | `BLUETOOTH_CONNECT` | none | names of Bluetooth headsets to move a call to (Android 12+) | |
 | `POST_NOTIFICATIONS`, `POST_PROMOTED_NOTIFICATIONS` | none | message notifications; Live Updates of transfers on Android 16 | |
@@ -109,11 +109,11 @@ Not in the `gms` build: `FOREGROUND_SERVICE_SPECIAL_USE` ("Keep connected", `fos
 
 Not in any bundle: the in-app updater of the APKs on GitHub (`docs/RELEASE.md`, "In-app updates"). Google Play forbids
 the apps it installs to update themselves (Device and Network Abuse policy), and the declaration of
-`REQUEST_INSTALL_PACKAGES` above says that Pingogram has no updater. That stays true for what Play gets, although the
+`REQUEST_INSTALL_PACKAGES` above says that BonkiGram has no updater. That stays true for what Play gets, although the
 `-gms` APKs on GitHub are the same flavor: the build turns the updater off in every bundle, whoever builds it, and fails
 one whose manifest requests `UPDATE_PACKAGES_WITHOUT_USER_ACTION`. So Play only ever gets the bundle, never an APK.
 
-**Advertising ID** (App content → Advertising ID): **No**. Nothing in Pingogram reads it, and the `gms` manifest removes
+**Advertising ID** (App content → Advertising ID): **No**. Nothing in BonkiGram reads it, and the `gms` manifest removes
 `com.google.android.gms.permission.AD_ID` in case a library brings it, so the answer stays true.
 
 No `QUERY_ALL_PACKAGES`, no `READ_MEDIA_*` (Photo Picker), no exact alarms, no accessibility service, no SMS or call
@@ -124,13 +124,13 @@ log permissions.
 Never "Telegram" in the title or as the developer name; "a Telegram client" and "your Telegram account" only as
 description (`REQUIREMENTS.md` §2). Play's metadata policy forbids implying an affiliation: keep the disclaimer.
 
-- **App name** (30 characters): `Pingogram`
-  (or `Pingogram: Material messenger`, 29)
+- **App name** (30 characters): `BonkiGram`
+  (or `BonkiGram: Material messenger`, 29)
 - **Short description** (80): `A private, open-source Telegram client in Material 3 Expressive design` (70)
 - **Full description** (4000):
 
   ```
-  Pingogram is an open-source client for your Telegram account, designed in Material 3 Expressive: colors from your
+  BonkiGram is an open-source client for your Telegram account, designed in Material 3 Expressive: colors from your
   wallpaper or one of 13 themes, expressive shapes and motion, and layouts that adapt from phones to foldables and
   tablets.
 
@@ -154,11 +154,11 @@ description (`REQUIREMENTS.md` §2). Play's metadata policy forbids implying an 
   • Large text, TalkBack, keyboard and mouse, and right-to-left languages
 
   Private by design
-  • No analytics, no trackers, no ads of its own. Pingogram talks only to Telegram's servers, and uses Firebase Cloud
+  • No analytics, no trackers, no ads of its own. BonkiGram talks only to Telegram's servers, and uses Firebase Cloud
     Messaging only to wake up for new messages
   • Open source under the GPL: read every line on GitHub
 
-  Pingogram is an unofficial app. It is not affiliated with, endorsed by or sponsored by Telegram. It is built on TDLib,
+  BonkiGram is an unofficial app. It is not affiliated with, endorsed by or sponsored by Telegram. It is built on TDLib,
   Telegram's official library, and you sign in with your Telegram account. Sponsored messages that Telegram shows in
   some public channels appear as Telegram requires.
   ```
@@ -195,25 +195,25 @@ that key, not a key Google generates:
 
 1. Play Console → the app → Test and release → App integrity → Play app signing → **Use existing app signing key from
    Java keystore**. Download Google's encryption public key and the `pepk.jar` it links, then, on the computer that
-   holds `pingogram-release.jks` (never in CI):
+   holds `bonkigram-release.jks` (never in CI):
 
    ```bash
-   java -jar pepk.jar --keystore=pingogram-release.jks --alias=pingogram \
-     --output=pingogram-signing-key.zip --include-cert --rsa-aes-encryption \
+   java -jar pepk.jar --keystore=bonkigram-release.jks --alias=bonkigram \
+     --output=bonkigram-signing-key.zip --include-cert --rsa-aes-encryption \
      --encryption-key-path=encryption_public_key.pem
    ```
 
-   Upload `pingogram-signing-key.zip`, then delete it.
+   Upload `bonkigram-signing-key.zip`, then delete it.
 
    - **Do this before the first upload.** Play Console does not always ask: the first bundle uploaded without a key
      set up turns Play App Signing on with a key Google generates. A bundle processed for that key stays "not
      available for releases" after the key is changed, and Play never accepts its version code again (1.1.1 was lost
      this way; 1.1.2 was the first build on Play). Check App signing's SHA-256 against
-     `keytool -list -v -keystore pingogram-release.jks -alias pingogram` before creating the first release.
+     `keytool -list -v -keystore bonkigram-release.jks -alias bonkigram` before creating the first release.
    - **Run `pepk.jar` with an OpenJDK** (Android Studio's `jbr`, or Temurin), not Oracle's Java: Oracle's build loads
      only crypto providers Oracle signed, and refuses the Bouncy Castle copy inside `pepk.jar` ("Cannot find any provider
      supporting RSA/NONE/OAEPWithSHA1AndMGF1Padding"). The store password unlocks the `.jks` file and the key password
-     the `pingogram` entry; a PKCS12 keystore uses one password for both.
+     the `bonkigram` entry; a PKCS12 keystore uses one password for both.
 2. **Upload key**: the simplest choice is the same key (the release workflow already signs the `.aab` with it). A
    separate upload key is safer (it can be reset through Play if it leaks, the app signing key cannot): generate one
    as in `OWNER_SETUP.md` §3, upload its certificate (`keytool -export -rfc -keystore upload.jks -alias upload
@@ -227,12 +227,12 @@ that key, not a key Google generates:
 ## 7. Building and uploading
 
 - Every tag builds the `gms` bundle (signed with the release key, R8, the Baseline Profile) in `release.yml`'s
-  `build-and-publish` job and attaches it to the run as the artifact `pingogram-X.Y.Z-play`
-  (`pingogram-X.Y.Z-gmsRelease.aab`). The owner downloads it and uploads it in Play Console → Test and release →
+  `build-and-publish` job and attaches it to the run as the artifact `bonkigram-X.Y.Z-play`
+  (`bonkigram-X.Y.Z-gmsRelease.aab`). The owner downloads it and uploads it in Play Console → Test and release →
   Internal testing, then promotes it.
 - **Optional automatic upload, off by default**: the job `upload-to-play` uploads that bundle to the **internal** track
   with Gradle Play Publisher (`com.github.triplet.play`, applied by `:app` only when the Gradle property
-  `pingogram.play.serviceAccount` names a key file, so no other build loads it). It runs only when
+  `bonkigram.play.serviceAccount` names a key file, so no other build loads it). It runs only when
   - the repository variable `PLAY_PUBLISH` is `true` (Settings → Secrets and variables → Actions → Variables), and
   - the secret `PLAY_SERVICE_ACCOUNT_JSON` holds the JSON key of a Google Cloud service account that Play Console has
     invited with "Release to testing tracks" for the app (Play Console → Users and permissions → Invite new users →
@@ -241,22 +241,22 @@ that key, not a key Google generates:
   The key is written to the runner's temporary directory for that one step and deleted after it; nothing about it is
   in the repository. Promotion to closed, open or production tracks stays manual in Play Console.
 - Locally: `./gradlew :app:publishGmsReleaseBundle --artifact-dir <dir with the .aab>
-  -Ppingogram.play.serviceAccount=/path/to/key.json` does the same.
+  -Pbonkigram.play.serviceAccount=/path/to/key.json` does the same.
 - Release notes for Play (500 characters per language) come from the version's `CHANGELOG.md` section, shortened by
   the owner in Play Console.
 
 ## 8. Before the first Play release
 
 - **Account deletion page on the web** (Play's account deletion policy): the app's Delete account page is in
-  (Settings → Privacy and security), and `docs/website/delete-account.md` is published on the Pingogram website at
-  `https://pingogram.kyralabs.dev/delete-account/` (§2.1). Enter that address in the Data safety form's "Delete account
+  (Settings → Privacy and security), and `docs/website/delete-account.md` is published on the BonkiGram website at
+  `https://bonkigram.bonki.dev/delete-account/` (§2.1). Enter that address in the Data safety form's "Delete account
   URL".
 - **Child safety standards** (Play's child safety standards policy for social and communication apps, Play Console →
   App content → Child safety standards): `docs/website/child-safety.md` is published at
-  `https://pingogram.kyralabs.dev/child-safety/` (owner decision 2026-11-02). Enter that address as the published
+  `https://bonkigram.bonki.dev/child-safety/` (owner decision 2026-11-02). Enter that address as the published
   standards; the in-app way to report is Report in a message's actions, in the selection toolbar and on a profile
-  (reports go to Telegram's moderators); the child safety point of contact is `contact@kyralabs.dev`.
-- **Privacy policy**: the website's page made from `PRIVACY.md`, `https://pingogram.kyralabs.dev/privacy/`. Play asks
+  (reports go to Telegram's moderators); the child safety point of contact is `contact@bonki.dev`.
+- **Privacy policy**: the website's page made from `PRIVACY.md`, `https://bonkigram.bonki.dev/privacy/`. Play asks
   for it to be reachable in the app: Settings → About has a "Privacy policy" row, and the Welcome screen links it after
   Telegram's terms and privacy policy, which signing in accepts. Enter the same URL in Play Console's App content →
   Privacy policy (§1).

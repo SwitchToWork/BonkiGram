@@ -19,9 +19,9 @@
 - **Release**: never committed. Locally, `keystore.properties` in the repository root (git-ignored):
 
   ```properties
-  storeFile=/absolute/path/pingogram-release.jks
+  storeFile=/absolute/path/bonkigram-release.jks
   storePassword=…
-  keyAlias=pingogram
+  keyAlias=bonkigram
   keyPassword=…
   ```
 
@@ -43,15 +43,15 @@
 
 | File | Description |
 |---|---|
-| `pingogram-X.Y.Z-universal.apk` | all ABIs, for most users |
-| `pingogram-X.Y.Z-arm64-v8a.apk` | 64-bit ARM (most phones since 2017) |
-| `pingogram-X.Y.Z-armeabi-v7a.apk` | 32-bit ARM (old devices) |
-| `pingogram-X.Y.Z-x86_64.apk` | emulators / Chromebooks |
-| `pingogram-X.Y.Z-<abi>-gms.apk` | the same four for the `gms` flavor (push notifications through Firebase) |
+| `bonkigram-X.Y.Z-universal.apk` | all ABIs, for most users |
+| `bonkigram-X.Y.Z-arm64-v8a.apk` | 64-bit ARM (most phones since 2017) |
+| `bonkigram-X.Y.Z-armeabi-v7a.apk` | 32-bit ARM (old devices) |
+| `bonkigram-X.Y.Z-x86_64.apk` | emulators / Chromebooks |
+| `bonkigram-X.Y.Z-<abi>-gms.apk` | the same four for the `gms` flavor (push notifications through Firebase) |
 | `SHA256SUMS.txt` | checksums for all of the above |
 | `update.json` | the update file, which the in-app updater reads ("In-app updates") |
-| `pingogram-X.Y.Z-fossRelease.aab`, `-gmsRelease.aab` | Play bundles (workflow artifact only, not attached to the release); the `gms` one also alone as `pingogram-X.Y.Z-play`, the one to upload to Play (`docs/PLAY_STORE.md` §7) |
-| `pingogram-X.Y.Z-appgallery.apk`, `-galaxy-store.apk` | the app stores' universal APKs, `foss` and `gms`, without the in-app updater (workflow artifact `pingogram-X.Y.Z-stores` only, never attached to the release; `docs/STORES.md` §1) |
+| `bonkigram-X.Y.Z-fossRelease.aab`, `-gmsRelease.aab` | Play bundles (workflow artifact only, not attached to the release); the `gms` one also alone as `bonkigram-X.Y.Z-play`, the one to upload to Play (`docs/PLAY_STORE.md` §7) |
+| `bonkigram-X.Y.Z-appgallery.apk`, `-galaxy-store.apk` | the app stores' universal APKs, `foss` and `gms`, without the in-app updater (workflow artifact `bonkigram-X.Y.Z-stores` only, never attached to the release; `docs/STORES.md` §1) |
 | `mapping.txt` | R8 mapping (workflow artifact, 90 days) |
 
 The per-ABI APKs come from ABI splits configured in `AndroidApplicationConventionPlugin`. AGP cannot
@@ -71,7 +71,7 @@ on a phone with its data kept. Distributing `gms` is allowed by `LICENSE-EXCEPTI
 
 ## In-app updates
 
-Pingogram installed from GitHub updates itself from there (`docs/adr/0056-in-app-updater.md`). What the releases and the
+BonkiGram installed from GitHub updates itself from there (`docs/adr/0056-in-app-updater.md`). What the releases and the
 build give its updater:
 
 - **The update file.** `release.yml` attaches `update.json` to every release, pre-releases too.
@@ -87,7 +87,7 @@ build give its updater:
   marking a release as a pre-release (its page → Edit → Set as a pre-release) withdraws it from the updater; phones that
   already have it keep it.
 - **The flag.** `BuildConfig.SELF_UPDATE` is true only in the APKs of `release`. It is false in every bundle (Google
-  Play forbids it, `docs/PLAY_STORE.md` §3), in unsigned releases (`-Ppingogram.unsignedRelease=true`, which stores
+  Play forbids it, `docs/PLAY_STORE.md` §3), in unsigned releases (`-Pbonkigram.unsignedRelease=true`, which stores
   sign) and in debug and benchmark builds. The build decides it from the task it is asked for (`build-logic`,
   `SelfUpdate`): `bundle<Variant>` by its full name leaves the updater out, also of the APK that
   `package<Variant>UniversalApk` makes from the bundle in the same call. A bundle asked for in any other way, such as an
@@ -98,14 +98,14 @@ build give its updater:
 - **The check before publishing.** `tools/ci/check_updater.py` reads the finished APKs and fails the release unless all
   8 APKs of the GitHub release request that permission and the app stores' two do not. A release that lost the updater
   would leave its users without updates for good, and the stores forbid it (`docs/STORES.md` §1).
-- **Trying it on a phone.** `-Ppingogram.updateFeed=<address>` turns the updater on in `benchmarkRelease`, and only
+- **Trying it on a phone.** `-Pbonkigram.updateFeed=<address>` turns the updater on in `benchmarkRelease`, and only
   there: every other build type and every bundle fails with it. The address is `BuildConfig.UPDATE_FEED`, empty in all
   other builds, and is `https://` or `http://localhost`: only this build allows cleartext, and to localhost alone
   (`app/src/updateFeed`). It is signed with the debug key, so it only installs updates signed with that key too.
 
   ```bash
   adb reverse tcp:8000 tcp:8000
-  ./gradlew :app:installFossBenchmarkRelease -Ppingogram.updateFeed=http://localhost:8000/update.json
+  ./gradlew :app:installFossBenchmarkRelease -Pbonkigram.updateFeed=http://localhost:8000/update.json
   ```
 
 ## Channel uploads
@@ -121,7 +121,7 @@ third-party action sees them. Telethon and cryptg are pinned with their hashes i
   published the GitHub Release, from its assets; the uploads take about 2 minutes per 100 MB, some 15 minutes for the 8
   APKs, so they have a job of their own and never hold up the release or the Play upload):
   - **The announcement**, which notifies:
-    - "Pingogram X.Y.Z" in bold, "Beta" under it for a pre-release, then the date of the version's CHANGELOG heading;
+    - "BonkiGram X.Y.Z" in bold, "Beta" under it for a pre-release, then the date of the version's CHANGELOG heading;
     - that CHANGELOG section as Telegram HTML: headings in bold, "•" bullets ("◦" nested), `code` and links kept,
       everything else escaped;
     - a link to the GitHub Release, with link previews off.
@@ -131,7 +131,7 @@ third-party action sees them. Telethon and cryptg are pinned with their hashes i
     heading).
   - **Then each APK as a document of its own**, silently, so only the announcement notifies:
     - the order is `foss` universal, arm64-v8a, armeabi-v7a, x86_64, then `gms` in the same order;
-    - in Telegram they are named `pingogram-X.Y.Z-<arch>-foss.apk` / `-gms.apk`, while the GitHub Release keeps its
+    - in Telegram they are named `bonkigram-X.Y.Z-<arch>-foss.apk` / `-gms.apk`, while the GitHub Release keeps its
       names, which Obtainium, `SHA256SUMS.txt`, the README and the website rely on.
 
     Each caption gives:
@@ -168,7 +168,7 @@ third-party action sees them. Telethon and cryptg are pinned with their hashes i
 
    ```bash
    ./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true \
-     -Pandroid.testInstrumentationRunnerArguments.notClass=dev.kyralabs.pingogram.benchmark.BaselineProfileGenerator,dev.kyralabs.pingogram.benchmark.PhotoEditorBenchmark
+     -Pandroid.testInstrumentationRunnerArguments.notClass=dev.bonki.bonkigram.benchmark.BaselineProfileGenerator,dev.bonki.bonkigram.benchmark.PhotoEditorBenchmark
    python3 tools/benchmark/compare.py benchmark/build/outputs/connected_android_test_additional_output/
    python3 tools/benchmark/photo_editor.py
    ```
@@ -177,15 +177,15 @@ third-party action sees them. Telethon and cryptg are pinned with their hashes i
    memory by hand or testing it:
 
    ```bash
-   adb shell cmd package compile -m speed-profile -f dev.kyralabs.pingogram
+   adb shell cmd package compile -m speed-profile -f dev.bonki.bonkigram
    ```
 
-   Then open Pingogram on the chat list, leave it idle for ten seconds and read its memory. The budget of
+   Then open BonkiGram on the chat list, leave it idle for ten seconds and read its memory. The budget of
    `docs/PERFORMANCE.md` §1 is on TOTAL PSS less Graphics, 165,000 kB (ADR 0055); `ChatListIdleMemoryBenchmark` reads
    the same App Summary:
 
    ```bash
-   adb shell dumpsys meminfo dev.kyralabs.pingogram | grep -E "Graphics:|TOTAL PSS:"
+   adb shell dumpsys meminfo dev.bonki.bonkigram | grep -E "Graphics:|TOTAL PSS:"
    ```
 
    A budget miss, or a time or memory figure more than 10% above the baseline, stops the release until it is fixed,
@@ -205,7 +205,7 @@ third-party action sees them. Telethon and cryptg are pinned with their hashes i
    smoke list in `docs/TESTING.md`, and if anything is wrong mark the release as a pre-release, which withdraws it from
    the in-app updater, or delete it (keep the tag history clean by releasing a patch instead of re-tagging).
 7. Announce (README "Download" badge updates automatically via shields.io "latest release").
-8. Before each store upload (Google Play, Galaxy Store, AppGallery): on a phone signed out of Pingogram, press and hold
+8. Before each store upload (Google Play, Galaxy Store, AppGallery): on a phone signed out of BonkiGram, press and hold
    the picture at the top of the Welcome screen for a second, tap Open, and check that the demo starts with its sample chats and the
    "Demo" banner. Then go through it as a reviewer would, since Sign in details says every screen works in it: the chat
    list, a chat (send a message and a photo), a call (call Ada, wait for the answer, turn the camera on, hang up) and
@@ -239,11 +239,11 @@ Store listings read the fastlane metadata in `fastlane/metadata/android/en-US/` 
   screenshots of `docs/screenshots/`, which `tools/readme/screenshots.sh` makes from the goldens with an Android 17
   status bar and gesture bar drawn around them (Node.js with Playwright); run both after re-recording the goldens
   they use.
-- **F-Droid's main repository** builds from source with its own key. `docs/fdroid/dev.kyralabs.pingogram.yml` drafts
+- **F-Droid's main repository** builds from source with its own key. `docs/fdroid/dev.bonki.bonkigram.yml` drafts
   its recipe for review, in fdroiddata's format; it is not submitted. The build side is ready:
-  - `-Ppingogram.unsignedRelease=true` packages release APKs without a signing config (`*-release-unsigned.apk`) and
+  - `-Pbonkigram.unsignedRelease=true` packages release APKs without a signing config (`*-release-unsigned.apk`) and
     without the in-app updater ("In-app updates"); every other build still fails without one;
-  - `-Ppingogram.tdlib.aar=…` takes a TDLib built from source instead of the release asset (`docs/TDLIB.md`).
+  - `-Pbonkigram.tdlib.aar=…` takes a TDLib built from source instead of the release asset (`docs/TDLIB.md`).
 
   Still open, in the recipe as TODOs:
   - **Telegram API values.** F-Droid's policy puts them in clear text in the source or the public recipe, which
@@ -284,19 +284,19 @@ store (F-Droid's "reproducible builds") verify that a signed release came from t
 - **Not checked yet**:
   - a build on another machine or JDK build;
   - a `release` signed with another key compared with a signed GitHub release (`apksigcopier compare`). That one needs
-    the release's Telegram API values. An unsigned one (`-Ppingogram.unsignedRelease=true`) can't match, as it has no
+    the release's Telegram API values. An unsigned one (`-Pbonkigram.unsignedRelease=true`) can't match, as it has no
     in-app updater.
 
 ## Google Play
 
 `docs/PLAY_STORE.md`: the Data safety form, the permission declarations, the listing, Play App Signing with the
-existing key, and the `gms` bundle each tag builds (the artifact `pingogram-X.Y.Z-play`). Its optional upload to the
+existing key, and the `gms` bundle each tag builds (the artifact `bonkigram-X.Y.Z-play`). Its optional upload to the
 internal track (`release.yml`'s `upload-to-play` job, Gradle Play Publisher) is off unless the repository variable
 `PLAY_PUBLISH` is `true` and the secret `PLAY_SERVICE_ACCOUNT_JSON` is set. GitHub stays the canonical release channel.
 
 ## Galaxy Store and AppGallery
 
-`docs/STORES.md`: Galaxy Store gets a universal APK of `gms` (`pingogram-X.Y.Z-galaxy-store.apk`), AppGallery one of
-`foss` (`pingogram-X.Y.Z-appgallery.apk`), both from the workflow artifact `pingogram-X.Y.Z-stores`, never from the
+`docs/STORES.md`: Galaxy Store gets a universal APK of `gms` (`bonkigram-X.Y.Z-galaxy-store.apk`), AppGallery one of
+`foss` (`bonkigram-X.Y.Z-appgallery.apk`), both from the workflow artifact `bonkigram-X.Y.Z-stores`, never from the
 GitHub release's assets, whose APKs hold the in-app updater. They are signed with the same key and uploaded by hand for
 now. Their listing images come from `tools/stores/images.sh`.

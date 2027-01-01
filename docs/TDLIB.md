@@ -2,7 +2,7 @@
 
 TDLib (https://github.com/tdlib/td, Boost Software License 1.0) is Telegram's official
 cross-platform client library. It implements MTProto, encryption, secret chats, local storage,
-file management and notifications. Pingogram never talks to Telegram servers except through it.
+file management and notifications. BonkiGram never talks to Telegram servers except through it.
 
 ## Pinned version
 
@@ -28,13 +28,13 @@ per pinned commit in CI and reuse the AAR everywhere.
 4. The workflow uploads `tdlib-<sha>.aar` (+ `SHA256SUMS`) as a workflow artifact **and**
    attaches it to a GitHub Release tagged `tdlib-<short-sha>` marked pre-release, so the app
    build can download it deterministically.
-5. The build fetches that AAR by itself (`pingogram.tdlib` convention plugin, applied by
+5. The build fetches that AAR by itself (`bonkigram.tdlib` convention plugin, applied by
    `core/tdlib/build.gradle.kts`; logic in `build-logic/.../PrebuiltAar.kt`, shared with the call engine's AAR, `docs/adr/0015-call-media-engine.md`):
    - The expected SHA-256 is pinned in `gradle/libs.versions.toml` as `tdlibAarSha256` (copy it
      from `SHA256SUMS.txt` of the release). Until a release exists it is `"unpinned"` (version
      catalogs allow no empty value), and the build fails with instructions.
    - When `:core:tdlib` is configured, the AAR is downloaded from
-     `https://github.com/kyra-labs/pingogram-android/releases/download/tdlib-<short-sha>/tdlib-<short-sha>.aar`
+     `https://github.com/kyra-labs/bonkigram-android/releases/download/tdlib-<short-sha>/tdlib-<short-sha>.aar`
      if it is missing or does not match the pin, verified, and installed as `org.drinkless:tdlib:<sha>`
      in a file-based Maven repository, `core/tdlib/libs/maven/` (git-ignored; delete it any time).
      `settings.gradle.kts` declares that repository for the group `org.drinkless` only, and
@@ -49,9 +49,9 @@ per pinned commit in CI and reuse the AAR everywhere.
      tried again three times, after 5, 15 and 40 seconds (`DownloadRetry.kt`). Any other failure, such as HTTP 404 or
      a file that does not match the pin, fails the build at once.
    - `./gradlew :core:tdlib:fetchTdlib` does the same on demand (e.g. before going offline).
-   - **Self-built AAR:** set the Gradle property `pingogram.tdlib.aar` to its path (absolute, or
+   - **Self-built AAR:** set the Gradle property `bonkigram.tdlib.aar` to its path (absolute, or
      relative to the repository root), in `~/.gradle/gradle.properties` or with
-     `-Ppingogram.tdlib.aar=…`. It is installed as `org.drinkless:tdlib:<sha>-local`, without
+     `-Pbonkigram.tdlib.aar=…`. It is installed as `org.drinkless:tdlib:<sha>-local`, without
      download or checksum. A compile-only AAR without native libraries is enough to build and
      run the unit tests, but not to run the app.
 6. Keep `android.useLegacyPackaging = false`; set
@@ -110,7 +110,7 @@ interface TdlibClient {
 - `org.drinkless.tdlib.Client` sits behind an internal seam (`TdlibNative` / `NativeClient`), so
   JVM unit tests drive `DefaultTdlibClient` without `libtdjni`. `TdApi` classes are plain Java
   and work in JVM tests, except their native `toString()`.
-- `PingogramApplication.onCreate()` calls `start()`, so TDLib starts in the background before
+- `BonkiGramApplication.onCreate()` calls `start()`, so TDLib starts in the background before
   the first frame (`docs/PERFORMANCE.md` §2).
 - The first account's client marks each step of its first start with an async trace section (`TdlibStartTrace`:
   `tdlib.create`, `tdlib.parameters`, `tdlib.open`, `tdlib.stepQueued`), which `StartupBenchmark` reports; the
@@ -132,14 +132,14 @@ Send on `AuthorizationStateWaitTdlibParameters`:
 | `systemLanguageCode` | `Locale.getDefault().toLanguageTag()` |
 | `deviceModel` | `"${Build.MANUFACTURER} ${Build.MODEL}"` |
 | `systemVersion` | `"Android ${Build.VERSION.RELEASE}"` |
-| `applicationVersion` | `"Pingogram ${BuildConfig.VERSION_NAME}"` |
+| `applicationVersion` | `"BonkiGram ${BuildConfig.VERSION_NAME}"` |
 
 `TdlibConfig` (api id/hash, version name, debug flag) comes from `:app`'s
 `TdlibConfigModule`, which reads `BuildConfig`; `AndroidTdlibParametersProvider` builds the rest.
 
 Each account has its own directories, key file and Keystore key (`AccountSlot`, `docs/adr/0031-multiple-accounts.md`):
-the first keeps the names above (`tdlib`, `tdlib_database_key`, the alias `pingogram.tdlib.database_key`), so an
-update moves nothing; the second uses `tdlib-1`, `tdlib_database_key_1` and `pingogram.tdlib.database_key.1`, and so
+the first keeps the names above (`tdlib`, `tdlib_database_key`, the alias `bonkigram.tdlib.database_key`), so an
+update moves nothing; the second uses `tdlib-1`, `tdlib_database_key_1` and `bonkigram.tdlib.database_key.1`, and so
 on up to four. `AccountStorage.delete` removes all of a slot's once its client is closed. TDLib's log is the process's,
 so it stays in `tdlib/logs` for every account.
 
@@ -205,7 +205,7 @@ whose id `getPushReceiverId(payload)` returns, asked of any account's client, or
 
 ### Reaction and poll-vote notifications
 
-The pinned version cannot notify of reactions or poll votes, which is why Pingogram shows none (owner decision
+The pinned version cannot notify of reactions or poll votes, which is why BonkiGram shows none (owner decision
 2026-11-19: on hold until TDLib handles Telegram's reaction pushes; `setReactionNotificationSettings` still serves the
 account's other apps):
 
@@ -322,7 +322,7 @@ Chat wallpapers are the account's, synced to its other apps (owner decision 2026
     box-blurred with radius 12, by the app;
   - `backgroundTypePattern(fill, intensity, is_inverted, is_moving)`: a PNG or a vector pattern (MIME type
     `application/x-tgwallpattern`, a gzipped subset of SVG) over `fill`, `intensity` 0–100, `is_inverted` for dark
-    themes. Its `document.thumbnail` is a PNG (`thumbnailFormatPng` exists for these alone). Pingogram fills patterns
+    themes. Its `document.thumbnail` is a PNG (`thumbnailFormatPng` exists for these alone). BonkiGram fills patterns
     with the theme's colors and passes those as `fill` when it sets one, for the other apps;
   - `backgroundTypeFill(fill)`: `backgroundFillSolid`, `backgroundFillGradient(top_color, bottom_color,
     rotation_angle)` or `backgroundFillFreeformGradient(colors)` (3 or 4), colors 24-bit RGB. Shown, never offered;
@@ -332,18 +332,18 @@ Chat wallpapers are the account's, synced to its other apps (owner decision 2026
   for_dark_theme)`, which answers the `background` set (`inputBackgroundRemote(background_id)` for one on Telegram,
   `inputBackgroundLocal(inputFileLocal)` to upload a JPEG wallpaper or a PNG pattern, null to create a fill);
   `deleteDefaultBackground(for_dark_theme)`. `searchBackground(name)` finds one by the name in a background link.
-  Dimming in dark theme is not part of a default background: Pingogram keeps it on the device.
+  Dimming in dark theme is not part of a default background: BonkiGram keeps it on the device.
 - A chat's own: `chat.background` (`chatBackground(background, dark_theme_dimming)`, 0–100) and
   `updateChatBackground`. `setChatBackground(chat_id, background, type, dark_theme_dimming, only_for_self)` works in
-  private and secret chats with non-deleted users (and in boosted channels and groups, which Pingogram does not offer);
+  private and secret chats with non-deleted users (and in boosted channels and groups, which BonkiGram does not offer);
   for both people (`only_for_self` false) only with Telegram Premium, else Telegram refuses.
   `deleteChatBackground(chat_id, restore_previous)`; restoring belongs to a `messageChatSetBackground` service
-  message, so Pingogram passes false. `setChatBackground` answers only `ok`, and `updateChatBackground` can wait
+  message, so BonkiGram passes false. `setChatBackground` answers only `ok`, and `updateChatBackground` can wait
   until the user's full info reloads, so `TdlibWallpaperRepository` also takes the chat's background from each new
   `messageChatSetBackground(old_background_message_id, background, only_for_self)` (`updateNewMessage`; a new
   photo's background is known only there) set for both people or by the user (`message.is_outgoing`), never one the
   other person set for themselves alone, and shows a wallpaper already on Telegram as soon as it is set.
-- A failed upload or download leaves the background there was: Pingogram changes nothing until TDLib answers.
+- A failed upload or download leaves the background there was: BonkiGram changes nothing until TDLib answers.
 - TDLib takes the copy a new photo was uploaded from as the background's `document`, already downloaded
   (`local.path` is the copy), so the copy stays once the photo is set. It goes with the upload cache's cleaning at
   start (`UploadCleaner`), and the photo is then downloaded like any other.

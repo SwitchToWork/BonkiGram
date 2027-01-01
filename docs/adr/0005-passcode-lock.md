@@ -57,7 +57,7 @@ deprecated (`docs/TDLIB.md`), and Argon2 or scrypt would need a native library.
   Keystore (`docs/TDLIB.md`); someone with root access to the device can reach both. A 4-digit PIN has 10,000
   possibilities: the slow hash makes guessing it from a copied settings file cost hours rather than milliseconds, not
   impossible. The attempt limit protects the lock screen itself.
-- An immediate auto-lock also locks when the user leaves for another app from inside Pingogram (the photo picker, a
+- An immediate auto-lock also locks when the user leaves for another app from inside BonkiGram (the photo picker, a
   share sheet); results those apps return are delivered after unlocking.
 - A corrupt settings file is replaced with defaults (`DataStoreModule`), which turns the lock off. Corrupting it needs
   access to the app's private files, which also gives access to everything the lock covers.

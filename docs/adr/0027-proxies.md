@@ -25,7 +25,7 @@ all of it:
 
 ## Decision
 
-- **Storage**: TDLib's own, nothing in Pingogram's settings. `ProxyRepository` (`TdlibProxyRepository`, a singleton
+- **Storage**: TDLib's own, nothing in BonkiGram's settings. `ProxyRepository` (`TdlibProxyRepository`, a singleton
   without a cache) reads `getProxies` when collected and again after every change made through it, so the Proxy page,
   the Data and storage row and a link's sheet stay in step without an update. Passwords and secrets never reach logs
   (`toString()` of `Proxy`, `ProxyType`, `SavedProxy` and `ProxyLinkRoute` leaves them out) or the saved state of the

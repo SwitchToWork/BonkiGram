@@ -1,6 +1,6 @@
-# Translating Pingogram
+# Translating BonkiGram
 
-Pingogram is translated on [Hosted Weblate](https://hosted.weblate.org/engage/pingogram/) (owner decision 2026-10-22,
+BonkiGram is translated on [Hosted Weblate](https://hosted.weblate.org/engage/bonkigram/) (owner decision 2026-10-22,
 `docs/adr/0020-translations-on-weblate.md`). Translators work in Weblate's web editor; Weblate sends the translations to
 this repository as pull requests. Nobody edits `res/values-<language>/strings.xml` by hand, and nothing is
 machine-translated into the repository.
@@ -16,21 +16,21 @@ machine-translated into the repository.
   number out for a single thing ("Every hour"), that text is a string of its own, whose name ends in `_one`.
 - The comments above strings say where they show and what a placeholder holds. Ask in the string's comment thread on
   Weblate when something is unclear.
-- Keep the app's tone: plain, friendly, short. "Telegram" stays as it is; "Pingogram" too, and is not translated.
+- Keep the app's tone: plain, friendly, short. "Telegram" stays as it is; "BonkiGram" too, and is not translated.
 - The glossary component holds the agreed words (Saved Messages, secret chat, chat folder…); use them.
 
 ## When a language ships
 
 A language ships in the next build once it covers at least **80%** of the app's strings and plurals, all modules
 together; strings it lacks show in English. The build decides it from the files themselves
-(`pingogram.android.locales`, `build-logic`):
+(`bonkigram.android.locales`, `build-logic`):
 
 - `./gradlew :app:translationCoverage` prints each language's share and whether it ships.
 - The languages that ship are generated into `xml/locales_config.xml` (Android 13+'s app languages and Settings →
   Language on every version) and into the resource filters, so a language below 80% is not packaged at all.
 - Android Lint's `MissingTranslation` is informational: a shipped language may lack up to a fifth of the strings.
   So is `UnusedTranslation`: a language below 80% has strings but is left out of `locales_config.xml` on purpose.
-  `ExtraTranslation` (a string Pingogram no longer has) stays an error, so stale strings are removed.
+  `ExtraTranslation` (a string BonkiGram no longer has) stays an error, so stale strings are removed.
 
 ## For developers
 
@@ -55,7 +55,7 @@ Every user-visible text is a string resource in its module's `res/values/strings
   each placeholder holds, how long it may be.
 - **No `<string-array>` in a `strings*.xml` file**: Weblate does not support them. Each item is its own string, and the
   array that lists them (`@string/…`) lives in `res/values/arrays.xml`, which Weblate does not read.
-- **`translatable="false"`** for the brand (Pingogram) and technical strings (URLs, the `t.me/` prefix); a format of
+- **`translatable="false"`** for the brand (BonkiGram) and technical strings (URLs, the `t.me/` prefix); a format of
   punctuation only stays translatable, as punctuation differs between languages.
 - Dates, times and numbers are formatted with the user's locale (`DateTimeFormatter`, `NumberFormat`), not in strings.
 - User content inside a string is isolated (`bidiIsolated`, `docs/DESIGN_SYSTEM.md` §9) so it reads right in
@@ -67,23 +67,23 @@ language. The goldens of `app`'s `PseudoLocaleScreenshotTest` show key screens i
 
 ## Weblate setup (the owner)
 
-One Weblate project, **Pingogram** (slug `pingogram`), with one component per module and a glossary. In the project:
+One Weblate project, **BonkiGram** (slug `bonkigram`), with one component per module and a glossary. In the project:
 **Settings → Access**: public; **Settings → Workflow**: translation review on, "Enable suggestions" on; **Settings →
 Machine translation**: none configured (no machine translation reaches the repository).
 
-The repository connection: connect the Hosted Weblate GitHub App to `kyra-labs/pingogram-android` ("Connect GitHub
+The repository connection: connect the Hosted Weblate GitHub App to `kyra-labs/bonkigram-android` ("Connect GitHub
 account" on Hosted Weblate), or add the `weblate` user as a collaborator with write access. Then create the first
 component, **Settings**, "From version control", with these values (the others are the same but for the name, slug and
-paths, and choose "Use existing repository: pingogram/settings" so they share one checkout and one pull request):
+paths, and choose "Use existing repository: bonkigram/settings" so they share one checkout and one pull request):
 
 | Field | Value |
 |---|---|
 | Component name / slug | `Settings` / `settings` |
 | Version control system | GitHub pull request (via the GitHub App: "GitHub (via Weblate GitHub app)") |
-| Source code repository | `https://github.com/kyra-labs/pingogram-android.git` |
+| Source code repository | `https://github.com/kyra-labs/bonkigram-android.git` |
 | Repository branch | `main` |
 | Push branch | `weblate` (Weblate pushes to this branch of the repository and opens a pull request from it into `main`) |
-| Repository push URL | empty (the GitHub App pushes), or `git@github.com:kyra-labs/pingogram-android.git` with the `weblate` user |
+| Repository push URL | empty (the GitHub App pushes), or `git@github.com:kyra-labs/bonkigram-android.git` with the `weblate` user |
 | File format | Android String Resource |
 | File mask | `feature/settings/src/main/res/values-*/strings.xml` |
 | Monolingual base language file | `feature/settings/src/main/res/values/strings.xml` |
@@ -145,5 +145,5 @@ commits then reach `main` unchanged and its next update follows on. GitHub refus
 "Require linear history" on, so it stays off (owner, 2026-12-22). A squash merge rewrites them, Weblate's next update
 stops on a conflict, and only Repository maintenance → Reset (with no pending changes) clears it.
 
-The README's badge links to `https://hosted.weblate.org/engage/pingogram/` and shows
-`https://hosted.weblate.org/widget/pingogram/svg-badge.svg`; check both work once the project exists.
+The README's badge links to `https://hosted.weblate.org/engage/bonkigram/` and shows
+`https://hosted.weblate.org/widget/bonkigram/svg-badge.svg`; check both work once the project exists.

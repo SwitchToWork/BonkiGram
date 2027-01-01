@@ -3,20 +3,20 @@
 Status: proposal, 2026-10-24. Source: 17 screenshots of Octogram's settings pages (version 3.6.1 beta 2), shared by the
 owner. Octogram is a third-party Telegram client built on the official Android app.
 
-Each setting was compared with Pingogram's `main` at e0026b54: its settings pages, and the TDLib functions the code
+Each setting was compared with BonkiGram's `main` at e0026b54: its settings pages, and the TDLib functions the code
 calls. The verdicts:
 
-- **Do**: fits Pingogram's rules and is worth building.
+- **Do**: fits BonkiGram's rules and is worth building.
 - **Owner**: fits, but needs the owner's decision first (a permission, a design rule, Telegram's terms).
 - **Queued**: already in a session's list (the prompts of 2026-10-23).
-- **Have**: Pingogram already does it, or something equivalent.
+- **Have**: BonkiGram already does it, or something equivalent.
 - **No**: not built, for the reason given.
 
 Priority applies to Do and Owner items: **P1** is everyday value, or a gap users notice; **P2** is useful polish;
 **P3** is nice to have. The owning module follows the session split: A for `feature:chats` and `feature:chat`, B for
 `feature:calls`, C for `feature:settings`, `feature:profile` and `feature:chat`'s `panel/`.
 
-## What Octogram has that Pingogram should add
+## What Octogram has that BonkiGram should add
 
 ### Chats and conversation
 
@@ -65,7 +65,7 @@ Priority applies to Do and Owner items: **P1** is everyday value, or a gap users
 | Websites logged in with Telegram | List and log out of sites (`getConnectedWebsites`, `disconnectWebsite`, `disconnectAllWebsites`) | Do | P2 | C |
 | Suggest frequent contacts | Turn off the frequent contacts search shows (`setOption("disable_top_chats")`), clearing them | Do | P3 | C |
 | Link previews in secret chats | Off by default, with a note that Telegram's servers make the preview | Do | P2 | C + A (composer); a privacy setting secret chats need |
-| More privacy settings | Bio, Birthday, Gifts, Saved Music, Messages, read time | Queued (C7) | — | Pingogram has phone number, last seen, photo, forwards, calls, invites, voice messages |
+| More privacy settings | Bio, Birthday, Gifts, Saved Music, Messages, read time | Queued (C7) | — | BonkiGram has phone number, last seen, photo, forwards, calls, invites, voice messages |
 | Delete account, "If away for" | | Queued (C1) | — | |
 | Default auto-delete timer, login email | | Queued (C6) | — | |
 
@@ -109,15 +109,15 @@ Priority applies to Do and Owner items: **P1** is everyday value, or a gap users
 
 | Feature | What it does | Verdict | Priority | Where |
 |---|---|---|---|---|
-| Alternative app icons | Pick another launcher icon (activity aliases) | Owner | P3 | `:app`; Pingogram's own artwork only (`CLAUDE.md` rule 9), themed icon kept |
-| Direct share switch | Turn off Pingogram's chats in Android's share sheet | Do | P3 | C + `core:notifications`' `ShareTargetShortcuts` |
+| Alternative app icons | Pick another launcher icon (activity aliases) | Owner | P3 | `:app`; BonkiGram's own artwork only (`CLAUDE.md` rule 9), themed icon kept |
+| Direct share switch | Turn off BonkiGram's chats in Android's share sheet | Do | P3 | C + `core:notifications`' `ShareTargetShortcuts` |
 | Distance units | Metres or feet for locations | Do | P3 | A, following the locale by default |
 | Show 18+ content | Telegram's `ignore_sensitive_content_restrictions`, only where TDLib's `can_ignore_sensitive_content_restrictions` allows | Owner | P3 | C; Telegram's terms and the stores' rules apply |
 | Announce upload and download progress | Screen readers hear the percentage | Do | P2 | Part of the accessibility audit (A) |
 
-## What Pingogram leaves out on purpose
+## What BonkiGram leaves out on purpose
 
-These are styling and customization switches that contradict Pingogram's rules. Pingogram follows Material 3
+These are styling and customization switches that contradict BonkiGram's rules. BonkiGram follows Material 3
 Expressive as one design (`docs/DESIGN_SYSTEM.md`), not a set of looks.
 
 - **Choosing UI styles:** switch, checkbox, slider and chat-action styles; icon packs; a centred title; squared
@@ -131,7 +131,7 @@ Expressive as one design (`docs/DESIGN_SYSTEM.md`), not a set of looks.
   voice messages: Do, P3, A.
 - **Identifying the device as another model:** the client must identify itself honestly (`CLAUDE.md` rule 3).
 - **Guessing a user's registration date:** it is shown as fact but is a guess.
-- **An in-app browser:** links open in the user's browser, which Pingogram never replaces. A Custom Tab, which is the
+- **An in-app browser:** links open in the user's browser, which BonkiGram never replaces. A Custom Tab, which is the
   browser itself, could be offered later (P3).
 - **Customizing the navigation bar, the chat list menu and "rapid actions"; three-line chat rows:** the floating
   navigation bar and the chat row's density are fixed design decisions (DESIGN_SYSTEM §6.1 and §7, owner 2026-10-19).

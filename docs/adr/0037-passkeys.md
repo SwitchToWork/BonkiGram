@@ -25,7 +25,7 @@ TDLib (a94b83d, checked in its `TdApi`) has every function for it:
 - `suggestedActionAddLoginPasskey` is Telegram's suggestion to add one.
 
 The authenticator is the user's password manager (Google Password Manager, Samsung Pass, Bitwarden, 1Password, …),
-which an Android app reaches through the Credential Manager. Pingogram never sees or keeps the passkey's private key.
+which an Android app reaches through the Credential Manager. BonkiGram never sees or keeps the passkey's private key.
 
 The owner approved adding Jetpack's `androidx.credentials` for this (2026-11-10). Its 1.6.0, the latest stable,
 resolved with its dependencies (checked 2026-11-10), brings `androidx.appcompat:appcompat` 1.2.0 and
@@ -58,9 +58,9 @@ the `gms` APK has about 1.6 MB left of its budget (`docs/PERFORMANCE.md` §8).
 3. **No new dependency**: nothing is added to `gradle/libs.versions.toml`; the approval given for `androidx.credentials`
    is not used. If the owner prefers the library (Android 9 to 13 in `gms`), this ADR changes and `CLAUDE.md` rule 4
    and ADR 0005 need an exception first.
-4. **Digital Asset Links**: Telegram's relying party (`telegram.org`) has to list Pingogram's signing certificates for
-   Android to hand Telegram's passkeys to Pingogram. Until it does, password managers refuse; Pingogram then says
-   "Passkeys aren't available to Pingogram yet" in a snackbar rather than hiding a feature the owner can take up with
+4. **Digital Asset Links**: Telegram's relying party (`telegram.org`) has to list BonkiGram's signing certificates for
+   Android to hand Telegram's passkeys to BonkiGram. Until it does, password managers refuse; BonkiGram then says
+   "Passkeys aren't available to BonkiGram yet" in a snackbar rather than hiding a feature the owner can take up with
    Telegram. Owner decision (2026-11-11).
 5. **Privacy**: nothing goes anywhere but to Telegram (through TDLib) and to the user's own password manager, on the
    user's tap. No passkey, credential id or response is logged or kept.
@@ -69,14 +69,14 @@ the `gms` APK has about 1.6 MB left of its budget (`docs/PERFORMANCE.md` §8).
 
 ## Consequences
 
-- No new dependency, no APK growth beyond Pingogram's own code.
+- No new dependency, no APK growth beyond BonkiGram's own code.
 - Users on Android 13 and earlier can list and remove their passkeys, but neither add one nor sign in with one, in
   either flavor.
-- Pingogram keeps a small copy of Jetpack's request format; a password manager that changes what it reads would need
-  Pingogram to follow, where the library would have followed for it. The keys are part of Jetpack's public API, so a
+- BonkiGram keeps a small copy of Jetpack's request format; a password manager that changes what it reads would need
+  BonkiGram to follow, where the library would have followed for it. The keys are part of Jetpack's public API, so a
   change there is unlikely.
-- Built: the Passkeys page (kyra-labs/pingogram-android#406) and signing in on the phone number step, both on
+- Built: the Passkeys page (kyra-labs/bonkigram-android#406) and signing in on the phone number step, both on
   `core:ui`'s `PasskeyCredentials` (`create`, `get`); signing in reads Jetpack's `GetPublicKeyCredentialOption` and
   `GetCredentialRequest` keys from the same 1.6.0 classes.
-- Until Telegram's asset links name Pingogram's certificates, adding a passkey and signing in with one fail with the
+- Until Telegram's asset links name BonkiGram's certificates, adding a passkey and signing in with one fail with the
   snackbar above; listing and removing work, as they go through TDLib only.

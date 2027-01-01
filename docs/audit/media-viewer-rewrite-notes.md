@@ -6,7 +6,7 @@ December 2026 about opening and closing the media viewer from a conversation. No
 The owner decided on 2026-12-18 to release 2.8 with the viewer as it is and to rewrite it from scratch in a later
 release. ADR 0052 (`docs/adr/0052-media-viewer-as-an-overlay.md`) planned four fixes to the current viewer; PR 1 merged,
 PRs 1b, 2, 3 and 4 were not started, and the owner paused PR 1b for the rewrite. Paths are repo-relative; `core/ui/…/`
-stands for `core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/`, and likewise for `feature/media/…/` and
+stands for `core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/`, and likewise for `feature/media/…/` and
 `feature/chat/…/`.
 
 ## 1. What the owner asks of it
@@ -244,6 +244,6 @@ What appears or changes one step after another, as the owner's check felt it:
   `CreateGraphicsPipeline` slices.
 - **On the JVM**: `:app`'s `MediaViewerTransitionTest` steps the opening and the closing frame by frame above a
   conversation and prints what composed in each, with the main thread's CPU time per frame (JFR with
-  `-Ppingogram.jfr`); it checks that nothing composes during the transforms and that the transforms run their full
+  `-Pbonkigram.jfr`); it checks that nothing composes during the transforms and that the transforms run their full
   length.
 - `docs/PERFORMANCE.md` §9 ("Opening and closing media") keeps the before and after tables of each merged change.

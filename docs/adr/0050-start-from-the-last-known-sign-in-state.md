@@ -8,7 +8,7 @@
 
 The splash screen holds the first frame until three things are known: the sign-in state, the Appearance settings and
 the passcode lock (`MainActivityViewModel.keepSplashScreen`), or until 300 ms have passed. The settings and the lock
-come from small files Pingogram reads early in the process. The sign-in state comes only from TDLib, once it has
+come from small files BonkiGram reads early in the process. The sign-in state comes only from TDLib, once it has
 opened its database (`tdlib.open`, about 340 ms on the owner's phone). Past 300 ms the app shows a progress screen in
 its place until TDLib answers. In v2.5.0 that wait (`PG:loginKnown`) took about 220 ms of a 612 ms cold start.
 
@@ -19,11 +19,11 @@ the last run.
 
 ## Decision
 
-1. **A sign-in hint per account slot.** Pingogram keeps, for each slot of the account registry, whether TDLib last
+1. **A sign-in hint per account slot.** BonkiGram keeps, for each slot of the account registry, whether TDLib last
    reported that account signed in: written "signed in" when TDLib reports `Ready`, and "signed out" when it reports
    any other step after its first (`Initializing` changes nothing). It lives in a small file of `noBackupFilesDir`,
    beside the account registry and like it read in about a millisecond, never in the settings file.
-   - **No backup:** neither Android's backup nor Pingogram's own backup (ADR 0039) carries it. A backup restored on
+   - **No backup:** neither Android's backup nor BonkiGram's own backup (ADR 0039) carries it. A backup restored on
      another phone has no TDLib session, so a carried hint would start that phone on the wrong screen; without it,
      the slot has no hint and starts as a signed-out user does.
    - The demo (ADR 0034) is no account slot and has no hint: it keeps today's path.
@@ -38,7 +38,7 @@ the last run.
    Requests the main screens send before `Ready` wait for it rather than fail; how each repository does that is
    checked before the code lands.
 5. **No chat content outside TDLib.** The first frame shows the chat list's loading state, never chats from a copy of
-   Pingogram's own. Keeping titles and message previews in a file outside TDLib's encrypted database to draw them
+   BonkiGram's own. Keeping titles and message previews in a file outside TDLib's encrypted database to draw them
    earlier is ruled out.
 6. **A trace marker when TDLib contradicts the hint**, so a start that showed the wrong first screen shows in a trace,
    beside the sections that time the hint: its read and the moment the view model applies it.
@@ -61,9 +61,9 @@ the last run.
 - **A passcode lock** does not depend on TDLib: the lock screen is the first frame, as today, with the app composed
   behind it sooner. If TDLib then reports signed out, the lock lifts and Welcome shows, as today.
 - Drawing the first frame during `tdlib.open` takes CPUs TDLib would have had: `tdlib.open` waits longer for a CPU,
-  and `PG:loginKnown` ends later. Nothing of Pingogram's blocks TDLib. The acceptance's bound on `PG:loginKnown`
+  and `PG:loginKnown` ends later. Nothing of BonkiGram's blocks TDLib. The acceptance's bound on `PG:loginKnown`
   limits this.
-- Alternatives not taken: showing the last chats from a copy kept by Pingogram (point 5); showing Welcome at once from
+- Alternatives not taken: showing the last chats from a copy kept by BonkiGram (point 5); showing Welcome at once from
   a "signed out" hint (point 3); keeping the hint in the settings file, which is backed up and read later in the start.
 
 ## Results
@@ -79,5 +79,5 @@ On a Galaxy S24 Ultra, cold starts with the cache kept, medians, against the bui
 - `tdlib.open` grew 55–85 ms, all of it time waiting for a CPU: Runnable went from 17 ms to 69–91 ms. TDLib's
   Running, I/O wait and sleep time, and the cores it ran on, did not change.
 - Those CPUs went to the first window's draw: mostly `system_server` and `surfaceflinger`, which preempted TDLib 31–44
-  times per start against 16 before, and Pingogram's own first frame.
+  times per start against 16 before, and BonkiGram's own first frame.
 - The owner accepted the decision on these results.

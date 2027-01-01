@@ -57,4 +57,4 @@ voice chats and live streams without it. What the pinned versions offer:
 - The cap of four is a number for the device measurement to confirm or change; `docs/PERFORMANCE.md` §9 gets the steps
   for a video chat.
 - Screen sharing stays out until the owner approves MediaProjection (item 8): a participant's shared screen is a second
-  video (`screen_sharing_video_info`) Pingogram does not receive yet.
+  video (`screen_sharing_video_info`) BonkiGram does not receive yet.

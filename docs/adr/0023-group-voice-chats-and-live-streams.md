@@ -6,7 +6,7 @@ participant list with who is speaking, and starting or ending one as an admin"; 
 
 ## Context
 
-ADR 0019 rated group voice chats and live streams feasible with the engine Pingogram ships (NTgCalls 3.0.5 at
+ADR 0019 rated group voice chats and live streams feasible with the engine BonkiGram ships (NTgCalls 3.0.5 at
 `e8ab467`, ADR 0015), after 1:1 video, which shipped in 0.5.x. This ADR records what NTgCalls and TDLib give, read from
 NTgCalls' source and Android API at the pinned commit and from `TdApi` of the pinned TDLib build, what it costs and
 what is left out.
@@ -48,7 +48,7 @@ user joined or must rejoin, `can_be_managed`, `is_rtmp_stream`, `mute_new_partic
 
 TDLib's `is_speaking` is what the app reports through `setGroupCallParticipantIsSpeaking`, from audio levels it
 measures; `groupCall.recent_speakers` comes from Telegram (participants who spoke in the last seconds, as other apps
-report them). Without levels, Pingogram has the latter only.
+report them). Without levels, BonkiGram has the latter only.
 
 ## Decision
 
@@ -69,7 +69,7 @@ report them). Without levels, Pingogram has the latter only.
   not expose. Options:
   1. Keep TDLib's recent speakers (this decision; nothing more to build).
   2. Patch NTgCalls in `ntgcalls.yml` to report the RTP audio level of each incoming SSRC and the microphone's (a
-     callback in its C++ core, JNI and Java API; a few KB of native code), offered upstream. Then Pingogram reports
+     callback in its C++ core, JNI and Java API; a few KB of native code), offered upstream. Then BonkiGram reports
      its own speaking with `setGroupCallParticipantIsSpeaking`, as Telegram's apps do.
   3. Play the call's audio ourselves (NTgCalls' `EXTERNAL` speaker, frames per SSRC) and measure it: loses WebRTC's
      echo cancellation reference. Not recommended.

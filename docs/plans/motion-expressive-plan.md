@@ -48,7 +48,7 @@ How to use it:
 - **Tests**: each entry names what it adds. Where a phase is fixed, a `RecompositionCounter` test proves the animation
   recomposes nothing per frame. Where motion is added to something that loops, follows a finger or morphs, a test runs
   it with reduced motion. Where scrolling or a transform is touched, the JVM frame cost is compared before and after
-  (`docs/PERFORMANCE.md` §9): `./gradlew :feature:<module>:testDebugUnitTest -Ppingogram.scrollCost --tests
+  (`docs/PERFORMANCE.md` §9): `./gradlew :feature:<module>:testDebugUnitTest -Pbonkigram.scrollCost --tests
   '*ScrollCostTest*own*' --rerun`, one test per run, and `:app`'s `MediaViewerTransitionTest` for the viewer.
 - **`./gradlew check` passes**, and the `docs/PERFORMANCE.md` §10 checklist is done.
 - **`CHANGELOG.md`** "Unreleased" gets one short user-facing line per pull request that users can see, in the form
@@ -67,7 +67,7 @@ One pull request in `core:ui` and `build-logic`, before any other: **`refactor/m
 helpers and their tests and the new lint rule (§4), and changes no call site outside `core:ui`. Every helper takes the
 `MotionScheme` or reads it once, as `theme/Motion.kt` does today, so previews and tests can pass their own.
 
-Paths are under `core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/`.
+Paths are under `core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/`.
 
 ### 3.1 Transitions: `theme/MotionTransitions.kt`
 
@@ -237,7 +237,7 @@ Not in the first pull request. Each is added by the pull request that needs it (
 
 ### 3.7 The helpers' tests
 
-In `core/ui/src/test/kotlin/dev/kyralabs/pingogram/core/ui/`:
+In `core/ui/src/test/kotlin/dev/bonki/bonkigram/core/ui/`:
 
 - `theme/MotionTransitionsTest.kt`: each transition runs to its end; with the animator duration scale at 0 it ends in
   one frame; `shrinkOutVertically(fast = true)` ends before the default one (frame counts on the test clock).
@@ -254,9 +254,9 @@ In `core/ui/src/test/kotlin/dev/kyralabs/pingogram/core/ui/`:
 
 ## 4. The lint rule
 
-A second detekt rule beside `PingogramHardcodedToken`, so the existing rule's meaning and tests do not change:
-**`PingogramMotionDefault`**, in `build-logic/detekt-rules/src/main/kotlin/dev/kyralabs/pingogram/detekt/`, with
-`PingogramMotionDefaultTest.kt`, registered in the rule set provider and `config/detekt/detekt.yml`. It matches by
+A second detekt rule beside `BonkiGramHardcodedToken`, so the existing rule's meaning and tests do not change:
+**`BonkiGramMotionDefault`**, in `build-logic/detekt-rules/src/main/kotlin/dev/bonki/bonkigram/detekt/`, with
+`BonkiGramMotionDefaultTest.kt`, registered in the rule set provider and `config/detekt/detekt.yml`. It matches by
 name and arguments, as the existing rule does, on feature production sources and `:app` (Q-26). `core:ui` gets one
 check only, literal tweens, durations and easings, as it is where the helpers build their specs. Its checks are
 listed in the configuration, so they can be turned on in two steps.
@@ -292,7 +292,7 @@ report are fixed:
 What the rule cannot do, by name alone: tell `Animatable.animateTo(target)` from `SeekableTransitionState.animateTo`
 or a pane scaffold's, or see a missing animation. Those stay with review and the checklist in §8.
 
-The rule's tests follow `PingogramHardcodedTokenTest`: for each check, one snippet that is reported and one that is
+The rule's tests follow `BonkiGramHardcodedTokenTest`: for each check, one snippet that is reported and one that is
 not, and one snippet in a test source set and one in `core` that are not checked.
 
 ## 5. The pull requests
@@ -306,14 +306,14 @@ Sessions, as the owner set them: **A** `feature:chats` and `feature:chat`; **B**
 `:app` and `core:ui`, with the helpers. `feature:scanner` and `feature:feedback` were not named: this plan puts them
 with session B, which has kept them before. Owner decision (2026-11-11, confirmed 2026-11-16).
 
-Paths below are relative to the module's `src/main/kotlin/dev/kyralabs/pingogram/...` root, as in the audit's tables.
+Paths below are relative to the module's `src/main/kotlin/dev/bonki/bonkigram/...` root, as in the audit's tables.
 
 ### 5.1 Shared: `core:ui` and `:app`
 
 **S-1 `refactor/motion-helpers`** (first; no severity of its own)
 - Adds: §3.1–3.5 and §3.7, and the rule of §4 with its first ten checks on, on the features and `:app`, and the
   literal-spec check (`literals`) on `:app` and `core:ui` (Q-26, owner 2026-11-11).
-- Moves `revealHorizontally` from `:app`'s `ui/PingogramNavigationBar.kt:335` to `core:ui`.
+- Moves `revealHorizontally` from `:app`'s `ui/BonkiGramNavigationBar.kt:335` to `core:ui`.
 - Verify: the new tests; `./gradlew check` (the rule's first checks report nothing today). No golden changes. No
   CHANGELOG line.
 
@@ -337,13 +337,13 @@ Paths below are relative to the module's `src/main/kotlin/dev/kyralabs/pingogram
 - Verify: a test that a drag during the settle leaves the width where the finger put it.
 
 **S-4 `fix/motion-app-shell`** (Medium) — M-008, M-009, M-010
-- Files: `:app` `ui/PingogramNavigationBar.kt:240-305`, `navigation/PingogramNavHost.kt:125-131`.
+- Files: `:app` `ui/BonkiGramNavigationBar.kt:240-305`, `navigation/BonkiGramNavHost.kt:125-131`.
 - Change: M-008: `animateColorProducer` for the tab's content color, passed to `Icon(painter, tint = …)` and
   `Text(color = …)`. M-009: the selected tab's extra padding becomes a spacer revealed with `revealHorizontally` on
   the `fastSpatialSpec` progress the icon already uses, so the width changes in the layout phase. M-010:
   `predictivePopExitTransition` returns `predictiveBackPopExit(motionScheme)` for full-screen destinations too.
-- Verify: `PingogramNavigationBarTest` gains a `RecompositionCounter` case (a tab change recomposes each tab once, not
-  per frame); `PingogramAppTest` or a new case seeks a predictive back from the QR scanner and checks the screen is
+- Verify: `BonkiGramNavigationBarTest` gains a `RecompositionCounter` case (a tab change recomposes each tab once, not
+  per frame); `BonkiGramAppTest` or a new case seeks a predictive back from the QR scanner and checks the screen is
   still visible at 30% progress; the app-level goldens with the bar are unchanged.
 - CHANGELOG: "Smoother tab changes in the navigation bar", "The back gesture previews full-screen pages as it does
   others".
@@ -727,7 +727,7 @@ These were read and are right. A pull request of this plan leaves them as they a
 S-7 adds these lines under §12's "All animations use `motionScheme` specs" item:
 
 - [ ] Every animation call passes a spec from `MaterialTheme.motionScheme` or a `core:ui` motion helper; none is left
-      at Compose's default (`PingogramMotionDefault` passes)
+      at Compose's default (`BonkiGramMotionDefault` passes)
 - [ ] Spatial specs for position, size, scale, rotation and shape; effects specs for color and opacity; speed by size
       (fast: small components; default: bars, sheets, rows, panes, screen pushes; slow: a whole screen growing out of a
       button or a thumbnail)

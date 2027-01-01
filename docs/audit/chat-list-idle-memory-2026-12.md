@@ -53,16 +53,16 @@ Since Android 8 a software bitmap's pixels live in the native heap, so this row 
 
 ## 3. Measurement plan (the S24 Ultra, `benchmarkRelease`)
 
-`benchmarkRelease` is profileable and not debuggable, package `dev.kyralabs.pingogram`. For each run: the account
+`benchmarkRelease` is profileable and not debuggable, package `dev.bonki.bonkigram`. For each run: the account
 signed in as for the release runs, a cold start to the chat list, 10 s idle, then the commands. Note how many accounts
 are signed in and the display resolution (Settings → Display → Screen resolution); both change the answer.
 
 | # | Command | What it answers |
 |---|---|---|
 | 0 | `adb shell wm size`; `adb shell wm density`; `adb shell getprop dalvik.vm.heapgrowthlimit` | The inputs of the arithmetic above: buffer size, avatar size, Coil's cap |
-| 1 | `adb shell dumpsys meminfo dev.kyralabs.pingogram` | The detailed rows behind the summary: `EGL mtrack` (buffers and hardware bitmaps) against `GL mtrack` (GPU driver), `Native Heap`, and `.so mmap` / `.dex mmap` / `.oat mmap` for code |
-| 2 | `adb shell dumpsys gfxinfo dev.kyralabs.pingogram` | The renderer's own memory: its CPU and GPU caches by kind (textures, glyphs, layers) and their total |
-| 3 | `adb shell dumpsys SurfaceFlinger`, the "GraphicBufferAllocator buffers" list, lines naming `dev.kyralabs.pingogram` | The window's buffers: how many, their size, their total |
+| 1 | `adb shell dumpsys meminfo dev.bonki.bonkigram` | The detailed rows behind the summary: `EGL mtrack` (buffers and hardware bitmaps) against `GL mtrack` (GPU driver), `Native Heap`, and `.so mmap` / `.dex mmap` / `.oat mmap` for code |
+| 2 | `adb shell dumpsys gfxinfo dev.bonki.bonkigram` | The renderer's own memory: its CPU and GPU caches by kind (textures, glyphs, layers) and their total |
+| 3 | `adb shell dumpsys SurfaceFlinger`, the "GraphicBufferAllocator buffers" list, lines naming `dev.bonki.bonkigram` | The window's buffers: how many, their size, their total |
 | 4 | Runs 1–3 again at the other screen resolution | What of graphics scales with the screen (buffers and caches sized from it) |
 | 5 | Press Home, wait 10 s, run 1 again | What leaving the UI frees: the window's buffers, the renderer's caches and the app's own trims (Coil to a quarter, minithumbnails, stickers, unwatched chat histories). What stays is TDLib, code and the Java heap |
 | 6 | Perfetto heapprofd from the start, below | The native heap by call stack: how much was allocated by `libtdjni.so` (TDLib), by `libhwui.so`, by the font and by bitmaps |
@@ -77,7 +77,7 @@ data_sources {
   config {
     name: "android.heapprofd"
     heapprofd_config {
-      process_cmdline: "dev.kyralabs.pingogram"
+      process_cmdline: "dev.bonki.bonkigram"
       sampling_interval_bytes: 4096
       shmem_size_bytes: 8388608
       block_client: true
@@ -88,7 +88,7 @@ duration_ms: 30000
 ```
 
 ```bash
-adb shell am force-stop dev.kyralabs.pingogram
+adb shell am force-stop dev.bonki.bonkigram
 ```
 
 ```bash
@@ -96,7 +96,7 @@ adb shell perfetto --txt -c - -o /data/misc/perfetto-traces/native-heap.pftrace 
 ```
 
 ```bash
-adb shell monkey -p dev.kyralabs.pingogram -c android.intent.category.LAUNCHER 1
+adb shell monkey -p dev.bonki.bonkigram -c android.intent.category.LAUNCHER 1
 ```
 
 After 30 s: `adb pull /data/misc/perfetto-traces/native-heap.pftrace`, open it in ui.perfetto.dev and read
@@ -112,7 +112,7 @@ data_sources {
   config {
     name: "android.java_hprof"
     java_hprof_config {
-      process_cmdline: "dev.kyralabs.pingogram"
+      process_cmdline: "dev.bonki.bonkigram"
       dump_smaps: true
     }
   }

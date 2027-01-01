@@ -10,7 +10,7 @@
 | Instrumented | Espresso/Compose on emulator, test DC | `:app` `androidTest` | Smoke: launch → login on test DC → open a chat (nightly, not per PR) |
 | Memory, on a phone | `Debug.getPss()` around the code | `core:data` `androidTest` | The edited photo's export (`PhotoExportMemoryTest`, run by `tools/benchmark/photo_editor.py`); `check` only compiles it |
 | Macrobenchmark | `benchmark/` | release build | Startup, chat-list scroll, conversation scroll; generates Baseline Profile |
-| Static | ktlint, detekt (+ `PingogramHardcodedToken`, `PingogramMotionDefault`, the banned names below), Android Lint (`abortOnError = true`, `warningsAsErrors = true`) | all | Every PR |
+| Static | ktlint, detekt (+ `BonkiGramHardcodedToken`, `BonkiGramMotionDefault`, the banned names below), Android Lint (`abortOnError = true`, `warningsAsErrors = true`) | all | Every PR |
 
 ## Rules
 
@@ -23,11 +23,11 @@
 - Screenshot tests: `@Config(qualifiers = "w411dp-h891dp-xxhdpi")` compact phone, plus one
   `w840dp` expanded variant for adaptive screens. Record with `./gradlew recordRoborazziDebug`,
   verify with `verifyRoborazziDebug` in CI.
-  - The `pingogram.android.roborazzi` convention plugin sets them up (Robolectric native graphics,
-    JUnit 4 tests on the JUnit Platform through the vintage engine). `pingogram.android.feature`
-    applies it; other modules add it next to `pingogram.android.compose`.
+  - The `bonkigram.android.roborazzi` convention plugin sets them up (Robolectric native graphics,
+    JUnit 4 tests on the JUnit Platform through the vintage engine). `bonkigram.android.feature`
+    applies it; other modules add it next to `bonkigram.android.compose`.
   - Write `@RunWith(RobolectricTestRunner::class)` tests that call
-    `captureRoboImage { PingogramTheme(dynamicColor = false) { … } }`: brand colors, so goldens do
+    `captureRoboImage { BonkiGramTheme(dynamicColor = false) { … } }`: brand colors, so goldens do
     not depend on a wallpaper. Example: `core/ui/.../ThemeShowcaseScreenshotTest.kt`.
   - A capture without a test clock draws whatever frame an animation has reached, which varies from run to run.
     Wrap such captures in `LocalIllustrationStill provides true` (`core:ui`), so illustrations record their still
@@ -38,7 +38,7 @@
     `./gradlew :<module>:recordRoborazziDebug` and commit them; `./gradlew check` fails on any
     difference (it runs `verifyRoborazziDebug`). A plain `testDebugUnitTest` skips the captures.
     Record on Linux like CI: other platforms rasterize text slightly differently.
-  - Robolectric runs API 34 by default (`PingogramAndroid.ROBOLECTRIC_SDK`): its API 35+ runtimes
+  - Robolectric runs API 34 by default (`BonkiGramAndroid.ROBOLECTRIC_SDK`): its API 35+ runtimes
     need JDK 21 and the build uses JDK 17. A test that needs a newer API sets
     `@Config(sdk = [...])` and must run on JDK 21.
 - Accessibility assertions: `assertHasClickAction`, `assertContentDescriptionEquals` on icon
@@ -51,7 +51,7 @@
 ## Static analysis
 
 `./gradlew check` runs ktlint, detekt and Android Lint on every module (convention plugins
-`pingogram.ktlint`, `pingogram.detekt`, `pingogram.android.lint`) and the build-logic tests. There are
+`bonkigram.ktlint`, `bonkigram.detekt`, `bonkigram.android.lint`) and the build-logic tests. There are
 no baselines: fix the finding, or suppress a single occurrence with `@Suppress("RuleId")` and a comment
 saying why.
 
@@ -59,10 +59,10 @@ saying why.
   build-logic included.
 - detekt: `config/detekt/detekt.yml` on top of detekt's default config; the stable detekt CLI runs in
   its own JVM, reports land in `<module>/build/reports/detekt/` (HTML, SARIF).
-- `PingogramHardcodedToken` (`build-logic/detekt-rules`) fails `:feature:*` production code that uses
+- `BonkiGramHardcodedToken` (`build-logic/detekt-rules`) fails `:feature:*` production code that uses
   literal colors, `sp`/`dp` values (except `0.dp`), corner shapes or animation specs instead of the
   `MaterialTheme` tokens (`docs/DESIGN_SYSTEM.md` §1). Test sources and `core`/`app` are not checked.
-- `PingogramMotionDefault` (`build-logic/detekt-rules`) fails `:feature:*` and `:app` production code that leaves an
+- `BonkiGramMotionDefault` (`build-logic/detekt-rules`) fails `:feature:*` and `:app` production code that leaves an
   animation's spec to Compose's defaults (an `AnimatedVisibility` without enter and exit, an `AnimatedContent` without
   its `transitionSpec`, a transition or `animate*AsState` without a spec, a default `spring()`, a loop without a
   commented suppression, a lazy item's `animateItem()` without its three specs (`core:ui`'s
@@ -71,14 +71,14 @@ saying why.
   lambda…), and `:app` and `core:ui` code with literal tweens, durations or easings (`docs/DESIGN_SYSTEM.md` §5 and
   §5.1, `docs/plans/motion-expressive-plan.md` §4). Every check is on; `config/detekt/detekt.yml` lists them.
 - Four rules (`build-logic/detekt-rules`) fail production code, in every module, that uses a name the project bans:
-  `PingogramGlobalScope` (`GlobalScope`, CLAUDE.md hard rule 6), `PingogramRunBlocking` (`runBlocking`,
-  `.claude/rules/kotlin.md`), `PingogramComposedModifier` (`Modifier.composed {}`, §4 of `docs/PERFORMANCE.md`) and
-  `PingogramSubcomposeAsyncImage` (Coil's `SubcomposeAsyncImage`, the same §4). Test source sets are not checked. A
+  `BonkiGramGlobalScope` (`GlobalScope`, CLAUDE.md hard rule 6), `BonkiGramRunBlocking` (`runBlocking`,
+  `.claude/rules/kotlin.md`), `BonkiGramComposedModifier` (`Modifier.composed {}`, §4 of `docs/PERFORMANCE.md`) and
+  `BonkiGramSubcomposeAsyncImage` (Coil's `SubcomposeAsyncImage`, the same §4). Test source sets are not checked. A
   `runBlocking` whose caller must have the result before it returns is suppressed with the reason: Firebase's push
   worker, a conference call's frame encryption and Media3's reads of a file TDLib is downloading.
 - detekt's `ForbiddenImport` (`config/detekt/detekt.yml`) keeps `androidx.compose.material3.ModalBottomSheet` out of
-  production code: sheets go through `core:ui`'s `PingogramBottomSheet` (`docs/DESIGN_SYSTEM.md` §6 "Bottom sheets").
-- Kotlin compiler warnings fail the build in the modules that apply `pingogram.kotlin.warnings`
+  production code: sheets go through `core:ui`'s `BonkiGramBottomSheet` (`docs/DESIGN_SYSTEM.md` §6 "Bottom sheets").
+- Kotlin compiler warnings fail the build in the modules that apply `bonkigram.kotlin.warnings`
   (`allWarningsAsErrors`, main and test sources). The modules without it yet, and their warnings, are listed in
   `docs/audit/v1-readiness.md`; a module applies it once they are fixed.
 - Android Lint: every warning is an error; `NewApi`, `UnusedResources` and `ExtraTranslation` are
@@ -126,12 +126,12 @@ Use a bot with a Mini App in each place it can open from; a page you don't know 
 - **Outdated WebView**: on a phone or emulator whose Android System WebView is too old for Mini Apps (its updates
   uninstalled in Settings → Apps, on an old system image), the chat's buttons, "Open app" and a link open nothing; a
   snackbar says "Update Android System WebView to open Mini Apps", and "Update" opens WebView's page in Google Play
-  (`gms`) or its app info (`foss`). With Mini Apps off, it says they are off instead. Opening Pingogram never loads
+  (`gms`) or its app info (`foss`). With Mini Apps off, it says they are off instead. Opening BonkiGram never loads
   WebView: the first Mini App tap does.
 - **Screen, theme and viewport**: the top bar shows the bot's name, close and ⋮ ("Reload", the bot's "Settings" where
   it has them, "Privacy policy"); the page's main and secondary buttons sit at the bottom. ⋮ → "Privacy policy" opens
   the same policy as the first-open dialog; for a bot without one, a snackbar says to send `/privacy` to the bot; with
-  no browser installed, "Pingogram can't open this link". Switch dark mode and rotate the phone: the page follows the
+  no browser installed, "BonkiGram can't open this link". Switch dark mode and rotate the phone: the page follows the
   app's colors and its new size without reloading. Full screen hides the top bar. Back goes to the page's back button
   while it shows one, else asks before closing where the page asked for that, else closes.
 - **Popups and haptics**: the page's popup shows its title and up to three buttons, and the page hears which one was

@@ -39,8 +39,8 @@ has six specs ([MotionScheme](https://developer.android.com/reference/kotlin/and
   between (bottom sheets, navigation drawers). An element that changes shape and color at once takes two springs, a
   spatial one and an effects one.
 
-Pingogram's theme uses `MotionScheme.expressive()` (`docs/DESIGN_SYSTEM.md` §1,
-`core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/theme/Theme.kt`). The real constants, read with `javap` from
+BonkiGram's theme uses `MotionScheme.expressive()` (`docs/DESIGN_SYSTEM.md` §1,
+`core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/theme/Theme.kt`). The real constants, read with `javap` from
 the pinned `androidx.compose.material3:material3:1.5.0-beta02` AAR (`ExpressiveMotionTokens`, `StandardMotionTokens`)
 and equal to the androidx sources
 ([ExpressiveMotionTokens.kt](https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt),
@@ -78,7 +78,7 @@ closes at the default one.
 
 ### 1.2 What goes on which spec
 
-`docs/DESIGN_SYSTEM.md` §5 maps Pingogram's motion onto the scheme, and is the rule this audit applies:
+`docs/DESIGN_SYSTEM.md` §5 maps BonkiGram's motion onto the scheme, and is the rule this audit applies:
 
 | Motion | Spec |
 |---|---|
@@ -91,8 +91,8 @@ closes at the default one.
 The transition patterns (§5): shared axis X for a screen pushed above a tab, shared axis Y for vertical flows (auth),
 fade through only for the navigation tabs, a slide for chat folders, container transforms for avatar → profile,
 thumbnail → media viewer, New chat and search. They are built once in `core:ui`
-(`core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/theme/Motion.kt`,
-`core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/transition/SharedMedia.kt`). material3 1.5.0-beta02 has no
+(`core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/theme/Motion.kt`,
+`core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/transition/SharedMedia.kt`). material3 1.5.0-beta02 has no
 `MaterialTransitions` class to take them from (checked in the AAR), as §5 already says.
 
 Predictive back: Android's guidance scales the leaving surface from 100% to 90% along the interpolator
@@ -101,7 +101,7 @@ Predictive back: Android's guidance scales the leaving surface from 100% to 90% 
 
 Shape morphing: `Morph` between two `RoundedPolygon`s, its progress on a spatial spring
 ([Shapes in Compose](https://developer.android.com/develop/ui/compose/graphics/draw/shapes)). `rememberMorphShape`
-(`core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/theme/Shape.kt`) does it and reads the progress in the draw
+(`core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/theme/Shape.kt`) does it and reads the progress in the draw
 phase.
 
 ### 1.3 Compose defaults that do not follow the scheme
@@ -212,7 +212,7 @@ IDs are stable: the plan refers to them. "Expected" names the rule: §n is `docs
 
 ### 3.1 `core:ui`
 
-Paths are under `core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/`.
+Paths are under `core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -226,19 +226,19 @@ Paths are under `core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/`.
 
 ### 3.2 `:app`
 
-Paths are under `app/src/main/kotlin/dev/kyralabs/pingogram/`.
+Paths are under `app/src/main/kotlin/dev/bonki/bonkigram/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
-| M-008 | `ui/PingogramNavigationBar.kt:254-257` (read at `:293`, `:299`) | The floating navigation bar's tab content color | `val contentColor by animateColorAsState(...)` passed to `Icon(tint)` and `Text(color)`, so each tab recomposes every frame of the crossfade | Read in the draw phase: a `ColorProducer` for the text and a tint applied in a layer (P§4) | Wrong phase | Medium | Recomposition of the app's main chrome on every tab change |
-| M-009 | `ui/PingogramNavigationBar.kt:273` | A tab's horizontal padding as it becomes selected | `padding(horizontal = if (selected) spacing.large else spacing.medium)` changes in one frame while the indicator and the icon move on springs | Animate the padding on `fastSpatialSpec` in the layout phase, with the icon's reveal (§6.1 Motion) | Missing | Medium | The tabs' labels shift by a few dp at once on every tab change |
-| M-010 | `navigation/PingogramNavHost.kt:125-131`, `:192-196` | Predictive back from a full-screen destination that has no back handler of its own (the QR scanner, New story's picking step) | Navigation seeks `fadeOut(defaultEffectsSpec)`. `core:ui`'s `Motion.kt:74-83` says of this spring that it "would have faded the screen to a fifth by 30% of the gesture" | `predictiveBackPopExit` (90% scale, `slowEffectsSpec` fade), as every other destination (§5 Predictive back) | Wrong spec | Medium | The screen is nearly gone a third of the way into the back gesture |
+| M-008 | `ui/BonkiGramNavigationBar.kt:254-257` (read at `:293`, `:299`) | The floating navigation bar's tab content color | `val contentColor by animateColorAsState(...)` passed to `Icon(tint)` and `Text(color)`, so each tab recomposes every frame of the crossfade | Read in the draw phase: a `ColorProducer` for the text and a tint applied in a layer (P§4) | Wrong phase | Medium | Recomposition of the app's main chrome on every tab change |
+| M-009 | `ui/BonkiGramNavigationBar.kt:273` | A tab's horizontal padding as it becomes selected | `padding(horizontal = if (selected) spacing.large else spacing.medium)` changes in one frame while the indicator and the icon move on springs | Animate the padding on `fastSpatialSpec` in the layout phase, with the icon's reveal (§6.1 Motion) | Missing | Medium | The tabs' labels shift by a few dp at once on every tab change |
+| M-010 | `navigation/BonkiGramNavHost.kt:125-131`, `:192-196` | Predictive back from a full-screen destination that has no back handler of its own (the QR scanner, New story's picking step) | Navigation seeks `fadeOut(defaultEffectsSpec)`. `core:ui`'s `Motion.kt:74-83` says of this spring that it "would have faded the screen to a fifth by 30% of the gesture" | `predictiveBackPopExit` (90% scale, `slowEffectsSpec` fade), as every other destination (§5 Predictive back) | Wrong spec | Medium | The screen is nearly gone a third of the way into the back gesture |
 | M-011 | `ui/ChatsListDetail.kt:176` | The Chats tab's panes entering and leaving | `AnimatedPane(boundsAnimationSpec = slowSpatialSpec)`; enter and exit transitions left at the adaptive library's hard-coded spring (1.3) | Pane transitions from the scheme too, so bounds and slide share a speed (Q-04) | Inconsistent | Low | A pane's slide and its resize run at different speeds |
-| M-012 | `navigation/PingogramNavHost.kt:150`, `:164`, `:178`, `:192` | Auth ↔ main graph, and any change that is neither a push nor full screen | Fade through | §5: fade through "only for switching the navigation tabs" (Q-06) | Inconsistent | Low | None; the document does not name a transition for signing in or out |
+| M-012 | `navigation/BonkiGramNavHost.kt:150`, `:164`, `:178`, `:192` | Auth ↔ main graph, and any change that is neither a push nor full screen | Fade through | §5: fade through "only for switching the navigation tabs" (Q-06) | Inconsistent | Low | None; the document does not name a transition for signing in or out |
 
 ### 3.3 `feature:chats`
 
-Paths are under `feature/chats/src/main/kotlin/dev/kyralabs/pingogram/feature/chats/`.
+Paths are under `feature/chats/src/main/kotlin/dev/bonki/bonkigram/feature/chats/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -261,7 +261,7 @@ Paths are under `feature/chats/src/main/kotlin/dev/kyralabs/pingogram/feature/ch
 
 ### 3.4 `feature:chat`
 
-Paths are under `feature/chat/src/main/kotlin/dev/kyralabs/pingogram/feature/chat/`.
+Paths are under `feature/chat/src/main/kotlin/dev/bonki/bonkigram/feature/chat/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -291,7 +291,7 @@ Paths are under `feature/chat/src/main/kotlin/dev/kyralabs/pingogram/feature/cha
 
 ### 3.5 `feature:calls`
 
-Paths are under `feature/calls/src/main/kotlin/dev/kyralabs/pingogram/feature/calls/`.
+Paths are under `feature/calls/src/main/kotlin/dev/bonki/bonkigram/feature/calls/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -318,7 +318,7 @@ Paths are under `feature/calls/src/main/kotlin/dev/kyralabs/pingogram/feature/ca
 
 ### 3.6 `feature:media`
 
-Paths are under `feature/media/src/main/kotlin/dev/kyralabs/pingogram/feature/media/`.
+Paths are under `feature/media/src/main/kotlin/dev/bonki/bonkigram/feature/media/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -343,7 +343,7 @@ Paths are under `feature/media/src/main/kotlin/dev/kyralabs/pingogram/feature/me
 
 ### 3.7 `feature:profile`
 
-Paths are under `feature/profile/src/main/kotlin/dev/kyralabs/pingogram/feature/profile/`.
+Paths are under `feature/profile/src/main/kotlin/dev/bonki/bonkigram/feature/profile/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -359,7 +359,7 @@ Paths are under `feature/profile/src/main/kotlin/dev/kyralabs/pingogram/feature/
 
 ### 3.8 `feature:contacts`
 
-Paths are under `feature/contacts/src/main/kotlin/dev/kyralabs/pingogram/feature/contacts/ui/`.
+Paths are under `feature/contacts/src/main/kotlin/dev/bonki/bonkigram/feature/contacts/ui/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -371,7 +371,7 @@ Paths are under `feature/contacts/src/main/kotlin/dev/kyralabs/pingogram/feature
 
 ### 3.9 `feature:settings`
 
-Paths are under `feature/settings/src/main/kotlin/dev/kyralabs/pingogram/feature/settings/`.
+Paths are under `feature/settings/src/main/kotlin/dev/bonki/bonkigram/feature/settings/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -397,7 +397,7 @@ Paths are under `feature/settings/src/main/kotlin/dev/kyralabs/pingogram/feature
 
 ### 3.10 `feature:auth`
 
-Paths are under `feature/auth/src/main/kotlin/dev/kyralabs/pingogram/feature/auth/ui/`.
+Paths are under `feature/auth/src/main/kotlin/dev/bonki/bonkigram/feature/auth/ui/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -406,8 +406,8 @@ Paths are under `feature/auth/src/main/kotlin/dev/kyralabs/pingogram/feature/aut
 
 ### 3.11 `feature:scanner` and `feature:feedback`
 
-Paths are under `feature/scanner/src/main/kotlin/dev/kyralabs/pingogram/feature/scanner/` and
-`feature/feedback/src/main/kotlin/dev/kyralabs/pingogram/feature/feedback/`.
+Paths are under `feature/scanner/src/main/kotlin/dev/bonki/bonkigram/feature/scanner/` and
+`feature/feedback/src/main/kotlin/dev/bonki/bonkigram/feature/feedback/`.
 
 | ID | File:line | What animates | Current spec | Expected spec and why | Category | Severity | User impact |
 |---|---|---|---|---|---|---|---|
@@ -461,7 +461,7 @@ The plan names the test each pull request adds.
 
 ## 4. The lint rule's gaps
 
-`PingogramHardcodedToken` (`build-logic/detekt-rules/src/main/kotlin/dev/kyralabs/pingogram/detekt/PingogramHardcodedToken.kt`)
+`BonkiGramHardcodedToken` (`build-logic/detekt-rules/src/main/kotlin/dev/bonki/bonkigram/detekt/BonkiGramHardcodedToken.kt`)
 is why the features hold no tween today. What it catches, in feature production sources only
 (`FEATURE_PRODUCTION_SOURCE`):
 
@@ -492,7 +492,7 @@ What slips through:
    its own narrower rule (literal tweens and durations outside `theme/` and `transition/`); `:app` holds screens and
    could take the features' rule (Q-26).
 
-The plan (`docs/plans/motion-expressive-plan.md`, "The lint rule") proposes a second rule, `PingogramMotionDefault`,
+The plan (`docs/plans/motion-expressive-plan.md`, "The lint rule") proposes a second rule, `BonkiGramMotionDefault`,
 for items 1–6, so that the existing rule's meaning does not change.
 
 ## 5. Questions for the owner

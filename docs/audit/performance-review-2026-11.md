@@ -75,7 +75,7 @@ The path, as the code runs it (compact window, a photo whose bubble shows the `y
 **1. What composes, measures and draws in the first frames of opening and of closing?**
 
 - *Composition.* `MediaViewerTransitionTest` (`:app`, §2.4) steps the opening and the closing frame by frame above a
-  conversation of 31 messages and counts every composable of Pingogram's that composes again, with the main thread's
+  conversation of 31 messages and counts every composable of BonkiGram's that composes again, with the main thread's
   CPU time per frame. The result is in §1.3 (M2): the viewer and its view model compose in two frames; the opened
   bubble's media (`MediaContent`, `MessagePhoto`, `PhotoImage`) and the title's `Avatar` compose once as the
   transition starts and once as it ends, both ways (their shared-element modifiers, `sharedMediaBounds` and
@@ -274,7 +274,7 @@ The JFR recording of the six repeats (10 ms samples; the main thread's samples i
 | Closing, the transform | 171 | 0 | 17 | 27 | 0 | 99 |
 | Closing, the last frames | 36 | 0 | 3 | 0 | 9 | 7 |
 
-So during the transform the conversation's list is never measured, nothing of Pingogram's composes, and the
+So during the transform the conversation's list is never measured, nothing of BonkiGram's composes, and the
 main thread's own work is the two shared-bounds subtrees' approach measure and placement (the rest of the samples
 are Robolectric's idling and the test's frame loop). The first two frames of the opening are composition and layout
 of the viewer (`StaticLayout` for its texts, `PagerState`, the view model's flows, `MediaSharing`, the repository's
@@ -463,8 +463,8 @@ which UiAutomator sees as a resource id (`MainActivity` shows test tags as ids).
    .\gradlew.bat :app:installFossBenchmarkRelease
    ```
 
-   (Uninstall a release-signed Pingogram first, as `docs/PERFORMANCE.md` §9 says.)
-2. In Pingogram, open Saved Messages (or any chat) so that a photo you sent, without a caption, is among the newest
+   (Uninstall a release-signed BonkiGram first, as `docs/PERFORMANCE.md` §9 says.)
+2. In BonkiGram, open Saved Messages (or any chat) so that a photo you sent, without a caption, is among the newest
    messages on screen. Keep that conversation on screen, the phone unlocked, the screen on, and plug it out.
 3. From the repository, run the script. It finds the photo's bubble on screen, records one trace while it taps the
    photo and presses back 10 times (about a minute), and writes the trace, `device.txt` and, where Perfetto's Python
@@ -501,14 +501,14 @@ each fix.
 without a caption, sent by yourself, among Saved Messages' newest messages. Run it alone, with the app signed in:
 
 ```bash
-./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=dev.kyralabs.pingogram.benchmark.OpenMediaBenchmark
+./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true -Pandroid.testInstrumentationRunnerArguments.class=dev.bonki.bonkigram.benchmark.OpenMediaBenchmark
 python3 tools/benchmark/compare.py benchmark/build/outputs/connected_android_test_additional_output
 ```
 
 On Windows, each `-P` quoted, as `docs/PERFORMANCE.md` §9 shows for `SendMessageBenchmark`:
 
 ```powershell
-.\gradlew.bat :benchmark:connectedBenchmarkReleaseAndroidTest "-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true" "-Pandroid.testInstrumentationRunnerArguments.class=dev.kyralabs.pingogram.benchmark.OpenMediaBenchmark"
+.\gradlew.bat :benchmark:connectedBenchmarkReleaseAndroidTest "-Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true" "-Pandroid.testInstrumentationRunnerArguments.class=dev.bonki.bonkigram.benchmark.OpenMediaBenchmark"
 py tools\benchmark\compare.py benchmark\build\outputs\connected_android_test_additional_output
 ```
 
@@ -522,11 +522,11 @@ first run sets one (a proposal: `openMediaSumMs.median` ≤ 100 ms with the hist
 tests): the whole shell on Robolectric above Ada's conversation (31 messages), the photo opened through its bubble's
 action, 60 frames of the test clock, back, 60 more; per frame the composables that composed again and the main
 thread's CPU time, printed as a table, and asserted: the frames of the transform compose nothing, the bubbles compose
-at most once each way, the list never. With `-Ppingogram.jfr=<directory>` (`docs/PERFORMANCE.md` §9) the printed
+at most once each way, the list never. With `-Pbonkigram.jfr=<directory>` (`docs/PERFORMANCE.md` §9) the printed
 times place the recording's samples.
 
 ```bash
-./gradlew :app:testFossDebugUnitTest --tests '*MediaViewerTransitionTest*' -Ppingogram.jfr=/tmp/jfr
+./gradlew :app:testFossDebugUnitTest --tests '*MediaViewerTransitionTest*' -Pbonkigram.jfr=/tmp/jfr
 ```
 
 ## 3. The wider review
@@ -574,7 +574,7 @@ times place the recording's samples.
 - Minor: `LocationInputs.kt:61` resolves `geo:` handlers with the `PackageManager` in composition, once per context
   (the share-location sheet, not a scrolled screen); the minithumbnail decode in composition (§1.2, question 2).
 - Checked and fine: `runBlocking` only on the call engine's and the player's own threads (`TdlibConferenceEncryption`,
-  `TdlibDataSource`); every file, contacts, Keystore and PBKDF2 use is on IO or Default; `PingogramApplication.onCreate`
+  `TdlibDataSource`); every file, contacts, Keystore and PBKDF2 use is on IO or Default; `BonkiGramApplication.onCreate`
   keeps to injection and launching; no `Thread.sleep`, no `commit()`.
 
 ### 3.3 Leaks: lifecycles, coroutines outliving screens, Coil and ExoPlayer references

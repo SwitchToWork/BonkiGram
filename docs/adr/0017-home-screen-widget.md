@@ -19,7 +19,7 @@ chats on the home screen, where anyone can see them, so the passcode lock (FR-S1
   `TitleBar`, `CircleIconButton`, `LazyColumn`). It is the widget toolkit `REQUIREMENTS.md` names; the alternative,
   hand-written `RemoteViews`, would need XML layouts, which `CLAUDE.md` rule 4 forbids. Glance runs each update in a
   WorkManager job of its own, which starts only when asked.
-- **No timer** (`updatePeriodMillis="0"`). `RecentChatsWidgetUpdater` (`:app`, started by `PingogramApplication` like
+- **No timer** (`updatePeriodMillis="0"`). `RecentChatsWidgetUpdater` (`:app`, started by `BonkiGramApplication` like
   the share targets) follows the login, the passcode setting and the first 10 chats of the main chat list while the
   process runs, and only while a widget is placed (`GlanceAppWidgetManager.getGlanceIds` at start, then the
   receiver's `onEnabled` / `onDisabled` and every `provideGlance`). A change becomes the widget's content and one
@@ -32,7 +32,7 @@ chats on the home screen, where anyone can see them, so the passcode lock (FR-S1
   stops at 10), title ("Saved Messages", "Deleted Account"), one line of the last message ("Alice: …" in groups) and
   the unread count or "@" for a mention, muted chats in the muted colors. No times: they would go stale without a
   timer. A secret chat shows "Secret chat" in place of its messages. Signed out it invites to sign in; with a
-  passcode set it says Pingogram is locked and names no chat. A row opens its chat (the notifications' intent), the
+  passcode set it says BonkiGram is locked and names no chat. A row opens its chat (the notifications' intent), the
   title bar's button New chat (`tg://new`, as the app shortcut), anything else the app.
 - **Colors**: the wallpaper's (Glance's dynamic colors) where the app uses them on Android 12+, otherwise the color
   theme's light and dark schemes (`glance-material3`'s `ColorProviders`), following the system's dark theme: the
@@ -46,7 +46,7 @@ chats on the home screen, where anyone can see them, so the passcode lock (FR-S1
 - Glance, with the widget, adds 0.7 MB to the arm64 release APK (27.4 MB → 28.1 MB, `benchmarkRelease` with R8,
   2026-10-22; much of it its own protobuf copy for session state), within `docs/PERFORMANCE.md`'s 35 MB budget, and
   runs WorkManager, which the app already uses, only while it draws.
-- A widget can lag behind while Android keeps no process of Pingogram (`foss` without "Keep connected"); it is never
+- A widget can lag behind while Android keeps no process of BonkiGram (`foss` without "Keep connected"); it is never
   wrong about what it shows, only late. `gms` pushes bring it up to date within the push's few seconds.
 - The passcode lock keeps names and messages off the home screen, at the cost of an emptier widget for those who
   set one.

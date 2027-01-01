@@ -9,17 +9,17 @@
     <string name="auth_connection_connecting_to_proxy">Connecting to proxy…</string>
     <string name="auth_connection_connecting">Connecting…</string>
     <string name="auth_connection_updating">Updating…</string>
-    <string name="auth_offline_banner">You\'re offline. Pingogram will continue as soon as you\'re back online.</string>
+    <string name="auth_offline_banner">You\'re offline. BonkiGram will continue as soon as you\'re back online.</string>
     <!-- %1$s: the remaining time, e.g. "5 minutes". -->
     <string name="auth_flood_wait">Too many attempts. You can try again in %1$s.</string>
     <string name="auth_terms_of_service">Terms of Service</string>
     <string name="auth_privacy_policy">Privacy Policy</string>
-    <!-- On the first screen, after Telegram's Terms of Service and Privacy Policy: opens Pingogram's own privacy
+    <!-- On the first screen, after Telegram's Terms of Service and Privacy Policy: opens BonkiGram's own privacy
          policy (its website), which says what the app does with your data. -->
-    <string name="auth_pingogram_privacy_policy">Pingogram\'s privacy policy</string>
+    <string name="auth_bonkigram_privacy_policy">BonkiGram\'s privacy policy</string>
 
     <!-- Welcome (FR-A1) -->
-    <string name="auth_welcome_title" translatable="false">Pingogram</string>
+    <string name="auth_welcome_title" translatable="false">BonkiGram</string>
     <string name="auth_welcome_tagline">Your Telegram account, in Material 3 Expressive.</string>
     <string name="auth_welcome_disclaimer">An unofficial client, not made by Telegram.</string>
     <!-- Welcome's language button for screen readers; %1$s is the language the app shows, e.g. "English". -->
@@ -43,7 +43,7 @@
     <string name="auth_passkey_sign_in">Sign in with a passkey</string>
     <string name="auth_passkey_note">Uses a passkey you added in Privacy and security. No code needed.</string>
     <string name="auth_passkey_not_found">No passkey for this account was found. Add one in Privacy and security once you’re signed in.</string>
-    <string name="auth_passkey_unavailable">Passkeys aren’t available to Pingogram yet</string>
+    <string name="auth_passkey_unavailable">Passkeys aren’t available to BonkiGram yet</string>
     <string name="auth_passkey_failed">Couldn’t sign in with a passkey. Try again.</string>
 
     <!-- Login code (FR-A3); %1$s is the phone number. -->
@@ -65,7 +65,7 @@
     <string name="auth_password_show">Show password</string>
     <string name="auth_password_hint">Hint: %1$s</string>
     <string name="auth_forgot_password">Forgot password?</string>
-    <string name="auth_password_no_recovery_email">This account has no recovery email, so its password can\'t be reset here. Try to remember it; the hint may help. Pingogram doesn\'t offer resetting the account.</string>
+    <string name="auth_password_no_recovery_email">This account has no recovery email, so its password can\'t be reset here. Try to remember it; the hint may help. BonkiGram doesn\'t offer resetting the account.</string>
     <string name="auth_recovery_title">Password recovery</string>
     <string name="auth_recovery_description">We emailed a recovery code to %1$s.</string>
     <string name="auth_recovery_description_unknown">We emailed a recovery code to your recovery address.</string>
@@ -131,7 +131,7 @@
     <!-- Telegram Premium required -->
     <string name="auth_premium_title">Telegram Premium required</string>
     <string name="auth_premium_description">Telegram lets this account log in only after buying Telegram Premium.</string>
-    <string name="auth_premium_not_offered">Pingogram doesn\'t sell subscriptions. You can buy Telegram Premium in one of Telegram\'s own apps, then log in here.</string>
+    <string name="auth_premium_not_offered">BonkiGram doesn\'t sell subscriptions. You can buy Telegram Premium in one of Telegram\'s own apps, then log in here.</string>
     <!-- %1$s: Telegram's support email address. -->
     <string name="auth_premium_support">Questions about the purchase? Write to Telegram support at %1$s.</string>
     <string name="auth_premium_contact_support">Contact support</string>

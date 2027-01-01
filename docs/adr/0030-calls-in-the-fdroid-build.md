@@ -3,13 +3,13 @@
 Date: 2026-10-25, spike 2026-10-27, inclusion policy checked 2026-11-28 · Status: decided by the owner on 2026-10-25
 ("check Telegram or other Telegram clients, and do the same"): **no build without calls**. F-Droid's build keeps calls,
 with the call engine built from source, as the Telegram clients on F-Droid do. The proposal of a
-`-Ppingogram.calls=false` build is withdrawn. **F-Droid is not pursued for now** (owner, 2026-11-29; revisited in
+`-Pbonkigram.calls=false` build is withdrawn. **F-Droid is not pursued for now** (owner, 2026-11-29; revisited in
 January 2027, see "Decision on the submission").
 
 ## Context
 
 F-Droid's main repository builds every app from source and accepts no prebuilt binaries
-(https://f-droid.org/docs/Inclusion_Policy/). Pingogram's call engine, NTgCalls (`docs/adr/0015-call-media-engine.md`),
+(https://f-droid.org/docs/Inclusion_Policy/). BonkiGram's call engine, NTgCalls (`docs/adr/0015-call-media-engine.md`),
 builds against prebuilt libraries its `version.properties` pins (`.github/workflows/ntgcalls.yml`):
 
 - WebRTC, from `pytgcalls/webrtc-build`, itself built from a Chromium checkout;
@@ -28,7 +28,7 @@ in its own repository, and F-Droid compiles them with the NDK.
   - they build Telegram's own sources, whose `TMessagesProj/jni` holds tgcalls and a trimmed WebRTC tree;
   - the recipe deletes nothing of it but scans it (`scandelete: TMessagesProj/jni`), with
     `QUIET_NATIVE_BUILD=true` so Gradle builds the native code.
-- **Telegram X** (`org.thunderdog.challegram`, GPL-3.0, on TDLib like Pingogram, fdroiddata
+- **Telegram X** (`org.thunderdog.challegram`, GPL-3.0, on TDLib like BonkiGram, fdroiddata
   `metadata/org.thunderdog.challegram.yml`):
   - `submodules: true` and `./scripts/setup.sh --skip-sdk-setup` with NDK r27d;
   - its `app/jni/tgvoip` holds tgcalls with WebRTC under `third_party/webrtc`;
@@ -39,11 +39,11 @@ Neither ships a build without calls.
 
 ## Decision
 
-- **F-Droid's build has calls**, with nothing left out by a build flag. No `pingogram.calls` property, no build without
+- **F-Droid's build has calls**, with nothing left out by a build flag. No `bonkigram.calls` property, no build without
   `:feature:calls`.
 - **The call engine is built from source for it.** NTgCalls cannot be built so today: its WebRTC needs a Chromium
   checkout (tens of GB), Chromium's own toolchain and hours per ABI, which F-Droid's build server does not offer.
-  Pingogram takes Telegram X's route instead:
+  BonkiGram takes Telegram X's route instead:
   - WebRTC as a trimmed source tree in the repository (a submodule), compiled with the NDK and CMake, as tgcalls'
     trees are;
   - built from source in the release workflow as well, so GitHub's and F-Droid's APKs come from the same sources;
@@ -57,7 +57,7 @@ Neither ships a build without calls.
   Whichever builds with the NDK alone, within F-Droid's limits, and keeps 1:1 video, voice chats, live streams,
   screen sharing and conference calls, becomes the engine for every build.
 - **Until then** the F-Droid submission waits, and the recipe's TODO on NTgCalls says why. Outside the app stores,
-  Pingogram installs from the GitHub releases, with calls; IzzyOnDroid is not pursued (owner, 2026-11-25).
+  BonkiGram installs from the GitHub releases, with calls; IzzyOnDroid is not pursued (owner, 2026-11-25).
 
 ## What the engines need (research, 2026-10-25)
 
@@ -130,7 +130,7 @@ tree lacks 6, all from WebRTC versions after it:
 - `rtc_base/base64.h`
 - `rtc_base/crypto_random.h`
 
-What Pingogram's calls need is there: the frame transformer and frame encryptor interfaces (conference calls' external
+What BonkiGram's calls need is there: the frame transformer and frame encryptor interfaces (conference calls' external
 encryption), H.264, and the Android SDK's `ScreenCapturerAndroid` (screen sharing). `modules/desktop_capture` is in the
 tree but not compiled, which Android does not need. The missing headers mark APIs that moved or were split out since
 the tree's version; how much of NTgCalls' code uses them beyond the includes is what compiling it would tell.
@@ -146,7 +146,7 @@ and that is the next step, not a guess:
 2. **tgcalls** (route 2) only if route 1 fails: it builds today, but takes every call feature through a new engine
    behind `CallEngine` and `GroupCallSession`, and conference calls are unchecked.
 
-Nothing of Pingogram's build changed: the spike workflow builds and ships nothing. The submission keeps waiting for
+Nothing of BonkiGram's build changed: the spike workflow builds and ships nothing. The submission keeps waiting for
 the engine.
 
 ## F-Droid's inclusion policy, checked before the engine work (2026-11-28)
@@ -175,13 +175,13 @@ against the repository and fdroiddata's Telegram recipes.
 3. **No prebuilt binaries** ("All binary dependencies including JAR files must originate either from source
    compilation or Debian repository downloads"): the known blocker this ADR is about. `PrebuiltAar` downloads TDLib's
    and NTgCalls' AARs from GitHub releases in Kotlin, which F-Droid's scanner does not read, so the recipe must always
-   set `pingogram.tdlib.aar` and `pingogram.ntgcalls.aar` to libraries it built.
+   set `bonkigram.tdlib.aar` and `bonkigram.ntgcalls.aar` to libraries it built.
 
 **Need work or a decision, none a stop:**
 
 - **Anti-features must be declared** ("Apps which fail to rebuild … or contain undisclosed anti-features will receive
   a rejection"): `NonFreeNet` ("Relies on Telegram's servers", as Telegram X's recipe) and `Ads`, since Telegram's
-  terms require sponsored messages in channels and Pingogram shows them (`REQUIREMENTS.md` §2); Mercurygram's recipe
+  terms require sponsored messages in channels and BonkiGram shows them (`REQUIREMENTS.md` §2); Mercurygram's recipe
   declares both ("Displays advertisements in channels, bot chats, and search"). The listing shows them as warnings.
 - **Signing.** F-Droid signs with its own key, so a phone cannot move between F-Droid's build and the others
   (`docs/STORES.md` §1: every build carries the owner's release key) without reinstalling. The way round is a
@@ -189,10 +189,10 @@ against the repository and fdroiddata's Telegram recipes.
   takes place if there is a proper match". That needs F-Droid's native TDLib and WebRTC builds to come out byte for
   byte as CI's, which embedded build paths and build ids make hard, and an AGP `dependenciesInfo` block with
   `includeInApk = false` (none today), whose signing block F-Droid rejects in developer-signed APKs.
-- **Version codes.** F-Droid reads versions by pattern and runs no Gradle code; `PingogramVersion` computes the code,
+- **Version codes.** F-Droid reads versions by pattern and runs no Gradle code; `BonkiGramVersion` computes the code,
   so automatic updates need a `VercodeOperation` in the recipe (Telegram X's: `1000 * %c + 202`).
 - **Build time per ABI.** The default timeout is 2 h ("0 means no limit"); Telegram X's recipe sets 5 h
-  (`timeout: 18000`) and builds `arm64-v8a` only. Pingogram's three ABIs are three builds of TDLib and WebRTC each.
+  (`timeout: 18000`) and builds `arm64-v8a` only. BonkiGram's three ABIs are three builds of TDLib and WebRTC each.
   F-Droid publishes no figures for its build machines.
 - **NDK r28b.** F-Droid's documentation lists no versions; a build log of 2026-05-05 shows r28c
   (https://monitor.f-droid.org/builds/log/com.amanoteam.kurt/7). The recipe should name the NDK the release workflow
@@ -221,5 +221,5 @@ AAR is not in the repository (`core/tdlib/libs/` is git-ignored).
 
 - No second build configuration: the F-Droid build is the `foss` build.
 - Building WebRTC from source adds a long native build to the release workflow, cached per commit as TDLib's is.
-- No F-Droid listing until the decision is revisited in January 2027; until then Pingogram installs from the GitHub
+- No F-Droid listing until the decision is revisited in January 2027; until then BonkiGram installs from the GitHub
   releases and the other stores (`docs/STORES.md`).

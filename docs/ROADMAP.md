@@ -9,11 +9,11 @@ the release workflow so the owner can install and test on a phone; from `v1.0.0`
       `docs/ARCHITECTURE.md` (empty where needed), Kotlin 2.x, AGP latest stable, JDK 17
 - [x] `secrets.properties` loading with clear failure if missing; `secrets.properties.example`
 - [x] Debug keystore committed; release signing from env/`keystore.properties`
-- [x] `core:ui` — `PingogramTheme` (M3 Expressive, dynamic color, contrast, AMOLED), full
+- [x] `core:ui` — `BonkiGramTheme` (M3 Expressive, dynamic color, contrast, AMOLED), full
       Google Sans Flex type scale (15 styles + 15 emphasized, variable axes per style), shapes
-      + `MaterialShapes` helpers, `LocalPingogramColors`, preview helpers, splash
+      + `MaterialShapes` helpers, `LocalBonkiGramColors`, preview helpers, splash
 - [x] App icon (adaptive + monochrome), from the owner's artwork in `art/`
-- [x] `build-logic` detekt rule `PingogramHardcodedToken` (no literal colors/sizes/tweens in features)
+- [x] `build-logic` detekt rule `BonkiGramHardcodedToken` (no literal colors/sizes/tweens in features)
 - [x] `benchmark/` module skeleton with `StartupBenchmark` and Baseline Profile generation
 - [x] `core:tdlib` — `fetchTdlib` Gradle task, `TdlibClient`, `AuthState`, `ConnectionState`,
       database key in Keystore, parameters provider
@@ -130,7 +130,7 @@ What is left, item by item and with owners, is in `docs/audit/v1-readiness.md`.
 - [x] Google Play readiness for `gms` (`docs/PLAY_STORE.md`, #153)
 - [ ] Google Play listing (the owner, `docs/PLAY_STORE.md` §8). Deleting the account from the app, which Play requires,
       is in (Settings → Privacy and security → Delete account), and so is its web page
-      (`docs/website/delete-account.md`, published at `https://pingogram.kyralabs.dev/delete-account/`)
+      (`docs/website/delete-account.md`, published at `https://bonkigram.bonki.dev/delete-account/`)
 - [ ] Galaxy Store and AppGallery listings (the owner, `docs/STORES.md`): Galaxy Store gets `gms`, AppGallery `foss`
       (Huawei push is blocked on Telegram's side, `docs/adr/0033-hms-push-for-huawei-phones.md`). AppGallery is done:
       published on 2026-11-18, in every country it serves except India. Galaxy Store is left
@@ -138,8 +138,8 @@ What is left, item by item and with owners, is in `docs/audit/v1-readiness.md`.
   - Done:
     - the fastlane listing: texts, icon, feature graphic, screenshots;
     - the notes in `docs/RELEASE.md`, with reproducibility checked on one machine and across checkout directories;
-    - unsigned release builds (`-Ppingogram.unsignedRelease=true`);
-    - a draft recipe for review (`docs/fdroid/dev.kyralabs.pingogram.yml`).
+    - unsigned release builds (`-Pbonkigram.unsignedRelease=true`);
+    - a draft recipe for review (`docs/fdroid/dev.bonki.bonkigram.yml`).
   - Left for F-Droid's main repository, which builds from source:
     - the Telegram API values in its public recipe (owner decision);
     - TDLib's AAR packaged in the recipe;
@@ -159,7 +159,7 @@ The owner's decision of 2026-11-08: these items from the Settings pages' redesig
 - [x] Sticker search in Settings → Stickers and emoji
 - [x] "Suggest stickers by emoji" and "Loop animated stickers" switches
 - [x] "Start a call" in Recent calls (`feature:calls`): a contact's voice or video call, or a new group call
-- [x] "Check for updates" in About hidden when an app store installed Pingogram (owner, 2026-11-08)
+- [x] "Check for updates" in About hidden when an app store installed BonkiGram (owner, 2026-11-08)
 
 ## After v2.3.0
 
@@ -220,7 +220,7 @@ Features:
 - [x] Composer: silent sending by default, a confirmation before a bot command, undo and redo
 - [x] Selection: save or unpin several messages at once; what a double tap does, for incoming and outgoing messages
 - [x] Folder tabs without unread counters, as an option
-- [x] Incognito keyboard: the keyboard does not learn from what is typed in Pingogram
+- [x] Incognito keyboard: the keyboard does not learn from what is typed in BonkiGram
 - [x] Links without tracking parameters, when sent and opened
 - [x] Adding a contact does not share the phone number unless chosen
 
@@ -273,7 +273,7 @@ v2.6.0 is not released on its own: its work and v2.7.0's ship together in the ne
 Platform, each an ADR for the owner first (owner decision 2026-11-28):
 - [x] UnifiedPush for `foss` (ADR 0004, "UnifiedPush for `foss`"): a spike against several distributors, then an ADR;
   the connector library is a dependency for the owner to approve; a switch, off by default; `gms` keeps Firebase.
-  Built as `docs/adr/0043-unifiedpush-for-foss.md` planned (#1137–#1162, #1183), with Pingogram's own client of the
+  Built as `docs/adr/0043-unifiedpush-for-foss.md` planned (#1137–#1162, #1183), with BonkiGram's own client of the
   protocol rather than the connector; the phone tests with several distributors remain before the release
 - [x] Mini Apps (bots' web apps): an ADR on TDLib's web app functions, a WebView with Telegram's bridge, what it must
   not allow (no payments, §1.2), third-party web content under `PRIVACY.md`, and Telegram's terms; a switch, off by
@@ -448,9 +448,9 @@ Settings and features:
   the keyboard is sent at once as a sticker, its background transparent (#1586, #1589), and a GIF shows its first
   frame in the attach preview (2026-12-15). The owner's hand tests with Gboard, incognito too, are still to come
 - [x] Material's letter spacing for scripts Google Sans Flex does not cover (TY-02): by the app language's script for
-  Pingogram's strings, by their own for messages, chat names and previews in one script (2026-12-19)
+  BonkiGram's strings, by their own for messages, chat names and previews in one script (2026-12-19)
 - [x] "Open this link?" in the scheduled messages too: that page shows a message's parts' menus as the conversation
-  does, so a tapped link there that leaves Pingogram asks first (owner decision 2026-12-13)
+  does, so a tapped link there that leaves BonkiGram asks first (owner decision 2026-12-13)
 
 Not now: Custom Tabs (NA-05, a new library) and notification bubbles (NA-02, a manifest change).
 
@@ -514,7 +514,7 @@ Not pursued: IzzyOnDroid (owner, 2026-11-25).
 ## Backlog (unscheduled)
 
 Premium features surface, payments, business features, Wear OS companion, composing rich messages (the rich text
-editor, owner 2026-11-11: Pingogram shows them, `docs/audit/feature-gaps-telegram-2026.md`). Video in group calls
+editor, owner 2026-11-11: BonkiGram shows them, `docs/audit/feature-gaps-telegram-2026.md`). Video in group calls
 shipped with voice chats (ADR 0024); custom emoji packs, bot reply keyboards and Mini Apps moved to v2.7.0.
 
 - [ ] Reaction notifications, once TDLib handles reaction pushes (owner decision 2026-11-19; `docs/TDLIB.md`,

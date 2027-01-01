@@ -5,7 +5,7 @@ phone, or your secrets. Do them in order; each takes a few minutes.
 
 ## 1. Create the GitHub repository
 
-1. Create `pingogram-android` (public). Do **not** initialize with a README; push this folder.
+1. Create `bonkigram-android` (public). Do **not** initialize with a README; push this folder.
 2. Add a license: **Settings → Add file → Create new file → `LICENSE`** and pick
    **GNU GPLv3** from GitHub's license picker (or Apache-2.0 if you decide so; update
    `REQUIREMENTS.md` §2 accordingly). GitHub inserts the full text for you.
@@ -13,7 +13,7 @@ phone, or your secrets. Do them in order; each takes a few minutes.
    ```bash
    git init && git add . && git commit -s -m "chore: project scaffold and docs"
    git branch -M main
-   git remote add origin git@github.com:<you>/pingogram-android.git
+   git remote add origin git@github.com:<you>/bonkigram-android.git
    git push -u origin main
    ```
 4. **Settings → General**: enable "Automatically delete head branches"; disable Wiki; enable
@@ -31,8 +31,8 @@ phone, or your secrets. Do them in order; each takes a few minutes.
 
 1. Go to https://my.telegram.org, log in with your phone number.
 2. **API development tools** → create an app:
-   - App title: `Pingogram`
-   - Short name: `pingogram`
+   - App title: `BonkiGram`
+   - Short name: `bonkigram`
    - Platform: Android
    - Description: "Open-source Material 3 Expressive Telegram client for Android"
 3. Copy **`api_id`** (number) and **`api_hash`** (32-char hex). Keep them private — they
@@ -43,16 +43,16 @@ phone, or your secrets. Do them in order; each takes a few minutes.
 
 ```bash
 keytool -genkeypair -v \
-  -keystore pingogram-release.jks \
-  -alias pingogram \
+  -keystore bonkigram-release.jks \
+  -alias bonkigram \
   -keyalg RSA -keysize 4096 -validity 10000 \
-  -dname "CN=Pingogram, O=Pingogram, C=US"
+  -dname "CN=BonkiGram, O=BonkiGram, C=US"
 ```
 
-- Store `pingogram-release.jks` and both passwords in a password manager **and** an
+- Store `bonkigram-release.jks` and both passwords in a password manager **and** an
   offline backup. If you lose it, users cannot update without uninstalling.
-- Base64-encode it for GitHub: `base64 -w0 pingogram-release.jks > keystore.b64`
-  (macOS: `base64 -i pingogram-release.jks | tr -d '\n' > keystore.b64`).
+- Base64-encode it for GitHub: `base64 -w0 bonkigram-release.jks > keystore.b64`
+  (macOS: `base64 -i bonkigram-release.jks | tr -d '\n' > keystore.b64`).
 
 ## 4. Add GitHub Actions secrets
 
@@ -64,7 +64,7 @@ keytool -genkeypair -v \
 | `TELEGRAM_API_HASH` | from step 2 |
 | `SIGNING_KEYSTORE_BASE64` | contents of `keystore.b64` |
 | `SIGNING_KEYSTORE_PASSWORD` | keystore password |
-| `SIGNING_KEY_ALIAS` | `pingogram` |
+| `SIGNING_KEY_ALIAS` | `bonkigram` |
 | `SIGNING_KEY_PASSWORD` | key password |
 | `GOOGLE_SERVICES_JSON_BASE64` | optional, only for `gms` releases (§8b) |
 | `TELEGRAM_BOT_TOKEN` | optional: the bot that posts builds to your channels (below) |
@@ -156,10 +156,10 @@ encrypted, to Google, which wakes the app (`docs/adr/0004-push-delivery.md`). Te
 Firebase project's credentials, so nothing arrives until you have done all of this. GitHub releases (`foss`) need none
 of it.
 
-1. **Firebase project.** At https://console.firebase.google.com create a project (e.g. "Pingogram"). Turn Google
+1. **Firebase project.** At https://console.firebase.google.com create a project (e.g. "BonkiGram"). Turn Google
    Analytics **off** when asked; the app ships no Analytics.
-2. **Android apps.** In the project, *Add app → Android* twice: package `dev.kyralabs.pingogram` (release and
-   benchmark builds) and `dev.kyralabs.pingogram.debug` (debug builds; skip it if you never test pushes with a debug
+2. **Android apps.** In the project, *Add app → Android* twice: package `dev.bonki.bonkigram` (release and
+   benchmark builds) and `dev.bonki.bonkigram.debug` (debug builds; skip it if you never test pushes with a debug
    build). No SHA-1 is needed for FCM.
 3. **`google-services.json`.** Download it (*Project settings → General → Your apps*; one file holds both apps) to
    `app/src/gms/google-services.json`. Git ignores it. Not `app/google-services.json`: the build refuses that place,
@@ -183,7 +183,7 @@ of it.
 
 `docs/PLAY_STORE.md` is the checklist: the listing, the Data safety form and the permission declarations to fill in,
 Play App Signing with the release key of §3 (so GitHub and Play builds update each other), and where each release's
-bundle is (the workflow artifact `pingogram-X.Y.Z-play`). The automatic upload to the internal track stays off until
+bundle is (the workflow artifact `bonkigram-X.Y.Z-play`). The automatic upload to the internal track stays off until
 you add the repository variable `PLAY_PUBLISH` = `true` and the secret `PLAY_SERVICE_ACCOUNT_JSON` (§7 there).
 
 ## 8d. Samsung Galaxy Store and Huawei AppGallery (optional)

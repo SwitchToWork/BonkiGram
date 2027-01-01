@@ -8,7 +8,7 @@ Milestone: M6 polish (`REQUIREMENTS.md` FR-C4 shows video messages; recording th
 
 Telegram's apps record round video messages ("video notes") from the composer: a tap on the microphone button switches
 it to a camera, and holding it records a short square video shown as a circle, with the same gestures as a voice
-message (slide to cancel, slide up to lock). Pingogram plays video notes (`messageVideoNote`) but cannot record them.
+message (slide to cancel, slide up to lock). BonkiGram plays video notes (`messageVideoNote`) but cannot record them.
 
 TDLib sends one with `sendMessage(inputMessageVideoNote(inputVideoNote(video, thumbnail, duration, length),
 self_destruct_type))` (pinned `TdApi`): a local video file, an optional thumbnail, its length in seconds and its

@@ -7,7 +7,7 @@ Date: 2026-10-23 · Status: proposed
 A custom emoji (td_api.tl `textEntityTypeCustomEmoji`) is an entity over a regular emoji in a text; its picture is a
 sticker of a custom emoji set (`getCustomEmojiStickers`, at most 200 ids a call): animated (TGS), still (WebP) or a
 video (WebM), some single-color ones meant to take the text's color (`stickerFullTypeCustomEmoji.needs_repainting`).
-Until now Pingogram showed the regular emoji. Bubbles are the most measured part of the app (`docs/PERFORMANCE.md` §1,
+Until now BonkiGram showed the regular emoji. Bubbles are the most measured part of the app (`docs/PERFORMANCE.md` §1,
 §4: one `Layout` per bubble, cached text layouts, nothing composed again while scrolling).
 
 Ways to put a picture into Compose text:
@@ -41,7 +41,7 @@ Animated custom emoji could get a player of their own, or go through `AnimatedSt
   cancellable, emptied when TDLib closes); the conversation asks for the ids of the messages on screen and of the
   composer only, at most every 100 ms, and hands the result to the screen outside `ChatUiState`, read only by the
   nodes' coroutines and draw phase.
-- **No picker**: Pingogram adds no custom emoji to what the user writes (sending them needs Telegram Premium in most
+- **No picker**: BonkiGram adds no custom emoji to what the user writes (sending them needs Telegram Premium in most
   chats). Those a draft or an edited message already holds keep their entity; an edit inside one removes it.
 
 ## Consequences

@@ -36,7 +36,7 @@ wallpaper for light and for dark theme (`updateDefaultBackground(for_dark_theme)
    because the port computes them (phone wallpaper colors before Android 14 can't). AMOLED applies on top, as to every
    scheme. Contrast still follows the system on Android 14+.
 4. **A fallback when there is no seed.** A pattern (drawn in the theme's colors), no wallpaper, a photo whose seed is
-   not computed yet, or no signed-in account: the app shows the last basic color picked (Pingogram by default), as
+   not computed yet, or no signed-in account: the app shows the last basic color picked (BonkiGram by default), as
    phone wallpaper colors fall back today. When the seed arrives, the colors cross-fade (`animateColorScheme`).
 5. **One account at a time.** The colors follow the active account. Switching accounts cross-fades to the other
    account's wallpaper colors.

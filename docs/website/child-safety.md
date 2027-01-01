@@ -1,23 +1,23 @@
 <!--
-  The content of the Pingogram website's child safety standards page, which Google Play asks of social and
+  The content of the BonkiGram website's child safety standards page, which Google Play asks of social and
   communication apps (its child safety standards policy: published standards against child sexual abuse and
-  exploitation, a way to report in the app, and a contact). Published at `https://pingogram.kyralabs.dev/child-safety/`
+  exploitation, a way to report in the app, and a contact). Published at `https://bonkigram.bonki.dev/child-safety/`
   (docs/PLAY_STORE.md §8). Keep it in step with the app's reporting (a message's and a selection's Report,
   `ChatMessageActions` and `ChatSelection`; a profile's Report, `ProfileReporting`) and with Telegram's safety page.
 -->
 
 # Child safety standards
 
-Kyra Labs, which makes Pingogram, has zero tolerance for child sexual abuse and exploitation.
+Kyra Labs, which makes BonkiGram, has zero tolerance for child sexual abuse and exploitation.
 
 ## Zero tolerance
 
-Pingogram prohibits child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM). Using Pingogram
+BonkiGram prohibits child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM). Using BonkiGram
 also means using Telegram, whose [Terms of Service](https://telegram.org/tos) prohibit them too.
 
 ## Where content lives
 
-Pingogram is an app for Telegram accounts. It has no servers of its own: messages, photos, videos, groups and channels
+BonkiGram is an app for Telegram accounts. It has no servers of its own: messages, photos, videos, groups and channels
 are stored and moderated by Telegram. Telegram explains how it finds and removes child sexual abuse material on its
 [safety page](https://telegram.org/safety).
 
@@ -37,7 +37,7 @@ content (`t.me/…`).
 
 ## Report it to us
 
-Email **[contact@kyralabs.dev](mailto:contact@kyralabs.dev)** and say where you saw it: a `t.me` link, a username or
+Email **[contact@bonki.dev](mailto:contact@bonki.dev)** and say where you saw it: a `t.me` link, a username or
 the name of the group or channel. Please send links and names only, never the images or videos themselves.
 
 What we do with a report:
@@ -53,7 +53,7 @@ If a child is in immediate danger, call your local emergency number.
 
 ## Compliance
 
-Pingogram complies with applicable child safety laws and cooperates with law enforcement. Kyra Labs' designated
-contact for these standards is [contact@kyralabs.dev](mailto:contact@kyralabs.dev).
+BonkiGram complies with applicable child safety laws and cooperates with law enforcement. Kyra Labs' designated
+contact for these standards is [contact@bonki.dev](mailto:contact@bonki.dev).
 
 *Last updated: 2 November 2026.*

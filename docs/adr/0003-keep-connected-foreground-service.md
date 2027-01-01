@@ -5,7 +5,7 @@ Date: 2026-10-20 · Status: accepted
 ## Context
 
 TDLib keeps one connection to Telegram and delivers new messages through it (`REQUIREMENTS.md` FR-N1). The connection
-lives as long as Pingogram's process. Android stops the processes of apps in the background within minutes, and Doze
+lives as long as BonkiGram's process. Android stops the processes of apps in the background within minutes, and Doze
 cuts their network, so the `foss` flavor, which has no push service, misses notifications until the app is opened
 again. The `gms` flavor uses Firebase Cloud Messaging (`registerDevice`, FR-N3, `docs/adr/0004-push-delivery.md`)
 and needs nothing of this.
@@ -21,7 +21,7 @@ Types considered (Android 14 foreground service types):
   (`onTimeout`), so it cannot keep a connection open, and Android 15 forbids starting it from `BOOT_COMPLETED`. It is
   the right type for the background transfers of FR-N4, not for this.
 - `remoteMessaging`: documented for "transferring text messages from one device to another" to continue a messaging
-  task when the user switches devices (e.g. a phone relaying messages to a car or a computer). Pingogram's connection
+  task when the user switches devices (e.g. a phone relaying messages to a car or a computer). BonkiGram's connection
   is not that.
 - `specialUse`: for valid uses no other type covers, with `PROPERTY_SPECIAL_USE_FGS_SUBTYPE` explaining the use. No
   time limit, allowed from `BOOT_COMPLETED`. Google Play reviews the explanation; that matters only for a Play release,
@@ -37,7 +37,7 @@ Types considered (Android 14 foreground service types):
 - Everything lives in `app/src/foss/` (service, receiver, controller, channel, strings, manifest entries); `gms` binds
   `PushDelivery.Firebase` and a no-op `BackgroundConnection` instead, and Settings shows the switch only for
   `PushDelivery.TdlibConnection`. The setting is a key of the app's DataStore (`KeepConnectedRepository`).
-- `KeepConnectedController` (started by `PingogramApplication` in every process) starts the service while the setting
+- `KeepConnectedController` (started by `BonkiGramApplication` in every process) starts the service while the setting
   is on, an account is logged in and the app is in the foreground (`ProcessLifecycleOwner`), and stops it when the
   setting is turned off or nobody is logged in (logging out, here or elsewhere). Stopping is allowed any time.
 - Android 12+ background starts: the service is started only from the foreground, or by `KeepConnectedBootReceiver`
@@ -45,7 +45,7 @@ Types considered (Android 14 foreground service types):
   (`ForegroundServiceStartNotAllowedException`) is caught, in the starter and in the service, whose sticky restart
   after a kill for memory can be refused too; it then starts again the next time the app is in the foreground.
 - The boot receiver is disabled in the manifest and enabled with `PackageManager.setComponentEnabledSetting` exactly
-  while the setting is on, so the device never starts Pingogram for users who did not ask.
+  while the setting is on, so the device never starts BonkiGram for users who did not ask.
 - The ongoing notification sits in its own "Connection" channel at low importance (Android raises a foreground
   service's minimum-importance notification to low anyway): silent, no badge, a tap opens the app, "Turn off" turns
   the setting off.

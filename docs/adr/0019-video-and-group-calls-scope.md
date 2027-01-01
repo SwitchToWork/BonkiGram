@@ -7,7 +7,7 @@ found them feasible; then group voice chats and live streams only if the ADR rat
 ## Context
 
 M5 ships voice calls (`REQUIREMENTS.md` FR-V1, ADR 0015, ADR 0018). FR-V2 (video calls, group calls, live streams) is
-"Later". This ADR says how big each is on top of voice, and whether it is feasible with the engine Pingogram ships
+"Later". This ADR says how big each is on top of voice, and whether it is feasible with the engine BonkiGram ships
 (NTgCalls 3.0.5, ADR 0015), read from its Android API and source at the pinned commit.
 
 ### 1:1 video
@@ -67,7 +67,7 @@ M5 ships voice calls (`REQUIREMENTS.md` FR-V1, ADR 0015, ADR 0018). FR-V2 (video
 What the code found at NTgCalls' pinned commit, where it differs from the reading above:
 
 - **Cameras**: `getMediaDevices().camera`, each with JSON metadata (`{"id": "1", "is_front": true}`). The capture size
-  is fixed: NTgCalls scales every camera frame to the `VideoDescription`'s width and height. Pingogram sends 1280 × 720
+  is fixed: NTgCalls scales every camera frame to the `VideoDescription`'s width and height. BonkiGram sends 1280 × 720
   at 30 frames a second, landscape as cameras capture, and each frame carries its rotation.
 - **Self-view**: the camera's own frames come through `onFrames(CAPTURE, CAMERA, …)` too, so the self-view and the other
   side's video are drawn the same way. Before the engine connects there are no frames, so a video call shows no
@@ -87,6 +87,6 @@ What the code found at NTgCalls' pinned commit, where it differs from the readin
   is WebRTC's `EglRenderer` drawing into a `TextureView`, as a `SurfaceView` would not clip to the self-view's corners.
 - **Picture-in-picture and bandwidth**: leaving a video call keeps its video in picture-in-picture, with "Hang up".
   NTgCalls exposes no bitrate control; WebRTC's congestion control lowers the sent resolution and frame rate by itself.
-  So Pingogram sets the ceiling, the camera's capture size, from the network: 720p at 30 fps on Wi-Fi, 480p at 24 on
+  So BonkiGram sets the ceiling, the camera's capture size, from the network: 720p at 30 fps on Wi-Fi, 480p at 24 on
   mobile data or once the call's connection was lost, 360p at 15 when roaming or with Data Saver. Each change opens
   the camera again, which happens only when the network changes.

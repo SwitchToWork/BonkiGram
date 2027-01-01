@@ -1,22 +1,22 @@
 <!--
-  The content of the Pingogram website's account deletion page, which Google Play asks for (its account deletion
+  The content of the BonkiGram website's account deletion page, which Google Play asks for (its account deletion
   policy: a web page where users can ask to delete their account and its data, without the app). Published at
-  `https://pingogram.kyralabs.dev/delete-account/` (docs/PLAY_STORE.md §2.1). Keep it in step with the app's Delete account page
+  `https://bonkigram.bonki.dev/delete-account/` (docs/PLAY_STORE.md §2.1). Keep it in step with the app's Delete account page
   (feature:settings, `DeleteAccountScreen`) and with Telegram's own deactivation page.
 -->
 
-# Delete your Pingogram account
+# Delete your BonkiGram account
 
-Pingogram is an app for your **Telegram account**. Your account is Telegram's: deleting it deletes it from Telegram,
-for every app and device you use it on. Pingogram is not affiliated with Telegram.
+BonkiGram is an app for your **Telegram account**. Your account is Telegram's: deleting it deletes it from Telegram,
+for every app and device you use it on. BonkiGram is not affiliated with Telegram.
 
 ## Delete it in the app
 
-1. Open Pingogram and go to **Settings → Privacy and security → Delete account**.
+1. Open BonkiGram and go to **Settings → Privacy and security → Delete account**.
 2. Under "Delete now", say why you are leaving if you like, and enter your 2-step verification password if you set one.
 3. Tap **Delete account** and confirm.
 
-Telegram deletes the account right away, and Pingogram signs out.
+Telegram deletes the account right away, and BonkiGram signs out.
 
 On the same page, **"Delete my account if away for"** sets how long the account may stay unused (1 to 24 months).
 If you don't come online once in that time, Telegram deletes the account by itself.
@@ -40,13 +40,13 @@ You can delete the account on Telegram's own page, from any browser:
 ## What stays
 
 - Messages you sent stay with the people and groups who received them, shown as from a deleted account.
-- Pingogram's data on your phone (its copy of your chats, its settings) stays until you uninstall Pingogram or clear
+- BonkiGram's data on your phone (its copy of your chats, its settings) stays until you uninstall BonkiGram or clear
   its storage in Android's settings.
 - You can sign up again later with the same phone number, as a new, empty account.
 
-## What Pingogram keeps
+## What BonkiGram keeps
 
-Nothing. Pingogram has no servers and holds no account data: the app talks only to Telegram, through Telegram's own
+Nothing. BonkiGram has no servers and holds no account data: the app talks only to Telegram, through Telegram's own
 library (TDLib). The developer receives none of your data, so there is nothing for us to delete on our side.
 
-Questions: [open an issue on GitHub](https://github.com/kyra-labs/pingogram-android/issues).
+Questions: [open an issue on GitHub](https://github.com/kyra-labs/bonkigram-android/issues).

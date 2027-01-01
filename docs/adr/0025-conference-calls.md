@@ -7,7 +7,7 @@ Status: accepted (the owner's item 9 of 2026-10-23: "joining one from a t.me/cal
 
 Telegram's new group calls ("conference calls") are end-to-end encrypted group calls that live outside any chat: one is
 created by a user, joined through a link (`t.me/call/…`), and a one-to-one call can be turned into one. The other
-apps can do all of it now, so Pingogram meets them: a link someone sends, or a call the other person upgrades.
+apps can do all of it now, so BonkiGram meets them: a link someone sends, or a call the other person upgrades.
 
 What the pinned versions offer:
 
@@ -37,21 +37,21 @@ Neither can be told to step aside from Kotlin.
 ## Options
 
 1. **Patch NTgCalls** (recommended): an encryptor for conference calls that calls back into Java for each frame
-   (`encrypt(channel, data, unencryptedPrefix)` and `decrypt(participant, channel, data)`), which Pingogram answers with
+   (`encrypt(channel, data, unencryptedPrefix)` and `decrypt(participant, channel, data)`), which BonkiGram answers with
    TDLib's `encryptGroupCallData` / `decryptGroupCallData`, and a conference mode without NTgCalls' own chain. The rest
    is NTgCalls' group call, which voice chats already use (ADR 0023). It is native work in NTgCalls' C++ and JNI, built
-   by the same workflow as today's AAR (`pingogram.ntgcalls`), best offered upstream. A JNI round trip per frame is
+   by the same workflow as today's AAR (`bonkigram.ntgcalls`), best offered upstream. A JNI round trip per frame is
    about 50 audio frames a second and the video's 30, each a few hundred bytes to a few kilobytes; to be measured, as
    the 1:1 frame path is (`docs/PERFORMANCE.md` §9).
-2. **Bypass TDLib for the chain**: Pingogram cannot send raw MTProto requests through TDLib, so this would need its own
+2. **Bypass TDLib for the chain**: BonkiGram cannot send raw MTProto requests through TDLib, so this would need its own
    MTProto connection, which `REQUIREMENTS.md` §1.2 rules out.
 3. **Wait** for TDLib or NTgCalls to meet: nothing announced.
 
 ## Decision
 
-Option 1: Pingogram patches NTgCalls (`tools/ntgcalls/`), applied by the workflow that builds its AAR
-(`.github/workflows/ntgcalls.yml`), whose release then carries the patches' name (`ntgcalls-<short-sha>-pingogram1`,
-the catalog's `ntgcalls = "<commit>-pingogram1"`) and their source.
+Option 1: BonkiGram patches NTgCalls (`tools/ntgcalls/`), applied by the workflow that builds its AAR
+(`.github/workflows/ntgcalls.yml`), whose release then carries the patches' name (`ntgcalls-<short-sha>-bonkigram1`,
+the catalog's `ntgcalls = "<commit>-bonkigram1"`) and their source.
 
 - **The patch** (`0001-external-conference-encryption.patch`):
   - `ExternalEncryptor` is the connection's encryptor in place of NTgCalls' `e2e::Session`. It hands each frame to
@@ -64,7 +64,7 @@ the catalog's `ntgcalls = "<commit>-pingogram1"`) and their source.
   - A hand-written JNI file and `io.github.pytgcalls.ExternalEncryption` (as `JavaVideoCapturerModule` is
     hand-written beside the generated layer) call `ExternalEncryption.Handler` on WebRTC's threads and wait for its
     answer; an empty answer drops the frame.
-- **Pingogram's handler** answers with TDLib's `encryptGroupCallData` (the main or the screen sharing data channel)
+- **BonkiGram's handler** answers with TDLib's `encryptGroupCallData` (the main or the screen sharing data channel)
   and `decryptGroupCallData` (the sender as a `messageSenderUser`). TDLib answers them only asynchronously, so the
   handler waits on WebRTC's thread, with a short timeout after which the frame is dropped. TDLib's blockchain,
   participants (`updateGroupCallParticipants`) and emojis (`updateGroupCallVerificationState`) reach the call screen
@@ -73,13 +73,13 @@ the catalog's `ntgcalls = "<commit>-pingogram1"`) and their source.
 
 ## Consequences
 
-- Pingogram's NTgCalls is no longer upstream's build: each bump of `NTGCALLS_COMMIT` applies the patches again, and
+- BonkiGram's NTgCalls is no longer upstream's build: each bump of `NTGCALLS_COMMIT` applies the patches again, and
   `git apply` fails the workflow where upstream changed the lines they touch.
 - A frame's trip is a JNI call, a request to TDLib and its answer, on WebRTC's encoder and decoder threads: about 50
   audio frames a second per speaker and 30 video frames per video, each a few hundred bytes to a few kilobytes. Its
   trace sections (`callEncrypt`, `callDecrypt`) are recorded as the 1:1 frame path is (`docs/PERFORMANCE.md` §9) on
   the owner's phone before 1.0; joining by link ships in the pre-releases before that.
-- The work in Pingogram: `GroupCallRepository.createConference` / `joinConference` (`createGroupCall`,
+- The work in BonkiGram: `GroupCallRepository.createConference` / `joinConference` (`createGroupCall`,
   `joinGroupCall`), a `LinkTarget.GroupCall(link)` that opens the voice chat screen (asking before it joins, as the join
   sheet does), the verification emojis on that screen, the upgrade path in `CallManager` (`callDiscardReasonUpgradeToGroupCall`
   opening the conference, "Add people" through `inviteGroupCallParticipant`), and `messageGroupCall` in the chat and in
@@ -92,10 +92,10 @@ the catalog's `ntgcalls = "<commit>-pingogram1"`) and their source.
     media end, `createGroupCall` starts the conference call on the same line (`CallLine.handOver`) with the microphone
     as it was, `discardCall` sends its link (`invite_link`, from `groupCall.invite_link`), and the people picked get
     invitations. As in Telegram's apps, the audio pauses for the moment the conference call takes to connect.
-  - The other side upgrades (`callDiscardReasonUpgradeToGroupCall(invite_link)`): Pingogram joins by that link without
+  - The other side upgrades (`callDiscardReasonUpgradeToGroupCall(invite_link)`): BonkiGram joins by that link without
     asking, as the call goes on, keeping the microphone and the camera.
 
   - An invitation (`messageGroupCall`) is a service message in the private chat ("Group call", "Missed group call",
     "Group call ended"); while its call goes on, a tap opens the voice chat's screen, which asks before it joins by the
-    message (`inputGroupCallMessage`). An invitation does not ring: Pingogram shows it as TDLib's notification engine
+    message (`inputGroupCallMessage`). An invitation does not ring: BonkiGram shows it as TDLib's notification engine
     does any message.

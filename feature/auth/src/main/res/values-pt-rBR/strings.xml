@@ -8,11 +8,11 @@
     <string name="auth_connection_connecting_to_proxy">Conectando ao proxy…</string>
     <string name="auth_connection_connecting">Conectando…</string>
     <string name="auth_connection_updating">Atualizando…</string>
-    <string name="auth_offline_banner">Você está sem conexão. O Pingogram continuará assim que você voltar a ficar online.</string>
+    <string name="auth_offline_banner">Você está sem conexão. O BonkiGram continuará assim que você voltar a ficar online.</string>
     <string name="auth_flood_wait">Muitas tentativas. Você poderá tentar novamente em %1$s.</string>
     <string name="auth_terms_of_service">Termos de Serviço</string>
     <string name="auth_privacy_policy">Política de Privacidade</string>
-    <string name="auth_pingogram_privacy_policy">Política de privacidade do Pingogram</string>
+    <string name="auth_bonkigram_privacy_policy">Política de privacidade do BonkiGram</string>
     <string name="auth_welcome_tagline">Sua conta do Telegram com Material 3 Expressive.</string>
     <string name="auth_welcome_disclaimer">Um cliente não oficial, não desenvolvido pelo Telegram.</string>
     <string name="auth_app_language">Idioma do app: %1$s</string>
@@ -31,7 +31,7 @@
     <string name="auth_passkey_sign_in">Entrar com uma chave de acesso</string>
     <string name="auth_passkey_note">Usa uma chave de acesso adicionada em Privacidade e Segurança. Não precisa de código.</string>
     <string name="auth_passkey_not_found">Não foi encontrada uma chave de acesso para esta conta. Adicione uma em Privacidade e Segurança depois de entrar.</string>
-    <string name="auth_passkey_unavailable">As chaves de acesso ainda não estão disponíveis no Pingogram</string>
+    <string name="auth_passkey_unavailable">As chaves de acesso ainda não estão disponíveis no BonkiGram</string>
     <string name="auth_passkey_failed">Não foi possível entrar com uma chave de acesso. Tente novamente.</string>
     <string name="auth_code_title">Digite o código</string>
     <string name="auth_code_open_fragment">Abrir Fragment</string>
@@ -46,7 +46,7 @@
     <string name="auth_password_show">Mostrar senha</string>
     <string name="auth_password_hint">Dica: %1$s</string>
     <string name="auth_forgot_password">Esqueceu a senha?</string>
-    <string name="auth_password_no_recovery_email">Esta conta não tem um e-mail de recuperação, então não é possível redefinir a senha por aqui. Tente se lembrar dela; a dica pode ajudar. O Pingogram não oferece a opção de redefinir a conta.</string>
+    <string name="auth_password_no_recovery_email">Esta conta não tem um e-mail de recuperação, então não é possível redefinir a senha por aqui. Tente se lembrar dela; a dica pode ajudar. O BonkiGram não oferece a opção de redefinir a conta.</string>
     <string name="auth_recovery_title">Recuperação de senha</string>
     <string name="auth_recovery_description">Enviamos um código de recuperação para %1$s.</string>
     <string name="auth_recovery_description_unknown">Enviamos um código de recuperação para seu endereço de recuperação.</string>
@@ -101,7 +101,7 @@
     <string name="auth_email_reset_check">Verificar novamente</string>
     <string name="auth_premium_title">É necessário ter Telegram Premium</string>
     <string name="auth_premium_description">O Telegram permite que esta conta entre somente após a compra do Telegram Premium.</string>
-    <string name="auth_premium_not_offered">O Pingogram não vende assinaturas. Você pode comprar o Telegram Premium em um dos apps oficiais do Telegram e depois entrar por aqui.</string>
+    <string name="auth_premium_not_offered">O BonkiGram não vende assinaturas. Você pode comprar o Telegram Premium em um dos apps oficiais do Telegram e depois entrar por aqui.</string>
     <string name="auth_premium_support">Dúvidas sobre a compra? Fale com o suporte do Telegram em %1$s.</string>
     <string name="auth_premium_contact_support">Falar com o suporte</string>
     <string name="auth_premium_change_number">Usar outro número</string>

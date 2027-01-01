@@ -8,7 +8,7 @@ Status: accepted (owner approval 2026-10-21)
 number or username, without touching the phone's address book. Telegram's own apps also import the phone's contacts,
 so that people the user knows show up as Telegram contacts. That means sending the names and phone numbers of everyone
 in the address book to Telegram, which is personal data of third parties, and it needs Android's `READ_CONTACTS`.
-Pingogram promises no telemetry and network traffic only to Telegram (`REQUIREMENTS.md` §6.2). Every new permission
+BonkiGram promises no telemetry and network traffic only to Telegram (`REQUIREMENTS.md` §6.2). Every new permission
 needs the owner's approval (CLAUDE.md).
 
 ## Decision
@@ -21,7 +21,7 @@ needs the owner's approval (CLAUDE.md).
 - **When it reads and sends.** Only on turning it on, on "Sync now", and when the Contacts tab starts while it is on,
   at most once per app process and not within 6 hours of the last sync (a time kept in DataStore). Otherwise the tab
   matches the phone's numbers with the Telegram contacts on the device, sending nothing. No WorkManager job, no
-  `ContentObserver`, no reading in the background. Nothing of the address book is stored by Pingogram; the result
+  `ContentObserver`, no reading in the background. Nothing of the address book is stored by BonkiGram; the result
   stays in memory.
 - **How.** One `ContactsContract` query (contact id, display name, number, normalized number) on the IO dispatcher;
   numbers in E.164 (the provider's, else `PhoneNumberUtils` for the network's, the SIM's or the language's country).

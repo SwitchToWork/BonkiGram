@@ -11,7 +11,7 @@ app stays open, as Octogram and other clients offer: a chat shared with a partne
 
 What Telegram and TDLib give:
 
-- Nothing. td_api.tl has no "locked" or "hidden" chat: the lock would be Pingogram's alone, kept on this device and
+- Nothing. td_api.tl has no "locked" or "hidden" chat: the lock would be BonkiGram's alone, kept on this device and
   not synced to the user's other apps, where the chats stay as they are.
 - The chat list, search, folders, notifications, the home screen widget, conversation shortcuts and Direct Share all
   name chats today, each through its own repository or builder.

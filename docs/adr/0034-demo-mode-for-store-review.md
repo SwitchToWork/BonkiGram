@@ -1,7 +1,7 @@
 # 0034 · Demo mode for store review
 
 Date: 2026-11-01 · Status: accepted by the owner on 2026-11-01 (the brief of that day); points marked "to confirm"
-are Pingogram's reading where the brief leaves a choice open. Replaces `REQUIREMENTS.md` FR-A9's test-server sign-in.
+are BonkiGram's reading where the brief leaves a choice open. Replaces `REQUIREMENTS.md` FR-A9's test-server sign-in.
 M6, store readiness (`docs/PLAY_STORE.md`, `docs/STORES.md`).
 
 Note (owner, 2026-11-30): the hold moved with Welcome's mark to its illustration, scene 09
@@ -25,7 +25,7 @@ see it.
 
 ### Entry and exit
 
-- **Hidden entry**: on the Welcome screen, pressing and holding Pingogram's logo for about a second (a `LongPress`
+- **Hidden entry**: on the Welcome screen, pressing and holding BonkiGram's logo for about a second (a `LongPress`
   haptic) opens an `AlertDialog`: "Open the demo?", "It shows sample chats stored on this phone, without a Telegram
   account.", "Cancel" / "Open". Nothing on screen points to it.
 - **Screen readers**: there is no custom action for it. It is for store reviewers, who have the steps.
@@ -80,7 +80,7 @@ say that they need a Telegram account, or are not shown in the demo (owner to ch
   does not offer "Add people" and such a link says it needs a Telegram account.
 - **GIF search**: the demo names no GIF search bot, so the GIF tab shows the saved GIFs (none) without its search
   field. The sample bot shows inline results, buttons and a keyboard instead; Mini Apps, games and payments are not
-  offered by Pingogram at all.
+  offered by BonkiGram at all.
 - **Welcome messages** (a group's info page → Welcome message): the demo keeps none, so the page says it needs a
   Telegram account; the rights page's "Manage welcome messages" switch works as the other rights do.
 - **New sticker sets** (Settings → Stickers → New sticker set): the demo publishes nothing on Telegram, so checking a link
@@ -120,9 +120,9 @@ Kotlin in `:core:demo`, in English. The texts shown as UI are translatable strin
 - **Chats**: Saved Messages, 3–4 people, a group with several members, a channel with a few posts, one archived chat,
   and one folder, "Work".
 - **Messages**: text with formatting and links, emoji-only, a reply, a forward, a poll, a photo, a voice message, a
-  sticker drawn from Pingogram's own mark, reactions, a pinned message, and unread counts. The channel also has a
+  sticker drawn from BonkiGram's own mark, reactions, a pinned message, and unread counts. The channel also has a
   rich post (a long read with a title, a paragraph and two collapsible sections, one with a list and a photo).
-- **Pictures**: only Pingogram's own artwork or images generated in code. Avatars are the app's initials. The photo is
+- **Pictures**: only BonkiGram's own artwork or images generated in code. Avatars are the app's initials. The photo is
   a gradient of the brand's colors. The sticker is the mark rendered to a bitmap. The voice message is a short tone
   written as a WAV file. No stock photos and no Telegram assets (CLAUDE.md rule 9).
 - **Names**: fictional and plainly so ("Ada Example").

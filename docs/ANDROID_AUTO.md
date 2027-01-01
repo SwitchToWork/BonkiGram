@@ -1,11 +1,11 @@
 # Android Auto and Wear OS
 
-`REQUIREMENTS.md` §5.9: Pingogram's message notifications reach the watch as they are, through Android's own
-notification bridge; Android Auto is not declared (below). Pingogram has no car or watch app of its own: no screen in
+`REQUIREMENTS.md` §5.9: BonkiGram's message notifications reach the watch as they are, through Android's own
+notification bridge; Android Auto is not declared (below). BonkiGram has no car or watch app of its own: no screen in
 the car (Android Auto's templates), no Wear OS app (`REQUIREMENTS.md` §1.2). Nothing here needs a permission or a
 library.
 
-## What Pingogram does
+## What BonkiGram does
 
 - **Android Auto is not declared** (owner, 2026-12-02). Android Auto shows a messaging app's notifications in the car
   only when the app declares it (the meta-data `com.google.android.gms.car.application`, pointing at an
@@ -38,7 +38,7 @@ library.
 ## Testing with the Desktop Head Unit (DHU)
 
 The DHU runs Android Auto's car screen on a computer, connected to a phone over USB. It needs a phone with Android Auto
-(built into Android 10+), a computer with the Android SDK, and Pingogram installed on the phone.
+(built into Android 10+), a computer with the Android SDK, and BonkiGram installed on the phone.
 
 1. **Developer mode in Android Auto:** on the phone, Settings → Connected devices → Connection preferences →
    Android Auto (or the Android Auto app) → tap "Version" 10 times, accept.
@@ -60,7 +60,7 @@ The DHU runs Android Auto's car screen on a computer, connected to a phone over 
      that it arrived, in the right chat;
    - after the reply or "Mark as read" the notification goes, and the chat reads as read on the other device;
    - a group chat shows the group's name and each sender's;
-   - with "Show message previews" off for a chat (Pingogram's notification settings, or Telegram's), the car says
+   - with "Show message previews" off for a chat (BonkiGram's notification settings, or Telegram's), the car says
      "New message" only.
 
 The DHU's `--help` lists its options (night mode, input with the keyboard as the car's rotary controller).

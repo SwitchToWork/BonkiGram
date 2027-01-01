@@ -47,19 +47,19 @@ A push reaches a Telegram client only if two things hold:
   - Telegram's own app uses Huawei push with Telegram's own credentials, which no third-party app can use.
   - Telegram's bug tracker has users' reports that pushes do not work on Huawei phones (bugs.telegram.org/c/12998).
 
-So Pingogram's `hms` build could register its Huawei token, but Telegram would refuse it, or accept it and send
-nothing, until my.telegram.org lets the owner upload Pingogram's Huawei credentials. As ADR 0004 says of FCM, the app
+So BonkiGram's `hms` build could register its Huawei token, but Telegram would refuse it, or accept it and send
+nothing, until my.telegram.org lets the owner upload BonkiGram's Huawei credentials. As ADR 0004 says of FCM, the app
 cannot tell the difference.
 
-### What one community project does instead, and why Pingogram does not
+### What one community project does instead, and why BonkiGram does not
 
 Telegram-HMS (github.com/xymeng16/Telegram-HMS), a fork of Telegram's app, runs a **relay server**.
 - **How it works.** The server is a Telethon program holding Telegram's `api_id` and `api_hash` and the HMS app id and
   secret. It logs in to the user's Telegram account and forwards each incoming message to the phone as a Huawei push.
-- **Why Pingogram does not do it:**
+- **Why BonkiGram does not do it:**
   - The server holds the user's whole Telegram session, so it can read every message.
-  - Pingogram would have to run that server for every user.
-  - Pingogram has no server and talks only to Telegram (`REQUIREMENTS.md` §6.2, `CLAUDE.md` rule 10).
+  - BonkiGram would have to run that server for every user.
+  - BonkiGram has no server and talks only to Telegram (`REQUIREMENTS.md` §6.2, `CLAUDE.md` rule 10).
   - A user's session on a third party's server hardly meets Telegram's terms on privacy ("guard users' privacy with
     utmost care", `docs/API_TERMS.md` 1.1).
 - **Rejected.**
@@ -75,7 +75,7 @@ Telegram-HMS (github.com/xymeng16/Telegram-HMS), a fork of Telegram's app, runs 
   - no change to `release.yml`.
 - **AppGallery gets the `foss` build** (`docs/STORES.md`). Its notifications come from TDLib's own connection, and
   "Keep connected" (ADR 0003) keeps it alive in the background. Huawei's battery manager can still stop it unless the
-  user lets Pingogram run in the background; `docs/STORES.md` words the note for the listing.
+  user lets BonkiGram run in the background; `docs/STORES.md` words the note for the listing.
 
 ## Revisit when
 

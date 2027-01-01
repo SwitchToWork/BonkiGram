@@ -1,6 +1,6 @@
 # 0043 — UnifiedPush for `foss`: Telegram's Web Push as a wake-up, through the user's distributor
 
-Status: **accepted** (owner, 2026-11-29: Web Push as a wake-up only; Pingogram's own client of the protocol, no
+Status: **accepted** (owner, 2026-11-29: Web Push as a wake-up only; BonkiGram's own client of the protocol, no
 connector library) · Date: 2026-11-28 ·
 Milestone: v2.7.0, platform (owner decision 2026-11-28, `docs/ROADMAP.md`); follows `docs/adr/0004-push-delivery.md`,
 "UnifiedPush for `foss`"
@@ -10,7 +10,7 @@ Milestone: v2.7.0, platform (owner decision 2026-11-28, `docs/ROADMAP.md`); foll
 `foss` has no push: new messages arrive in the background only while TDLib's connection stays open, which on a phone
 that freezes background apps means "Keep connected" and its foreground service
 (`docs/adr/0003-keep-connected-foreground-service.md`), a notification that never goes away and a connection of
-Pingogram's own all day. UnifiedPush lets the user pick a push *distributor* app (ntfy, NextPush, Sunup,
+BonkiGram's own all day. UnifiedPush lets the user pick a push *distributor* app (ntfy, NextPush, Sunup,
 Conversations…) that keeps one connection for every app on the phone and hands each app the messages its servers
 receive at a URL (the endpoint) the distributor gave it.
 
@@ -30,7 +30,7 @@ receive at a URL (the endpoint) the distributor gave it.
   (APNS) or an application key (GCM) must be specified in the application settings"); nothing for types 4 and 10.
   TDLib's general `DeviceToken` comment says "valid server authentication data must be uploaded at
   https://my.telegram.org". A Telegram-FOSS user reports type 4 working through ntfy with that app's `api_id`
-  (Telegram-FOSS PR #715, "it works, but sometimes notifications are heavily delayed"). Pingogram's app page at
+  (Telegram-FOSS PR #715, "it works, but sometimes notifications are heavily delayed"). BonkiGram's app page at
   my.telegram.org has push credentials only for FCM (set) and WNS, nothing for Web Push or UnifiedPush (owner,
   2026-11-29): there is nothing to upload.
 
@@ -68,7 +68,7 @@ whether Telegram sends the `TTL` header Sunup needs, and how large its Web Push 
   289,901 B); **after R8 not measured**. It merges `WAKE_LOCK` (for every API level; `foss` has it only to API 30), an
   exported `RaiseToForegroundService` and an exported receiver into the manifest.
 - Tink is there to decrypt RFC 8291 (`aes128gcm`) messages; a message it cannot decrypt arrives with
-  `decrypted = false`. Telegram's `aesgcm` is one of those, so for Pingogram the library's 5 MB of cryptography would do
+  `decrypted = false`. Telegram's `aesgcm` is one of those, so for BonkiGram the library's 5 MB of cryptography would do
   nothing.
 - The protocol itself is small and public (https://unifiedpush.org/developers/spec/android/): the app broadcasts
   `org.unifiedpush.android.distributor.REGISTER` with a random token, identifying itself by an immutable
@@ -86,7 +86,7 @@ whether Telegram sends the `TTL` header Sunup needs, and how large its Web Push 
 
 1. **Web Push (type 10) as a wake-up.** Each account registers `deviceTokenWebPush` with its own endpoint and the
    P-256 key and auth secret the phone generated; every message from the distributor means "connect", whatever its
-   content: Pingogram does not decrypt it (the encoding is unverified, and a message anyone could post to the endpoint
+   content: BonkiGram does not decrypt it (the encoding is unverified, and a message anyone could post to the endpoint
    must not be trusted as content). Web Push reaches every distributor above; simple push only ntfy. If a phone test
    shows Telegram's Web Push failing on a distributor that accepts `PUT`, simple push becomes that distributor's
    fallback, decided then. This replaces ADR 0004's "start with `deviceTokenSimplePush`", written before the
@@ -101,19 +101,19 @@ whether Telegram sends the `TTL` header Sunup needs, and how large its Web Push 
    account; no `other_user_ids`. Logging out unregisters that instance and the token at Telegram (an empty token).
 4. **The switch**: Settings → Notifications → "Push through UnifiedPush", `foss` only, off by default, in settings search
    and backed up (`notifications.unified_push`; the distributor choice itself is not backed up: it names an app on this
-   phone). On: with one distributor it is used; with several, a picker (Material 3 Expressive radio list, Pingogram's
+   phone). On: with one distributor it is used; with several, a picker (Material 3 Expressive radio list, BonkiGram's
    own package left out); with none, the switch stays off and says why: "Needs a UnifiedPush distributor app, such as
    ntfy", with a button that opens ntfy's F-Droid page (a link the user taps). Distributor removed or `UNREGISTERED`:
    the switch turns off with a notice, and "Keep connected" is suggested. Once push is registered, "Keep connected"
-   says it is not needed; both may stay on. Under the group, a footer: "Without Google's services, Pingogram needs a
+   says it is not needed; both may stay on. Under the group, a footer: "Without Google's services, BonkiGram needs a
    push app such as ntfy to hold the connection that wakes it for new messages. Install it once and keep its default
    server; nothing else to set up. Without one, use Keep connected instead. Its default server, ntfy.sh, passes on
    about 250 notifications a day for free." When the push address is on `ntfy.sh`, a row says that limit in plain
    words: muted chats don't count, and a self-hosted ntfy server, a paid ntfy.sh plan or "Keep connected" avoid it
    (owner, 2026-11-30).
-5. **The protocol: Pingogram's own client, no connector library** (owner, 2026-11-29). A small client of the public
+5. **The protocol: BonkiGram's own client, no connector library** (owner, 2026-11-29). A small client of the public
    Android protocol (version `AND_3`) in the `foss` source set, with tests: the registration broadcasts and their
-   answers, a random connection token per account slot kept in Pingogram's settings, and a raise service for the
+   answers, a random connection token per account slot kept in BonkiGram's settings, and a raise service for the
    distributor to bind. Each slot's Web Push key is a P-256 pair from Android's `KeyPairGenerator`, its private key
    stored encrypted by an AES-GCM key in the Android Keystore (Keystore P-256 keys agree on secrets only from Android
    12; minSdk is 26). Telegram's pushes are still not decrypted; the private key decrypts only the app's own test
@@ -124,7 +124,7 @@ whether Telegram sends the `TTL` header Sunup needs, and how large its Web Push 
    (ADR 0004) and offers no UnifiedPush.
 7. **Order of work**: first a debug-only spike (owner, 2026-11-29): the protocol client registers the first account
    with ntfy and Telegram (`deviceTokenWebPush`), and the owner checks on a phone that a message reaches the
-   distributor while Pingogram is closed; if none arrives, the feature is not built. Then, each PR under the size
+   distributor while BonkiGram is closed; if none arrives, the feature is not built. Then, each PR under the size
    limit: (1) the switch's setting and the protocol client with its tests;
    (2) registration with TDLib per account and the wake-up; (3) the settings UI, picker, no-distributor and
    removed-distributor states, with `PRIVACY.md`, `REQUIREMENTS.md` FR-N3 and §6.2, `docs/TDLIB.md` and `CHANGELOG.md`;
@@ -132,7 +132,7 @@ whether Telegram sends the `TTL` header Sunup needs, and how large its Web Push 
 
 ## Battery
 
-- With UnifiedPush, the phone keeps one connection for all its apps (the distributor's); Pingogram keeps none and
+- With UnifiedPush, the phone keeps one connection for all its apps (the distributor's); BonkiGram keeps none and
   runs only for a few seconds per push: a TDLib connection and its sync, then nothing. "Keep connected" instead keeps
   TDLib's connection and a foreground service up all day.
 - Each push costs a wake-up and a connection, where FCM in `gms` carries the content and often needs none. Muted chats
@@ -145,18 +145,18 @@ whether Telegram sends the `TTL` header Sunup needs, and how large its Web Push 
 - Telegram's servers learn the endpoint (the distributor's server and a random path) and send each push there; the
   distributor's server (ntfy.sh, the user's own server, Mozilla's or Nextcloud's) sees when a push arrives for that
   endpoint and its size, and holds an encrypted body it cannot read. The distributor app talks to its server;
-  Pingogram itself talks only to Telegram, with one exception (owner, 2026-12-01): "Send test notification" posts one
+  BonkiGram itself talks only to Telegram, with one exception (owner, 2026-12-01): "Send test notification" posts one
   push to the account's own endpoint, encrypted with its own key (RFC 8291), with Android's `HttpsURLConnection`. Only
   when the user taps it, only to the endpoint the distributor gave, HTTPS only under the unchanged cleartext-off
   network config, off the main thread with a 10 s timeout, and nothing sent but the encrypted test push, under the
-  `User-Agent` "Pingogram" alone (no version or device). `PRIVACY.md` and `REQUIREMENTS.md` §6.2 name it.
-- A forged message (anyone who learns the endpoint) can only make Pingogram connect and find nothing new.
+  `User-Agent` "BonkiGram" alone (no version or device). `PRIVACY.md` and `REQUIREMENTS.md` §6.2 name it.
+- A forged message (anyone who learns the endpoint) can only make BonkiGram connect and find nothing new.
 
 ## Left to the owner
 
 - **The manifest PR**, merged by the owner: an exported receiver for the distributor's broadcasts (it acts only on a
   connection token it issued), the exported raise service, and a `<queries>` entry for
-  `org.unifiedpush.android.distributor.REGISTER` so Android 11+ shows Pingogram the installed distributors; no
+  `org.unifiedpush.android.distributor.REGISTER` so Android 11+ shows BonkiGram the installed distributors; no
   permission.
 - **Phone tests** before the release that carries the switch: ntfy, NextPush and Sunup at least, each with a push in
   Doze, a killed process and two accounts.
@@ -167,7 +167,7 @@ whether Telegram sends the `TTL` header Sunup needs, and how large its Web Push 
 - A wake-up is slower than FCM's content push by a connection's time; "Keep connected" stays for users without a
   distributor.
 - Nothing changes in `gms`.
-- ntfy.sh's free tier passes on about 250 notifications a day; Telegram gets its refusal, not Pingogram, so the app
+- ntfy.sh's free tier passes on about 250 notifications a day; Telegram gets its refusal, not BonkiGram, so the app
   cannot see it. "Send test notification" lets the user check, on tap, for the network the phone is on now.
 
 ## Sources

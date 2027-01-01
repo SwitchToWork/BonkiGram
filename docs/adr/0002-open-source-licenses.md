@@ -5,7 +5,7 @@ Status: accepted · Date: 2026-10-19 (revised the same day: owner decision D17, 
 
 ## Context
 
-About must list the open-source software Pingogram ships with and its licenses (FR-S1; Apache 2.0, BSD and the OFL
+About must list the open-source software BonkiGram ships with and its licenses (FR-S1; Apache 2.0, BSD and the OFL
 all ask for their notices to travel with binaries, and `docs/DESIGN_SYSTEM.md` §3.1 promises Google Sans Flex an
 entry in an OSS licenses screen). Requirements for the solution:
 
@@ -37,7 +37,7 @@ Options considered:
 
 ## Decision
 
-Option 4, `pingogram.android.licenses` (`build-logic/convention`), applied by `:app` only (only the app knows every
+Option 4, `bonkigram.android.licenses` (`build-logic/convention`), applied by `:app` only (only the app knows every
 dependency it ships):
 
 - **One task per variant**, `generate<Variant>OpenSourceLicenses` (`OpenSourceLicensesTask`, cacheable), registered

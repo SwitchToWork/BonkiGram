@@ -14,7 +14,7 @@
 │   · miniapp (bots' Mini Apps in a WebView, ADR 0044)           │
 │   Each: Screen composables + ViewModel + UiState + navigation  │
 ├────────────────────────────────────────────────────────────────┤
-│  :core:ui        — PingogramTheme (M3 Expressive), shared       │
+│  :core:ui        — BonkiGramTheme (M3 Expressive), shared       │
 │                    components, previews, icons                 │
 │  :core:data      — Repositories (chats, messages, users,       │
 │                    files, storage), mappers TdApi → domain     │
@@ -55,7 +55,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
     `Dispatchers.Default`.
   - `val authState: StateFlow<AuthState>` — typed mirror of `updateAuthorizationState`.
   - `val connectionState: StateFlow<ConnectionState>`.
-  - `fun start()` — called once by `PingogramApplication`; creates the client in the background.
+  - `fun start()` — called once by `BonkiGramApplication`; creates the client in the background.
 - **Repositories** (`core:data`) keep in-memory caches keyed by TDLib ids (chat, user, message)
   as `MutableStateFlow<Map<Long, Chat>>` and apply updates incrementally. They never expose
   `TdApi` types upward; they map to domain models (`core:domain`). TDLib already persists
@@ -70,7 +70,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   at app start: a caching repository implements `TdlibUpdateCache`, keeps its state in an
   `UpdateStore` (subscribed before its constructor returns, one immutable snapshot reduced from
   the update types it declares, reset on `AuthorizationStateClosed`) and joins the `Set<TdlibUpdateCache>`
-  (`@Binds @IntoSet` in `UpdateCacheModule`) that `PingogramApplication` makes before
+  (`@Binds @IntoSet` in `UpdateCacheModule`) that `BonkiGramApplication` makes before
   `TdlibClient.start()`. Every new caching repository must join that set.
 - **Accounts** (`docs/adr/0031-multiple-accounts.md`): the repositories that talk to TDLib are an account's, not the
   app's. They are `@AccountScoped` and live in `core:data`'s `AccountComponent`, a Dagger component of its own per
@@ -173,8 +173,8 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   DataStore: Proto needs the protobuf Gradle plugin and `protobuf-javalite`, which the project does
   not use, for a handful of typed keys. Enums are stored by name; unreadable or unknown values read
   as the defaults, and a write that fails reaches the ViewModel as an `Outcome.Failure`.
-- **Language** (FR-S1, §6.4): the languages Pingogram ships are English and every language its translations cover at
-  80% (`docs/TRANSLATING.md`, `docs/adr/0020-translations-on-weblate.md`). `build-logic`'s `pingogram.android.locales`
+- **Language** (FR-S1, §6.4): the languages BonkiGram ships are English and every language its translations cover at
+  80% (`docs/TRANSLATING.md`, `docs/adr/0020-translations-on-weblate.md`). `build-logic`'s `bonkigram.android.locales`
   works them out from all modules' `strings.xml` and generates `:app`'s `xml/locales_config.xml` from them, which
   Android 13+ lists in its app language settings (`android:localeConfig`) and Settings → Language lists on every
   version, and the build packages resources for them only (`androidResources.localeFilters`, so libraries add no other
@@ -189,7 +189,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   and other text drawn outside the activity keep the system's language there. Telegram's own language packs
   (`language_pack_id`) are not used.
 - **Theme**: `MainActivityViewModel.appearance` (null until the settings are read) feeds
-  `PingogramTheme` in `MainActivity`, which also styles the system bar icons for the theme it
+  `BonkiGramTheme` in `MainActivity`, which also styles the system bar icons for the theme it
   resolves to. The splash screen waits for the settings as for TDLib's first login step (at most
   300 ms, `docs/PERFORMANCE.md` §2), and nothing is composed before they are known, so the app never
   draws in a theme the user did not choose. A change made in Appearance reaches the theme through the
@@ -198,15 +198,15 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   `tools/theme` generates into `core:ui` (`themeColorScheme`) and whose splash screens into `:app`
   (`SplashPaletteThemes.kt`); `feature:settings`' Theme page (`ColorThemeRoute`, `ColorThemeViewModel`) picks one,
   saving it and dynamic color in one write (`AppearanceRepository.setPalette`).
-- **Touch vibration** (`docs/adr/0057-touch-vibration.md`): `PingogramTheme` provides `core:ui`'s `AppHaptics` as
+- **Touch vibration** (`docs/adr/0057-touch-vibration.md`): `BonkiGramTheme` provides `core:ui`'s `AppHaptics` as
   `LocalAppHaptics`, one for all windows, which Compose's `LocalHapticFeedback` is not: each dialog, menu and sheet sets
   that one back to its own window's. Compose's own components play through it too: the theme hands it to the app's
-  window, `PingogramBottomSheet` to each sheet, and `WindowHaptics` to a dialog with a text field or a long press. It is
+  window, `BonkiGramBottomSheet` to each sheet, and `WindowHaptics` to a dialog with a text field or a long press. It is
   Compose's `HapticFeedback` for Android's standard effects, and
   `perform(AppHapticEffect)` for the app's own, which `TouchMotor` plays where the phone can and `PhoneHaptics` replaces
   by the standard effect that comes closest where it can't. Tests provide `core:testing`'s `RecordingHaptics` in its
   place.
-- **Pingogram's look** (FR-S2a, `docs/adr/0035-experimental-ui.md`): first an opt-in "Experimental UI", the only look
+- **BonkiGram's look** (FR-S2a, `docs/adr/0035-experimental-ui.md`): first an opt-in "Experimental UI", the only look
   since the owner's decision of 2026-11-08, without a switch or a composition local: the other look's code is gone
   (`docs/DESIGN_SYSTEM.md` §13). What it shows comes through the view models as data: the conversation's
   `ChatHeader.members` (the people who wrote last among the loaded messages) and `onlineCount` (`Chat.onlineMemberCount`,
@@ -223,7 +223,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   page once (the page waiting in saved state meanwhile).
 - **Chat appearance** (FR-S1, Chat settings): `AppearanceSettings.chat` (`ChatAppearance`, `core:domain`: message text
   scale 0.75–1.3 in 5% steps, `BubbleCorners` from the shape scale, `ChatWallpaper` from the theme's roles) lives with
-  the theme settings in DataStore (`appearance.chat.*`), so `PingogramTheme` gets it with the rest and hands
+  the theme settings in DataStore (`appearance.chat.*`), so `BonkiGramTheme` gets it with the rest and hands
   conversations a `ChatStyle` (`MaterialTheme.chatStyle`, `core:ui`): the scaled message text with its optical size
   re-derived, the bubble shapes with the chosen corners, and the wallpaper as a `Brush` (null for none), rebuilt as
   the scheme cross-fades. `feature:settings`' Chat appearance page (`ChatAppearanceRoute`, `ChatAppearanceViewModel`)
@@ -259,14 +259,14 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   settings and the login steps: locked at every start with a passcode, again after the auto-lock delay out of sight
   (`MainActivity.onStop`/`onStart`, not for configuration changes), never while signed out; it counts wrong attempts
   and makes the next ones wait. `MainActivity` waits for it like for the Appearance settings, then `LockableApp`
-  (`:app`) shows `feature:settings`' `AppLockRoute` instead of `PingogramApp`, which leaves the composition while
+  (`:app`) shows `feature:settings`' `AppLockRoute` instead of `BonkiGramApp`, which leaves the composition while
   locked and keeps its saved state (`rememberSaveableStateHolder`), so nothing of it draws, runs or reaches screen
   readers, and a notification's chat (`chatToOpen`) opens after unlocking. The window is `FLAG_SECURE` while locked;
   "Hide content in recent apps" uses `setRecentsScreenshotEnabled` (Android 13+) or `FLAG_SECURE`. Biometrics go
   through the platform's `BiometricPrompt` (`BiometricAvailability`, `rememberBiometricPrompt`), not `androidx.biometric`;
   where the user turned on "Unlock with screen lock" (`PasscodeSettings.deviceCredentialUnlock`, off by default), the
   prompt takes the phone's PIN, pattern or password too (`DEVICE_CREDENTIAL`, Android 11+, `ScreenLock`).
-- **Locked chats** (`docs/adr/0029-locked-chats.md`): Pingogram's own, kept on the device. `core:domain`'s
+- **Locked chats** (`docs/adr/0029-locked-chats.md`): BonkiGram's own, kept on the device. `core:domain`'s
   `ChatLockRepository` (`DefaultChatLockRepository`, `core:data`, a singleton) holds the locked chats' ids
   (`LockedChatIdsRepository`, `DataStoreLockedChatIdsRepository`: the settings file) and whether they are open: only
   while a passcode is set (none locked otherwise; removing the passcode or logging out unlocks them all for good), opened
@@ -286,7 +286,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   out. Settings → Privacy and security → "Locked chats" (`LockedChatsRoute`, `LockedChatsViewModel`) lists them behind
   the passcode, locks more (a picker of the main and archive lists, its picks in saved state) and unlocks; its chats open
   through `core:ui`'s `LocalChatLauncher`, the chat list's row through `LocalLockedChatsLauncher`, both provided by
-  `PingogramApp`.
+  `BonkiGramApp`.
 - **Focus profiles** (board 31, kept on this phone only): `core:domain`'s `FocusRepository` (`DataStoreFocusRepository`,
   the settings file: the profiles, Focus set by hand, the last used) and `FocusClock`, which works out the profile on at
   a moment from the schedules and Focus set by hand, so nothing needs an alarm. `FocusGate` (`DefaultFocusGate`,
@@ -743,7 +743,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   (keyed by the chat; the message and the chosen tags in its saved state) instead of `ChatViewModel`. The page is
   `BookmarksRoute` of `core:navigation` (`bookmarksScreen`, registered in `:app`, `BookmarksViewModel`: the tag filter in
   its saved state, the chats from `ChatRepository`, asked for once where TDLib has not announced them), opened through
-  `core:ui`'s `LocalBookmarksLauncher`, which `PingogramApp` provides: Settings › On this phone's row
+  `core:ui`'s `LocalBookmarksLauncher`, which `BonkiGramApp` provides: Settings › On this phone's row
   (`SettingsHomeViewModel` counts the bookmarks) and Saved Messages' card (`SavedBookmarksViewModel`, shown on "All"
   once a message is bookmarked). Its "Edit tags" pushes `BookmarkTagsRoute` (`BookmarkTagsViewModel`: the draft and the
   question before deleting in its saved state). A card's long press opens that bookmark's sheet over the page
@@ -762,9 +762,9 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   of Settings home's "On this phone" and of Settings → Notifications. The matches are the account's:
   `KeywordHitRepository` (`TdlibKeywordHitRepository`, `core:data`, account-scoped, a `TdlibUpdateCache` of
   `updateNewMessage`) matches each new message someone else sent, in the chats the settings look at, as TDLib announces
-  it while Pingogram is connected, keeps the last week's matches in `keyword_hits.txt` of the account's TDLib directory
+  it while BonkiGram is connected, keeps the last week's matches in `keyword_hits.txt` of the account's TDLib directory
   (deleted at logout; the demo's in memory) and announces each with its text (`alerts`, never written or logged).
-  `core:notifications`' `KeywordAlertNotifier` (started by `PingogramApplication`) posts those of muted chats in the
+  `core:notifications`' `KeywordAlertNotifier` (started by `BonkiGramApplication`) posts those of muted chats in the
   `KeywordAlerts` channel while "Alert even when the chat is muted" is on, never for a locked chat or the chat on screen,
   and cancels each once its message is read. The chat list's "Keyword alerts" tab (while "Show Keyword alerts in the
   chat list" is on and there are matches) is `feature:chats`' `KeywordAlertChats` (each chat's newest match, the
@@ -842,7 +842,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   `TranslationRepository` (`TdlibTranslationRepository`, `core:data`, no cache) sends `translateMessageText` (the
   message by its ids, into one of the language codes td_api.tl lists, `targetLanguageOf` mapping a BCP 47 tag onto
   them; Telegram keeps the formatting for Telegram Premium subscribers only), and its refusals (a flood wait, Premium
-  required) are shown, never worked around. Translations go into Pingogram's language (`AppLanguageRepository`), or
+  required) are shown, never worked around. Translations go into BonkiGram's language (`AppLanguageRepository`), or
   the system's first one while it follows the system; the user reads that language and the system's languages.
   `DeviceLanguageDetector` (`AndroidDeviceLanguageDetector`, `core:data`) tells a text's language **on the device**:
   Android's `TextClassificationManager` (`detectLanguage`, Android 10+, on the IO dispatcher; the classifier runs in the
@@ -887,7 +887,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   `reminders.txt` in the account's TDLib directory, which `AccountStorage` deletes with it; a `TdlibUpdateCache` only
   to delete them at logout; the demo's in memory) keeps a `MessageReminder` per message: the chat, the message, the
   time, the user's note and whether it is done, never the message's text, which stays in TDLib's database.
-  `core:notifications`' `ReminderAlarms` (started by `PingogramApplication` 5 s after the process) follows every
+  `core:notifications`' `ReminderAlarms` (started by `BonkiGramApplication` 5 s after the process) follows every
   account's reminders and keeps one-time WorkManager work per reminder not done whose time is ahead
   (`WorkManagerReminderWork`: named after the account, the message and the time, so a moved reminder gets new work and
   the old is cancelled), no alarm and no exact-alarm permission (`docs/PERFORMANCE.md` §6; owner decision 2026-11-16: a
@@ -902,7 +902,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   `core:data`'s does): the message's file is decoded
   on the IO dispatcher (`SpeechAudioDecoder`: `MediaExtractor` and `MediaCodec`, Ogg Opus and the AAC of round videos) into
   16-bit mono PCM at 16 kHz (`SpeechPcm`) and written into a pipe the recognizer reads (`RecognizerIntent.EXTRA_AUDIO_SOURCE`,
-  a segmented session), so the microphone is never opened. Pingogram bundles no model and sends nothing anywhere; Android
+  a segmented session), so the microphone is never opened. BonkiGram bundles no model and sends nothing anywhere; Android
   downloads and keeps the speech languages (`languages()`, from `checkRecognitionSupport`), also those the user asks for
   (`download()`, from `triggerModelDownload`; `SpeechLanguages`). Android 14 may tell how a download goes, Android 13 does
   not, and a recognizer that answers `ERROR_CANNOT_LISTEN_TO_DOWNLOAD_EVENTS` has not begun it either, so it is asked again
@@ -972,7 +972,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   chats with people ask for nothing more. `sendStartMessage` is `sendBotStartMessage`. `feature:chat`'s
   `ChatBotCommands` (a part of `ChatViewModel`, `bot/`) maps them: the composer's bot button
   (`ComposerUiState.Available.bot`: the menu button where the bot has one, which opens a Mini App and only says that
-  Pingogram can't yet, else "/" for the commands), the commands sheet (`botCommandsSheet`) and the suggestions while a
+  BonkiGram can't yet, else "/" for the commands), the commands sheet (`botCommandsSheet`) and the suggestions while a
   command is typed (`commandSuggestions`, from the composer's text through `snapshotFlow`), both kept out of
   `ChatUiState`; a group's commands are addressed to their bot ("/start@bot"). A command goes out as a text message
   through the thread's `MessageRepository`, taking the composer's reply along; inserting puts it into the field.
@@ -1016,7 +1016,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   `MiniAppEventParser` turns what the page posts into a `MiniAppEvent` (refused requests as `Unsupported` with their
   answer); an unknown event, malformed JSON or a missing field is ignored, never a crash. Events that leave the page
   or act for the user (links, data, custom methods, write access, phone, inline queries, prepared messages) never
-  print what the page gave them, and wait for the user's tap in Pingogram's own dialog.
+  print what the page gave them, and wait for the user's tap in BonkiGram's own dialog.
   `MiniAppRoute` (`core:navigation`) names how the Mini App was opened (`MiniAppSource`: a button's `openWebApp`, a
   keyboard's `getWebAppUrl`, `getMainWebApp`, a link's `getWebAppLinkUrl`); `MiniAppViewModel` asks for the address
   once the screen gives the app's colors, loads only HTTPS, and closes a launch however the screen ends, its
@@ -1060,11 +1060,11 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   suggestions are, and drawn above the composer (`InlineResultsArea`), the placeholder after "@gif " in the field
   (`ComposerField`'s `hint`, placed from the text's layout). A bot that asks for the location gets a question first
   (`inlineLocationSheet`, `InlineLocationBottomSheet`, which asks Android's location permission itself where needed),
-  whose answer `InlineLocationConsent` (a singleton, in memory) keeps per bot for the process: Pingogram asks again
+  whose answer `InlineLocationConsent` (a singleton, in memory) keeps per bot for the process: BonkiGram asks again
   after a restart. With consent, `DeviceLocationRepository` finds the location once per conversation (10 s at most) and
   it goes with that bot's queries only; without consent or Android's permission nothing is located or sent. The
   results' "Start" button hands its parameter to the bot's chat through `BotStartInbox` and opens it, where "Start"
-  waits for the user; a Mini App's button and a game result only say Pingogram can't open them yet.
+  waits for the user; a Mini App's button and a game result only say BonkiGram can't open them yet.
 - **Forum topics** (FR-C9): a message's `topic` (`MessageTopic`, `core:domain`: a forum topic or a message thread) comes
   from td_api.tl `message.topic_id`; `SendOptions.topic` sends into one (`sendMessage.topic_id`, every kind of message).
   `MessageRepository` keeps a history per `HistoryKey` (a chat, or one of its topics): a topic's pages come from
@@ -1099,7 +1099,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   (`chatScreen`'s `onOpenThread`); in the Chats tab's detail pane it takes the pane's place (`ChatPane`'s saved stack of
   topics and threads, shared axis X, back returning to the list). Managing topics: `ForumTopicRepository` also creates
   (`createForumTopic`, the name and one of Telegram's six icon colors), renames (`editForumTopic`, the icon kept: a
-  topic's color is chosen once, and Pingogram offers no custom emoji icons), closes and reopens
+  topic's color is chosen once, and BonkiGram offers no custom emoji icons), closes and reopens
   (`toggleForumTopicIsClosed`), pins, unpins and reorders the pinned ones (`toggleForumTopicIsPinned`,
   `setPinnedForumTopics`, the new order applied once TDLib took it), deletes (`deleteForumTopic`, the topic dropped then)
   and hides or shows General (`toggleGeneralForumTopicIsHidden`); TDLib's updates bring the rest back, and a blank name
@@ -1171,7 +1171,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   (`botButtonDialog`, the password in a `TextFieldState` never saved) and the chat picker of an inline query
   (`switchInlineSheet`, the forward sheet's `ChatTargets` filtered by the chat kinds the bot allows), kept out of
   `ChatUiState`. A query for another chat reaches its composer through `ShareInbox.deliver`, as a direct share does.
-  Mini Apps, games and payments say that Pingogram does not offer them yet.
+  Mini Apps, games and payments say that BonkiGram does not offer them yet.
 - **Bot keyboards** (reply keyboards): TDLib names the message whose markup is in effect for the user
   (`chat.reply_markup_message_id`, `updateChatReplyMarkup`; `Chat.replyMarkupMessageId`, kept by `TdlibChatRepository`;
   TDLib applies the personal flags and removals). `ChatBotKeyboard` (a part of `ChatViewModel`, `bots/`, the whole
@@ -1240,14 +1240,14 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   photos, lists and tables): `core:domain`'s `MessageContent.RichMessage` holds a `RichMessage`, its `RichBlock`s (each
   text a `FormattedText`, its formatting and links as the entities of a text message, with `Marked`, `Subscript` and
   `Superscript` for what only rich texts have; media as other messages' `Photo`, `Video` and `Animation`, so downloads,
-  automatic download and Coil work unchanged; a block Pingogram does not show is `RichBlock.Unsupported`). `core:data`'s
+  automatic download and Coil work unchanged; a block BonkiGram does not show is `RichBlock.Unsupported`). `core:data`'s
   `RichMessageMappers.kt` maps the blocks and walks each `RichText` into one string with its entities, numbering the
   sections (`RichBlock.Details.id`, depth first) and media (`RichBlock.Media.index`) in order. Where Telegram sent
   only the start (`isFull` false), `MessageRepository.loadFullRichMessage` sends `getFullRichMessage` and puts the answer
   into the windows that hold the message (`HistoryCache.editing`), as TDLib sends no update for it. `firstText()` is
   what previews show (`core:ui`'s `messagePreviewText`), `fullText()` what is copied and exported, and `media()` what
   the export copies (`ExportMessage.moreMedia` after the first). Translation leaves rich messages out: td_api.tl
-  translates them with a function of their own (`translateMessageRichMessage`), which Pingogram does not use yet.
+  translates them with a function of their own (`translateMessageRichMessage`), which BonkiGram does not use yet.
   `feature:chat` draws them in the padded bubble (`rich/RichMessageBody`, in place of `MessageContentBody`): one column
   of blocks (`RichBlocks`, `RichDetails`, `RichMedia`, `RichTable`), their texts built once per message and kept per
   message id (`RichTextCache`, beside `AnnotatedTextCache`'s), cut at one and a half windows with "Show more" (a
@@ -1263,7 +1263,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   Forward, "Show in chat", saving and deletions, leaving Delete out.
 - **Paid media** (FR-C4, §1.2): `MessageContent.PaidMedia` (td_api.tl `messagePaidMedia`: the price, the media as
   `PaidMediaItem`s, previews of their sizes while not paid for and the photos and videos once paid for, `isUnlocked`)
-  is mapped by `core:data`'s `PaidMediaMappers.kt`. Pingogram offers no purchase: a locked post shows its blurred
+  is mapped by `core:data`'s `PaidMediaMappers.kt`. BonkiGram offers no purchase: a locked post shows its blurred
   previews, its price and a note. A post paid for opens in the media viewer the way a rich message's media do:
   `Message.richMediaMessages()` (`core:domain`'s `RichMedia.kt`) turns its photos and videos into messages of their
   own with the ids `richMediaId` gives them (by their index in the post), which `ChatMediaRepository.richMedia`
@@ -1284,7 +1284,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   chat whose administrators do not take part; a channel's chip is `ChatEvent.OpenChat` → `ChatEffect.OpenChat`, a
   winner's tile `ChatEvent.OpenProfile`. Nothing enters or buys.
 - **Unsupported messages**: `MessageContent.Unsupported` shows `feature:chat`'s `MessageUnsupported`, with "Update
-  Pingogram" (`ChatEvent.OpenUpdatePage` → `ChatEffect.OpenUrl` of the latest GitHub release) in a build that holds the
+  BonkiGram" (`ChatEvent.OpenUpdatePage` → `ChatEffect.OpenUrl` of the latest GitHub release) in a build that holds the
   in-app updater and that no app store installed: `ChatViewModel` takes `AppInfo` and puts `offersUpdates` into
   `ChatUiState.showsUpdateLink`, which the bubbles read through `BubbleResources`; so do the pinned and the scheduled
   messages pages.
@@ -1382,9 +1382,9 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   with "Start" ready, never started by itself); a message to share, which opens the share sheet (Direct share,
   below); not found; a login code; unsupported).
   `:app`'s `LinkViewModel` (a `LinkDispatcher`, scoped to the activity, one link at a time) turns it into a
-  `LinkEffect`: a screen, which `PingogramApp` opens (`openLinkTarget`, `LinkNavigation.kt`), or a notice in the shell's
+  `LinkEffect`: a screen, which `BonkiGramApp` opens (`openLinkTarget`, `LinkNavigation.kt`), or a notice in the shell's
   own `SnackbarHost` ("Opening link…" with Cancel after 200 ms, "Open in browser" for web links it does not open, which
-  targets a browser and never Pingogram). Links arrive from `MainActivity`'s browsable `VIEW` filters (not App Links
+  targets a browser and never BonkiGram). Links arrive from `MainActivity`'s browsable `VIEW` filters (not App Links
   verified; `singleTask`, `linkOf`), kept in `MainActivityViewModel.linkToOpen` through the login and the passcode lock
   and handed over by `OpenLinkEffect` once the main graph shows; and from taps in the app, through the app's
   `LocalUriHandler` (`LinkUriHandler`, provided by `MainActivity`), which every feature already opens links with, so messages, bios, descriptions
@@ -1400,7 +1400,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
 - Predictive back: `PredictiveBackHandler` for the media viewer, attach menu and selection
   mode; everything else relies on Navigation's built-in support, with the `NavHost`'s predictive
   pop transitions from `core:ui` (`docs/DESIGN_SYSTEM.md` §5).
-- Shared elements: the app shell (`PingogramApp`: the navigation bar or rail and the `NavHost`) sits in a
+- Shared elements: the app shell (`BonkiGramApp`: the navigation bar or rail and the `NavHost`) sits in a
   `SharedTransitionLayout`, whose scope `core:ui` hands down as `LocalSharedTransitionScope`
   (`ProvideSharedTransitionScope`); destinations that share content provide their animated visibility scope
   (`ProvideNavAnimatedVisibilityScope`), and `Modifier.containerTransform` (a no-op without both) runs a
@@ -1413,7 +1413,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   publishes its media's clip shape in `SharedMediaShapes` (`LocalSharedMediaShapes`, from a `Modifier.Node`
   while it is laid out), so the viewer morphs from and back to exactly those corners. The viewer is an overlay
   destination (`core:ui`'s `OverlayNavigator`, a `FloatingWindow` like a dialog destination, registered by
-  `rememberOverlayNavigator` and drawn above the shell by `OverlayHost` in `PingogramApp`): the screen it opened from
+  `rememberOverlayNavigator` and drawn above the shell by `OverlayHost` in `BonkiGramApp`): the screen it opened from
   stays composed and started below it, hidden from touch, focus and screen readers. A bubble's media follows the
   viewer's own transition (`SharedMediaShapes.viewerTransition`, a child transition of the viewer page's, inverted),
   so both sides of the container transform move on one transition, frame by frame. An overlay is composed hidden first
@@ -1478,10 +1478,10 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
   asks for the place of a chat only the server found after it answered.
 - Global search: on compact and medium windows a destination (`SearchRoute`) pushed above the tab; on
   expanded ones docked in the Chats tab's list pane (`SearchPane`, `feature:chats`) in place of the chat
-  list, its results opening in the detail pane. `GlobalSearchState` (`feature:chats`, held by `PingogramApp`
+  list, its results opening in the detail pane. `GlobalSearchState` (`feature:chats`, held by `BonkiGramApp`
   and saved) says whether search is docked and carries the two sides' shapes for the container transform. Search
-  opens from the Chats tab's header (owner decision 2026-11-06): `PingogramApp` hands the header a
-  `ChatListHeaderActions` (`feature:chats`, through `PingogramNavHost`, `ChatsListDetail` and `ChatListPane`) with
+  opens from the Chats tab's header (owner decision 2026-11-06): `BonkiGramApp` hands the header a
+  `ChatListHeaderActions` (`feature:chats`, through `BonkiGramNavHost`, `ChatsListDetail` and `ChatListPane`) with
   search, whether it shows, and the account's avatar's taps: the Settings tab, and the account menu
   (`AccountMenuAnchor`) on a long press. The header's status line reads `ChatListViewModel.summary`, a flow of its own
   beside the list's state, so a count changing recomposes the header alone.
@@ -1612,7 +1612,7 @@ Composable ──events──▶ ViewModel ──▶ UseCase / Repository ──
     `GroupInfo.pendingJoinRequests` (`chat.pending_join_requests`, then `updateChatPendingJoinRequests`).
   - `ChatEventLogRepository` (`TdlibChatEventLogRepository`): the recent actions of a supergroup or channel, which its
     administrators read (`getChatEventLog`, the last 48 hours, pages of 50 before the last action, no query, filtered
-    by `ChatEventFilter`s), mapped to `ChatEvent`s (who, when, a `ChatEventAction` of the kinds Pingogram words, the
+    by `ChatEventFilter`s), mapped to `ChatEvent`s (who, when, a `ChatEventAction` of the kinds BonkiGram words, the
     rest `Other`). `feature:profile`'s `RecentActionsRoute(chatId)` (`RecentActionsViewModel`: the chips in saved state,
     names from `UserRepository` and `ChatRepository`, once per person or chat) shows them.
   - `ChatStatisticsRepository` (`TdlibChatStatisticsRepository`): `getChatStatistics` (`is_dark` false: the theme
@@ -1671,7 +1671,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   its supergroup's price through `GroupRepository`, and puts `ComposerUiState.MessageChannel` where the composer
   would be hidden (`withMessageChannel`); the button sends `ChatEvent.OpenChat`. In the direct messages chat a
   subscriber writes without being a member (`writeAccess` follows the chat's permissions there), and where messages
-  cost Telegram Stars `composerState` shows the price and that Pingogram can't pay instead of the composer.
+  cost Telegram Stars `composerState` shows the price and that BonkiGram can't pay instead of the composer.
 - **A channel's direct messages, the administrators' page** (board 7b): `core:domain`'s `DirectMessagesTopicRepository`
   (`TdlibDirectMessagesTopicRepository`, `core:data`, a `TdlibUpdateCache`: TDLib announces each person's conversation
   only with `updateDirectMessagesChatTopic`) keeps every `DirectMessagesTopic` by chat for the session, loads more
@@ -1693,7 +1693,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   `SuggestedPostUi` in its footer (`SuggestedPostCard`, with the bot buttons and the comments link), whose answers go
   to `SuggestedPostsViewModel` (keyed by the chat, hoisted by `ConversationRoute`, which hands it the
   `SuggestedPostEvent`s instead of `ChatViewModel`): the question before answering, the open one in its saved state. A
-  paid suggestion is never approved here: Pingogram takes no payments (`REQUIREMENTS.md` §1.2).
+  paid suggestion is never approved here: BonkiGram takes no payments (`REQUIREMENTS.md` §1.2).
 - **Boosts**, read only: `ChatBoostRepository` (`TdlibChatBoostRepository`: `getChatBoostStatus`, and
   `getAvailableChatBoostSlots` only to count unused boosts; `boostChat` is never sent). `ChatBoostRoute(chatId)` is a
   page of the group info pages, a row of administrators' "Administration" in supergroups and channels, and what a boost
@@ -1780,7 +1780,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   not exported), not `MainActivity`, which would resize with the window. The viewer hands the playing video with its
   position to `PictureInPictureVideos` (a singleton, in memory) and closes; `VideoPipViewModel` plays it on a player
   of its own from there, the window's play or pause reaching it through `PipActionReceiver`. Expanding the window gives
-  the video back, and `ReturnFromPictureInPictureEffect` (in `:app`'s `PingogramNavHost`) opens the viewer again at it,
+  the video back, and `ReturnFromPictureInPictureEffect` (in `:app`'s `BonkiGramNavHost`) opens the viewer again at it,
   where `MediaPlayback.startAt` takes up the position. Secret chats' media stays in the viewer's secure window.
 - Coil 3: custom `Fetcher` keyed by TDLib `fileId` that resolves the local path through
   `FileRepository`; thumbnails/minithumbnails shown while downloading. The minithumbnail (TDLib's 40 px JPEG) is
@@ -1813,7 +1813,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   their glyph boxes in the cached `TextLayoutResult`, clips them out of the text once a picture is there and draws it
   in their place, keeping a picture per id (`CustomEmojiFrames`, shared with reactions' `CustomEmojiImage`) whose
   frames redraw only the text's own layer; TGS ones play with the stickers' `StickerPlayer`, under the same slots.
-  The fallback emoji stays in the text, for copying and screen readers, and shows until the picture does. Pingogram
+  The fallback emoji stays in the text, for copying and screen readers, and shows until the picture does. BonkiGram
   offers no custom emoji to add (Telegram Premium); a draft's or an edited message's keep their entities, which an
   edit inside them removes (`EntityEdits`).
 - Emoji and sticker panel (`feature:chat` `panel/`, FR-C5): `EmojiPanelViewModel` (keyed by the chat like
@@ -1838,7 +1838,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   the tab's search field has the focus (`ComposerPanelState.searching`), the keyboard comes up below the panel, which
   stays above it instead of giving way.
 - Storage clean-up (`docs/PERFORMANCE.md` §3, owner decision 2026-10-27): `core:notifications`' `StorageOptimization`
-  (started by `PingogramApplication` 5 s after the process) follows `AccountGraphs` and schedules each logged-in
+  (started by `BonkiGramApplication` 5 s after the process) follows `AccountGraphs` and schedules each logged-in
   account's weekly `StorageOptimizationWorker` (unique periodic work per slot, kept as it is, cancelled at logout),
   which runs while charging and idle and calls `StorageRepository.optimizeStorage` (`TdlibStorageRepository`:
   `optimizeStorage` with a 30-day TTL and a 4 GB limit, excluding the chats pinned in the main list and the archive,
@@ -1994,7 +1994,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   `updateActiveNotifications`, `updateNotificationGroup`, `updateNotification` and `updateHavePendingNotifications`
   into `ActiveNotifications` (`core:domain`), with the chats on screen (`OpenChats`, kept by `TdlibChatRepository` as it
   opens and closes chats). Logging out drops everything.
-- `core:notifications` only renders: `NotificationRenderer` (started by `PingogramApplication` in every process, on a
+- `core:notifications` only renders: `NotificationRenderer` (started by `BonkiGramApplication` in every process, on a
   background coroutine just after TDLib) posts one `MessagingStyle` notification per TDLib group under one summary, with a `Person` per sender
   (avatars from `AvatarIcons`, initials on the placeholder colors without a photo) and the chat list's previews
   (`core:ui` `messagePreviewText`, or "New message" without `showPreview`). Only notifications not seen before alert;
@@ -2003,16 +2003,16 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   TDLib no longer knows are cancelled, and a restored group Android still shows as an earlier process posted it (its
   fingerprint in the notification's extras, `GroupFingerprint`) is not posted again; logging out cancels everything
   and removes the conversation shortcuts.
-- Channels (`PingogramChannel`, `NotificationChannels`): Private chats (secret chats too), Groups, Channels, Calls,
+- Channels (`BonkiGramChannel`, `NotificationChannels`): Private chats (secret chats too), Groups, Channels, Calls,
   Other, and Transfers (low importance, no badge: the progress of background transfers), created at every start; the one place that decides channels, except the `foss` flavor's "Connection" channel
   of "Keep connected", which only that flavor creates, with its service. Private chats, Groups, Reminders and Keyword
   alerts vibrate while the phone's sound is on. Their ids are new for that, and `FormerChannels` moves what the user set
   on the earlier ones; one that cannot move stays in use, so whoever posts to these four or opens them in Android's
-  settings asks `PingogramChannel.idInUse` (`docs/adr/0058-notifications-that-vibrate.md`).
+  settings asks `BonkiGramChannel.idInUse` (`docs/adr/0058-notifications-that-vibrate.md`).
 - Android 11+: a long-lived conversation shortcut per chat (`ConversationShortcuts`), linked by `setShortcutId` and
   `LocusId`, so notifications show in the conversation section. Every one is a Direct Share target: it carries
   `NotificationIntents.SHARE_TARGET_CATEGORY`, which `:app`'s `res/xml/shortcuts.xml` `<share-target>` names for
-  `MainActivity`, and `ShareTargetShortcuts` (started by `PingogramApplication`) publishes the 8 most recent chats of
+  `MainActivity`, and `ShareTargetShortcuts` (started by `BonkiGramApplication`) publishes the 8 most recent chats of
   the shown account's main chat list where the user can write, Saved Messages left out, 5 s after they last changed
   (Direct share, below), leaving the targets Android already has unchanged (their key and rank in the shortcut's
   extras, read once per process), so a start does not push them all again. A switch of accounts keeps the process, so
@@ -2023,14 +2023,14 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   setting at each push, and `ShareTargetShortcuts` publishes nothing and withdraws the shortcuts that carry it, of
   every account, dynamic and cached (`withdrawShareTargets`), as it turns off and at each start while off; a
   notification's chat gets its shortcut again, without the category, with its next update. `MainActivity`'s share
-  filters stay, so the share sheet still lists Pingogram, whose own chat picker takes the share. No bubbles yet (they
+  filters stay, so the share sheet still lists BonkiGram, whose own chat picker takes the share. No bubbles yet (they
   need a resizable chat activity of their own).
 - Wear OS takes these notifications as they are (`docs/ANDROID_AUTO.md`): the `MessagingStyle`, Reply and Mark as read
   follow Android Auto's rules for messaging apps (`AndroidAutoNotificationTest`). Android Auto itself is not declared
   since 2.5.1 (owner, 2026-12-02: Play's Android Auto review asks for two accounts a Telegram client cannot give). No
   car screen, no watch app.
 - Tapping opens the chat: an explicit intent to the launcher activity (`NotificationIntents`), which `MainActivity`
-  hands to `PingogramNavHost` (`chatToOpen`), which opens it in the Chats tab's pane once logged in (`navigateToChat`;
+  hands to `BonkiGramNavHost` (`chatToOpen`), which opens it in the Chats tab's pane once logged in (`navigateToChat`;
   over the list on one pane). A reminder's and a keyword alert's name their message too
   (`NotificationIntents.openChat`'s `messageId`, read back with `messageIdOf`), which the chat opens at. Where a
   keyword alert opened the chat, `feature:chat`'s
@@ -2041,7 +2041,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
 - Every account (`docs/adr/0031-multiple-accounts.md`): `NotificationRenderer` follows `core:domain`'s `AccountGraphs`
   (`DefaultAccountGraphs`, `core:data`: each account's `AccountRepositories`, once the registry is read) and runs an
   `AccountNotificationRenderer` per account, from that account's repositories. An account's notifications have their
-  own tags (`group_1`), bundle and channels (`PingogramChannel.idFor`: `private_messages_1`), and its conversation
+  own tags (`group_1`), bundle and channels (`BonkiGramChannel.idFor`: `private_messages_1`), and its conversation
   shortcuts their own ids (`chat_1_<id>`); the first account's are as before there were several. While more than one
   account is signed in, each notification shows its account's first name as its subtext, and each account's channels
   are in a channel group named after it. An account that leaves the device takes its notifications, shortcuts and
@@ -2055,13 +2055,13 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   with more than one account and opens the shown account's channels.
 - Reply (`RemoteInput`, `SEMANTIC_ACTION_REPLY`), Mark as read (`SEMANTIC_ACTION_MARK_AS_READ`) and dismissing go
   through `NotificationActionReceiver` to `NotificationActionWorker`, expedited one-time work (WorkManager with
-  `HiltWorkerFactory`, initialized on demand by `PingogramApplication`'s `Configuration.Provider`), which waits for
+  `HiltWorkerFactory`, initialized on demand by `BonkiGramApplication`'s `Configuration.Provider`), which waits for
   TDLib (`AuthRepository.awaitLoggedIn`), then `sendMessage` (keeping the draft) + `viewMessages(force_read)`,
   `viewMessages(force_read)`, or `removeNotificationGroup`. TDLib's updates then remove the notification.
 - Push (`gms` flavor only, `docs/adr/0004-push-delivery.md`): `TdlibPushRepository` (`core:data`, started by the
   `gms` `BackgroundConnection`, `FirebasePushConnection`) registers the Firebase Cloud Messaging token with `registerDevice` (encrypted) at every
   login and start while logged in and whenever FCM issues a new one, and deletes the token at logout. The token comes from `core:domain`'s `PushTokenSource`, bound only in `gms` (`FirebasePushTokenSource`,
-  `app/src/gms`); `foss` binds none (`@BindsOptionalOf`) and the repository does nothing. `PingogramMessagingService`
+  `app/src/gms`); `foss` binds none (`@BindsOptionalOf`) and the repository does nothing. `BonkiGramMessagingService`
   (`gms`) hands each push's data to `processPushNotification`, waiting a few seconds at most; TDLib's notification
   engine then produces the notifications above (`NewPushMessage` until it has synced), in the process FCM started.
   Firebase starts where it is first needed (`FirebaseStart`: the token source, the messaging service's `onCreate`),
@@ -2077,15 +2077,15 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
 - Notification settings (Settings → Notifications, `feature:settings`): `TdlibNotificationSettingsRepository`
   (`core:data`, no cache: TDLib keeps them) reads and sets the defaults of each `NotificationScope`
   (`getScopeNotificationSettings`, `setScopeNotificationSettings`, which replace every field, so it reads first and
-  changes only what Pingogram shows), lists the exceptions (`getChatNotificationSettingsExceptions` without comparing
+  changes only what BonkiGram shows), lists the exceptions (`getChatNotificationSettingsExceptions` without comparing
   sounds, then `getChat` for each), changes a chat's mute (`setChatNotificationSettings`, the time left of a limited
   mute turned into its end with the `WallClock`), resets everything (`resetAllNotificationSettings`) and follows
   `updateScopeNotificationSettings` and `updateChatNotificationSettings`. A scope's defaults carry its story
   notifications too (`ScopeNotificationSettings.stories`, `StoryNotifications`: td_api.tl `use_default_mute_stories` and
-  `mute_stories`, and `show_story_poster`), which the private chats' group sets; Pingogram words a story's push as any
+  `mute_stories`, and `show_story_poster`), which the private chats' group sets; BonkiGram words a story's push as any
   push without a text ("New message"), and lists no chat's own story settings yet
   (`getStoryNotificationSettingsExceptions`). Sounds stay with Android: the page opens each scope's channel
-  (`PingogramChannel.of(scope)`) in the system settings. It shares the chat list's
+  (`BonkiGramChannel.of(scope)`) in the system settings. It shares the chat list's
   `NotificationPromptRepository` to ask for the permission while Android still shows its dialog.
 - Reaction notifications (Settings → Notifications → Reactions): `core:domain`'s `ReactionNotificationRepository`
   (`TdlibReactionNotificationRepository`, `core:data`, a `TdlibUpdateCache`: TDLib announces the settings once per
@@ -2094,7 +2094,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   (1.8.70) refuses Telegram's reaction pushes (`REACT_*`, "unsupported"), so no reaction notification reaches
   `NotificationRenderer`: the settings serve the account's other apps until TDLib passes them on.
 - Background delivery depends on the flavor (`PushDelivery`, bound in `app/src/foss` and `app/src/gms` with a
-  `BackgroundConnection` that `PingogramApplication` starts). `foss`: the optional "Keep connected" foreground service
+  `BackgroundConnection` that `BonkiGramApplication` starts). `foss`: the optional "Keep connected" foreground service
   (`KeepConnectedService`, type `specialUse`, its own low-importance "Connection" channel), run by
   `KeepConnectedController` from the setting (`KeepConnectedRepository`, DataStore), any account's login and the app being in
   the foreground, with a boot receiver enabled only while the setting is on
@@ -2109,7 +2109,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
 
 - **In**: `MainActivity`'s `SEND` / `SEND_MULTIPLE` filters (text, images, videos, any files). `:app`'s `shareOf` makes
   an `IncomingShare`: `core:domain`'s `SharedContent` (the text, the files' `content://` URIs, never `file://` ones or
-  Pingogram's own providers, and whether they go as media or documents) and the chat of a Direct Share target
+  BonkiGram's own providers, and whether they go as media or documents) and the chat of a Direct Share target
   (`EXTRA_SHORTCUT_ID`, `NotificationIntents.chatIdOfShortcut`). `MainActivityViewModel.shareToOpen` holds it, like
   `linkToOpen`, until logged in and unlocked (`OpenShareEffect`); a `t.me/share` link (`LinkTarget.MessageDraft`)
   arrives through `openLinkTarget`. In memory only: the files' read grants end with the process.
@@ -2157,13 +2157,13 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   (`updateNewCallSignalingData`) on; it starts (`createCall`), answers (`acceptCall`), ends (`discardCall`) calls and
   sends the engine's data (`sendCallSignalingData`). TDLib does the Diffie-Hellman exchange and gives the key, the
   emojis and the servers in `callStateReady` (`CallConnection`).
-- **Engine**: `:feature:calls`' `CallEngine` (`NtgCallsEngine`: NTgCalls, the AAR `pingogram.ntgcalls` installs) takes
+- **Engine**: `:feature:calls`' `CallEngine` (`NtgCallsEngine`: NTgCalls, the AAR `bonkigram.ntgcalls` installs) takes
   TDLib's key (`skipExchange`), the servers and the other side's library versions, and opens the microphone and the
   speaker through Oboe. Its blocking Java API runs on one thread of its own; its library loads with the first call.
   Video (`docs/adr/0019-video-and-group-calls-scope.md`): it lists the cameras, sends one (`CallSession.setCamera`,
   720p), reports the other side's video (`remoteVideo`) and hands both sides' frames, packed I420, to the
   `VideoFrameSink`s the call screen sets. It receives the other side's video only while there is such a sink.
-- **`CallManager`** (`:feature:calls`, started by `PingogramApplication` through `Calls`, in the background just after
+- **`CallManager`** (`:feature:calls`, started by `BonkiGramApplication` through `Calls`, in the background just after
   TDLib, losing nothing: `CallRepository` keeps every call TDLib announced) is the call's state
   machine: one call at a time (another incoming one is declined), `ActiveCall` as its state (with `CallVideo`: the
   camera sent, front or back, and the other side's video; the camera goes off while held), the engine started once
@@ -2213,7 +2213,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   (`ActiveGroupCall`: joining, connected, reconnecting, ended; muted, may unmute, hand raised, may end): it joins muted
   as the chat's default participant, tells TDLib when the user unmutes, follows an administrator's mute, leaves, ends
   the call for everyone, and answers a stream's requests from TDLib. It shares Telecom (`SystemCallRequest.voiceChat`,
-  `pingogram:chat/<id>`) and the foreground service, and `CallLine` keeps one call at a time across both managers: an
+  `bonkigram:chat/<id>`) and the foreground service, and `CallLine` keeps one call at a time across both managers: an
   incoming one-to-one call during a voice chat is declined.
   Its screen is `GroupCallActivity` (in the call screen's task, not exported) with `GroupCallViewModel` (the voice chat,
   its chat through `GroupCallChats`, the participants named from `UserRepository`, the timer; the microphone's
@@ -2288,7 +2288,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   call's 2 s on screen until the user rates (`CallRepository.rateCall`, `sendCallRating` with `inputCallDiscarded`, in
   the app's scope), declines, or another call starts. `CallViewModel` keeps the ended call on screen while it asks,
   `CallScreen` shows `CallRatingSheet` over it (never in picture-in-picture, which declines it). The engine's log
-  (`sendCallLog`) is not sent: NTgCalls writes none Pingogram could hand over.
+  (`sendCallLog`) is not sent: NTgCalls writes none BonkiGram could hand over.
 - **Recent calls**: `core:domain`'s `CallHistoryRepository` (`TdlibCallHistoryRepository`, `core:data`, no cache) pages
   the call service messages of every private chat (`searchCallMessages`, by TDLib's offset, all or only missed;
   conference call invitations, `messageGroupCall`, among them, `CallHistoryEntry.isGroupCall`),
@@ -2302,7 +2302,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
   camera), whose rows call through `LocalCallStarter` and whose "New group call" opens `GroupCallActivity` with
   `ACTION_START_CONFERENCE`: `GroupCallManager.startConference` without a one-to-one call to continue takes a free line
   (`CallLine.take`), creates the conference call muted and shows it, where "Add people" invites. Settings home
-  and the Contacts tab open it through `core:ui`'s `LocalRecentCallsLauncher`, which `PingogramApp` provides, as
+  and the Contacts tab open it through `core:ui`'s `LocalRecentCallsLauncher`, which `BonkiGramApp` provides, as
   "Send feedback" is opened.
 
 ## Home screen widget
@@ -2337,7 +2337,7 @@ FR-P5 (`docs/adr/0012-camerax-and-zxing-qr-scanner.md`, `docs/adr/0013-deep-link
 - **Accounts** (`docs/adr/0031-multiple-accounts.md`): each widget keeps the account it was placed in, as Telegram's
   widgets do: the shown account's slot goes into its Glance state (`"account"`) the first time it asks for its content.
   A widget whose account leaves the device takes the shown account then (`RecentChatsWidgets.move`).
-- **Content**: `RecentChatsWidgetUpdater` (singleton, started by `PingogramApplication`) follows, for each account the
+- **Content**: `RecentChatsWidgetUpdater` (singleton, started by `BonkiGramApplication`) follows, for each account the
   placed widgets keep (`RecentChatsWidgets.slots`: `GlanceAppWidgetManager` and the widgets' states behind a seam for
   tests), that account's login, its first 10 chats of `chatList(Main)` with its users' names and its locked chats
   (`WidgetAccount`, from `AccountGraphs`; its supergroups say which chats are forums), and the app's
@@ -2388,7 +2388,7 @@ folder.
 
 ## Backup and restore
 
-`REQUIREMENTS.md` FR-X6, `docs/adr/0039-local-backup-and-restore.md`. What Pingogram keeps on the phone only goes into
+`REQUIREMENTS.md` FR-X6, `docs/adr/0039-local-backup-and-restore.md`. What BonkiGram keeps on the phone only goes into
 one file the user puts where they want; nothing is uploaded, no permission is asked, and logs hold nothing of a backup,
 its folder or its password.
 
@@ -2409,14 +2409,14 @@ its folder or its password.
 - **The folder** (`BackupFolderRepository`, `DocumentBackupFolderRepository` on `BackupDocuments`, the Storage Access
   Framework's `DocumentsContract`): the folder picked with `ACTION_OPEN_DOCUMENT_TREE`, its grant kept for good
   (`takePersistableUriPermission`) and its tree URI in `BackupSettingsRepository` (keys under `backup.`, never in a
-  backup); backups are its files ending in ".pgbackup", written as "Pingogram backup YYYY-MM-DD.pgbackup".
+  backup); backups are its files ending in ".pgbackup", written as "BonkiGram backup YYYY-MM-DD.pgbackup".
 - **Automatic backups** (`AutomaticBackupRepository`, `KeystoreAutomaticBackupRepository`): a backup written with a
   password keeps that password's key (with its salt and rounds) in `BackupKeyStore`, `AndroidBackupKeyStore` in
   Android's Keystore (encrypt only; the salt and rounds in a file of `noBackupFilesDir`); the password is never kept.
   An automatic backup is written into the folder with that key, so the same password opens it, then the folder's
   backups but the newest 3 are deleted. How often (`backup.frequency`): Off without a folder, else the user's choice,
   Weekly by default; ready once a folder and a key are kept. `core:notifications`' `AutomaticBackups`, started by
-  `PingogramApplication`, keeps unique periodic work (`AutomaticBackupWorker`, every 1 or 7 days, updated in place so a
+  `BonkiGramApplication`, keeps unique periodic work (`AutomaticBackupWorker`, every 1 or 7 days, updated in place so a
   start does not move its next run) while they are on and ready, and cancels it otherwise; the worker writes only
   while the phone charges or its battery is not low, and else tries again later.
 - **The page** (`feature:settings` `backup/`, `BackupViewModel`, `BackupRoute` from Settings home's "On this phone"):
@@ -2429,7 +2429,7 @@ its folder or its password.
   header once the notification request is answered): the kept folder's newest backup until restored or hidden for it
   (`BackupSettingsRepository.restoreDismissedFor`), or, while no folder is kept, the offer to restore from a file
   from a sign-in until used or hidden (`restorePromptPending`, set through `offerRestorePrompt()` by `core:data`'s
-  `SignInRestoreOffer`, which `PingogramApplication` starts: an account that asked for a login, then ready; an account
+  `SignInRestoreOffer`, which `BonkiGramApplication` starts: an account that asked for a login, then ready; an account
   that starts ready, as after an update, offers nothing); never in the demo. "Restore" and a picked file open
   `BackupRoute(restore)` through `ChatListHeaderActions.openBackup`.
 
@@ -2454,10 +2454,10 @@ these classes, by hand in `:app`'s `AppUpdateModule` with `core:data`'s `AppUpda
 - **The notifications** (`core:notifications`): the download's, in "Transfers", open the Update page
   (`AppUpdateIntents`), which `MainActivity` allows only where the updater is active. After every update, whoever
   installed it, `finishUpdate` takes back "ready to install" and deletes the file. Only after an installation of its own,
-  which Android records as the installer, does `AppUpdatedNotification` say that Pingogram is updated, in a channel "App
+  which Android records as the installer, does `AppUpdatedNotification` say that BonkiGram is updated, in a channel "App
   updates" that is made only then.
 - **The page**: `UpdateViewModel` (`feature:settings`) puts the three together. Other features open it through
-  `LocalUpdateLauncher` (`core:ui`), which is null where Pingogram doesn't update itself.
+  `LocalUpdateLauncher` (`core:ui`), which is null where BonkiGram doesn't update itself.
 - **The daily check and the card** (`feature:chats` `update/`): `UpdatePromptHost` calls `checkIfDue()` whenever the chat
   list shows; there is no worker, alarm or polling. Its card shows after the notification request and the restore card,
   one at a time (`ChatListPrompts`): each waits until the states before it are known and have nothing to show.
@@ -2466,7 +2466,7 @@ these classes, by hand in `:app`'s `AppUpdateModule` with `core:data`'s `AppUpda
 
 `docs/TESTING_GUIDE.md`, `CLAUDE.md` rule 10: nothing leaves the device unless the user shares it.
 
-- `core:data`'s `CrashRecorder`, made and installed by `PingogramApplication` before anything else (Hilt included),
+- `core:data`'s `CrashRecorder`, made and installed by `BonkiGramApplication` before anything else (Hilt included),
   chains Android's default uncaught exception handler: it writes the last crash (time, thread, the exception and its
   causes with redacted messages, at most 40 frames each) to `filesDir/diagnostics/last_crash.txt`, then hands the crash
   on. TDLib logs its errors (verbosity 1) to its rotating file in release builds too (`docs/TDLIB.md`).
@@ -2475,7 +2475,7 @@ these classes, by hand in `:app`'s `AppUpdateModule` with `core:data`'s `AppUpda
   200 lines of TDLib's log, every line through `Redaction` (TDLib's text and name fields, quoted strings, emails,
   tokens, numbers of 7 digits or more).
 - `feature:feedback` (`FeedbackRoute`, pushed above Settings → About, whose row opens it through `core:ui`'s
-  `LocalFeedbackLauncher`, which `PingogramApp` provides) shows the report with the user's description
+  `LocalFeedbackLauncher`, which `BonkiGramApp` provides) shows the report with the user's description
   (`FeedbackViewModel`, the description in saved state), and on request shares its text (`ACTION_SEND`), copies it,
   or opens a new GitHub issue from `.github/ISSUE_TEMPLATE/bug_report.yml` with its fields in the address (at most
   8,000 characters, the log's oldest lines dropped first).
@@ -2489,23 +2489,23 @@ these classes, by hand in `:app`'s `AppUpdateModule` with `core:data`'s `AppUpda
 
 ## Build & modules
 
-- `build-logic/convention` with plugins: `pingogram.android.application`,
-  `pingogram.android.library`, `pingogram.android.feature`, `pingogram.android.compose`,
-  `pingogram.android.hilt`, `pingogram.jvm.library`, `pingogram.android.lint`, `pingogram.ktlint`,
-  `pingogram.kotlin.warnings` (Kotlin warnings as errors, for the modules that apply it),
-  `pingogram.android.licenses` (the open-source licenses list of `:app`), `pingogram.android.gms` (Firebase for
+- `build-logic/convention` with plugins: `bonkigram.android.application`,
+  `bonkigram.android.library`, `bonkigram.android.feature`, `bonkigram.android.compose`,
+  `bonkigram.android.hilt`, `bonkigram.jvm.library`, `bonkigram.android.lint`, `bonkigram.ktlint`,
+  `bonkigram.kotlin.warnings` (Kotlin warnings as errors, for the modules that apply it),
+  `bonkigram.android.licenses` (the open-source licenses list of `:app`), `bonkigram.android.gms` (Firebase for
   `:app`'s `gms` flavor, the `foss` Google-free check),
-  `pingogram.detekt`, `pingogram.tdlib` (the TDLib AAR for `:core:tdlib`, `docs/TDLIB.md`), `pingogram.ntgcalls` (the
+  `bonkigram.detekt`, `bonkigram.tdlib` (the TDLib AAR for `:core:tdlib`, `docs/TDLIB.md`), `bonkigram.ntgcalls` (the
   call engine's AAR for `:feature:calls`). `:app` applies Gradle Play Publisher only for the optional upload to Google
-  Play, when the property `pingogram.play.serviceAccount` is given (`docs/PLAY_STORE.md` §7).
+  Play, when the property `bonkigram.play.serviceAccount` is given (`docs/PLAY_STORE.md` §7).
   `build-logic/detekt-rules` holds our detekt rules (`docs/TESTING.md` lists them).
 - `gradle/libs.versions.toml` is the only place versions live. Compose BOM pins Compose.
 - `secrets.properties` (git-ignored) → `BuildConfig.TELEGRAM_API_ID` (int) /
   `TELEGRAM_API_HASH` (String), parsed and validated in `build-logic` (`TelegramSecrets`, applied
-  by `pingogram.android.application`). CI writes the file from GitHub secrets. A missing file or
+  by `bonkigram.android.application`). CI writes the file from GitHub secrets. A missing file or
   key, a non-integer id or a hash that is not 32 hex characters fails configuration with a
   readable message that names the key but never its value.
-- Open-source licenses (About, FR-S1): `:app` applies `pingogram.android.licenses`, whose task
+- Open-source licenses (About, FR-S1): `:app` applies `bonkigram.android.licenses`, whose task
   `generate<Variant>OpenSourceLicenses` lists each variant's runtime dependencies at build time with
   the licenses of their POMs (parent POMs included, resolved through Gradle's own dependency
   resolution while the configuration cache entry is stored), mapped to SPDX ids (`SpdxLicenses`),
@@ -2518,13 +2518,13 @@ these classes, by hand in `:app`'s `AppUpdateModule` with `core:data`'s `AppUpda
 - Product flavors: `foss` (no Google services) and `gms` (FCM push). GitHub releases ship both, `foss` as the default
   download (`docs/RELEASE.md`). `gms` alone depends on Firebase Cloud Messaging (`gmsImplementation`); `foss` variants
   fail `check<Variant>GoogleFree` (run by `check` and by their builds) if any Firebase or Play services module reaches
-  their runtime classpath. `pingogram.android.gms` applies the Google Services plugin only when the owner's
+  their runtime classpath. `bonkigram.android.gms` applies the Google Services plugin only when the owner's
   git-ignored `app/src/gms/google-services.json` exists; without it, packaging a `gms` variant fails before anything
   runs (`docs/adr/0004-push-delivery.md`, `docs/OWNER_SETUP.md` §8b). Build types: `debug` (suffix `.debug`,
   debuggable, LeakCanary as `debugImplementation`), `release` (R8 full mode, resource shrinking, Baseline Profiles).
-  `check<Variant>NoDebugTools` (`pingogram.android.application`) fails any variant of another build type whose runtime
+  `check<Variant>NoDebugTools` (`bonkigram.android.application`) fails any variant of another build type whose runtime
   classpath has LeakCanary (`docs/PERFORMANCE.md` §9).
-- `checkIconSources` (`pingogram.android.library` and `pingogram.android.application`, run by each module's `check`)
+- `checkIconSources` (`bonkigram.android.library` and `bonkigram.android.application`, run by each module's `check`)
   fails a drawable that is not drawn at Material Symbols' weight (`docs/DESIGN_SYSTEM.md` §8). That is either:
   - a comment citing npm `@material-symbols/svg-*`, whose SVGs are optical size 48;
   - a stroked path in a 24 dp icon whose stroke is not 80 on the 960 grid.
@@ -2533,8 +2533,8 @@ these classes, by hand in `:app`'s `AppUpdateModule` with `core:data`'s `AppUpda
 
 ## Naming conventions
 
-- Packages: `dev.kyralabs.pingogram.<module>.<layer>` e.g. `dev.kyralabs.pingogram.feature.chat.ui`,
-  `dev.kyralabs.pingogram.core.data.repository`.
+- Packages: `dev.bonki.bonkigram.<module>.<layer>` e.g. `dev.bonki.bonkigram.feature.chat.ui`,
+  `dev.bonki.bonkigram.core.data.repository`.
 - Composables: `ChatListScreen`, `ChatListRoute`, `ChatListItem`; previews `ChatListScreenPreview`.
 - ViewModel: `ChatListViewModel`; state `ChatListUiState`; events `ChatListEvent`; effects `ChatListEffect`.
 - Repositories: interface `ChatRepository` in `core:domain`, impl `TdlibChatRepository` in `core:data`.

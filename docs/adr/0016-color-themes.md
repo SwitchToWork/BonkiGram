@@ -22,8 +22,8 @@ Sources: Material 3 "Color roles" and "Dynamic color" (m3.material.io/styles/col
 
 ## Decision
 
-- **Themes** (`core:domain`'s `ThemePalette`, stored by name, unknown names read as Pingogram):
-  - Pingogram: `#2563EB`, the new logo's blue (owner decision 2026-12-08, replacing 2026-10-19's `#2156C4`, the
+- **Themes** (`core:domain`'s `ThemePalette`, stored by name, unknown names read as BonkiGram):
+  - BonkiGram: `#2563EB`, the new logo's blue (owner decision 2026-12-08, replacing 2026-10-19's `#2156C4`, the
     previous icon's blue), **SchemeVibrant** (the owner's choice; TonalSpot greyed the icon's blue).
   - Blue, Teal, Green, Lime, Yellow, Orange, Red, Pink, Purple, Indigo and Brown: the Material Design 500 colors
     (`#2196F3`, `#009688`, `#4CAF50`, `#CDDC39`, `#FFEB3B`, `#FF9800`, `#F44336`, `#E91E63`, `#9C27B0`, `#3F51B5`,
@@ -31,7 +31,7 @@ Sources: Material 3 "Color roles" and "Dynamic color" (m3.material.io/styles/col
     colors, so a basic color sits beside the wallpaper's in the same style.
   - Monochrome: **SchemeMonochrome** (greys; the error role stays red).
 - **No style choice.** Android's wallpaper settings can offer styles (Tonal spot, Vibrant, Expressive, …) for
-  wallpaper colors; Pingogram reads the wallpaper's scheme from Android's color roles and cannot restyle it without a
+  wallpaper colors; BonkiGram reads the wallpaper's scheme from Android's color roles and cannot restyle it without a
   runtime color library. A style choice for the basic colors alone would multiply the choices (13 × 4) for little,
   so each theme has one variant.
 - **Generation**: `tools/theme/generate.mjs` (Node, `@material/material-color-utilities` pinned in its lockfile)

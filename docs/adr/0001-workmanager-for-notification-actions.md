@@ -17,13 +17,13 @@ a service type and the code around it for a task of a second.
 processor `androidx.hilt:hilt-compiler`, 1.4.0, the same `androidxHilt` version as `hilt-lifecycle-viewmodel-compose`).
 `work-testing` is a test-only dependency.
 
-- WorkManager starts on demand: `PingogramApplication` implements `Configuration.Provider` and the manifest removes
+- WorkManager starts on demand: `BonkiGramApplication` implements `Configuration.Provider` and the manifest removes
   `WorkManagerInitializer` from App Startup, so the process start pays nothing for it (`docs/PERFORMANCE.md` §2).
 - Permissions: WorkManager declares `WAKE_LOCK`, `FOREGROUND_SERVICE`, `ACCESS_NETWORK_STATE` and
   `RECEIVE_BOOT_COMPLETED`. Before Android 12 expedited work runs in WorkManager's foreground service, which holds a
   wake lock, so `WAKE_LOCK` and `FOREGROUND_SERVICE` stay, limited to API 30 (`maxSdkVersion`); from Android 12 on it
   runs as an expedited job. `ACCESS_NETWORK_STATE` serves network constraints only (the work has none: TDLib queues
-  requests while offline and sends them once connected, even after a restart), and is declared again for Pingogram's
+  requests while offline and sends them once connected, even after a restart), and is declared again for BonkiGram's
   own use. `RECEIVE_BOOT_COMPLETED` reschedules work after a reboot (WorkManager schedules non-persisted jobs on API
   23+): it stays (owner decision 2026-11-26), as the Daily digest and birthday reminders are work scheduled ahead,
   which would otherwise wait until the app is next opened. `AppManifestTest` pins the result.

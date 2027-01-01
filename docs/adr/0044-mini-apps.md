@@ -7,8 +7,8 @@ Milestone: v2.7.0, platform (owner decision 2026-11-28, `docs/ROADMAP.md`)
 ## Context
 
 A Mini App is a bot's own website that Telegram's apps open inside the app, with a JavaScript bridge that lets the page
-use the app's buttons, theme and a few account actions. Today Pingogram opens none: the menu button, Mini App buttons in
-keyboards and inline results, and the bot profile's "Open app" say in a snackbar that Pingogram cannot open them yet
+use the app's buttons, theme and a few account actions. Today BonkiGram opens none: the menu button, Mini App buttons in
+keyboards and inline results, and the bot profile's "Open app" say in a snackbar that BonkiGram cannot open them yet
 (`docs/DESIGN_SYSTEM.md`, Bot buttons, Bot keyboard, Composer, Bot profile; `ChatEffect.MiniAppsUnsupported`).
 
 ### What TDLib offers (pinned `TdApi`, checked with `javap`; descriptions from `td_api.tl`)
@@ -82,7 +82,7 @@ What TDLib asks of the client:
 Telegram's API terms for clients (https://core.telegram.org/api/terms) say nothing about Mini Apps, web views or
 payments: a client is neither required nor forbidden to offer them. The Mini Apps terms (https://telegram.org/tos/mini-apps)
 are between the user and Telegram, and name Mini App developers as separate "Service Providers"; the Bot Developer
-Terms (https://telegram.org/tos/bot-developers) bind the bots. What applies to Pingogram is TDLib's per-bot data
+Terms (https://telegram.org/tos/bot-developers) bind the bots. What applies to BonkiGram is TDLib's per-bot data
 notice and disclaimer above, and its own rules: no purchases (`REQUIREMENTS.md` §1.2), nothing acting for the user, and
 nothing sent anywhere but Telegram without the user knowing (§5.10, §6.2, `PRIVACY.md`).
 
@@ -102,9 +102,9 @@ Their behavior informs this record; no code is taken from them.
    app" on a bot's profile (where `has_main_web_app`), and `t.me/bot/app` and `?startapp` links, through
    `LinkRepository` as every link (ADR 0013). Not the attachment and side menus (Telegram's advertisers only): a link
    to a bot that wants to be added there opens after TDLib's disclaimer and is added as TDLib describes, with no menu
-   in Pingogram. Not in secret chats (TDLib refuses).
+   in BonkiGram. Not in secret chats (TDLib refuses).
 3. **Before the first open of each bot's Mini App, per account**: a dialog (once, kept on the phone with the account's
-   local data) saying that it is the bot's own website, made by the bot's developer and not by Telegram or Pingogram;
+   local data) saying that it is the bot's own website, made by the bot's developer and not by Telegram or BonkiGram;
    which site it loads (the URL's host); that Telegram gives it the user's name, username, photo, language and
    Telegram id; and that what it does with them is the bot's privacy policy (`privacy_policy_url`, or sending
    `/privacy` to the bot), with Telegram's Mini App terms linked. "Cancel" / "Open". A link's confirmation and write
@@ -117,21 +117,21 @@ Their behavior informs this record; no code is taken from them.
    else asks before closing when the page asked for that, else closes. Closing calls `closeWebApp`. The header and
    background colors a page sets are its data, as a wallpaper's are (ADR 0041), with text colors chosen for contrast;
    `themeParameters` and `theme_changed` come from the app's color roles. The platform name is `android`, which names
-   the system, not the client (Pingogram identifies itself to Telegram in `setTdlibParameters`).
+   the system, not the client (BonkiGram identifies itself to Telegram in `setTdlibParameters`).
 5. **The bridge**: `TelegramWebviewProxy` defined by a document-start script and forwarded to a web message listener;
    events accepted only from the main frame, and only from the launch URL's origin when `require_same_origin`. Pages
    only over HTTPS. A WebView without both features does not open Mini Apps (a snackbar asks to update Android System
    WebView). Event parsing is plain Kotlin in the feature, unit-tested against the documented payloads; the ViewModel
    maps events to a `MiniAppRepository` (`core:domain`, TDLib in `core:data`); composables never call TDLib.
 6. **What it must not allow**:
-   - **Payments**: `web_app_open_invoice` answers `invoice_closed` with `cancelled` and a snackbar that Pingogram does
+   - **Payments**: `web_app_open_invoice` answers `invoice_closed` with `cancelled` and a snackbar that BonkiGram does
      not offer payments; invoice and Stars links the page opens are refused the same way (§1.2).
    - **Files**: no file or content access in the WebView; a page's file input opens Android's Photo Picker where it
      takes only photos or videos, otherwise the document picker (no permission; a file extension in its `accept`, which
      neither filters by, lets the user pick any file), and only the files the user picks reach it. No save dialog. File
      downloads (`checkWebAppFileDownload`) come later.
    - **Location** (owner, 2026-12-02): the WebView's geolocation off; `web_app_request_location` asks the user in
-     Pingogram's dialog, "Allow" or "Don't allow", and both answers are kept per bot and account beside the first-open
+     BonkiGram's dialog, "Allow" or "Don't allow", and both answers are kept per bot and account beside the first-open
      consent (gone at logout), so `location_checked` reports `access_requested` and `access_granted` as they are. A
      dismissal answers no location and keeps nothing; after one, the dialog shows again in that Mini App only for a
      request within 10 s of a tap in the page, otherwise the page hears `available: false` at once. Once the bot has
@@ -145,11 +145,11 @@ Their behavior informs this record; no code is taken from them.
      front: closing it or leaving the app cancels the lookup or the open question, and the page still hears
      `available: false`; a configuration change (rotation, dark mode, resize) cancels nothing. Never continuous, never
      in the background. Camera and microphone requests from the page are refused; the QR scanner popup answers closed.
-   - **Clipboard**: reading always answers empty (Pingogram's bots are not on Telegram's list).
+   - **Clipboard**: reading always answers empty (BonkiGram's bots are not on Telegram's list).
    - **Links**: Telegram links go through `getInternalLinkType` with the Mini App kept open; other links open in the
      browser only after the user tapped in the page, `https` and `http` only.
    - **Acting for the user**: the phone number, write access and a prepared message each wait for the user's tap in
-     Pingogram's own dialog or sheet, and an inline query switch only fills a composer; a page cannot send a message
+     BonkiGram's own dialog or sheet, and an inline query switch only fills a composer; a page cannot send a message
      by itself except the keyboard button's one answer, which Telegram shows as a service message. Write access is the one exception
      (owner, 2026-12-01): where `canBotSendMessages` says the bot can already message the user, the page hears
      "allowed" without a dialog, as nothing changes; where the bot cannot, or the check fails, the user is asked.
@@ -168,19 +168,19 @@ Their behavior informs this record; no code is taken from them.
      one chat of those types in the share sheet's list and taps "Send". One sheet at a time; how it ended answers the
      page: sent, `prepared_message_sent`; dismissed, `prepared_message_failed` with `USER_DECLINED`; a failed read or
      send, Telegram's error text (`MESSAGE_SEND_FAILED` without one) and the error's snackbar on the Mini App; a
-     result Pingogram cannot show yet, the sheet closes at once with nothing sent, `MESSAGE_SEND_FAILED`, and a
-     snackbar says Pingogram can't show this message yet, so the user knows why nothing happened.
+     result BonkiGram cannot show yet, the sheet closes at once with nothing sent, `MESSAGE_SEND_FAILED`, and a
+     snackbar says BonkiGram can't show this message yet, so the user knows why nothing happened.
    - Biometry, device and secure storage, motion sensors, home screen shortcuts, emoji status and sharing to a story
      answer unsupported until each gets its own decision.
 7. **Accounts and storage**: one WebView profile per account (`WebViewFeature.MULTI_PROFILE`), so accounts never share
    a bot's cookies or storage; where profiles are missing, a Mini App's cookies and storage are cleared when it
    closes. Logging out deletes the account's profile; one still in use then, or left by an account that went while
-   Pingogram was not running, is deleted when a Mini App next opens or closes, before a new account in the same slot
+   BonkiGram was not running, is deleted when a Mini App next opens or closes, before a new account in the same slot
    gets one. Nothing of WebView runs as the process starts (smoothness audit 2026-12, P1: profiles were first
    checked at every start, loading WebView on the main thread in every process).
 8. **Privacy**: `PRIVACY.md` and `REQUIREMENTS.md` §6.2 gain that a Mini App, when the user opens one, is the bot's
    website: it loads from the bot's servers and whatever they load, gets the profile data Telegram passes, and sees
-   what the user types into it; Pingogram sends it nothing else and sees nothing of it. The WebView's statistics are
+   what the user types into it; BonkiGram sends it nothing else and sees nothing of it. The WebView's statistics are
    opted out in the manifest (`android.webkit.WebView.MetricsOptOut`). **Safe Browsing stays on** (WebView's
    default): where the phone has Play services, Android checks the addresses a Mini App loads against Google's list by
    sending short hash prefixes of them to Google; without Play services it is inactive. `PRIVACY.md` says so.
@@ -192,7 +192,7 @@ Their behavior informs this record; no code is taken from them.
 
 ## Consequences
 
-- Mini Apps bring third-party web content into Pingogram for the first time; the switch, the per-bot dialog and the
+- Mini Apps bring third-party web content into BonkiGram for the first time; the switch, the per-bot dialog and the
   privacy texts make it the user's choice, bot by bot.
 - A platform `WebView` inside `AndroidView` is an exception to "Compose only": there is no Compose WebView. Everything
   around it is Compose and Material 3 Expressive.

@@ -46,7 +46,7 @@ Existing tests already covered:
 
 | # | Where | Finding | Rule | Fix |
 |---|---|---|---|---|
-| F1 | `PingogramNavigationBar` | The floating bar's tabs took touches over 40 dp of the pill's 56 dp height | 48 dp touch targets | A tab takes touches over the pill's whole height. Its indicator and ripple are drawn inset as before. |
+| F1 | `BonkiGramNavigationBar` | The floating bar's tabs took touches over 40 dp of the pill's 56 dp height | 48 dp touch targets | A tab takes touches over the pill's whole height. Its indicator and ripple are drawn inset as before. |
 | F2 | `ProfileTopBar` (`ProfileSubtitle`) | At 200% font, a long status pushed the "Premium", "Scam" and "Fake" labels out of the row | 200% font without loss | The status ends in an ellipsis and the labels keep their width |
 | F3 | `ContactRow` | The row's description joined its parts with a hard-coded `", "` | `docs/TRANSLATING.md` | `spokenList` |
 | F4 | `ChatBoostScreen` | The level's description: `"$level, $boosts. $next"` | `docs/TRANSLATING.md` | `spokenList` |

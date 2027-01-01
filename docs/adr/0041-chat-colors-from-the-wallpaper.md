@@ -13,7 +13,7 @@ a conversation that takes its colors from its wallpaper, fills the screen with i
 
 Material's own way to derive colors from an image is Material Color Utilities (MCU): quantize the image (Celebi),
 rank the colors (Score), and build a scheme from the chosen seed in HCT. Android does this for the system wallpaper;
-Compose's `dynamicColorScheme` only reads the system's result. Pingogram already ports a small part of MCU
+Compose's `dynamicColorScheme` only reads the system's result. BonkiGram already ports a small part of MCU
 (`Harmonize.kt`: CAM16 and harmonization) and generates its color themes with MCU 0.4.0 at build time
 (`tools/theme/generate.mjs`), with the 2021 color spec.
 
@@ -24,7 +24,7 @@ Compose's `dynamicColorScheme` only reads the system's result. Pingogram already
    theme, 30% to start), Blur (photos), "Choose a photo" and Telegram's wallpapers and patterns as one grid. No
    "Motion" option. "Apply" in the top bar sets the account's wallpaper directly; for a chat it opens a choice of
    "Apply for me" and "Apply for me and <name>", the second locked and disabled without Telegram Premium. The lock
-   only informs: Pingogram shows no purchase flow.
+   only informs: BonkiGram shows no purchase flow.
 2. **Per-chat colors from the wallpaper, no color picker.** A conversation with a wallpaper uses a color scheme made
    from the wallpaper's seed color: bubbles, accents, links, the composer, the send button, the jump-to-bottom button
    and date chips. Everything that belongs to that chat or person uses the same colors, whichever way it is opened:

@@ -5,7 +5,7 @@ Date: 2026-10-20 · Status: accepted
 ## Context
 
 Files the user sends or downloads stop when Android ends the process in the background (`REQUIREMENTS.md` FR-N4):
-TDLib uploads and downloads only while Pingogram runs. Keeping the process needs a foreground service, which Android
+TDLib uploads and downloads only while BonkiGram runs. Keeping the process needs a foreground service, which Android
 14+ types (`dataSync` for transfers), Android 12+ lets start only from the foreground or an exemption, and Android 15+
 limits to 6 hours a day for `dataSync` (`Service.onTimeout`). `docs/PERFORMANCE.md` §6 allows it only while a transfer
 the user started runs, stopped within 5 s of the last one. Most downloads are not the user's: what is on screen, avatars,
@@ -38,7 +38,7 @@ Options considered:
   service's notification by a few seconds, so short transfers show none.
 - Android 16: `NotificationCompat.ProgressStyle`, asking for promotion to a Live Update (`setRequestPromotedOngoing`,
   the percentage as status bar text). Android promotes only apps holding `POST_PROMOTED_NOTIFICATIONS`, a normal
-  permission granted at install, which Pingogram requests (approved by the owner on 2026-10-21); the user can turn Live
+  permission granted at install, which BonkiGram requests (approved by the owner on 2026-10-21); the user can turn Live
   Updates off for the app in Android's settings.
 
 Amendment (2026-11-10, `docs/adr/0036-posting-stories.md`): the stories being posted count too, each one TDLib has not

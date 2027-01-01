@@ -7,7 +7,7 @@ accounts of one person).
 
 ## Context
 
-Pingogram signs in one Telegram account. Telegram's own apps and most other clients let a person keep several accounts
+BonkiGram signs in one Telegram account. Telegram's own apps and most other clients let a person keep several accounts
 (a personal and a work number) in one app and switch between them, with notifications from all of them. It is the
 largest gap the feature audit lists.
 
@@ -36,7 +36,7 @@ What Telegram's Android app does (DrKLO/Telegram, read 2026-10-25):
 - **Switcher**: the side menu on Android. Telegram's iOS app, which has no side menu, switches with a long press on
   the Settings tab and from the list of accounts in Settings.
 
-What Pingogram has today, all written for one account:
+What BonkiGram has today, all written for one account:
 
 - `core:tdlib`: one `DefaultTdlibClient` (`@Singleton`), its directories `filesDir/tdlib` (`tdlib-test` on the test
   DC), its database key in `noBackupFilesDir/tdlib_database_key`, wrapped by one Keystore key.
@@ -54,7 +54,7 @@ What Pingogram has today, all written for one account:
   file with its user id once logged in, its test DC flag and its order. The first slot keeps today's directories and
   key file, so an update moves nothing: `tdlib/` and `tdlib_database_key` for slot 0, `tdlib-1/`,
   `tdlib_database_key_1` (and `tdlib-test-1/`) for the others.
-- **A database key per account**: 32 random bytes each, wrapped by a Keystore key of its own (`pingogram.tdlib.database_key.1`, …), so
+- **A database key per account**: 32 random bytes each, wrapped by a Keystore key of its own (`bonkigram.tdlib.database_key.1`, …), so
   removing an account deletes its key, alias and directories, and a damaged key costs only that account
   (`docs/TDLIB.md`, Database encryption key).
 - **One client per account, all running**: each account's TDLib client starts with the app, so notifications and calls
@@ -73,7 +73,7 @@ What Pingogram has today, all written for one account:
   Switching closes the main graph and opens it again, as a logout does today, so every view model is made again for the
   new account; nothing keeps a reference to the old one's repositories past the switch.
 - **Settings that are the app's, not the account's**, stay singletons: appearance, language, the passcode lock, power
-  saving, automatic download, proxies (TDLib keeps proxies per client: Pingogram sets the same list on every client).
+  saving, automatic download, proxies (TDLib keeps proxies per client: BonkiGram sets the same list on every client).
   Those that are Telegram's (privacy, notification settings, the account's own) are per account already.
 
 ### The switcher
@@ -81,7 +81,7 @@ What Pingogram has today, all written for one account:
 - **Settings home's account card** gets the accounts below it: one segmented row per other account (avatar, name,
   phone, unread count `Badge`), "Add account" (`ic_person_add`) while fewer than the limit are signed in. A tap switches
   (the app shows the chat list of that account, with the shared axis X). The card itself still opens Edit profile.
-- **A long press on the Settings tab** (the floating navigation bar and the rail; Telegram's iOS app, as Pingogram
+- **A long press on the Settings tab** (the floating navigation bar and the rail; Telegram's iOS app, as BonkiGram
   has no side menu, `docs/DESIGN_SYSTEM.md` §6 "Navigation drawer") opens an expressive
   `DropdownMenuPopup` anchored to it: the accounts with their unread counts, the active one checked, and "Add account".
   Screen readers get the same as the tab's custom actions.
@@ -101,7 +101,7 @@ What Pingogram has today, all written for one account:
   one switches to that account first (after the passcode lock), then opens the chat. Telegram links and shares from
   other apps open in the active account.
 - **The notification's account**: with more than one account, each notification and its group summary name the
-  account by its first name in their header (the notification's subtext: "Pingogram • Ada • now"), as Telegram's
+  account by its first name in their header (the notification's subtext: "BonkiGram • Ada • now"), as Telegram's
   Android app does; `MessagingStyle`'s messages keep their senders and texts as they are.
 
 ### Lock, widget, push, logout, limits
@@ -116,7 +116,7 @@ What Pingogram has today, all written for one account:
 - **Logging out of one account**: Settings → Log out acts on the active account; the app switches to another signed-in
   account (or Welcome when none is left) and deletes the slot's directories, key and settings once TDLib closed it.
 - **Limit**: 3 accounts, and a fourth while one of the signed-in accounts has Telegram Premium, as Telegram's app
-  allows. "Add account" is left out at the limit; Pingogram never offers Premium.
+  allows. "Add account" is left out at the limit; BonkiGram never offers Premium.
 - **Calls**: one call at a time across all accounts (`CallLine`): an incoming call on another account while in a call
   is declined, as today's second call is.
 
@@ -139,7 +139,7 @@ What Pingogram has today, all written for one account:
 
 1. Every account's client runs all the time, with "Notifications from all accounts" to show only the active one's.
 2. The switcher on Settings home's account card and on a long press of the Settings tab, as Telegram's iOS app,
-   since Pingogram has no side menu.
+   since BonkiGram has no side menu.
 3. 3 accounts, a fourth while one of them has Telegram Premium.
 4. A group of notification channels per account once there are two, named with the account; the account's first name
    before each notification's text.

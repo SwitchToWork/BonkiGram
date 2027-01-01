@@ -1,4 +1,4 @@
-# 0039 — Backup and restore of what Pingogram keeps on the phone, in a file the user chooses
+# 0039 — Backup and restore of what BonkiGram keeps on the phone, in a file the user chooses
 
 Status: accepted (owner's request; the owner took both recommended choices, 2026-11-17) ·
 Date: 2026-11-17 ·
@@ -6,7 +6,7 @@ Milestone: after `v2.3.0` (`docs/ROADMAP.md`)
 
 ## Context
 
-Much of what users set up in Pingogram never reaches Telegram's servers, so nothing brings it back on a new phone,
+Much of what users set up in BonkiGram never reaches Telegram's servers, so nothing brings it back on a new phone,
 after a reinstall, or after logging out:
 
 - **The settings file** (`SettingsDataStore`, one for the app): appearance, chat list, notifications, Focus profiles
@@ -32,7 +32,7 @@ already writes through the Storage Access Framework (`ChatExportRoute`, `ExportW
 
 ### What a backup is
 
-- One file, `Pingogram backup YYYY-MM-DD.pgbackup`, written into a folder the user picked: a small header (format
+- One file, `BonkiGram backup YYYY-MM-DD.pgbackup`, written into a folder the user picked: a small header (format
   version, app version, date, which sections it holds) and a body of JSON sections, compressed, then encrypted (below).
 - **Sections**:
   - `settings`: every setting of the settings file **except** the passcode (its hash, salt, auto-lock, hide content),
@@ -84,7 +84,7 @@ already writes through the Storage Access Framework (`ChatExportRoute`, `ExportW
 
 ## Consequences
 
-- Users can move what they set up in Pingogram to a new phone, and get it back after logging out, without anything
+- Users can move what they set up in BonkiGram to a new phone, and get it back after logging out, without anything
   leaving the phone except by their own choice of folder.
 - Every new setting must say whether it goes into a backup: the `settings` section lists the keys it holds rather
   than copying the whole file, so a new key stays out until it is added there, with a test that every key of the

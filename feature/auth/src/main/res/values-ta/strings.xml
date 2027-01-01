@@ -8,11 +8,11 @@
     <string name="auth_connection_connecting_to_proxy">ப்ராக்ஸியுடன் இணைகிறது…</string>
     <string name="auth_connection_connecting">இணைகிறது…</string>
     <string name="auth_connection_updating">புதுப்பிக்கிறது…</string>
-    <string name="auth_offline_banner">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். மீண்டும் ஆன்லைனுக்கு வந்ததும் Pingogram தொடரும்.</string>
+    <string name="auth_offline_banner">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். மீண்டும் ஆன்லைனுக்கு வந்ததும் BonkiGram தொடரும்.</string>
     <string name="auth_flood_wait">பல முறை முயற்சித்துவிட்டீர்கள். %1$s கழித்து மீண்டும் முயலலாம்.</string>
     <string name="auth_terms_of_service">சேவை விதிமுறைகள்</string>
     <string name="auth_privacy_policy">தனியுரிமைக் கொள்கை</string>
-    <string name="auth_pingogram_privacy_policy">Pingogram-இன் தனியுரிமைக் கொள்கை</string>
+    <string name="auth_bonkigram_privacy_policy">BonkiGram-இன் தனியுரிமைக் கொள்கை</string>
     <string name="auth_welcome_tagline">உங்கள் Telegram கணக்கு, Material 3 Expressive வடிவில்.</string>
     <string name="auth_welcome_disclaimer">இது அதிகாரப்பூர்வமற்ற கிளையன்ட், Telegram உருவாக்கியது அல்ல.</string>
     <string name="auth_app_language">செயலி மொழி: %1$s</string>
@@ -30,7 +30,7 @@
     <string name="auth_passkey_sign_in">கடவுச்சாவியால் உள்நுழை</string>
     <string name="auth_passkey_note">தனியுரிமை மற்றும் பாதுகாப்பில் நீங்கள் சேர்த்த கடவுச்சாவியைப் பயன்படுத்தும். குறியீடு தேவையில்லை.</string>
     <string name="auth_passkey_not_found">இந்தக் கணக்குக்கான கடவுச்சாவி எதுவும் கிடைக்கவில்லை. உள்நுழைந்த பிறகு தனியுரிமை மற்றும் பாதுகாப்பில் ஒன்றைச் சேர்க்கவும்.</string>
-    <string name="auth_passkey_unavailable">கடவுச்சாவிகள் இன்னும் Pingogram-க்குக் கிடைக்கவில்லை</string>
+    <string name="auth_passkey_unavailable">கடவுச்சாவிகள் இன்னும் BonkiGram-க்குக் கிடைக்கவில்லை</string>
     <string name="auth_passkey_failed">கடவுச்சாவியால் உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="auth_code_title">குறியீட்டை உள்ளிடவும்</string>
     <string name="auth_code_open_fragment">Fragment-ஐத் திற</string>
@@ -45,7 +45,7 @@
     <string name="auth_password_show">கடவுச்சொல்லைக் காட்டு</string>
     <string name="auth_password_hint">குறிப்பு: %1$s</string>
     <string name="auth_forgot_password">கடவுச்சொல்லை மறந்துவிட்டீர்களா?</string>
-    <string name="auth_password_no_recovery_email">இந்தக் கணக்கில் மீட்பு மின்னஞ்சல் இல்லாததால் இங்கே கடவுச்சொல்லை மீட்டமைக்க முடியாது. அதை நினைவுபடுத்திப் பாருங்கள்; குறிப்பு உதவலாம். கணக்கை மீட்டமைக்கும் வசதியை Pingogram வழங்கவில்லை.</string>
+    <string name="auth_password_no_recovery_email">இந்தக் கணக்கில் மீட்பு மின்னஞ்சல் இல்லாததால் இங்கே கடவுச்சொல்லை மீட்டமைக்க முடியாது. அதை நினைவுபடுத்திப் பாருங்கள்; குறிப்பு உதவலாம். கணக்கை மீட்டமைக்கும் வசதியை BonkiGram வழங்கவில்லை.</string>
     <string name="auth_recovery_title">கடவுச்சொல் மீட்பு</string>
     <string name="auth_recovery_description">%1$s முகவரிக்கு மீட்புக் குறியீட்டை மின்னஞ்சலில் அனுப்பியுள்ளோம்.</string>
     <string name="auth_recovery_description_unknown">உங்கள் மீட்பு முகவரிக்கு மீட்புக் குறியீட்டை மின்னஞ்சலில் அனுப்பியுள்ளோம்.</string>
@@ -98,7 +98,7 @@
     <string name="auth_email_reset_check">மீண்டும் சரிபார்</string>
     <string name="auth_premium_title">Telegram Premium தேவை</string>
     <string name="auth_premium_description">Telegram Premium வாங்கிய பிறகுதான் இந்தக் கணக்கில் உள்நுழைய Telegram அனுமதிக்கிறது.</string>
-    <string name="auth_premium_not_offered">Pingogram சந்தாக்களை விற்பதில்லை. Telegram-இன் சொந்தச் செயலிகளில் ஒன்றில் Telegram Premium-ஐ வாங்கிவிட்டு, பிறகு இங்கே உள்நுழையலாம்.</string>
+    <string name="auth_premium_not_offered">BonkiGram சந்தாக்களை விற்பதில்லை. Telegram-இன் சொந்தச் செயலிகளில் ஒன்றில் Telegram Premium-ஐ வாங்கிவிட்டு, பிறகு இங்கே உள்நுழையலாம்.</string>
     <string name="auth_premium_support">வாங்குதல் பற்றிய கேள்விகளா? %1$s முகவரியில் Telegram ஆதரவுக்கு எழுதுங்கள்.</string>
     <string name="auth_premium_contact_support">ஆதரவைத் தொடர்புகொள்</string>
     <string name="auth_premium_change_number">வேறொரு எண்ணைப் பயன்படுத்து</string>

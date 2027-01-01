@@ -6,11 +6,11 @@ Milestone: after `v2.0.0` (`docs/ROADMAP.md`; stories were read only in M6, `doc
 
 ## Context
 
-Pingogram shows stories (the rings above the chat list, the stories viewer) but cannot post one. The owner's design
+BonkiGram shows stories (the rings above the chat list, the stories viewer) but cannot post one. The owner's design
 (Session B, boards 10a–10c) adds posting in three steps:
 
 - **10a, picking**: "New story · 4 selected", an "In this story" strip whose items drag to reorder, "Add more",
-  "Camera", "Next", and the note "Picked with Android's photo picker. Pingogram can only see these 4 items."
+  "Camera", "Next", and the note "Picked with Android's photo picker. BonkiGram can only see these 4 items."
 - **10b, composing**: the item full bleed, a caption with its formatting bar (Aa, bold, italic, link, spoiler), the
   privacy chip (Everyone / Contacts / Close friends / Selected), "Stays for 24 h", "Shown to 14 close friends · 1 of 4
   items", and "Post", which posts every item.
@@ -84,6 +84,6 @@ into 60 s stories posted one after another.
   1. Story editing tools (text, stickers, drawing) in a later PR.
   2. Cutting long videos on the phone at key frames, without encoding again; parts may be a little shorter than 60 s.
   3. The caption only on the first of several items.
-  4. Editing the close friends list stays outside Pingogram for now.
+  4. Editing the close friends list stays outside BonkiGram for now.
   5. At most 10 items per post, the Photo Picker's limit chosen for the strip.
   6. The "Your story" ring always first, with an add badge, as the way into posting.

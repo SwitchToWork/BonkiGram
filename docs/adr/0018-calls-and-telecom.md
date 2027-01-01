@@ -8,7 +8,7 @@ Status: accepted (permissions approved by the owner for calls only, 2026-10-22)
 ringtone and shows over the lock screen, where it can be answered or declined; the system's UI, Bluetooth headsets,
 cars and watches know of it; the audio goes to the earpiece, the speaker, a wired or Bluetooth headset; a phone call
 puts it on hold; the screen turns off at the ear. ADR 0015 chose the engine that moves the audio (NTgCalls); this one
-decides how a call lives in Android around it. Pingogram's `minSdk` is 26.
+decides how a call lives in Android around it. BonkiGram's `minSdk` is 26.
 
 The options for the system's side:
 
@@ -23,9 +23,9 @@ The options for the system's side:
 
 ## Decision
 
-- **Telecom through `core-telecom` 1.0.1** (`TelecomCallSystem`, behind `CallSystem` in `:feature:calls`). Pingogram
+- **Telecom through `core-telecom` 1.0.1** (`TelecomCallSystem`, behind `CallSystem` in `:feature:calls`). BonkiGram
   registers as a self-managed calling app (`MANAGE_OWN_CALLS`, `CAPABILITY_BASELINE`); each call is added with its
-  direction, the other person's name and the address `pingogram:user/<id>`, audio only, `SUPPORTS_SET_INACTIVE` (hold).
+  direction, the other person's name and the address `bonkigram:user/<id>`, audio only, `SUPPORTS_SET_INACTIVE` (hold).
   The audio endpoints Telecom offers are the call screen's routes; Telecom's mute (a headset's button) mutes the
   engine; Telecom's hold (a phone call) pauses the engine and mutes the microphone; answering or ending from a headset,
   a car or a watch answers or ends the call. Where the device has no Telecom (some tablets and Chromebooks, declared
@@ -68,8 +68,8 @@ The options for the system's side:
 
 ## Consequences
 
-- The system's dialer UI, a car's or a watch's show Pingogram's calls with the other person's name, and a phone call
-  puts the Pingogram call on hold instead of playing over it.
+- The system's dialer UI, a car's or a watch's show BonkiGram's calls with the other person's name, and a phone call
+  puts the BonkiGram call on hold instead of playing over it.
 - Calls survive the app being in the background or the screen locked, through the foreground service and Telecom.
 - Calls rated after hanging up (TDLib's `need_rating`) and debug logs sent to Telegram are not offered yet.
 - Devices without Telecom have earpiece and speaker (and on Android 12+ headsets) only, without the system's call UI.

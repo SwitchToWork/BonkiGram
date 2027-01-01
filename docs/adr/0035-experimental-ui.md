@@ -1,8 +1,8 @@
 # 0035 · Experimental UI
 
 Date: 2026-11-07 · Status: accepted by the owner on 2026-11-07 (the brief of that day); the switch was retired on
-2026-11-08, when the owner made the experimental look Pingogram's only look (see "Retired" below). Points marked "Owner decision to
-confirm (2026-11-07)" here and in `docs/DESIGN_SYSTEM.md` §13 are Pingogram's reading where the owner's design shows
+2026-11-08, when the owner made the experimental look BonkiGram's only look (see "Retired" below). Points marked "Owner decision to
+confirm (2026-11-07)" here and in `docs/DESIGN_SYSTEM.md` §13 are BonkiGram's reading where the owner's design shows
 something the owner has not decided; the owner confirmed all of them on 2026-11-16.
 
 ## Context
@@ -57,7 +57,7 @@ An **opt-in switch**, "Experimental UI", off by default, and **one UI with style
 
 ## Retired (2026-11-08)
 
-The owner picked the experimental look: it is Pingogram's only look, with no switch. One pull request removes the switch
+The owner picked the experimental look: it is BonkiGram's only look, with no switch. One pull request removes the switch
 (the Settings row and the labs card, `ExperimentalUiRepository` and its stored key, which is no longer read) and makes
 `LocalExperimentalUi` true everywhere, recording every golden in that look. The standard look's branches then leave
 module by module, and the local with the last of them; `docs/DESIGN_SYSTEM.md` §13 is the spec where it and §1–§12

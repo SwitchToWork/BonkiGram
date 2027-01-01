@@ -1,6 +1,6 @@
 # Samsung Galaxy Store and Huawei AppGallery
 
-What the owner needs to publish Pingogram on Samsung's Galaxy Store and Huawei's AppGallery:
+What the owner needs to publish BonkiGram on Samsung's Galaxy Store and Huawei's AppGallery:
 - which build each store gets;
 - the developer accounts;
 - each store's form answers;
@@ -22,10 +22,10 @@ submitted.
 
 ## 1. Which build each store gets
 
-| Store | Build | File in the release's `pingogram-X.Y.Z-stores` artifact (§6) | Why |
+| Store | Build | File in the release's `bonkigram-X.Y.Z-stores` artifact (§6) | Why |
 |---|---|---|---|
-| Galaxy Store | `gms` | `pingogram-X.Y.Z-galaxy-store.apk` | Samsung phones have Google services, so `gms` gets push notifications through Firebase (`docs/adr/0004-push-delivery.md`). Universal, because the store serves one APK to every phone |
-| AppGallery | `foss` | `pingogram-X.Y.Z-appgallery.apk` | Huawei phones since 2019 have no Google services, so `gms` would get no pushes there. `foss` runs on TDLib's own connection and "Keep connected" (§4.3). An `hms` build with Huawei's push is blocked: Telegram offers third-party apps no way to register Huawei push credentials (`docs/adr/0033-hms-push-for-huawei-phones.md`). AppGallery keeps `foss` until that changes |
+| Galaxy Store | `gms` | `bonkigram-X.Y.Z-galaxy-store.apk` | Samsung phones have Google services, so `gms` gets push notifications through Firebase (`docs/adr/0004-push-delivery.md`). Universal, because the store serves one APK to every phone |
+| AppGallery | `foss` | `bonkigram-X.Y.Z-appgallery.apk` | Huawei phones since 2019 have no Google services, so `gms` would get no pushes there. `foss` runs on TDLib's own connection and "Keep connected" (§4.3). An `hms` build with Huawei's push is blocked: Telegram offers third-party apps no way to register Huawei push credentials (`docs/adr/0033-hms-push-for-huawei-phones.md`). AppGallery keeps `foss` until that changes |
 
 **Never upload an APK of the GitHub release.** Those hold the in-app updater (`docs/RELEASE.md`, "In-app updates"),
 which both stores forbid. It stays off where a store installed the app, but the APK must not hold it at all:
@@ -35,8 +35,8 @@ which both stores forbid. It stays off where a store installed the app, but the 
 So `release.yml` makes the two files above from the app bundles, which never hold the updater. Each is one APK for every
 phone, with all languages and ABIs, and the release fails when one of them holds the updater.
 
-Nor do they send anyone to GitHub for an update: "Check for updates" in About and "Update Pingogram" below a message
-that Pingogram can't show yet are only in builds that hold the updater. So who installs a store's APK by hand, as a
+Nor do they send anyone to GitHub for an update: "Check for updates" in About and "Update BonkiGram" below a message
+that BonkiGram can't show yet are only in builds that hold the updater. So who installs a store's APK by hand, as a
 reviewer may, sees neither. "What's new" and "Source code" in About open GitHub in the browser in every build.
 
 **Every build carries the owner's release key** (`docs/OWNER_SETUP.md` §3), so a phone moves between the stores and
@@ -88,7 +88,7 @@ Registration is free.
    - Developers outside China can register.
    - How long the check takes is **Unconfirmed**: 1–3 working days according to a third-party guide.
 3. **The app.** *AppGallery Connect → My apps → New app*:
-   - platform **Android**, package `dev.kyralabs.pingogram`, default language English;
+   - platform **Android**, package `dev.bonki.bonkigram`, default language English;
    - **leave App Signing off** (§1);
    - **no Push Kit project setup**: there is no `hms` build (ADR 0033).
 
@@ -98,22 +98,22 @@ Most answers are `docs/PLAY_STORE.md`'s; the table says where a store differs.
 
 | Field | Galaxy Store (`gms`) | AppGallery (`foss`) |
 |---|---|---|
-| App name | `Pingogram` (`PLAY_STORE.md` §1, never "Telegram") | `Pingogram`. AppGallery's guidelines also forbid "trademarks, popular app names or aliases" in a name |
+| App name | `BonkiGram` (`PLAY_STORE.md` §1, never "Telegram") | `BonkiGram`. AppGallery's guidelines also forbid "trademarks, popular app names or aliases" in a name |
 | Category | **Social**. Galaxy Store has no Communication category; the category cannot be changed later through its API, and Samsung may reclassify an app | **Unconfirmed**: Huawei's category list could not be read. Choose "Communication" if offered, otherwise "Social" |
 | Age rating | Samsung's own scale (0, 4, 12, 16, 18). Answer as Play's IARC questionnaire (`PLAY_STORE.md` §5: users interact, shares location; nothing else): **12**, matching Play's expected Teen / PEGI 12. **Unconfirmed** whether Samsung uses IARC or wants a certificate; a forum answer calls one optional | Huawei's content-rating questionnaire (*Release app → Version information → Content rating*, 3+, 8+, 12+, 16+, 18+), answered as Play's IARC one. **Unconfirmed** result: 12+ expected, 16+ if the questionnaire treats unmoderated chat so. Answer it again when content changes |
-| Privacy policy | `https://pingogram.kyralabs.dev/privacy/` (`PLAY_STORE.md` §1). Galaxy Store's guide (§3.1.2) asks apps that handle user data to show the policy **in the app** too: see below | the same URL; AppGallery also asks that it can be reached from inside the app: see below |
-| Account deletion | not required by Galaxy Store. Its guide (§3.1.3) asks that the privacy policy say how data is deleted, "for example, upon account deletion", which `PRIVACY.md` does | **required**: apps with accounts must let users deregister "without obstacles" (review guidelines §7). In the app: Settings → Privacy and security → Delete account. AppGallery's optional URL for exercising the user's rights: `https://pingogram.kyralabs.dev/delete-account/` |
-| Child safety standards | no such declaration found in Galaxy Store's guide (**Unconfirmed**). If Seller Portal asks: `https://pingogram.kyralabs.dev/child-safety/`, contact `contact@kyralabs.dev` (`PLAY_STORE.md` §8) | none found in AppGallery's review guidelines (**Unconfirmed**). If asked, the same page and contact |
+| Privacy policy | `https://bonkigram.bonki.dev/privacy/` (`PLAY_STORE.md` §1). Galaxy Store's guide (§3.1.2) asks apps that handle user data to show the policy **in the app** too: see below | the same URL; AppGallery also asks that it can be reached from inside the app: see below |
+| Account deletion | not required by Galaxy Store. Its guide (§3.1.3) asks that the privacy policy say how data is deleted, "for example, upon account deletion", which `PRIVACY.md` does | **required**: apps with accounts must let users deregister "without obstacles" (review guidelines §7). In the app: Settings → Privacy and security → Delete account. AppGallery's optional URL for exercising the user's rights: `https://bonkigram.bonki.dev/delete-account/` |
+| Child safety standards | no such declaration found in Galaxy Store's guide (**Unconfirmed**). If Seller Portal asks: `https://bonkigram.bonki.dev/child-safety/`, contact `contact@bonki.dev` (`PLAY_STORE.md` §8) | none found in AppGallery's review guidelines (**Unconfirmed**). If asked, the same page and contact |
 | Data and privacy declarations | the registration's **Data Safety** tab: answer as `PLAY_STORE.md` §2 (the same `gms` build: everything to Telegram, collected not shared, for app functionality; the FCM token as "Device or other IDs") | no data form like Play's (none found). The privacy policy and the permission descriptions below cover it. The `foss` build sends no push token: nothing goes anywhere but Telegram |
 | Permissions | no declaration form. If **South Korea** is among the countries, the guide (§3.4.3) asks to list the required and optional permissions and why; **Unconfirmed** where Seller Portal asks for it. Use `PLAY_STORE.md` §3's texts | the "Privacy Description" step of an APK with sensitive permissions: one explanation per permission, `PLAY_STORE.md` §3's texts. "Highly sensitive" ones also take a usage scenario and an optional demo video; §3's "Demo video shows" column says what to film. Huawei publishes no list of which they are. `foss` adds the two below, and lacks `gms`' `com.google.android.c2dm.permission.RECEIVE` |
 | Ads | none (`PLAY_STORE.md` §1: sponsored messages are Telegram's) | none |
 | Countries | all except **China**: Telegram is blocked there, and Samsung wants China's MIIT registration data. Choose the countries one by one or as groups | all except **Mainland China** (*Release countries/regions*: leave it unselected). A release there needs a software copyright certificate (Huawei, "Releasing an app") and Telegram is blocked there. Whether an ICP filing would also be needed is **Unconfirmed** (forum only), and moot |
 
 **The policy inside the app.** Both stores ask for the privacy policy to be reachable in the app: Settings → About
-has a "Privacy policy" row, and the Welcome screen links "Pingogram's privacy policy" after Telegram's Terms of Service
+has a "Privacy policy" row, and the Welcome screen links "BonkiGram's privacy policy" after Telegram's Terms of Service
 and Privacy Policy, which signing in accepts. Both open the website's page in the browser.
 
-**Regions in the country picker (AppGallery).** Huawei's review rejected Pingogram under guideline 4.8 because the
+**Regions in the country picker (AppGallery).** Huawei's review rejected BonkiGram under guideline 4.8 because the
 phone number's country picker called places that are regions (Hong Kong, Macau, Taiwan, Puerto Rico, Kosovo)
 "countries". The app says "country or region" there: the field "Country/region", the sheet "Choose a country or
 region", its search "Search countries and regions", and "calling code" rather than "country code" for the "+44". Keep
@@ -136,7 +136,7 @@ Both stores review signed-in apps with a login the developer gives:
 Paste the instructions of `PLAY_STORE.md` §1, "Sign in details", the same for both stores (the demo is in both flavors:
 Galaxy Store reviews `gms`, AppGallery `foss`, `docs/adr/0034-demo-mode-for-store-review.md`):
 
-> Pingogram is a client for Telegram accounts. Signing in needs a Telegram account and a one-time code Telegram sends to its phone, so we can't share credentials. Reviewers with their own Telegram account can sign in with it. To see the app without an account: press and hold the picture at the top of the first screen for a second, then tap Open. The demo shows sample chats stored on the device and does not connect to Telegram. Every screen works in it with sample data, calls included.
+> BonkiGram is a client for Telegram accounts. Signing in needs a Telegram account and a one-time code Telegram sends to its phone, so we can't share credentials. Reviewers with their own Telegram account can sign in with it. To see the app without an account: press and hold the picture at the top of the first screen for a second, then tap Open. The demo shows sample chats stored on the device and does not connect to Telegram. Every screen works in it with sample data, calls included.
 
 The demo is permanent: check before each submission that it still opens (`docs/RELEASE.md`, release checklist), and
 never remove it, move the picture or change the gesture without the owner's decision and these instructions updated in
@@ -146,16 +146,16 @@ the same pull request.
 
 ### 4.1 Galaxy Store (limits in bytes, from its Content Publish API reference)
 
-- **Title** (100): `Pingogram`
+- **Title** (100): `BonkiGram`
 - **Short description** (40): `Fast, private client for Telegram` (33). Play's short description (75) does not fit.
-- **Long description** (4,000): `PLAY_STORE.md` §4's full description as it is (1,551 bytes), the paragraph "Pingogram
+- **Long description** (4,000): `PLAY_STORE.md` §4's full description as it is (1,551 bytes), the paragraph "BonkiGram
   is an unofficial app. It is not affiliated with, endorsed by or sponsored by Telegram…" kept. Galaxy Store's guide
   forbids brand names used "that can mislead users" (§3.2.6); that paragraph is what keeps "Telegram" from misleading.
 - **What's new** (4,000): the version's `CHANGELOG.md` section, shortened as for Play.
 
 ### 4.2 AppGallery (limits in characters, from its review guidelines and Connect API)
 
-- **App name** (30): `Pingogram`
+- **App name** (30): `BonkiGram`
 - **Brief introduction** (80; 25 or fewer recommended): `Fast, private client for Telegram` (33). Play's short
   description (75) fits too, where the shorter one reads cut.
 - **Description** (8,000): `PLAY_STORE.md` §4's full description with the disclaimer, and then §4.3's paragraph.
@@ -168,9 +168,9 @@ background unless the user lets them run, so the description ends with:
 
 ```
 Notifications on Huawei phones
-Pingogram has no push service on phones without Google services. To get new messages while it is closed, turn on
-Settings → Notifications → Keep connected in Pingogram, and let Pingogram run in the background: in the phone's
-Settings → Battery → App launch, find Pingogram, turn off "Manage automatically" and leave Auto-launch, Secondary
+BonkiGram has no push service on phones without Google services. To get new messages while it is closed, turn on
+Settings → Notifications → Keep connected in BonkiGram, and let BonkiGram run in the background: in the phone's
+Settings → Battery → App launch, find BonkiGram, turn off "Manage automatically" and leave Auto-launch, Secondary
 launch and Run in background on. Keep connected shows a notification while it runs and uses some battery.
 ```
 
@@ -201,11 +201,11 @@ store's form needs them.
 ## 6. How a release reaches the stores
 
 **Manual for now.** After `release.yml` publishes the GitHub release, open its run (GitHub → Actions → Release → the
-version's tag), download the artifact `pingogram-X.Y.Z-stores` (kept for 90 days) and unzip it. The stores' two APKs are
+version's tag), download the artifact `bonkigram-X.Y.Z-stores` (kept for 90 days) and unzip it. The stores' two APKs are
 only there: those of the GitHub release are not for them (§1).
-1. **Galaxy Store** (Seller Portal → the app → *Update*): upload `pingogram-X.Y.Z-galaxy-store.apk`, paste "What's
+1. **Galaxy Store** (Seller Portal → the app → *Update*): upload `bonkigram-X.Y.Z-galaxy-store.apk`, paste "What's
    new", submit. Review time is **Unconfirmed**: forum posts quote 2–5 business days and report longer delays.
-2. **AppGallery** (AppGallery Connect → the app → *Version information*): upload `pingogram-X.Y.Z-appgallery.apk`, paste
+2. **AppGallery** (AppGallery Connect → the app → *Version information*): upload `bonkigram-X.Y.Z-appgallery.apk`, paste
    "New features", check the content rating, submit. Review "generally takes 3-5 working days".
 
 Both refuse a version code that is not higher than the last one (AppGallery accepts an equal one only to re-release

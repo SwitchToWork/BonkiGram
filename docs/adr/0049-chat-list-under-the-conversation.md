@@ -65,7 +65,7 @@ What exists today:
      the next channel, the viewer's "Show in chat") stay pushed `ChatRoute` destinations: Back from them goes where the
      user came from, and none has the list below it.
    - A thread or topic opened in the conversation steps inside the pane, as on expanded windows today.
-   - The floating navigation bar hides while the pane covers the list (`PingogramApp` follows the Chats entry's pane
+   - The floating navigation bar hides while the pane covers the list (`BonkiGramApp` follows the Chats entry's pane
      state as it follows the screen entry now).
 
 3. **Back stack, predictive back, restore.**

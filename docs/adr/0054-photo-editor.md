@@ -304,7 +304,7 @@ CHANGELOG, Unreleased, one line per PR a user sees:
 
 ## Consequences
 
-- Pingogram gains its first navigation result (`core:ui`'s `PhotoEditBundle` and key); later results (a picked
+- BonkiGram gains its first navigation result (`core:ui`'s `PhotoEditBundle` and key); later results (a picked
   location, a picked contact) can take the same way.
 - An edited original is at most 4096 px on its longer side; an unedited one is not.
 - The sticker maker's gestures move to a shared file in `feature:media`, unchanged.

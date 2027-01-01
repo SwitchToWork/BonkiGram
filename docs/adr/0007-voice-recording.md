@@ -13,7 +13,7 @@ What the recording has to be:
 
 - **A format Telegram's apps play as a voice note.** Telegram's own voice notes are Ogg Opus (`audio/ogg`). The Bot API
   documents what the servers take as a voice note: "audio must be in an .OGG file encoded with OPUS, or in .MP3
-  format, or in .M4A format" (`sendVoice`, https://core.telegram.org/bots/api#sendvoice). Pingogram's own player
+  format, or in .M4A format" (`sendVoice`, https://core.telegram.org/bots/api#sendvoice). BonkiGram's own player
   (Media3 ExoPlayer) plays both.
 - **Every supported Android version**: `minSdk` 26.
 - **Small and fast**: no native library if the platform can do it (`docs/PERFORMANCE.md` §8, APK budget), nothing

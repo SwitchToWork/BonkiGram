@@ -58,7 +58,7 @@ Options considered:
 - **HTML**: one page with inline CSS (light and dark from the reader's system), no script, nothing loaded from the
   network; user text escaped and in its own direction (`dir="auto"`); links only to the http, https and tg links the
   messages hold, and to the files in `media/`; media not copied is named with why.
-- **JSON** (`"format": "pingogram_chat_export"`, `"version": 1`): `exported_at` (ISO 8601, UTC); `chat` (`id`,
+- **JSON** (`"format": "bonkigram_chat_export"`, `"version": 1`): `exported_at` (ISO 8601, UTC); `chat` (`id`,
   `title`, `type`: `private`, `bot`, `saved_messages`, `group`, `channel`); `message_count`; `messages`, oldest first,
   each with `id`, `date` and `date_unix`, `edited` and `edited_unix` if edited, `from` (`id`, `type` `user` or `chat`,
   `name`; left out for a channel's own posts), `outgoing`, `service` (what a service message reports, in the app's

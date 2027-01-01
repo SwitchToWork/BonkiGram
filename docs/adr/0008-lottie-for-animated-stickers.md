@@ -13,7 +13,7 @@ animating stickers, nothing animating off screen or while the window has no focu
 Options:
 
 - **rlottie** (Samsung's C++ renderer, MIT, which Telegram's own app uses through JNI): the fastest software renderer
-  for this format, but native code. It is not published as an Android artifact; Pingogram would build it with the NDK
+  for this format, but native code. It is not published as an Android artifact; BonkiGram would build it with the NDK
   for three ABIs (16 KB-aligned for arm64 and x86_64), add a JNI layer of its own, and a CI workflow like TDLib's
   (`docs/TDLIB.md`), with the same reproducibility and supply-chain questions. Its size could not be measured here
   without building it.
@@ -30,7 +30,7 @@ Size, measured on the AAR's `classes.jar` (468 KB) with build-tools 36's D8 and 
 | | dex | compressed |
 |---|---|---|
 | D8, nothing shrunk (upper bound) | 351 KB | 156 KB |
-| R8, keeping only the API Pingogram calls (`LottieCompositionFactory.fromJsonInputStreamSync`, `LottieDrawable`) | 144 KB | 76 KB |
+| R8, keeping only the API BonkiGram calls (`LottieCompositionFactory.fromJsonInputStreamSync`, `LottieDrawable`) | 144 KB | 76 KB |
 
 The same in every ABI's APK (no native code), against the 35 MB arm64 budget (`docs/PERFORMANCE.md` §1). AppCompat is
 not counted: it is excluded (below).
@@ -38,7 +38,7 @@ not counted: it is excluded (below).
 ## Decision
 
 - **Lottie for Android 6.7.1**, in `core:ui`, without its AppCompat dependency (`exclude(group = "androidx.appcompat",
-  module = "appcompat")`): only `LottieAnimationView` needs it, which Pingogram never uses (no Views, `CLAUDE.md`
+  module = "appcompat")`): only `LottieAnimationView` needs it, which BonkiGram never uses (no Views, `CLAUDE.md`
   rule 4) and R8 removes. `app/proguard-rules.pro` tells R8 that its superclass is missing on purpose. Lottie's own
   composition cache and network loading are not used.
 - **Behind an interface** (`core:ui` `sticker/StickerAnimation.kt`): `StickerAnimationDecoder` decodes a file into a
