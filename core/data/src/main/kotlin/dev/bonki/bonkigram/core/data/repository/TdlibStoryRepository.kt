@@ -19,6 +19,8 @@ import dev.bonki.bonkigram.core.domain.model.ReactionType
 import dev.bonki.bonkigram.core.domain.model.Story
 import dev.bonki.bonkigram.core.domain.model.StoryList
 import dev.bonki.bonkigram.core.domain.model.StoryViewersPage
+import dev.bonki.bonkigram.core.domain.repository.GhostModeOff
+import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
 import dev.bonki.bonkigram.core.domain.repository.StoryRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
 import kotlinx.collections.immutable.ImmutableList
@@ -33,6 +35,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
@@ -64,6 +67,8 @@ class TdlibStoryRepository
     constructor(
         private val client: TdlibClient,
         @ApplicationScope private val scope: CoroutineScope,
+        // Off where the setting is not wired; the app always has one.
+        private val ghostMode: GhostModeRepository = GhostModeOff,
     ) : StoryRepository,
         TdlibUpdateCache {
         private val store = UpdateStore(client, scope, STORY_UPDATES, StoryState(), ::reduce)
@@ -153,15 +158,25 @@ class TdlibStoryRepository
                 send(client.request(TdApi.GetStory(chatId, storyId, false)).map { it.toStory() })
             }
 
+        /**
+         * Ghost mode (entinyGram FE001): a story opened here is not marked viewed on Telegram, so nothing is told and
+         * the close that goes with it is not sent either.
+         */
         override suspend fun openStory(
             chatId: Long,
             storyId: Int,
-        ): Outcome<Unit> = client.request(TdApi.OpenStory(chatId, storyId)).map {}
+        ): Outcome<Unit> {
+            if (ghostMode.ghostMode.first()) return Outcome.Success(Unit)
+            return client.request(TdApi.OpenStory(chatId, storyId)).map {}
+        }
 
         override suspend fun closeStory(
             chatId: Long,
             storyId: Int,
-        ): Outcome<Unit> = client.request(TdApi.CloseStory(chatId, storyId)).map {}
+        ): Outcome<Unit> {
+            if (ghostMode.ghostMode.first()) return Outcome.Success(Unit)
+            return client.request(TdApi.CloseStory(chatId, storyId)).map {}
+        }
 
         override suspend fun availableReactions(): Outcome<ImmutableList<ReactionType>> =
             client.request(TdApi.GetStoryAvailableReactions(REACTION_ROW_SIZE)).map { available ->
