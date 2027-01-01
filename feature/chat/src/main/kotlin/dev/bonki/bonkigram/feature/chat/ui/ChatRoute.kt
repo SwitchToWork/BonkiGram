@@ -450,7 +450,6 @@ internal fun ConversationRoute(
                             topicAction = topicActions?.action,
                             connection = connectionViewModel.status.collectAsStateWithLifecycle().value,
                             onOpenScheduledMessages = onOpenScheduledMessages?.let { open -> { open(chatId) } },
-                            onOpenDeletedMessages = onOpenDeletedMessages?.let { open -> { open(chatId) } },
                             welcome = welcomeViewModel?.pack?.collectAsStateWithLifecycle()?.value,
                             onWelcomeEvent = onWelcomeEvent,
                             nextChannel = viewModel.nextChannel.collectAsStateWithLifecycle().value,

@@ -97,10 +97,11 @@ private data class UserCache(
     fun applyingLocalPremium(): UserCache {
         val id = myUserId
         val user = id?.let(users::get)
-        return if (id == null || user == null || !localPremium || user.isPremium) {
+        val marked = user?.takeIf { localPremium && !it.isPremium }
+        return if (id == null || marked == null) {
             this
         } else {
-            val premium = user.copy(isPremium = true)
+            val premium = marked.copy(isPremium = true)
             copy(users = users.putting(id, premium), profiles = profiles.putting(id, premium))
         }
     }

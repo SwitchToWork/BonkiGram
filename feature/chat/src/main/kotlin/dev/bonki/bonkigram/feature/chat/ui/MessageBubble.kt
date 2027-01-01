@@ -21,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorProducer
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -693,10 +692,3 @@ private fun Modifier.maxWidthFraction(
         val placeable = measurable.measure(constraints.copy(maxWidth = maxWidth))
         layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
     }
-
-/** How light a message kept as deleted is drawn (entinyGram E053): the bubble's content, its mark and its time. */
-private const val DELETED_ALPHA = 0.6f
-
-/** A message kept as deleted is drawn a little lighter (entinyGram E053): it is not part of the chat any more. */
-private fun Modifier.deletedDim(isDeleted: Boolean): Modifier =
-    if (isDeleted) graphicsLayer { alpha = DELETED_ALPHA } else this
