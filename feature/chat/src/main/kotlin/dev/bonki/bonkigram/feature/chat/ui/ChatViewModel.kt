@@ -56,6 +56,8 @@ import dev.bonki.bonkigram.core.domain.repository.SendAsRepository
 import dev.bonki.bonkigram.core.domain.repository.SharedStorageRepository
 import dev.bonki.bonkigram.core.domain.repository.SponsoredMessageRepository
 import dev.bonki.bonkigram.core.domain.repository.GhostModeOff
+import dev.bonki.bonkigram.core.domain.repository.HideSponsoredRepository
+import dev.bonki.bonkigram.core.domain.repository.HideSponsoredOff
 import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
 import dev.bonki.bonkigram.core.domain.repository.TypingStatusRepository
 import dev.bonki.bonkigram.core.domain.repository.UserRepository
@@ -440,6 +442,7 @@ class ChatViewModel internal constructor(
         pictures: PictureFiles,
         typingStatus: TypingStatusRepository,
         ghostMode: GhostModeRepository = GhostModeOff,
+        hideSponsored: HideSponsoredRepository = HideSponsoredOff,
         @ApplicationScope applicationScope: CoroutineScope,
         @Assisted("messageId") messageId: Long? = null,
         @Assisted("topic") topic: MessageTopic? = null,
@@ -1120,7 +1123,13 @@ class ChatViewModel internal constructor(
         combine(chatSources, messageSources, people, clock.minutes, overlays, stateMapper::state)
             .map { state -> state.copy(transfers = transfers) }
             .combine(playback.state) { state, playback -> state.copy(playback = playback) }
-            .combine(sponsored.state(history)) { state, ads -> state.withSponsored(ads, features.overlays.sponsored) }
+            .combine(sponsored.state(history), hideSponsored.hidden) { state, ads, hidden ->
+                // Hide sponsored messages (entinyGram FE012): the ads stay fetched, none is placed.
+                state.withSponsored(
+                    if (hidden) ads.copy(placed = emptyList()) else ads,
+                    features.overlays.sponsored,
+                )
+            }
             .combine(selection.state(history)) { state, selection -> state.copy(selection = selection) }
             .combine(reporting.sheet) { state, report -> state.copy(report = report) }
             .combine(sendAs.button) { state, sendAs -> state.withSendAs(sendAs) }
