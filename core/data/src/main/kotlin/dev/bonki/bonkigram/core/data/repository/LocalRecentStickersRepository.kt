@@ -101,25 +101,33 @@ private fun Sticker.toJson(): JSONObject =
     }
 
 private fun JSONObject.toSticker(): Sticker? {
-    val file = optJSONObject("file")?.toFile() ?: return null
-    val format = StickerFormat.entries.firstOrNull { it.name == optString("format") } ?: return null
-    val thumb =
-        optJSONObject("thumbnail")?.let { thumb ->
-            val thumbFile = thumb.optJSONObject("file")?.toFile() ?: return@let null
-            val thumbFormat =
-                ThumbnailFormat.entries.firstOrNull { it.name == thumb.optString("format") } ?: return@let null
-            Thumbnail(thumbFormat, thumb.optInt("width"), thumb.optInt("height"), thumbFile)
-        }
-    return Sticker(
-        setId = optLong("setId"),
-        width = optInt("width"),
-        height = optInt("height"),
-        emoji = optString("emoji"),
-        format = format,
-        thumbnail = thumb,
-        file = file,
-        customEmojiId = optLong("customEmojiId"),
-    )
+    val file = optJSONObject("file")?.toFile()
+    val format = StickerFormat.entries.firstOrNull { it.name == optString("format") }
+    return if (file == null || format == null) {
+        null
+    } else {
+        Sticker(
+            setId = optLong("setId"),
+            width = optInt("width"),
+            height = optInt("height"),
+            emoji = optString("emoji"),
+            format = format,
+            thumbnail = optJSONObject("thumbnail")?.toThumbnail(),
+            file = file,
+            customEmojiId = optLong("customEmojiId"),
+        )
+    }
+}
+
+/** The thumbnail [this] describes, or null where it names no file or no format it can read. */
+private fun JSONObject.toThumbnail(): Thumbnail? {
+    val file = optJSONObject("file")?.toFile()
+    val format = ThumbnailFormat.entries.firstOrNull { it.name == optString("format") }
+    return if (file == null || format == null) {
+        null
+    } else {
+        Thumbnail(format, optInt("width"), optInt("height"), file)
+    }
 }
 
 private fun JSONObject.toFile(): FileRef = FileRef(id = optInt("id"), size = optLong("size"))

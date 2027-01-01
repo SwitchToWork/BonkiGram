@@ -95,11 +95,14 @@ private data class UserCache(
      * checks (the account limit, the badge) follow it; Telegram's server-side limits do not.
      */
     fun applyingLocalPremium(): UserCache {
-        val id = myUserId ?: return this
-        val user = users[id] ?: return this
-        if (!localPremium || user.isPremium) return this
-        val premium = user.copy(isPremium = true)
-        return copy(users = users.putting(id, premium), profiles = profiles.putting(id, premium))
+        val id = myUserId
+        val user = id?.let(users::get)
+        return if (id == null || user == null || !localPremium || user.isPremium) {
+            this
+        } else {
+            val premium = user.copy(isPremium = true)
+            copy(users = users.putting(id, premium), profiles = profiles.putting(id, premium))
+        }
     }
 
     fun reduce(update: TdApi.Update): UserCache =

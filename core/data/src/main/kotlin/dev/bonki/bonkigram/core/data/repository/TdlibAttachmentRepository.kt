@@ -92,6 +92,7 @@ class TdlibAttachmentRepository internal constructor(
     // Nothing kept where the local recent stickers are not wired; the app always has one.
     private val recentStickers: RecentStickersRepository = RecentStickersOff,
 ) : AttachmentRepository {
+    @Suppress("LongParameterList") // The attachment senders' own collaborators, passed on to the internal constructor.
     @Inject
     constructor(
         client: TdlibClient,
