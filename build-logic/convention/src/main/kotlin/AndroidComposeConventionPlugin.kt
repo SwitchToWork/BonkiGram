@@ -1,5 +1,5 @@
 import com.android.build.api.dsl.CommonExtension
-import dev.kyralabs.pingogram.buildlogic.libs
+import dev.bonki.bonkigram.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
@@ -9,12 +9,12 @@ import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
 
 /**
- * Apply after `pingogram.android.application` or `pingogram.android.library`.
+ * Apply after `bonkigram.android.application` or `bonkigram.android.library`.
  *
  * The Compose compiler reads the stability configuration in `config/compose/compose_compiler_config.conf`
- * (`docs/PERFORMANCE.md` §4). `-Ppingogram.composeCompilerReports` writes its reports and metrics (which classes are
+ * (`docs/PERFORMANCE.md` §4). `-Pbonkigram.composeCompilerReports` writes its reports and metrics (which classes are
  * stable, which composables skip) to `build/compose-compiler/`, e.g.
- * `./gradlew :feature:chat:compileDebugKotlin -Ppingogram.composeCompilerReports`.
+ * `./gradlew :feature:chat:compileDebugKotlin -Pbonkigram.composeCompilerReports`.
  */
 class AndroidComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -44,6 +44,6 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
     }
 
     private companion object {
-        const val REPORTS_PROPERTY = "pingogram.composeCompilerReports"
+        const val REPORTS_PROPERTY = "bonkigram.composeCompilerReports"
     }
 }

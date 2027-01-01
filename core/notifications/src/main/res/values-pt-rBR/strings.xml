@@ -109,7 +109,7 @@
     <string name="chat_export_notification_cancel">Cancelar</string>
     <string name="chat_export_notification_done">%1$s exportado</string>
     <string name="chat_export_notification_failed">Não foi possível exportar %1$s</string>
-    <string name="chat_export_file_exported_on">Exportado do Pingogram em %1$s</string>
+    <string name="chat_export_file_exported_on">Exportado do BonkiGram em %1$s</string>
     <plurals name="chat_export_file_messages">
         <item quantity="one">%s mensagem</item>
         <item quantity="many">%s mensagens</item>

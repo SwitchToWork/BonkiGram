@@ -1,9 +1,9 @@
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.google.gms.googleservices.GoogleServicesPlugin.GoogleServicesPluginConfig
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
-import dev.kyralabs.pingogram.buildlogic.GoogleFreeCheckTask
-import dev.kyralabs.pingogram.buildlogic.GoogleServices
-import dev.kyralabs.pingogram.buildlogic.moduleIds
+import dev.bonki.bonkigram.buildlogic.GoogleFreeCheckTask
+import dev.bonki.bonkigram.buildlogic.GoogleServices
+import dev.bonki.bonkigram.buildlogic.moduleIds
 import org.gradle.api.GradleException
 import org.gradle.api.Plugin
 import org.gradle.api.Project

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Pingogram</string>
+    <string name="app_name" translatable="false">BonkiGram</string>
 
     <!-- Navigation bar and rail labels -->
     <string name="nav_chats">Chats</string>
@@ -37,8 +37,8 @@
         <item quantity="other">%d mentions</item>
     </plurals>
     <string name="widget_unread_all_read">All read</string>
-    <string name="widget_unread_signed_out">Sign in to Pingogram</string>
-    <string name="widget_unread_locked">Pingogram is locked</string>
+    <string name="widget_unread_signed_out">Sign in to BonkiGram</string>
+    <string name="widget_unread_locked">BonkiGram is locked</string>
     <!-- The Quick compose widget (board 33). -->
     <string name="widget_compose_label">Quick compose</string>
     <string name="widget_compose_description">Start a message or a voice message</string>
@@ -51,7 +51,7 @@
     <string name="widget_conversation_label">Conversation</string>
     <string name="widget_conversation_description">One chat and reply</string>
     <string name="widget_conversation_choose">Choose a chat</string>
-    <string name="widget_conversation_sign_in">Sign in to Pingogram first</string>
+    <string name="widget_conversation_sign_in">Sign in to BonkiGram first</string>
     <string name="widget_conversation_failed">Can\'t update right now</string>
     <string name="widget_conversation_retry">Tap to retry</string>
     <string name="widget_conversation_empty">No messages yet</string>
@@ -74,8 +74,8 @@
     <string name="widget_recent_chats_description">Your latest chats and their unread messages</string>
     <string name="widget_title">Chats</string>
     <string name="widget_new_chat">New chat</string>
-    <string name="widget_signed_out">Sign in to Pingogram to see your chats here</string>
-    <string name="widget_locked">Pingogram is locked. Open it to see your chats.</string>
+    <string name="widget_signed_out">Sign in to BonkiGram to see your chats here</string>
+    <string name="widget_locked">BonkiGram is locked. Open it to see your chats.</string>
     <string name="widget_no_chats">No chats yet</string>
     <!-- In place of a secret chat's last message, which stays off the home screen -->
     <string name="widget_secret_chat">Secret chat</string>
@@ -98,15 +98,15 @@
     <!-- Shown while a link is looked up for longer than a moment, with a button that stops it -->
     <string name="link_opening">Opening link…</string>
     <string name="link_opening_cancel">Cancel</string>
-    <string name="link_not_supported">Pingogram can\'t open this kind of link yet</string>
+    <string name="link_not_supported">BonkiGram can\'t open this kind of link yet</string>
     <!-- A link that cannot open where the app is now (outside the main screens) -->
-    <string name="link_not_yet">Pingogram can\'t open this link yet</string>
+    <string name="link_not_yet">BonkiGram can\'t open this link yet</string>
     <string name="link_open_in_browser">Open in browser</string>
     <string name="link_no_browser">No app on this device opens this link</string>
     <!-- REQUIREMENTS.md FR-X27: the proxy in use stopped connecting; %1$s is the new proxy's name or address. -->
     <string name="proxy_switched">Switched to %1$s</string>
-    <!-- A link with a login code (t.me/login/…): Pingogram never enters it, as someone may be logging in with it -->
-    <string name="link_login_code">Pingogram never uses login codes from links. Don\'t share this code with anyone.</string>
+    <!-- A link with a login code (t.me/login/…): BonkiGram never enters it, as someone may be logging in with it -->
+    <string name="link_login_code">BonkiGram never uses login codes from links. Don\'t share this code with anyone.</string>
     <string name="link_not_found_username">No one has this username</string>
     <string name="link_not_found_phone_number">No one on Telegram can be found by this phone number</string>
     <string name="link_not_found_user_token">This contact link has expired</string>

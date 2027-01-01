@@ -21,8 +21,8 @@
         <item quantity="one">%d Erwähnung</item>
         <item quantity="other">%d Erwähnungen</item>
     </plurals>
-    <string name="widget_unread_signed_out">Bei Pingogram anmelden</string>
-    <string name="widget_unread_locked">Pingogram ist gesperrt</string>
+    <string name="widget_unread_signed_out">Bei BonkiGram anmelden</string>
+    <string name="widget_unread_locked">BonkiGram ist gesperrt</string>
     <string name="widget_compose_new">Neu</string>
     <string name="widget_compose_message">Nachricht</string>
     <string name="widget_compose_new_description">Neue Nachricht</string>

@@ -7,7 +7,7 @@
     <string name="error_not_found">This couldn\'t be found.</string>
     <string name="error_slow_mode_one_at_a_time">Slow mode allows one message at a time.</string>
     <string name="error_already_requested">This was already requested. Please wait.</string>
-    <string name="error_app_update_required">Telegram requires a newer app to log in. Update Pingogram and try again.</string>
+    <string name="error_app_update_required">Telegram requires a newer app to log in. Update BonkiGram and try again.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
     <string name="error_input_rejected">Telegram didn\'t accept this. Check what you entered and try again.</string>
     <!-- Debug builds only: %1$d is TDLib's error code, %2$s its message. -->
@@ -156,7 +156,7 @@
     <string name="preview_unsupported">Unsupported message</string>
     <!-- A rich message (a channel's post with headings and sections) that has no text or media to name it by. -->
     <string name="preview_rich_message">Message</string>
-    <!-- A service message of a kind Pingogram does not describe yet (gifts, payments, forum topics, …). -->
+    <!-- A service message of a kind BonkiGram does not describe yet (gifts, payments, forum topics, …). -->
     <!-- What became of a post a subscriber suggested to a channel through its direct messages. -->
     <string name="preview_suggested_post_approved">Suggested post approved</string>
     <string name="preview_suggested_post_declined">Suggested post declined</string>
@@ -337,7 +337,7 @@
          and when must stay honest: the phone's names and numbers go to Telegram, which finds who uses it. -->
     <string name="contact_sync_rationale_title">Find your contacts on Telegram</string>
     <string name="contact_sync_rationale_what">The names and phone numbers of your phone\'s contacts are sent to Telegram, which finds who of them uses Telegram and adds them to your Telegram contacts. This is Telegram\'s own contact import, the same as in Telegram\'s apps.</string>
-    <string name="contact_sync_rationale_when">Pingogram reads your contacts only when you turn this on, when you open Contacts while it\'s on, and when you tap Sync now. It never reads them in the background, and keeps no copy.</string>
+    <string name="contact_sync_rationale_when">BonkiGram reads your contacts only when you turn this on, when you open Contacts while it\'s on, and when you tap Sync now. It never reads them in the background, and keeps no copy.</string>
     <string name="contact_sync_rationale_off">You can turn it off any time in Settings, Privacy and security. Telegram then deletes the phone numbers it imported. People already in your Telegram contacts stay there.</string>
     <string name="contact_sync_not_now">Not now</string>
     <string name="contact_sync_continue">Continue</string>
@@ -446,7 +446,7 @@
     <!-- A statistics chart for screen readers: a series' name, first, last and highest values. -->
     <string name="chart_series">%1$s: from %2$s to %3$s, highest %4$s</string>
     <!-- Opening the camera app to take a photo for a chat or a story, refused the camera permission. -->
-    <string name="photo_capture_permission_needed">Pingogram needs the camera permission to open your camera app</string>
+    <string name="photo_capture_permission_needed">BonkiGram needs the camera permission to open your camera app</string>
     <!-- The snackbar's action once Android no longer asks for the camera permission: the app's settings page. -->
     <string name="photo_capture_settings">Settings</string>
     <!-- A message reminder's day and time: "Sun, 9:00 AM" (the owner's board 29). -->

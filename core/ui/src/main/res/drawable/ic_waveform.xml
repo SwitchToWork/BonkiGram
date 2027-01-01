@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pingogram's own "voice" symbol: five round-ended bars of uneven height, 2.6 dp wide (Material Symbols draws 2.0),
+<!-- BonkiGram's own "voice" symbol: five round-ended bars of uneven height, 2.6 dp wide (Material Symbols draws 2.0),
      as heavy as the filled send symbol it swaps with on the composer's button (docs/DESIGN_SYSTEM.md §8). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

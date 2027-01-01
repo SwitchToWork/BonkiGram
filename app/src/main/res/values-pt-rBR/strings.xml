@@ -26,8 +26,8 @@
         <item quantity="other">%d menções</item>
     </plurals>
     <string name="widget_unread_all_read">Tudo lido</string>
-    <string name="widget_unread_signed_out">Entre no Pingogram</string>
-    <string name="widget_unread_locked">O Pingogram está bloqueado</string>
+    <string name="widget_unread_signed_out">Entre no BonkiGram</string>
+    <string name="widget_unread_locked">O BonkiGram está bloqueado</string>
     <string name="widget_compose_label">Nova mensagem rápida</string>
     <string name="widget_compose_description">Inicie uma mensagem ou mensagem de voz</string>
     <string name="widget_compose_new">Nova</string>
@@ -38,7 +38,7 @@
     <string name="widget_conversation_label">Conversa</string>
     <string name="widget_conversation_description">Uma conversa e resposta</string>
     <string name="widget_conversation_choose">Escolher uma conversa</string>
-    <string name="widget_conversation_sign_in">Entre primeiro no Pingogram</string>
+    <string name="widget_conversation_sign_in">Entre primeiro no BonkiGram</string>
     <string name="widget_conversation_failed">Não foi possível atualizar agora</string>
     <string name="widget_conversation_retry">Toque para tentar novamente</string>
     <string name="widget_conversation_empty">Ainda não há mensagens</string>
@@ -56,8 +56,8 @@
     <string name="widget_recent_chats_description">Suas conversas mais recentes e as mensagens não lidas</string>
     <string name="widget_title">Conversas</string>
     <string name="widget_new_chat">Nova conversa</string>
-    <string name="widget_signed_out">Entre no Pingogram para ver suas conversas aqui</string>
-    <string name="widget_locked">O Pingogram está bloqueado. Abra o app para ver suas conversas.</string>
+    <string name="widget_signed_out">Entre no BonkiGram para ver suas conversas aqui</string>
+    <string name="widget_locked">O BonkiGram está bloqueado. Abra o app para ver suas conversas.</string>
     <string name="widget_no_chats">Você ainda não tem conversas</string>
     <string name="widget_secret_chat">Conversa secreta</string>
     <string name="widget_preview_sender">%1$s: %2$s</string>
@@ -72,12 +72,12 @@
     <string name="chats_no_chat_selected_body">As mensagens dela aparecem aqui, ao lado das suas conversas.</string>
     <string name="link_opening">Abrindo link…</string>
     <string name="link_opening_cancel">Cancelar</string>
-    <string name="link_not_supported">O Pingogram ainda não consegue abrir esse tipo de link</string>
-    <string name="link_not_yet">O Pingogram ainda não consegue abrir este link</string>
+    <string name="link_not_supported">O BonkiGram ainda não consegue abrir esse tipo de link</string>
+    <string name="link_not_yet">O BonkiGram ainda não consegue abrir este link</string>
     <string name="link_open_in_browser">Abrir no navegador</string>
     <string name="link_no_browser">Nenhum app neste dispositivo abre este link</string>
     <string name="proxy_switched">Alterado para %1$s</string>
-    <string name="link_login_code">O Pingogram nunca usa códigos de login recebidos por links. Não compartilhe este código com ninguém.</string>
+    <string name="link_login_code">O BonkiGram nunca usa códigos de login recebidos por links. Não compartilhe este código com ninguém.</string>
     <string name="link_not_found_username">Ninguém usa este nome de usuário</string>
     <string name="link_not_found_phone_number">Não foi possível encontrar ninguém no Telegram por este número de telefone</string>
     <string name="link_not_found_user_token">Este link de contato expirou</string>

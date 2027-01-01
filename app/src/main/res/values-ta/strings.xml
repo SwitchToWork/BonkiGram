@@ -24,8 +24,8 @@
         <item quantity="other">%d குறிப்பிடல்கள்</item>
     </plurals>
     <string name="widget_unread_all_read">அனைத்தும் படிக்கப்பட்டன</string>
-    <string name="widget_unread_signed_out">Pingogram-இல் உள்நுழையவும்</string>
-    <string name="widget_unread_locked">Pingogram பூட்டப்பட்டுள்ளது</string>
+    <string name="widget_unread_signed_out">BonkiGram-இல் உள்நுழையவும்</string>
+    <string name="widget_unread_locked">BonkiGram பூட்டப்பட்டுள்ளது</string>
     <string name="widget_compose_label">விரைவு எழுது</string>
     <string name="widget_compose_description">செய்தி அல்லது குரல் செய்தியைத் தொடங்கு</string>
     <string name="widget_compose_new">புதியது</string>
@@ -36,7 +36,7 @@
     <string name="widget_conversation_label">உரையாடல்</string>
     <string name="widget_conversation_description">ஓர் அரட்டையும் பதிலும்</string>
     <string name="widget_conversation_choose">ஓர் அரட்டையைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="widget_conversation_sign_in">முதலில் Pingogram-இல் உள்நுழையவும்</string>
+    <string name="widget_conversation_sign_in">முதலில் BonkiGram-இல் உள்நுழையவும்</string>
     <string name="widget_conversation_failed">இப்போது புதுப்பிக்க முடியவில்லை</string>
     <string name="widget_conversation_retry">மீண்டும் முயல தட்டவும்</string>
     <string name="widget_conversation_empty">இன்னும் செய்திகள் இல்லை</string>
@@ -54,8 +54,8 @@
     <string name="widget_recent_chats_description">உங்கள் புதிய அரட்டைகளும் அவற்றின் படிக்காத செய்திகளும்</string>
     <string name="widget_title">அரட்டைகள்</string>
     <string name="widget_new_chat">புதிய அரட்டை</string>
-    <string name="widget_signed_out">உங்கள் அரட்டைகளை இங்கே காண Pingogram-இல் உள்நுழையவும்</string>
-    <string name="widget_locked">Pingogram பூட்டப்பட்டுள்ளது. உங்கள் அரட்டைகளைக் காண அதைத் திறக்கவும்.</string>
+    <string name="widget_signed_out">உங்கள் அரட்டைகளை இங்கே காண BonkiGram-இல் உள்நுழையவும்</string>
+    <string name="widget_locked">BonkiGram பூட்டப்பட்டுள்ளது. உங்கள் அரட்டைகளைக் காண அதைத் திறக்கவும்.</string>
     <string name="widget_no_chats">இன்னும் அரட்டைகள் இல்லை</string>
     <string name="widget_secret_chat">ரகசிய அரட்டை</string>
     <string name="widget_preview_sender">%1$s: %2$s</string>
@@ -69,12 +69,12 @@
     <string name="chats_no_chat_selected_body">அதன் செய்திகள் உங்கள் அரட்டைகளுக்கு அருகில் இங்கே காட்டப்படும்.</string>
     <string name="link_opening">இணைப்பைத் திறக்கிறது…</string>
     <string name="link_opening_cancel">ரத்துசெய்</string>
-    <string name="link_not_supported">இந்த வகை இணைப்பை Pingogram இன்னும் திறக்காது</string>
-    <string name="link_not_yet">இந்த இணைப்பை Pingogram இன்னும் திறக்காது</string>
+    <string name="link_not_supported">இந்த வகை இணைப்பை BonkiGram இன்னும் திறக்காது</string>
+    <string name="link_not_yet">இந்த இணைப்பை BonkiGram இன்னும் திறக்காது</string>
     <string name="link_open_in_browser">உலாவியில் திற</string>
     <string name="link_no_browser">இந்த இணைப்பைத் திறக்கும் செயலி இந்தச் சாதனத்தில் இல்லை</string>
     <string name="proxy_switched">%1$s-க்கு மாறியது</string>
-    <string name="link_login_code">இணைப்புகளிலிருந்து வரும் உள்நுழைவுக் குறியீடுகளை Pingogram ஒருபோதும் பயன்படுத்தாது. இந்தக் குறியீட்டை யாருடனும் பகிர வேண்டாம்.</string>
+    <string name="link_login_code">இணைப்புகளிலிருந்து வரும் உள்நுழைவுக் குறியீடுகளை BonkiGram ஒருபோதும் பயன்படுத்தாது. இந்தக் குறியீட்டை யாருடனும் பகிர வேண்டாம்.</string>
     <string name="link_not_found_username">இந்தப் பயனர்பெயரில் யாரும் இல்லை</string>
     <string name="link_not_found_phone_number">இந்த ஃபோன் எண்ணில் Telegram-இல் யாரையும் கண்டறிய முடியவில்லை</string>
     <string name="link_not_found_user_token">இந்தத் தொடர்பு இணைப்பு காலாவதியாகிவிட்டது</string>

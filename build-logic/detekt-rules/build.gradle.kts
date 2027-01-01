@@ -1,13 +1,13 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
-// Pingogram's own detekt rules, loaded by every module's `detekt` task (pingogram.detekt).
+// BonkiGram's own detekt rules, loaded by every module's `detekt` task (bonkigram.detekt).
 plugins {
     `embedded-kotlin`
     alias(libs.plugins.ktlint)
 }
 
-group = "dev.kyralabs.pingogram.buildlogic"
+group = "dev.bonki.bonkigram.buildlogic"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17

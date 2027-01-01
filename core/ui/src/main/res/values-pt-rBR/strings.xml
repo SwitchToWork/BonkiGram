@@ -5,7 +5,7 @@
     <string name="error_unauthorized">Você saiu da conta. Entre novamente para continuar.</string>
     <string name="error_not_found">Não foi possível encontrar isso.</string>
     <string name="error_already_requested">Isso já foi solicitado. Aguarde.</string>
-    <string name="error_app_update_required">O Telegram exige uma versão mais recente do app para entrar. Atualize o Pingogram e tente novamente.</string>
+    <string name="error_app_update_required">O Telegram exige uma versão mais recente do app para entrar. Atualize o BonkiGram e tente novamente.</string>
     <string name="error_unknown">Algo deu errado. Tente novamente.</string>
     <string name="error_input_rejected">O Telegram não aceitou isso. Confira o que você digitou e tente novamente.</string>
     <string name="error_unknown_details">Algo deu errado (%1$d: %2$s).</string>
@@ -290,7 +290,7 @@
     </plurals>
     <string name="contact_sync_rationale_title">Encontre seus contatos no Telegram</string>
     <string name="contact_sync_rationale_what">Os nomes e números de telefone dos contatos do seu celular são enviados ao Telegram, que identifica quem usa o Telegram e adiciona essas pessoas aos seus contatos do Telegram. Essa é a importação de contatos do próprio Telegram, igual à dos aplicativos do Telegram.</string>
-    <string name="contact_sync_rationale_when">O Pingogram acessa seus contatos somente quando você ativa esta opção, quando abre Contatos com ela ativada e quando toca em Sincronizar agora. Ele nunca acessa seus contatos em segundo plano e não mantém nenhuma cópia.</string>
+    <string name="contact_sync_rationale_when">O BonkiGram acessa seus contatos somente quando você ativa esta opção, quando abre Contatos com ela ativada e quando toca em Sincronizar agora. Ele nunca acessa seus contatos em segundo plano e não mantém nenhuma cópia.</string>
     <string name="contact_sync_rationale_off">Você pode desativar esta opção a qualquer momento em Configurações &gt; Privacidade e Segurança. O Telegram excluirá os números de telefone importados. As pessoas que já estão nos seus contatos do Telegram continuarão lá.</string>
     <string name="contact_sync_not_now">Agora não</string>
     <string name="contact_sync_continue">Continuar</string>
@@ -372,7 +372,7 @@
     <string name="birthday_suggestion_accepted">Adicionado ao seu perfil</string>
     <string name="birthday_suggestion_declined">Recusado</string>
     <string name="chart_series">%1$s: de %2$s a %3$s, máximo de %4$s</string>
-    <string name="photo_capture_permission_needed">O Pingogram precisa da permissão de câmera para abrir o aplicativo da câmera</string>
+    <string name="photo_capture_permission_needed">O BonkiGram precisa da permissão de câmera para abrir o aplicativo da câmera</string>
     <string name="photo_capture_settings">Configurações</string>
     <string name="reminder_label_day_time">%1$s, %2$s</string>
     <string name="reminder_label_today">Hoje</string>

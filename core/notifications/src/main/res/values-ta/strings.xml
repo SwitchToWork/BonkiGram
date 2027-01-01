@@ -97,7 +97,7 @@
     <string name="chat_export_notification_cancel">ரத்துசெய்</string>
     <string name="chat_export_notification_done">%1$s ஏற்றுமதி செய்யப்பட்டது</string>
     <string name="chat_export_notification_failed">%1$s-ஐ ஏற்றுமதி செய்ய முடியவில்லை</string>
-    <string name="chat_export_file_exported_on">%1$s அன்று Pingogram-இலிருந்து ஏற்றுமதி செய்யப்பட்டது</string>
+    <string name="chat_export_file_exported_on">%1$s அன்று BonkiGram-இலிருந்து ஏற்றுமதி செய்யப்பட்டது</string>
     <plurals name="chat_export_file_messages">
         <item quantity="one">%s செய்தி</item>
         <item quantity="other">%s செய்திகள்</item>

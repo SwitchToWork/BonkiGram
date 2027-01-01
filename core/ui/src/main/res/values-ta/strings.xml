@@ -5,7 +5,7 @@
     <string name="error_unauthorized">நீங்கள் வெளியேறிவிட்டீர்கள். தொடர மீண்டும் உள்நுழையவும்.</string>
     <string name="error_not_found">இது கிடைக்கவில்லை.</string>
     <string name="error_already_requested">இது ஏற்கெனவே கோரப்பட்டுள்ளது. காத்திருக்கவும்.</string>
-    <string name="error_app_update_required">உள்நுழைய Telegram-க்கு புதிய செயலி தேவை. Pingogram-ஐப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_app_update_required">உள்நுழைய Telegram-க்கு புதிய செயலி தேவை. BonkiGram-ஐப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_unknown">ஏதோ தவறு நடந்துவிட்டது. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_input_rejected">இதை Telegram ஏற்கவில்லை. நீங்கள் உள்ளிட்டதைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_unknown_details">ஏதோ தவறு நடந்துவிட்டது (%1$d: %2$s).</string>
@@ -275,7 +275,7 @@
     </plurals>
     <string name="contact_sync_rationale_title">உங்கள் தொடர்புகளை Telegram-இல் கண்டறியுங்கள்</string>
     <string name="contact_sync_rationale_what">உங்கள் ஃபோன் தொடர்புகளின் பெயர்களும் ஃபோன் எண்களும் Telegram-க்கு அனுப்பப்படும்; அவர்களில் யார் Telegram பயன்படுத்துகிறார்கள் என்பதை அது கண்டறிந்து உங்கள் Telegram தொடர்புகளில் சேர்க்கும். இது Telegram-இன் சொந்தத் தொடர்பு இறக்குமதி, Telegram செயலிகளில் உள்ளதைப் போலவே.</string>
-    <string name="contact_sync_rationale_when">இதை நீங்கள் ஆன் செய்யும்போதும், ஆன் ஆக இருக்கும்போது தொடர்புகளைத் திறக்கும்போதும், “இப்போதே ஒத்திசை” என்பதைத் தட்டும்போதும் மட்டுமே Pingogram உங்கள் தொடர்புகளைப் படிக்கும். பின்னணியில் ஒருபோதும் படிக்காது, நகலையும் வைத்திருக்காது.</string>
+    <string name="contact_sync_rationale_when">இதை நீங்கள் ஆன் செய்யும்போதும், ஆன் ஆக இருக்கும்போது தொடர்புகளைத் திறக்கும்போதும், “இப்போதே ஒத்திசை” என்பதைத் தட்டும்போதும் மட்டுமே BonkiGram உங்கள் தொடர்புகளைப் படிக்கும். பின்னணியில் ஒருபோதும் படிக்காது, நகலையும் வைத்திருக்காது.</string>
     <string name="contact_sync_rationale_off">அமைப்புகள், தனியுரிமை மற்றும் பாதுகாப்பில் எப்போது வேண்டுமானாலும் இதை ஆஃப் செய்யலாம். அப்போது Telegram இறக்குமதி செய்த ஃபோன் எண்களை நீக்கிவிடும். ஏற்கெனவே உங்கள் Telegram தொடர்புகளில் உள்ளவர்கள் அங்கேயே இருப்பார்கள்.</string>
     <string name="contact_sync_not_now">இப்போது வேண்டாம்</string>
     <string name="contact_sync_continue">தொடர்</string>
@@ -354,7 +354,7 @@
     <string name="birthday_suggestion_accepted">உங்கள் சுயவிவரத்தில் சேர்க்கப்பட்டது</string>
     <string name="birthday_suggestion_declined">நிராகரிக்கப்பட்டது</string>
     <string name="chart_series">%1$s: %2$s முதல் %3$s வரை, அதிகபட்சம் %4$s</string>
-    <string name="photo_capture_permission_needed">உங்கள் கேமரா செயலியைத் திறக்க Pingogram-க்குக் கேமரா அனுமதி தேவை</string>
+    <string name="photo_capture_permission_needed">உங்கள் கேமரா செயலியைத் திறக்க BonkiGram-க்குக் கேமரா அனுமதி தேவை</string>
     <string name="photo_capture_settings">அமைப்புகள்</string>
     <string name="reminder_label_day_time">%1$s, %2$s</string>
     <string name="reminder_label_today">இன்று</string>

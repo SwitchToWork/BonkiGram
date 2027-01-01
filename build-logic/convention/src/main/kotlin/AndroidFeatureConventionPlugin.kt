@@ -1,4 +1,4 @@
-import dev.kyralabs.pingogram.buildlogic.libs
+import dev.bonki.bonkigram.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
@@ -12,10 +12,10 @@ import org.gradle.kotlin.dsl.dependencies
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            apply(plugin = "pingogram.android.library")
-            apply(plugin = "pingogram.android.compose")
-            apply(plugin = "pingogram.android.hilt")
-            apply(plugin = "pingogram.android.roborazzi")
+            apply(plugin = "bonkigram.android.library")
+            apply(plugin = "bonkigram.android.compose")
+            apply(plugin = "bonkigram.android.hilt")
+            apply(plugin = "bonkigram.android.roborazzi")
 
             dependencies {
                 "implementation"(project(":core:domain"))

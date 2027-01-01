@@ -10,7 +10,7 @@
     <application>
         <!-- Android's answers to an installation, and that this app was replaced; both come from Android alone. -->
         <receiver
-            android:name="dev.kyralabs.pingogram.update.AppUpdateReceiver"
+            android:name="dev.bonki.bonkigram.update.AppUpdateReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

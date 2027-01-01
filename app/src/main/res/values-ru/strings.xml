@@ -28,8 +28,8 @@
         <item quantity="other">%d mentions</item>
     </plurals>
     <string name="widget_unread_all_read">Всё прочитано</string>
-    <string name="widget_unread_signed_out">Войти в Pingogram</string>
-    <string name="widget_unread_locked">Pingogram заблокирован</string>
+    <string name="widget_unread_signed_out">Войти в BonkiGram</string>
+    <string name="widget_unread_locked">BonkiGram заблокирован</string>
     <string name="widget_compose_description">Быстро отправьте сообщение или голосовое</string>
     <string name="widget_compose_new">Новый</string>
     <string name="widget_compose_message">Сообщение</string>
@@ -40,7 +40,7 @@
     <string name="widget_conversation_label">Диалог</string>
     <string name="widget_conversation_description">Один чат и ответ</string>
     <string name="widget_conversation_choose">Выберите чат</string>
-    <string name="widget_conversation_sign_in">Сначала войдите в Pingogram</string>
+    <string name="widget_conversation_sign_in">Сначала войдите в BonkiGram</string>
     <string name="widget_conversation_failed">Не получается сейчас обновить</string>
     <string name="widget_conversation_retry">Нажмите чтобы повторить</string>
     <string name="widget_conversation_empty">Пока что нет сообщений</string>
@@ -58,8 +58,8 @@
     <string name="widget_recent_chats_description">Ваши последние чаты и непрочитанные сообщения</string>
     <string name="widget_title">Чаты</string>
     <string name="widget_new_chat">Новый чат</string>
-    <string name="widget_signed_out">Войдите в Pingogram чтобы увидеть ваши чаты тут</string>
-    <string name="widget_locked">Pingogram заблокирован. Откройте его чтобы увидеть свои чаты.</string>
+    <string name="widget_signed_out">Войдите в BonkiGram чтобы увидеть ваши чаты тут</string>
+    <string name="widget_locked">BonkiGram заблокирован. Откройте его чтобы увидеть свои чаты.</string>
     <string name="widget_no_chats">Чатов пока нет</string>
     <string name="widget_secret_chat">Секретный чат</string>
     <string name="widget_preview_sender">%1$s: %2$s</string>
@@ -75,12 +75,12 @@
     <string name="chats_no_chat_selected_body">Сообщения показаны здесь, рядом с вашими чатами.</string>
     <string name="link_opening">Открытие ссылки…</string>
     <string name="link_opening_cancel">Отмена</string>
-    <string name="link_not_supported">Pingogram ещё не может открывать такой тип ссылок</string>
-    <string name="link_not_yet">Pingogram ещё не может открыть данную ссылку</string>
+    <string name="link_not_supported">BonkiGram ещё не может открывать такой тип ссылок</string>
+    <string name="link_not_yet">BonkiGram ещё не может открыть данную ссылку</string>
     <string name="link_open_in_browser">Открыть в браузере</string>
     <string name="link_no_browser">Ни одно приложение на устройстве не открывает данную ссылку</string>
     <string name="proxy_switched">Изменено прокси на %1$s</string>
-    <string name="link_login_code">Pingogram никогда не использует коды из ссылок. Не делитесь этим кодом с кем либо.</string>
+    <string name="link_login_code">BonkiGram никогда не использует коды из ссылок. Не делитесь этим кодом с кем либо.</string>
     <string name="link_not_found_username">Ни у кого нету данного имени пользователя</string>
     <string name="link_not_found_phone_number">Никто не может быть найден по этому номеру телефона</string>
     <string name="link_not_found_user_token">Срок ссылки на контак истёк</string>

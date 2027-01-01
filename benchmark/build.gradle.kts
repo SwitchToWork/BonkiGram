@@ -1,9 +1,9 @@
 // Macrobenchmarks and the Baseline Profile generator for :app (docs/PERFORMANCE.md §9). They need a device:
 // `./gradlew check` only compiles them.
 plugins {
-    alias(libs.plugins.pingogram.android.test)
+    alias(libs.plugins.bonkigram.android.test)
     alias(libs.plugins.androidx.baselineprofile)
-    alias(libs.plugins.pingogram.kotlin.warnings)
+    alias(libs.plugins.bonkigram.kotlin.warnings)
 }
 
 android {

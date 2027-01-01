@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.ktlint)
 }
 
-group = "dev.kyralabs.pingogram.buildlogic"
+group = "dev.bonki.bonkigram.buildlogic"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -60,71 +60,71 @@ val Provider<PluginDependency>.pluginId: String get() = get().pluginId
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = libs.plugins.pingogram.android.application.pluginId
+            id = libs.plugins.bonkigram.android.application.pluginId
             implementationClass = "AndroidApplicationConventionPlugin"
         }
         register("androidCompose") {
-            id = libs.plugins.pingogram.android.compose.pluginId
+            id = libs.plugins.bonkigram.android.compose.pluginId
             implementationClass = "AndroidComposeConventionPlugin"
         }
         register("androidFeature") {
-            id = libs.plugins.pingogram.android.feature.pluginId
+            id = libs.plugins.bonkigram.android.feature.pluginId
             implementationClass = "AndroidFeatureConventionPlugin"
         }
         register("androidGms") {
-            id = libs.plugins.pingogram.android.gms.pluginId
+            id = libs.plugins.bonkigram.android.gms.pluginId
             implementationClass = "AndroidGmsConventionPlugin"
         }
         register("androidLocales") {
-            id = libs.plugins.pingogram.android.locales.pluginId
+            id = libs.plugins.bonkigram.android.locales.pluginId
             implementationClass = "AndroidLocalesConventionPlugin"
         }
         register("androidHilt") {
-            id = libs.plugins.pingogram.android.hilt.pluginId
+            id = libs.plugins.bonkigram.android.hilt.pluginId
             implementationClass = "AndroidHiltConventionPlugin"
         }
         register("androidLibrary") {
-            id = libs.plugins.pingogram.android.library.pluginId
+            id = libs.plugins.bonkigram.android.library.pluginId
             implementationClass = "AndroidLibraryConventionPlugin"
         }
         register("androidLicenses") {
-            id = libs.plugins.pingogram.android.licenses.pluginId
+            id = libs.plugins.bonkigram.android.licenses.pluginId
             implementationClass = "AndroidLicensesConventionPlugin"
         }
         register("androidLint") {
-            id = libs.plugins.pingogram.android.lint.pluginId
+            id = libs.plugins.bonkigram.android.lint.pluginId
             implementationClass = "AndroidLintConventionPlugin"
         }
         register("androidRoborazzi") {
-            id = libs.plugins.pingogram.android.roborazzi.pluginId
+            id = libs.plugins.bonkigram.android.roborazzi.pluginId
             implementationClass = "AndroidRoborazziConventionPlugin"
         }
         register("androidTest") {
-            id = libs.plugins.pingogram.android.test.pluginId
+            id = libs.plugins.bonkigram.android.test.pluginId
             implementationClass = "AndroidTestConventionPlugin"
         }
         register("detekt") {
-            id = libs.plugins.pingogram.detekt.pluginId
+            id = libs.plugins.bonkigram.detekt.pluginId
             implementationClass = "DetektConventionPlugin"
         }
         register("jvmLibrary") {
-            id = libs.plugins.pingogram.jvm.library.pluginId
+            id = libs.plugins.bonkigram.jvm.library.pluginId
             implementationClass = "JvmLibraryConventionPlugin"
         }
         register("kotlinWarnings") {
-            id = libs.plugins.pingogram.kotlin.warnings.pluginId
+            id = libs.plugins.bonkigram.kotlin.warnings.pluginId
             implementationClass = "KotlinWarningsConventionPlugin"
         }
         register("ktlint") {
-            id = libs.plugins.pingogram.ktlint.pluginId
+            id = libs.plugins.bonkigram.ktlint.pluginId
             implementationClass = "KtlintConventionPlugin"
         }
         register("tdlib") {
-            id = libs.plugins.pingogram.tdlib.pluginId
+            id = libs.plugins.bonkigram.tdlib.pluginId
             implementationClass = "TdlibConventionPlugin"
         }
         register("ntgcalls") {
-            id = libs.plugins.pingogram.ntgcalls.pluginId
+            id = libs.plugins.bonkigram.ntgcalls.pluginId
             implementationClass = "NtgcallsConventionPlugin"
         }
     }

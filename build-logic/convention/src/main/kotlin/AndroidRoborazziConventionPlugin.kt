@@ -2,10 +2,10 @@ import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.variant.AndroidComponentsExtension
 import com.android.build.api.variant.HasHostTests
 import com.android.build.api.variant.HostTestBuilder
-import dev.kyralabs.pingogram.buildlogic.PingogramAndroid
-import dev.kyralabs.pingogram.buildlogic.PruneStaleGoldens
-import dev.kyralabs.pingogram.buildlogic.RobolectricConfigTask
-import dev.kyralabs.pingogram.buildlogic.libs
+import dev.bonki.bonkigram.buildlogic.BonkiGramAndroid
+import dev.bonki.bonkigram.buildlogic.PruneStaleGoldens
+import dev.bonki.bonkigram.buildlogic.RobolectricConfigTask
+import dev.bonki.bonkigram.buildlogic.libs
 import io.github.takahirom.roborazzi.RoborazziExtension
 import io.github.takahirom.roborazzi.RoborazziPlugin
 import org.gradle.api.Plugin
@@ -19,7 +19,7 @@ import org.gradle.kotlin.dsl.withType
 
 /**
  * Roborazzi screenshot tests of Compose UI on Robolectric (`docs/TESTING.md`). Apply after
- * `pingogram.android.compose`.
+ * `bonkigram.android.compose`.
  *
  * Goldens live in `src/test/snapshots`. `check` compares against them through `verifyRoborazziDebug`
  * (`verifyRoborazzi<Flavor>Debug` for each flavor of `:app`); `recordRoborazziDebug` (`:app:recordRoborazziFossDebug`)
@@ -44,15 +44,15 @@ class AndroidRoborazziConventionPlugin : Plugin<Project> {
                 doFirst(PruneStaleGoldens(inputDir, outputDir))
             }
 
-            // `-Ppingogram.jfr=<directory>` records every test JVM with Java Flight Recorder, sampling every
+            // `-Pbonkigram.jfr=<directory>` records every test JVM with Java Flight Recorder, sampling every
             // millisecond with deep stacks (`docs/PERFORMANCE.md` §9), for profiling frames on the JVM.
-            val flightRecordings = providers.gradleProperty("pingogram.jfr").orNull
-            // `-Ppingogram.scrollCost` runs the scroll cost measurements (`*ScrollCostTest`), which skip otherwise.
-            val scrollCost = providers.gradleProperty("pingogram.scrollCost").isPresent
+            val flightRecordings = providers.gradleProperty("bonkigram.jfr").orNull
+            // `-Pbonkigram.scrollCost` runs the scroll cost measurements (`*ScrollCostTest`), which skip otherwise.
+            val scrollCost = providers.gradleProperty("bonkigram.scrollCost").isPresent
             extensions.getByType<CommonExtension>().testOptions.unitTests.apply {
                 isIncludeAndroidResources = true
                 all {
-                    if (scrollCost) it.systemProperty("pingogram.scrollCost", "true")
+                    if (scrollCost) it.systemProperty("bonkigram.scrollCost", "true")
                     if (flightRecordings != null) {
                         it.jvmArgs(
                             "-XX:FlightRecorderOptions:stackdepth=2048",
@@ -71,7 +71,7 @@ class AndroidRoborazziConventionPlugin : Plugin<Project> {
                 }
             }
 
-            // Default Robolectric SDK for every unit test of the variant (see PingogramAndroid.ROBOLECTRIC_SDK).
+            // Default Robolectric SDK for every unit test of the variant (see BonkiGramAndroid.ROBOLECTRIC_SDK).
             extensions.getByType(AndroidComponentsExtension::class.java).onVariants { variant ->
                 val unitTest =
                     (variant as? HasHostTests)?.hostTests?.get(HostTestBuilder.UNIT_TEST_TYPE) ?: return@onVariants
@@ -83,7 +83,7 @@ class AndroidRoborazziConventionPlugin : Plugin<Project> {
                 }
                 val robolectricConfig =
                     tasks.register<RobolectricConfigTask>("generate${variantName}RobolectricConfig") {
-                        sdk.set(PingogramAndroid.ROBOLECTRIC_SDK)
+                        sdk.set(BonkiGramAndroid.ROBOLECTRIC_SDK)
                     }
                 unitTest.sources.resources?.addGeneratedSourceDirectory(
                     robolectricConfig,

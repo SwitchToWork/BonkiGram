@@ -1,7 +1,7 @@
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.dsl.Lint
-import dev.kyralabs.pingogram.buildlogic.registerPluralNumbersCheck
+import dev.bonki.bonkigram.buildlogic.registerPluralNumbersCheck
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
@@ -62,7 +62,7 @@ private fun Lint.configure() {
             // AGP 9.5's lint cannot load the lint checks some AndroidX libraries bundle, built against an older
             // lint API: androidx.lifecycle:lifecycle-runtime 2.11.0's LifecycleRuntimeIssueRegistry ("Library lint
             // checks reference invalid APIs; these checks will be skipped!"). It reports that as a warning about
-            // the library, which nothing in Pingogram can fix, and skips those checks either way; 2.11.0 is
+            // the library, which nothing in BonkiGram can fix, and skips those checks either way; 2.11.0 is
             // Lifecycle's newest stable release (2026-11-16). Remove once a stable Lifecycle ships checks AGP's lint
             // loads.
             "ObsoleteLintCustomCheck",

@@ -1,4 +1,4 @@
-Pingogram illustration system, final (50 illustrations: 01-48, with 10a/10b/10c)
+BonkiGram illustration system, final (50 illustrations: 01-48, with 10a/10b/10c)
 
 Sizes  240 x 180: most empty states (16 px margin)
        320 x 200: s09, s10a, s10b, s10c (16 px margin)
@@ -16,7 +16,7 @@ svg/            One static SVG per scene = the still frame = the reduced-motion 
   *-opacity     A resting fillAlpha/strokeAlpha (e.g. faded speed lines in s05).
   anim-* groups Animated groups; data-pivot = pivotX,pivotY in viewport units.
                 Paths inside are named group/part (anim-speed/line-1) for alpha tracks.
-  anim-dart     The Pingogram mark (one path, anim-dart/body; no crease). Pivot = the mark's
+  anim-dart     The BonkiGram mark (one path, anim-dart/body; no crease). Pivot = the mark's
                 area centroid, except s06 (its tip, where it touches the wall) and s16 (the
                 clock hub it turns on).
   fill-rule     Rings with holes are an outer shape plus a reversed inner one (nonZero works):
@@ -38,7 +38,7 @@ RTL             Ship with autoMirror on; no second drawing.
 
 App code       The app draws these files through generated Kotlin (docs/adr/0046-illustrations.md):
                  python3 tools/illustrations/generate.py
-               rewrites core/ui/src/main/kotlin/dev/kyralabs/pingogram/core/ui/illustration/Illustrations.kt
+               rewrites core/ui/src/main/kotlin/dev/bonki/bonkigram/core/ui/illustration/Illustrations.kt
                from every SVG, motion-spec.json and this file's autoMirror line (Python 3, no packages).
                Run it after changing any of them and commit both; core:ui's IllustrationSourcesTest fails
                while the generated file is stale. The script stops, naming the scene and the string, on

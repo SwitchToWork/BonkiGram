@@ -8,7 +8,7 @@
     <!-- The info button of a sponsored message's card, for screen readers, and the title of the sheet it opens. -->
     <string name="sponsored_about">About this ad</string>
     <string name="sponsored_about_recommended">About this recommendation</string>
-    <string name="sponsored_about_text">Telegram shows sponsored messages in some channels and bots. Pingogram shows them as Telegram sends them: it does not choose or change them.</string>
+    <string name="sponsored_about_text">Telegram shows sponsored messages in some channels and bots. BonkiGram shows them as Telegram sends them: it does not choose or change them.</string>
     <!-- Above who placed the ad (legal information from Telegram). -->
     <string name="sponsored_advertiser">Advertiser</string>
     <!-- Above more information Telegram gives about the ad. -->
@@ -20,7 +20,7 @@
     <string name="sponsored_ads_hidden">Sponsored messages are hidden</string>
     <string name="sponsored_premium_required">Only Telegram Premium subscribers can hide ads</string>
     <string name="sponsored_report_failed">The ad couldn\'t be reported</string>
-    <!-- Information only: Pingogram never offers or links to Telegram Premium. -->
+    <!-- Information only: BonkiGram never offers or links to Telegram Premium. -->
     <string name="sponsored_premium_note">Telegram Premium subscribers can turn sponsored messages off.</string>
     <string name="sponsored_no_app">No app can open this link</string>
 </resources>

@@ -1,22 +1,22 @@
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
-import dev.kyralabs.pingogram.buildlogic.GenerateLocaleConfigTask
-import dev.kyralabs.pingogram.buildlogic.ShippedLanguagesSource
-import dev.kyralabs.pingogram.buildlogic.TranslationCoverageTask
-import dev.kyralabs.pingogram.buildlogic.Translations
+import dev.bonki.bonkigram.buildlogic.GenerateLocaleConfigTask
+import dev.bonki.bonkigram.buildlogic.ShippedLanguagesSource
+import dev.bonki.bonkigram.buildlogic.TranslationCoverageTask
+import dev.bonki.bonkigram.buildlogic.Translations
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.register
 
 /**
- * `:app` only: the languages Pingogram ships, from the translations themselves (`docs/TRANSLATING.md`). English and
+ * `:app` only: the languages BonkiGram ships, from the translations themselves (`docs/TRANSLATING.md`). English and
  * every language at least [Translations.SHIP_THRESHOLD] translated across all modules' `strings.xml`:
  *
  * - `generate<Variant>LocaleConfig` writes them as the generated resource `xml/locales_config.xml`, which the manifest
  *   names (`android:localeConfig`, Android 13+'s app languages) and Settings → Language reads on every version;
  * - `androidResources.localeFilters` packages only their resources, the libraries' included, so no screen mixes in a
- *   language Pingogram does not ship; plus the pseudo-locales `en-XA` (long text) and `ar-XB` (right to left), which
+ *   language BonkiGram does not ship; plus the pseudo-locales `en-XA` (long text) and `ar-XB` (right to left), which
  *   debug builds generate (`isPseudoLocalesEnabled`) for layout checks and goldens;
  * - `translationCoverage` prints each language's share.
  *

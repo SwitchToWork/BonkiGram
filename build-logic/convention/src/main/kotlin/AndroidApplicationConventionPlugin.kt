@@ -3,16 +3,16 @@ import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.android.build.api.variant.ApplicationVariant
 import com.android.build.api.variant.FilterConfiguration
-import dev.kyralabs.pingogram.buildlogic.ApkSizeCheckTask
-import dev.kyralabs.pingogram.buildlogic.PingogramAndroid
-import dev.kyralabs.pingogram.buildlogic.PingogramVersion
-import dev.kyralabs.pingogram.buildlogic.ReleaseSigning
-import dev.kyralabs.pingogram.buildlogic.SelfUpdate
-import dev.kyralabs.pingogram.buildlogic.TelegramSecrets
-import dev.kyralabs.pingogram.buildlogic.configureKotlinAndroid
-import dev.kyralabs.pingogram.buildlogic.configureSelfUpdate
-import dev.kyralabs.pingogram.buildlogic.registerDebugOnlyChecks
-import dev.kyralabs.pingogram.buildlogic.registerIconSourcesCheck
+import dev.bonki.bonkigram.buildlogic.ApkSizeCheckTask
+import dev.bonki.bonkigram.buildlogic.BonkiGramAndroid
+import dev.bonki.bonkigram.buildlogic.BonkiGramVersion
+import dev.bonki.bonkigram.buildlogic.ReleaseSigning
+import dev.bonki.bonkigram.buildlogic.SelfUpdate
+import dev.bonki.bonkigram.buildlogic.TelegramSecrets
+import dev.bonki.bonkigram.buildlogic.configureKotlinAndroid
+import dev.bonki.bonkigram.buildlogic.configureSelfUpdate
+import dev.bonki.bonkigram.buildlogic.registerDebugOnlyChecks
+import dev.bonki.bonkigram.buildlogic.registerIconSourcesCheck
 import org.gradle.api.GradleException
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -24,18 +24,18 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             apply(plugin = "com.android.application")
-            apply(plugin = "pingogram.android.lint")
-            apply(plugin = "pingogram.detekt")
-            apply(plugin = "pingogram.ktlint")
+            apply(plugin = "bonkigram.android.lint")
+            apply(plugin = "bonkigram.detekt")
+            apply(plugin = "bonkigram.ktlint")
 
-            val version = PingogramVersion.parse(providers.gradleProperty("version").orNull)
+            val version = BonkiGramVersion.parse(providers.gradleProperty("version").orNull)
             val secrets = TelegramSecrets.parse(rootFileText(TelegramSecrets.FILE_NAME))
 
             extensions.configure<ApplicationExtension> {
                 configureKotlinAndroid(this)
                 buildFeatures.buildConfig = true
                 defaultConfig {
-                    targetSdk = PingogramAndroid.TARGET_SDK
+                    targetSdk = BonkiGramAndroid.TARGET_SDK
                     versionName = version.name
                     versionCode = version.versionCode()
                     buildConfigField("int", TelegramSecrets.API_ID, secrets.apiId.toString())
@@ -50,7 +50,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     isEnable = !requestsBundle()
                     reset()
                     include(
-                        *PingogramVersion.ABI_INDEX.keys
+                        *BonkiGramVersion.ABI_INDEX.keys
                             .filterNotNull()
                             .toTypedArray(),
                     )
@@ -118,7 +118,7 @@ private fun Project.registerApkSizeCheck(variant: ApplicationVariant) {
 /**
  * Debug builds use the committed `app/debug.keystore` so every contributor gets the same signature;
  * release builds use [ReleaseSigning] or, when it is not configured, fail before any task runs, unless the build asks
- * for unsigned release APKs with `-Ppingogram.unsignedRelease=true`.
+ * for unsigned release APKs with `-Pbonkigram.unsignedRelease=true`.
  */
 private fun Project.configureSigning(android: ApplicationExtension) {
     android.signingConfigs.getByName("debug") {
@@ -182,7 +182,7 @@ private fun Project.failReleasePackaging(message: String) {
 }
 
 /** The Gradle property that lets release variants package without a signing config: unsigned APKs. */
-private const val UNSIGNED_RELEASE_PROPERTY = "pingogram.unsignedRelease"
+private const val UNSIGNED_RELEASE_PROPERTY = "bonkigram.unsignedRelease"
 
 private fun Project.asksForUnsignedRelease(): Boolean =
     providers.gradleProperty(UNSIGNED_RELEASE_PROPERTY).orNull == "true"

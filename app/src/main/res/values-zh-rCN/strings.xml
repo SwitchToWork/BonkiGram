@@ -21,8 +21,8 @@
         <item quantity="other">%d次提及</item>
     </plurals>
     <string name="widget_unread_all_read">全部已读</string>
-    <string name="widget_unread_signed_out">登录 Pingogram</string>
-    <string name="widget_unread_locked">Pingogram 已锁定</string>
+    <string name="widget_unread_signed_out">登录 BonkiGram</string>
+    <string name="widget_unread_locked">BonkiGram 已锁定</string>
     <string name="widget_compose_label">快速排版</string>
     <string name="widget_compose_description">开始一条消息或一条语音消息</string>
     <string name="widget_compose_message">信息</string>
@@ -32,7 +32,7 @@
     <string name="widget_conversation_label">对话</string>
     <string name="widget_conversation_description">一次聊天和回复</string>
     <string name="widget_conversation_choose">选择一个聊天</string>
-    <string name="widget_conversation_sign_in">请先登录 Pingogram</string>
+    <string name="widget_conversation_sign_in">请先登录 BonkiGram</string>
     <string name="widget_conversation_failed">现在无法更新</string>
     <string name="widget_conversation_retry">点击重试</string>
     <string name="widget_conversation_empty">暂无消息</string>
@@ -49,8 +49,8 @@
     <string name="widget_recent_chats_description">你最近的聊天记录及其未读消息</string>
     <string name="widget_title">聊天</string>
     <string name="widget_new_chat">新聊天</string>
-    <string name="widget_signed_out">登录 Pingogram 查看你的聊天记录</string>
-    <string name="widget_locked">Pingogram 已锁定。打开它查看你的聊天记录</string>
+    <string name="widget_signed_out">登录 BonkiGram 查看你的聊天记录</string>
+    <string name="widget_locked">BonkiGram 已锁定。打开它查看你的聊天记录</string>
     <string name="widget_no_chats">没有聊天记录</string>
     <string name="widget_secret_chat">秘密聊天</string>
     <string name="widget_muted">静音</string>
@@ -60,11 +60,11 @@
     </plurals>
     <string name="chats_no_chat_selected_title">选择一个聊天记录开始聊天</string>
     <string name="link_opening">打开链接…</string>
-    <string name="link_not_yet">Pingogram 暂时无法打开此类链接</string>
+    <string name="link_not_yet">BonkiGram 暂时无法打开此类链接</string>
     <string name="link_open_in_browser">在浏览器打开</string>
     <string name="link_no_browser">你的设备上暂时没有打开此链接的应用</string>
     <string name="proxy_switched">已切换到 %1$s</string>
-    <string name="link_login_code">Pingogram 绝不会使用来自链接的登录验证码。请勿将此验证码分享给任何人。</string>
+    <string name="link_login_code">BonkiGram 绝不会使用来自链接的登录验证码。请勿将此验证码分享给任何人。</string>
     <string name="link_not_found_username">未找到此用户名</string>
     <string name="link_not_found_phone_number">无法通过此手机号找到 Telegram 用户</string>
     <string name="link_not_found_user_token">此联系人链接已过期</string>
@@ -83,7 +83,7 @@
     <string name="tile_privacy_screen">隐私检查</string>
     <string name="tile_focus_until">%1$s到%2$s</string>
     <string name="tile_new_message">新消息</string>
-    <string name="link_not_supported">Pingogram 暂时无法打开此类链接</string>
+    <string name="link_not_supported">BonkiGram 暂时无法打开此类链接</string>
     <string name="tile_privacy_screen_off">关掉</string>
     <string name="tile_focus_off">关掉</string>
     <string name="tile_privacy_screen_on">开启</string>

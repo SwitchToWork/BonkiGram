@@ -1,5 +1,5 @@
-import dev.kyralabs.pingogram.buildlogic.PrebuiltAar
-import dev.kyralabs.pingogram.buildlogic.usePrebuiltAar
+import dev.bonki.bonkigram.buildlogic.PrebuiltAar
+import dev.bonki.bonkigram.buildlogic.usePrebuiltAar
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 

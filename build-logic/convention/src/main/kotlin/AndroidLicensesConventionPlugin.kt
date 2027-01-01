@@ -1,7 +1,7 @@
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
-import dev.kyralabs.pingogram.buildlogic.OpenSourceLicenses
-import dev.kyralabs.pingogram.buildlogic.OpenSourceLicensesTask
-import dev.kyralabs.pingogram.buildlogic.PomResolver
+import dev.bonki.bonkigram.buildlogic.OpenSourceLicenses
+import dev.bonki.bonkigram.buildlogic.OpenSourceLicensesTask
+import dev.bonki.bonkigram.buildlogic.PomResolver
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure

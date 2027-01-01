@@ -1,9 +1,9 @@
 // The app's settings on the device, in one Preferences DataStore file (docs/ARCHITECTURE.md, Settings).
 plugins {
-    alias(libs.plugins.pingogram.android.library)
-    alias(libs.plugins.pingogram.android.hilt)
+    alias(libs.plugins.bonkigram.android.library)
+    alias(libs.plugins.bonkigram.android.hilt)
     // Kotlin warnings fail the build here (docs/audit/v1-readiness.md).
-    alias(libs.plugins.pingogram.kotlin.warnings)
+    alias(libs.plugins.bonkigram.kotlin.warnings)
 }
 
 dependencies {

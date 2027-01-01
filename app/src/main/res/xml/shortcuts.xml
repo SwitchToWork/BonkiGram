@@ -18,7 +18,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="tg://new"
-            android:targetClass="dev.kyralabs.pingogram.MainActivity"
+            android:targetClass="dev.bonki.bonkigram.MainActivity"
             android:targetPackage="@string/shortcut_target_package" />
     </shortcut>
     <shortcut
@@ -30,7 +30,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="tg://chats/search"
-            android:targetClass="dev.kyralabs.pingogram.MainActivity"
+            android:targetClass="dev.bonki.bonkigram.MainActivity"
             android:targetPackage="@string/shortcut_target_package" />
     </shortcut>
     <shortcut
@@ -42,14 +42,14 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:data="tg://settings/saved-messages"
-            android:targetClass="dev.kyralabs.pingogram.MainActivity"
+            android:targetClass="dev.bonki.bonkigram.MainActivity"
             android:targetPackage="@string/shortcut_target_package" />
     </shortcut>
-    <share-target android:targetClass="dev.kyralabs.pingogram.MainActivity">
+    <share-target android:targetClass="dev.bonki.bonkigram.MainActivity">
         <data android:mimeType="text/plain" />
         <data android:mimeType="image/*" />
         <data android:mimeType="video/*" />
         <data android:mimeType="*/*" />
-        <category android:name="dev.kyralabs.pingogram.category.SHARE_TARGET" />
+        <category android:name="dev.bonki.bonkigram.category.SHARE_TARGET" />
     </share-target>
 </shortcuts>

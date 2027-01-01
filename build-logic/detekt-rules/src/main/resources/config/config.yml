@@ -1,16 +1,16 @@
-pingogram:
+bonkigram:
   active: true
-  PingogramHardcodedToken:
+  BonkiGramHardcodedToken:
     active: true
-  PingogramGlobalScope:
+  BonkiGramGlobalScope:
     active: true
-  PingogramRunBlocking:
+  BonkiGramRunBlocking:
     active: true
-  PingogramComposedModifier:
+  BonkiGramComposedModifier:
     active: true
-  PingogramSubcomposeAsyncImage:
+  BonkiGramSubcomposeAsyncImage:
     active: true
-  PingogramMotionDefault:
+  BonkiGramMotionDefault:
     active: true
     checks:
       - visibility

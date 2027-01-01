@@ -2,10 +2,10 @@
 // from sample data stored on the phone. It never creates a TDLib instance or touches the network: it depends on
 // core:tdlib only for the interface and TdApi's plain Java classes.
 plugins {
-    alias(libs.plugins.pingogram.android.library)
+    alias(libs.plugins.bonkigram.android.library)
     // Kotlin warnings fail the build here (docs/audit/v1-readiness.md).
-    alias(libs.plugins.pingogram.kotlin.warnings)
-    alias(libs.plugins.pingogram.android.hilt)
+    alias(libs.plugins.bonkigram.kotlin.warnings)
+    alias(libs.plugins.bonkigram.android.hilt)
 }
 
 dependencies {

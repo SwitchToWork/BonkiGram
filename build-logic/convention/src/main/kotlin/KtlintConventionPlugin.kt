@@ -1,4 +1,4 @@
-import dev.kyralabs.pingogram.buildlogic.libs
+import dev.bonki.bonkigram.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply
