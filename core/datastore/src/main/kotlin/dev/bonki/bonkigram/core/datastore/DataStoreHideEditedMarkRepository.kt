@@ -17,8 +17,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * [HideEditedMarkRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). A file that cannot be
- * read and a missing key read as off.
+ * [HideEditedMarkRepository] in the app's settings, a Preferences DataStore ([SettingsDataStore]). A file that cannot
+ * be read and a missing key read as off.
  */
 @Singleton
 class DataStoreHideEditedMarkRepository
