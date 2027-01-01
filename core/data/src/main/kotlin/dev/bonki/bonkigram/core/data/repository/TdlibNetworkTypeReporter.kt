@@ -88,8 +88,8 @@ class TdlibNetworkTypeReporter internal constructor(
         scope.launch {
             // Ghost mode (entinyGram FE001) keeps the account offline whatever the app's lifecycle says.
             combine(acceptsRequests, inForeground, ghost) { accepts, online, hidden ->
-                    if (accepts) online && !hidden else null
-                }
+                if (accepts) online && !hidden else null
+            }
                 .distinctUntilChanged()
                 .filterNotNull()
                 .collect { online ->

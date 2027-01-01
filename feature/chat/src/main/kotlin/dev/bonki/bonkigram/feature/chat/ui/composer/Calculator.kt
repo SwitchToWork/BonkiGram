@@ -3,17 +3,22 @@ package dev.bonki.bonkigram.feature.chat.ui.composer
 import dev.bonki.bonkigram.core.domain.model.FormattedText
 import kotlin.math.abs
 
+/** Above this, a value is printed as Kotlin prints it rather than as a whole number. */
+private const val WHOLE_NUMBER_LIMIT = 1e15
+
 /**
  * Calculator in messages (entinyGram FE184): a message typed as `=2+2*3` is sent as `2+2*3 = 8`, counted on the device.
  * Anything that is not a sum, or a text with formatting, is sent as typed.
  */
 internal fun withCalculator(content: FormattedText): FormattedText {
     val typed = content.text
-    if (!typed.startsWith("=") || content.entities.isNotEmpty()) return content
-    val expression = typed.substring(1).trim()
-    if (expression.isEmpty()) return content
-    val value = Calculator.evaluate(expression) ?: return content
-    return content.copy(text = "$expression = ${Calculator.format(value)}")
+    val expression = typed.takeIf { it.startsWith("=") && content.entities.isEmpty() }?.substring(1)?.trim()
+    val value = expression?.takeIf { it.isNotEmpty() }?.let(Calculator::evaluate)
+    return if (expression == null || value == null) {
+        content
+    } else {
+        content.copy(text = "$expression = ${Calculator.format(value)}")
+    }
 }
 
 /** A small arithmetic evaluator: + - * / ^ , parentheses, unary minus, decimals. Null when it does not parse. */
@@ -27,7 +32,11 @@ internal object Calculator {
 
     /** Whole numbers without a decimal point; anything else as Kotlin prints it. */
     fun format(value: Double): String =
-        if (abs(value) < 1e15 && value == value.toLong().toDouble()) value.toLong().toString() else value.toString()
+        if (abs(value) < WHOLE_NUMBER_LIMIT && value == value.toLong().toDouble()) {
+            value.toLong().toString()
+        } else {
+            value.toString()
+        }
 
     private class Parser(
         private val s: String,
@@ -56,7 +65,9 @@ internal object Calculator {
                         value -= term()
                     }
 
-                    else -> return value
+                    else -> {
+                        return value
+                    }
                 }
             }
         }
@@ -76,7 +87,9 @@ internal object Calculator {
                         value /= power()
                     }
 
-                    else -> return value
+                    else -> {
+                        return value
+                    }
                 }
             }
         }
@@ -84,11 +97,12 @@ internal object Calculator {
         private fun power(): Double {
             val base = unary()
             skip()
-            if (peek() == '^') {
+            return if (peek() == '^') {
                 i++
-                return Math.pow(base, power())
+                Math.pow(base, power())
+            } else {
+                base
             }
-            return base
         }
 
         private fun unary(): Double {
@@ -104,7 +118,9 @@ internal object Calculator {
                     unary()
                 }
 
-                else -> primary()
+                else -> {
+                    primary()
+                }
             }
         }
 
@@ -120,7 +136,7 @@ internal object Calculator {
                 return value
             }
             val start = i
-            while (i < s.length && (s[i].isDigit() || s[i] == '.' || s[i] == ',')) i++
+            while (i < s.length && isNumberChar(s[i])) i++
             require(i > start) { "number expected" }
             val number = s.substring(start, i).replace(',', '.')
             return number.toDoubleOrNull() ?: throw IllegalArgumentException("bad number")
@@ -133,3 +149,6 @@ internal object Calculator {
         }
     }
 }
+
+/** A character of a number: a digit, a decimal point or a decimal comma. */
+private fun isNumberChar(c: Char): Boolean = c.isDigit() || c == '.' || c == ','

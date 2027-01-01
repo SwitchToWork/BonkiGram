@@ -199,6 +199,7 @@ internal data class HistoryKey(
  * [windowId] is the load that last replaced loaded messages, 0 before any did ([ChatHistory.windowId]); [lastLoadId]
  * the last load that ended with a page ([ChatHistory.loadId]).
  */
+@Suppress("TooManyFunctions") // The window's own changes, each one small.
 internal data class HistoryWindow(
     val messages: PersistentList<Message> = persistentListOf(),
     val reachedStart: Boolean = false,
@@ -594,8 +595,10 @@ private fun TdApi.Update.toHistoryChange(keepDeleted: Boolean = false): HistoryC
             val ids = messageIds.toSet()
             when {
                 fromCache -> HistoryChange.Unload(ids)
+
                 // Keep deleted messages: the message stays in the chat, marked deleted.
                 keepDeleted -> HistoryChange.MarkDeleted(ids)
+
                 else -> HistoryChange.Remove(ids)
             }
         }

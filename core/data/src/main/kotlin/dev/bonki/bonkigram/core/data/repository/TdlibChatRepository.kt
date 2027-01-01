@@ -594,7 +594,11 @@ private val UNREAD_FIRST_ORDER =
     Comparator<ListedChat> { a, b ->
         val aUnread = a.chat.unreadCount > 0 || a.chat.isMarkedAsUnread
         val bUnread = b.chat.unreadCount > 0 || b.chat.isMarkedAsUnread
-        if (aUnread == bUnread) TDLIB_ORDER.compare(a, b) else if (aUnread) -1 else 1
+        when {
+            aUnread == bUnread -> TDLIB_ORDER.compare(a, b)
+            aUnread -> -1
+            else -> 1
+        }
     }
 
 /** By (order, chat id), both descending (td_api.tl `chatPosition`); compares primitives, so nothing is boxed. */

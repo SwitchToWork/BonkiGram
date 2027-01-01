@@ -1127,13 +1127,12 @@ class ChatViewModel internal constructor(
         combine(chatSources, messageSources, people, clock.minutes, overlays, stateMapper::state)
             .map { state -> state.copy(transfers = transfers) }
             .combine(playback.state) { state, playback -> state.copy(playback = playback) }
-            .combine(sponsored.state(history), hideSponsored.hidden) { state, ads, hidden ->
-                // Hide sponsored messages (entinyGram FE012): the ads stay fetched, none is placed.
-                state.withSponsored(
-                    if (hidden) ads.copy(placed = emptyList()) else ads,
-                    features.overlays.sponsored,
-                )
-            }
+            .combine(
+                combine(sponsored.state(history), hideSponsored.hidden) { ads, hidden ->
+                    // Hide sponsored messages (entinyGram FE012): the ads stay fetched, none is placed.
+                    if (hidden) ads.copy(placed = emptyList()) else ads
+                },
+            ) { state, ads -> state.withSponsored(ads, features.overlays.sponsored) }
             .combine(selection.state(history)) { state, selection -> state.copy(selection = selection) }
             .combine(reporting.sheet) { state, report -> state.copy(report = report) }
             .combine(sendAs.button) { state, sendAs -> state.withSendAs(sendAs) }

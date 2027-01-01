@@ -125,6 +125,7 @@ import java.util.Locale
 @Suppress("LongParameterList")
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel(assistedFactory = ChatListViewModel.Factory::class)
+@Suppress("LargeClass") // One view model for the chat list, its folders and its rows.
 class ChatListViewModel internal constructor(
     private val kind: ChatListKind,
     private val savedStateHandle: SavedStateHandle,
