@@ -59,6 +59,7 @@ internal fun PrivacySecurityRoute(
     typingStatusViewModel: TypingStatusViewModel = hiltViewModel(),
     ghostModeViewModel: GhostModeViewModel = hiltViewModel(),
     lastMessagePreviewViewModel: LastMessagePreviewViewModel = hiltViewModel(),
+    keepDeletedMessagesViewModel: KeepDeletedMessagesViewModel = hiltViewModel(),
     sharePhoneNumberViewModel: SharePhoneNumberViewModel = hiltViewModel(),
     birthdaysRowViewModel: BirthdaysRowViewModel = hiltViewModel(),
     directShareViewModel: DirectShareViewModel = hiltViewModel(),
@@ -85,6 +86,7 @@ internal fun PrivacySecurityRoute(
         typingStatusViewModel.errors,
         ghostModeViewModel.errors,
         lastMessagePreviewViewModel.errors,
+        keepDeletedMessagesViewModel.errors,
         sharePhoneNumberViewModel.errors,
         privacyScreenViewModel.errors,
     )
@@ -116,6 +118,8 @@ internal fun PrivacySecurityRoute(
         onGhostModeChange = ghostModeViewModel::onCheckedChange,
         hidePreview = lastMessagePreviewViewModel.hidden.collectAsStateWithLifecycle().value,
         onHidePreviewChange = lastMessagePreviewViewModel::onCheckedChange,
+        keepDeleted = keepDeletedMessagesViewModel.keepDeleted.collectAsStateWithLifecycle().value,
+        onKeepDeletedChange = keepDeletedMessagesViewModel::onCheckedChange,
         sharesPhoneNumber = sharePhoneNumberViewModel.enabled.collectAsStateWithLifecycle().value,
         onSharesPhoneNumberChange = sharePhoneNumberViewModel::onCheckedChange,
         showsBirthdays = birthdaysRowViewModel.enabled.collectAsStateWithLifecycle().value,
@@ -181,6 +185,8 @@ internal fun PrivacySecurityScreen(
     onGhostModeChange: (Boolean) -> Unit = {},
     hidePreview: Boolean? = null,
     onHidePreviewChange: (Boolean) -> Unit = {},
+    keepDeleted: Boolean? = null,
+    onKeepDeletedChange: (Boolean) -> Unit = {},
     sharesPhoneNumber: Boolean? = null,
     onSharesPhoneNumberChange: (Boolean) -> Unit = {},
     showsBirthdays: Boolean? = null,
@@ -225,6 +231,8 @@ internal fun PrivacySecurityScreen(
                         onGhostModeChange,
                         hidePreview,
                         onHidePreviewChange,
+                        keepDeleted,
+                        onKeepDeletedChange,
                     ),
                 )
                 ContactsSection(
@@ -300,6 +308,7 @@ private fun PrivacySection(
         switches.typingStatus?.let { typingStatusItem(it, switches.onTypingStatusChange) }
         switches.ghostMode?.let { ghostModeItem(it, switches.onGhostModeChange) }
         switches.hidePreview?.let { hidePreviewItem(it, switches.onHidePreviewChange) }
+        switches.keepDeleted?.let { keepDeletedItem(it, switches.onKeepDeletedChange) }
     }
 }
 
@@ -313,6 +322,8 @@ private class PrivacySwitches(
     val onGhostModeChange: (Boolean) -> Unit,
     val hidePreview: Boolean?,
     val onHidePreviewChange: (Boolean) -> Unit,
+    val keepDeleted: Boolean?,
+    val onKeepDeletedChange: (Boolean) -> Unit,
 )
 
 /** The key of the "Messages" row among the privacy settings' rows. */

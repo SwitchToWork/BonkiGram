@@ -74,6 +74,7 @@
     <string name="chat_unread_divider">Unread messages</string>
     <!-- Before the time of a message that was edited. -->
     <string name="chat_edited">edited</string>
+    <string name="chat_deleted">deleted</string>
     <!-- %1$s is who originally sent a forwarded message. -->
     <string name="chat_forwarded_from">Forwarded from %1$s</string>
     <!-- A channel or chat a message was forwarded from (%1$s), with the signature of its author (%2$s). -->

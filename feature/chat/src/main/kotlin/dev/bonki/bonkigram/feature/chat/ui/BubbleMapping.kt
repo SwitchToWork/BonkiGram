@@ -80,6 +80,7 @@ private fun ItemInputs.toBubble(content: MessageContent): ChatItem.Bubble {
         hasAvatarColumn = showsSender,
         time = timeFormatter.time(newest.date),
         isEdited = message.editDate > 0,
+        isDeleted = message.isDeleted,
         status = status(newest),
         showsTime = !position.joinsNext,
         canResend = (album.ifEmpty { listOf(message) }).any { it.canResend },

@@ -42,6 +42,8 @@ internal const val MAX_WINDOW_MESSAGES = 300
 internal data class HistoryCache(
     val windows: PersistentMap<HistoryKey, HistoryWindow> = persistentMapOf(),
     val clock: Long = 0,
+    /** Keep deleted messages (entinyGram FE002): a deleted message stays, marked, instead of going. */
+    val keepDeleted: Boolean = false,
 ) {
     fun reduce(update: TdApi.Update): HistoryCache {
         val keys =
@@ -52,7 +54,7 @@ internal data class HistoryCache(
                 if (chatId == null) emptySet() else windows.keys.filter { it.chatId == chatId }
             }
         // The windows are looked for before the update is mapped: most updates are of chats no one has open.
-        val change = if (keys.isEmpty()) null else update.toHistoryChange()
+        val change = if (keys.isEmpty()) null else update.toHistoryChange(keepDeleted)
         if (change == null) return this
         return keys
             .fold(this) { cache, key ->
@@ -256,6 +258,10 @@ internal data class HistoryWindow(
                 removing(change.messageIds)
             }
 
+            is HistoryChange.MarkDeleted -> {
+                markingDeleted(change.messageIds)
+            }
+
             is HistoryChange.Unload -> {
                 unloading(change.messageIds)
             }
@@ -345,6 +351,18 @@ internal data class HistoryWindow(
     private fun replacingPoll(poll: Poll): HistoryWindow {
         val replaced = messages.replacingPoll(poll)
         return if (replaced === messages) this else copy(messages = replaced)
+    }
+
+    /** The messages [messageIds] stay, each marked deleted. */
+    private fun markingDeleted(messageIds: Set<Long>): HistoryWindow {
+        val marked =
+            messages.mutate { list ->
+                for (index in list.indices) {
+                    val message = list[index]
+                    if (message.id in messageIds && !message.isDeleted) list[index] = message.copy(isDeleted = true)
+                }
+            }
+        return if (marked == messages) this else copy(messages = marked)
     }
 
     private fun removing(messageIds: Set<Long>): HistoryWindow {
@@ -465,6 +483,11 @@ internal sealed interface HistoryChange {
         val messageIds: Set<Long>,
     ) : HistoryChange
 
+    /** [messageIds] were deleted and are kept, marked deleted (entinyGram FE002). */
+    class MarkDeleted(
+        val messageIds: Set<Long>,
+    ) : HistoryChange
+
     /** TDLib unloaded [messageIds] from its memory; see [HistoryWindow]'s `unloading`. */
     class Unload(
         val messageIds: Set<Long>,
@@ -510,7 +533,7 @@ private fun TdApi.Update.historyChatId(): Long? =
  * poll votes, fact-checks, suggested posts, ephemeral content, send acknowledgements, live location views, and
  * reactions for bots.
  */
-private fun TdApi.Update.toHistoryChange(): HistoryChange? =
+private fun TdApi.Update.toHistoryChange(keepDeleted: Boolean = false): HistoryChange? =
     when (this) {
         is TdApi.UpdatePoll -> {
             HistoryChange.ReplacePoll(poll.toPoll())
@@ -569,7 +592,12 @@ private fun TdApi.Update.toHistoryChange(): HistoryChange? =
         // Not permanent: inaccessible now (e.g. history hidden from new members, a chat left), which is just as gone.
         is TdApi.UpdateDeleteMessages -> {
             val ids = messageIds.toSet()
-            if (fromCache) HistoryChange.Unload(ids) else HistoryChange.Remove(ids)
+            when {
+                fromCache -> HistoryChange.Unload(ids)
+                // Keep deleted messages: the message stays in the chat, marked deleted.
+                keepDeleted -> HistoryChange.MarkDeleted(ids)
+                else -> HistoryChange.Remove(ids)
+            }
         }
 
         is TdApi.UpdateChatLastMessage -> {

@@ -391,6 +391,8 @@ sealed interface ChatItem {
         val hasAvatarColumn: Boolean,
         val time: String,
         val isEdited: Boolean,
+        /** Telegram deleted it and this device kept it (entinyGram FE002: Keep deleted messages). */
+        val isDeleted: Boolean = false,
         val status: OutgoingStatus?,
         val forwardedFrom: UiText?,
         val reply: ReplyQuote?,

@@ -18,6 +18,8 @@ import dev.bonki.bonkigram.core.domain.model.FormattedText
 import dev.bonki.bonkigram.core.domain.model.ForumTopic
 import dev.bonki.bonkigram.core.domain.model.LinkPreviewOptions
 import dev.bonki.bonkigram.core.domain.model.Message
+import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesOff
+import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.model.MessageContent
 import dev.bonki.bonkigram.core.domain.model.MessageTopic
 import dev.bonki.bonkigram.core.domain.model.ReplyTarget
@@ -29,6 +31,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
@@ -78,9 +81,20 @@ class TdlibMessageRepository
         private val sendDefaults: SendDefaults? = null,
         // Null where TDLib is asked for each topic; the app always has one.
         private val forumTopics: TdlibForumTopicRepository? = null,
+        // Off where the setting is not wired; the app always has one.
+        private val keepDeletedMessages: KeepDeletedMessagesRepository = KeepDeletedMessagesOff,
     ) : MessageRepository,
         TdlibUpdateCache {
         private val store = UpdateStore(client, scope, HISTORY_UPDATES, HistoryCache(), HistoryCache::reduce)
+
+        init {
+            // Keep deleted messages (entinyGram FE002): the setting lives in the store, which reduces each update.
+            scope.launch {
+                keepDeletedMessages.keepDeleted.collect { keep ->
+                    store.update { cache -> cache.copy(keepDeleted = keep) }
+                }
+            }
+        }
 
         private val loads = HistoryLoads(store, scope)
 

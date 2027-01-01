@@ -58,6 +58,8 @@ data class Message(
      * temporary id it was first listed under, so that the list keeps its row instead of replacing it.
      */
     val keyId: Long = id,
+    /** Telegram deleted it and this device keeps it (entinyGram FE002: Keep deleted messages); shown with a mark. */
+    val isDeleted: Boolean = false,
 )
 
 /** Who sent a message: a user, or a chat (a channel, or a group's anonymous admins). */
