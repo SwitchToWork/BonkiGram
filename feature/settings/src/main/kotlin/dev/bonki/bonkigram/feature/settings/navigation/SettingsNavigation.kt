@@ -18,8 +18,8 @@ import dev.bonki.bonkigram.core.navigation.ActiveSessionsRoute
 import dev.bonki.bonkigram.core.navigation.AppearanceRoute
 import dev.bonki.bonkigram.core.navigation.AutoDownloadRoute
 import dev.bonki.bonkigram.core.navigation.BackupRoute
-import dev.bonki.bonkigram.core.navigation.BonkyFeaturesRoute
 import dev.bonki.bonkigram.core.navigation.BlockedUsersRoute
+import dev.bonki.bonkigram.core.navigation.BonkyFeaturesRoute
 import dev.bonki.bonkigram.core.navigation.ChatAppearanceRoute
 import dev.bonki.bonkigram.core.navigation.ChatFolderEditRoute
 import dev.bonki.bonkigram.core.navigation.ChatFoldersRoute
@@ -79,6 +79,7 @@ import dev.bonki.bonkigram.feature.settings.ui.AboutRoute as AboutScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.ActiveSessionsRoute as ActiveSessionsScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.AppearanceRoute as AppearanceScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.AutoDownloadRoute as AutoDownloadScreenRoute
+import dev.bonki.bonkigram.feature.settings.ui.BonkyFeaturesRoute as BonkyFeaturesScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.ChatAppearanceRoute as ChatAppearanceScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.ColorThemeRoute as ColorThemeScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.DataStorageRoute as DataStorageScreenRoute
@@ -89,7 +90,6 @@ import dev.bonki.bonkigram.feature.settings.ui.OpenSourceLibraryRoute as OpenSou
 import dev.bonki.bonkigram.feature.settings.ui.OpenSourceLicensesRoute as OpenSourceLicensesScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.PowerSavingRoute as PowerSavingScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.backup.BackupRoute as BackupScreenRoute
-import dev.bonki.bonkigram.feature.settings.ui.BonkyFeaturesRoute as BonkyFeaturesScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.chatlist.SwipeActionsRoute as SwipeActionsScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.folders.ChatFolderEditRoute as ChatFolderEditScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.folders.ChatFoldersRoute as ChatFoldersScreenRoute

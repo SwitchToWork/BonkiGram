@@ -246,15 +246,7 @@ internal class ChatSelection(
                 }
                 if (messages.all { it.isPinned } && properties.all { it.canBePinned }) add(MessageAction.Unpin)
                 if (properties.all { it.canBeReported }) add(MessageAction.Report)
-                // Kept deleted messages (entinyGram FE002) can be deleted too, from the history.
-                if (
-                    properties.all { it.canBeDeletedOnlyForSelf || it.canBeDeletedForAllUsers } ||
-                    messages.all { it.isDeleted }
-                ) {
-                    add(
-                        MessageAction.Delete,
-                    )
-                }
+                if (canDelete(messages, properties)) add(MessageAction.Delete)
             }
         return actions.toImmutableList() to properties
     }
@@ -287,3 +279,10 @@ private fun ActionContext.senderNameOf(message: Message): UiText =
             )
         }
     }
+
+/** Whether the selection may be deleted: where TDLib allows it for every message, or all are kept deleted. */
+private fun canDelete(
+    messages: List<Message>,
+    properties: List<MessageProperties>,
+): Boolean =
+    properties.all { it.canBeDeletedOnlyForSelf || it.canBeDeletedForAllUsers } || messages.all { it.isDeleted }

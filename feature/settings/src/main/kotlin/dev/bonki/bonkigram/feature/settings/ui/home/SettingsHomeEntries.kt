@@ -115,12 +115,6 @@ internal val OnThisPhoneGroup: HomeGroup =
         footer = R.string.settings_home_on_this_phone_footer,
     )
 
-/**
- * Settings home's groups. Every page Settings home opens is in one of them: "On this phone" (shown once a tool there
- * has a row), "Make it yours", "Alerts and privacy", and "App" for the rest. Owner decisions: "On this phone" first
- * (2026-11-15); no "More" group, Devices with the alerts and privacy, Language in App, and Recent calls only on the
- * Contacts tab (2026-11-19).
- */
 /** "Bonky features": the switches ported from entinyGram and NagramXF, on a page of their own. */
 internal val BonkyFeaturesGroup: HomeGroup =
     HomeGroup(
@@ -137,6 +131,12 @@ internal val BonkyFeaturesGroup: HomeGroup =
         footer = R.string.settings_bonky_features_footer,
     )
 
+/**
+ * Settings home's groups. Every page Settings home opens is in one of them: "Bonky features" first (entinyGram's and
+ * NagramXF's switches, 2027-01-01), then "On this phone" (shown once a tool there has a row), "Make it yours",
+ * "Alerts and privacy", and "App" for the rest. Owner decisions: "On this phone" first (2026-11-15); no "More" group,
+ * Devices with the alerts and privacy, Language in App, and Recent calls only on the Contacts tab (2026-11-19).
+ */
 internal val HomeGroups: List<HomeGroup> =
     listOf(
         BonkyFeaturesGroup,
