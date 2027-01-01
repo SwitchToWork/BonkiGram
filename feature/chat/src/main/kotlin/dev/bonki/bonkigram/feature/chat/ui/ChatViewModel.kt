@@ -393,6 +393,10 @@ class ChatViewModel internal constructor(
     unsent: UnsentAttachments = UnsentAttachments(),
     linkPreviews: LinkPreviewRepository? = null,
     pictures: PictureFiles = PictureFiles { false },
+    /** Ghost mode (entinyGram FE001): on while it hides read receipts, presence and typing. */
+    private val ghostModeOn: Flow<Boolean> = flowOf(false),
+    /** Hide sponsored messages (entinyGram FE012): on while no sponsored message is placed. */
+    private val hideSponsoredOn: Flow<Boolean> = flowOf(false),
 ) : ViewModel() {
     @AssistedInject
     constructor(
@@ -504,6 +508,8 @@ class ChatViewModel internal constructor(
         unsent = unsent,
         linkPreviews = linkPreviews,
         pictures = pictures,
+        ghostModeOn = ghostMode.ghostMode,
+        hideSponsoredOn = hideSponsored.hidden,
     )
 
     /**
@@ -1128,9 +1134,9 @@ class ChatViewModel internal constructor(
             .map { state -> state.copy(transfers = transfers) }
             .combine(playback.state) { state, playback -> state.copy(playback = playback) }
             .combine(
-                combine(sponsored.state(history), hideSponsored.hidden) { ads, hidden ->
+                combine(sponsored.state(history), hideSponsoredOn) { ads, hidden ->
                     // Hide sponsored messages (entinyGram FE012): the ads stay fetched, none is placed.
-                    if (hidden) ads.copy(placed = emptyList()) else ads
+                    if (hidden) SponsoredState(placed = emptyList(), sheet = ads.sheet) else ads
                 },
             ) { state, ads -> state.withSponsored(ads, features.overlays.sponsored) }
             .combine(selection.state(history)) { state, selection -> state.copy(selection = selection) }
@@ -1215,7 +1221,7 @@ class ChatViewModel internal constructor(
 
     /** Ghost mode (entinyGram FE001/FE016): while it is on, every message goes out without sound. */
     private val ghostOn: StateFlow<Boolean> =
-        ghostMode.ghostMode.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+        ghostModeOn.stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     /** [this] with silence forced while ghost mode is on. */
     private fun ChatEvent.ghosted(): ChatEvent =
