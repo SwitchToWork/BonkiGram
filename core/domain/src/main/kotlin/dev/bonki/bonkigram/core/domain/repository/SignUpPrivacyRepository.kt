@@ -9,7 +9,10 @@ import kotlinx.coroutines.flow.flowOf
  * people who have that number in their contacts that the user joined. Off by default, kept on this device.
  */
 interface SignUpPrivacyRepository {
-    /** Whether registration asks Telegram not to notify contacts, then every change. Never fails: unreadable reads off. */
+    /**
+     * Whether registration asks Telegram not to notify contacts, then every change. Never fails: unreadable reads
+     * off.
+     */
     val enabled: Flow<Boolean>
 
     /** Saves it; fails with `DomainError.Unknown` if it cannot be written (a full disk). */
