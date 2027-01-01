@@ -35,8 +35,8 @@ class VideoStickerDecoder internal constructor(
         val playsHere: Boolean get() = CodecFrameStream.available
 
         /**
-         * The VP9 decoder video stickers play on here, or null where none: what Settings → Bonki features shows to say
-         * why they may stay still. Blocking the first time, as [playsHere].
+         * The VP9 decoder video stickers play on here, or null where none: what Settings → Bonki features shows to
+         * say why they may stay still. Blocking the first time, as [playsHere].
          */
         val decoderHere: String? get() = CodecFrameStream.decoderName()
     }
