@@ -26,6 +26,7 @@ import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesOff
 import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.repository.MessageRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -91,7 +92,14 @@ class TdlibMessageRepository
             // Keep deleted messages (entinyGram FE002): the setting lives in the store, which reduces each update.
             scope.launch {
                 keepDeletedMessages.keepDeleted.collect { keep ->
-                    store.update { cache -> cache.copy(keepDeleted = keep) }
+                    store.update { cache ->
+                        if (keep) {
+                            cache.copy(keepDeleted = true)
+                        } else {
+                            // Off: what was kept for every chat goes, and the messages remembered with it.
+                            cache.copy(keepDeleted = false, keptDeleted = persistentMapOf(), recent = persistentMapOf())
+                        }
+                    }
                 }
             }
         }

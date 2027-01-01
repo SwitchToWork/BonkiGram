@@ -30,6 +30,15 @@ private const val MAX_WINDOWS = 3
  */
 internal const val MAX_WINDOW_MESSAGES = 300
 
+/** Deleted messages kept per chat (entinyGram FE002), newest first. */
+private const val KEPT_DELETED_PER_CHAT = 200
+
+/** Messages remembered per chat, so one deleted while its chat is closed can still be kept. */
+private const val RECENT_PER_CHAT = 50
+
+/** Chats whose newest messages are remembered at most. */
+private const val MAX_RECENT_CHATS = 200
+
 /**
  * The state of [TdlibMessageRepository]: a [HistoryWindow] per history ([HistoryKey]: a chat, or one of its forum
  * topics or message threads), for the histories being observed or loaded, which are never evicted, and for the most
@@ -44,8 +53,17 @@ internal data class HistoryCache(
     val clock: Long = 0,
     /** Keep deleted messages (entinyGram FE002): a deleted message stays, marked, instead of going. */
     val keepDeleted: Boolean = false,
+    /**
+     * Keep deleted messages (entinyGram FE002): the messages kept, marked deleted, by chat, whether or not the chat was
+     * open when they were deleted; they show in the chat when it opens ([HistoryWindow.keeping]).
+     */
+    val keptDeleted: PersistentMap<Long, PersistentList<Message>> = persistentMapOf(),
+    /** The newest messages seen in each chat, to keep one that is deleted while its chat is closed. */
+    val recent: PersistentMap<Long, RecentMessages> = persistentMapOf(),
 ) {
     fun reduce(update: TdApi.Update): HistoryCache {
+        // Keep deleted messages (entinyGram FE002): kept for every chat, open or not.
+        val kept = if (keepDeleted) keepingDeleted(update) else this
         val keys =
             if (update is TdApi.UpdatePoll) {
                 windows.keys
@@ -55,12 +73,90 @@ internal data class HistoryCache(
             }
         // The windows are looked for before the update is mapped: most updates are of chats no one has open.
         val change = if (keys.isEmpty()) null else update.toHistoryChange(keepDeleted)
-        if (change == null) return this
+        if (change == null) return kept
         return keys
-            .fold(this) { cache, key ->
+            .fold(kept) { cache, key ->
                 val within = change.within(key)
                 if (within == null) cache else cache.changing(key) { window -> window.applying(within) }
             }
+    }
+
+    /**
+     * Keep deleted messages (entinyGram FE002): each new message is remembered for its chat, so one deleted while the
+     * chat is closed is kept too, marked deleted, and shows when the chat opens.
+     */
+    private fun keepingDeleted(update: TdApi.Update): HistoryCache =
+        when (update) {
+            is TdApi.UpdateNewMessage -> {
+                remembering(update.message)
+            }
+
+            is TdApi.UpdateMessageSendSucceeded -> {
+                remembering(update.message)
+            }
+
+            is TdApi.UpdateDeleteMessages -> {
+                if (update.fromCache || update.messageIds.isEmpty()) {
+                    this
+                } else {
+                    keeping(update.chatId, update.messageIds.toSet())
+                }
+            }
+
+            else -> {
+                this
+            }
+        }
+
+    /** Remembers [message] as one of the newest of its chat, to keep it should it be deleted. */
+    private fun remembering(message: TdApi.Message): HistoryCache {
+        val chatId = message.chatId
+        val known = recent[chatId]?.messages.orEmpty()
+        val put = message.toMessage()
+        if (known.any { it.id == put.id }) return this
+        val messages = (persistentListOf(put) + known).take(RECENT_PER_CHAT).toPersistentList()
+        val within =
+            if (chatId in recent || recent.size < MAX_RECENT_CHATS) {
+                recent
+            } else {
+                val oldest = recent.entries.minByOrNull { it.value.lastUsed }?.key ?: return this
+                recent.removing(oldest)
+            }
+        return copy(recent = within.putting(chatId, RecentMessages(messages, clock + 1)), clock = clock + 1)
+    }
+
+    /**
+     * Keeps [ids] of [chatId], deleted now: their messages, from its windows or what was remembered of the chat, go
+     * into [keptDeleted] marked deleted.
+     */
+    private fun keeping(
+        chatId: Long,
+        ids: Set<Long>,
+    ): HistoryCache {
+        val fromWindows =
+            windows.filterKeys { it.chatId == chatId }.values.flatMap { window ->
+                window.messages.filter { it.id in ids }
+            }
+        val fromRecent = recent[chatId]?.messages.orEmpty().filter { it.id in ids }
+        val found = (fromWindows + fromRecent).distinctBy { it.id }
+        if (found.isEmpty()) return this
+        val marked = found.map { if (it.isDeleted) it else it.copy(isDeleted = true) }
+        val kept =
+            (marked + keptDeleted[chatId].orEmpty())
+                .distinctBy { it.id }
+                .sortedByDescending { it.id }
+                .take(KEPT_DELETED_PER_CHAT)
+        val left = recent[chatId]
+        return copy(
+            keptDeleted = keptDeleted.putting(chatId, kept.toPersistentList()),
+            recent =
+                if (left == null) {
+                    recent
+                } else {
+                    val leftMessages = left.messages.filter { it.id !in ids }.toPersistentList()
+                    recent.putting(chatId, left.copy(messages = leftMessages))
+                },
+        )
     }
 
     /**
@@ -101,7 +197,20 @@ internal data class HistoryCache(
         loadId: Long,
         page: HistoryPage?,
         isAwaited: Boolean,
-    ) = changing(key) { window -> if (window.loadId == loadId) window.finishingLoad(page, isAwaited) else window }
+    ) = changing(key) { window ->
+        if (window.loadId != loadId) {
+            window
+        } else {
+            val loaded = window.finishingLoad(page, isAwaited)
+            // Keep deleted messages (entinyGram FE002): those of the chat show again in its place, deleted while it
+            // was closed too.
+            if (page == null || !keepDeleted) {
+                loaded
+            } else {
+                loaded.keeping(keptDeleted[key.chatId].orEmpty().filter(key::holds))
+            }
+        }
+    }
 
     /** Only the windows someone observes, or waits for ([HistoryWindow.isInUse]). */
     fun trimmed() = copy(windows = windows.filterValues { it.isInUse }.toPersistentMap())
@@ -163,6 +272,15 @@ internal fun HistoryCache.windowsOf(chatId: Long): List<HistoryWindow> =
  * Which history a [HistoryWindow] holds: chat [chatId]'s own (every message of it), or that of its forum topic or
  * message thread [topic].
  */
+/**
+ * The newest messages of one chat seen ([HistoryCache.recent]), with the [lastUsed] use of the chat so the least
+ * recently seen chats are forgotten first.
+ */
+internal data class RecentMessages(
+    val messages: PersistentList<Message>,
+    val lastUsed: Long,
+)
+
 internal data class HistoryKey(
     val chatId: Long,
     val topic: MessageTopic? = null,
@@ -229,6 +347,22 @@ internal data class HistoryWindow(
     val keepsMessages: Boolean = false,
 ) {
     val history get() = ChatHistory(messages, reachedStart, reachedEnd, windowId, lastLoadId)
+
+    /**
+     * Adds [messages], kept as deleted on this device (entinyGram FE002), that the loaded ones do not hold: each goes
+     * in its place by id while it falls between the oldest and newest loaded message. The window's limit still holds.
+     */
+    fun keeping(messages: List<Message>): HistoryWindow {
+        val oldest = this.messages.lastOrNull()?.id ?: return this
+        val newest = this.messages.firstOrNull()?.id ?: return this
+        val missing =
+            messages.filter { message ->
+                message.id in oldest..newest && this.messages.none { it.id == message.id }
+            }
+        if (missing.isEmpty()) return this
+        val merged = (this.messages + missing).sortedByDescending { it.id }.take(MAX_WINDOW_MESSAGES)
+        return copy(messages = merged.toPersistentList())
+    }
 
     /** Someone observes the window, or waits for its load, whose page it must still be there for. */
     val isInUse get() = collectors > 0 || loadId != null
