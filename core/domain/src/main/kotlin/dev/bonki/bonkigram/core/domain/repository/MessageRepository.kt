@@ -174,6 +174,16 @@ interface MessageRepository {
     fun trimMemory()
 
     /**
+     * Forgets [messageIds] of chat [chatId] that were kept as deleted on this device ("Keep deleted messages"):
+     * they leave the loaded [history] and nothing is asked of TDLib, which has deleted them already. A message not
+     * kept that way is left alone.
+     */
+    suspend fun forgetDeleted(
+        chatId: Long,
+        messageIds: List<Long>,
+    ) = Unit
+
+    /**
      * Sends [text] to chat [chatId] as [options] say, replying as [replyTo] says if it is not null (a message of the
      * chat, or of another one, with the part it quotes), and clears the chat's draft. Succeeds once TDLib accepted the
      * message, which it has then put into the [history] as being sent (a scheduled one stays out of it); whether it

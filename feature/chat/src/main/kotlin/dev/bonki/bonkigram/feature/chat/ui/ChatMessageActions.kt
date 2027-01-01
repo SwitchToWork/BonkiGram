@@ -96,6 +96,8 @@ internal class ChatMessageActions(
     private val inThread: Boolean = false,
     private val onSave: (List<Message>) -> Unit = {},
     private val onSelectionDeleted: () -> Unit = {},
+    /** Forgets messages kept as deleted on this device (entinyGram FE002), which TDLib deleted already. */
+    private val onForgetDeleted: (List<Long>) -> Unit = {},
     private val translationAction: suspend (Message) -> List<MessageAction> = { emptyList() },
     private val findInText: suspend (Message) -> TextFindings = { TextFindings.None },
     private val onRetractVote: (messageId: Long) -> Unit = {},
@@ -407,11 +409,19 @@ internal class ChatMessageActions(
     /** Asks before stopping the poll of message [messageId], through [onStopPoll]. */
     fun stopPoll(messageId: Long) = act(messageId, MessageAction.StopPoll) { _, _, _ -> onStopPoll(messageId) }
 
-    /** Asks before deleting message [messageId], an album's every item, for whom TDLib allows. */
+    /**
+     * Asks before deleting message [messageId], an album's every item, for whom TDLib allows. A message kept as
+     * deleted on this device is forgotten at once: TDLib has deleted it already.
+     */
     fun delete(messageId: Long) =
         act(messageId, MessageAction.Delete) { context, message, properties ->
-            val ids = context.albumOf(message).map { it.id }
-            askDelete(ids, context.deleteScope(listOf(properties)))
+            val album = context.albumOf(message)
+            val ids = album.map { it.id }
+            if (album.all { it.isDeleted }) {
+                onForgetDeleted(ids)
+            } else {
+                askDelete(ids, context.deleteScope(listOf(properties)))
+            }
         }
 
     /**
@@ -474,7 +484,17 @@ internal class ChatMessageActions(
                 DeleteScope.ForEveryone -> true
                 is DeleteScope.Choice -> forEveryone
             }
-        request { repository.delete(chatId, dialog.messageIds, revoke) }
+        scope.launch {
+            // Kept deleted messages (entinyGram FE002) go without a request: TDLib deleted them already.
+            val history = current()?.history?.messages
+            val kept =
+                dialog.messageIds.filter { id ->
+                    history?.firstOrNull { it.id == id }?.isDeleted == true
+                }
+            val rest = dialog.messageIds - kept.toSet()
+            if (kept.isNotEmpty()) onForgetDeleted(kept)
+            if (rest.isNotEmpty()) request { repository.delete(chatId, rest, revoke) }
+        }
     }
 
     fun dismissDelete() {
@@ -741,7 +761,10 @@ private fun ActionContext.laterActions(
         if (properties.canBeSaved && hasFiles) add(MessageAction.SaveToDownloads)
         add(MessageAction.Select)
         if (properties.canBeReported) add(MessageAction.Report)
-        if (properties.canBeDeletedOnlyForSelf || properties.canBeDeletedForAllUsers) add(MessageAction.Delete)
+        // A message kept as deleted on this device (entinyGram FE002) is deleted here too, from the history.
+        if (properties.canBeDeletedOnlyForSelf || properties.canBeDeletedForAllUsers || message.isDeleted) {
+            add(MessageAction.Delete)
+        }
     }
 
 /**

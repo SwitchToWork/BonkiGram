@@ -302,6 +302,14 @@ class TdlibMessageRepository
                 }
             }
 
+        override suspend fun forgetDeleted(
+            chatId: Long,
+            messageIds: List<Long>,
+        ) {
+            val ids = messageIds.toSet()
+            store.update { cache -> cache.removingMessages(chatId, ids) }
+        }
+
         override fun trimMemory() = store.update { cache -> cache.trimmed() }
 
         /**

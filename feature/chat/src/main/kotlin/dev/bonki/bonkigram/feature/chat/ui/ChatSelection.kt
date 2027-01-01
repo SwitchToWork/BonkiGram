@@ -246,7 +246,11 @@ internal class ChatSelection(
                 }
                 if (messages.all { it.isPinned } && properties.all { it.canBePinned }) add(MessageAction.Unpin)
                 if (properties.all { it.canBeReported }) add(MessageAction.Report)
-                if (properties.all { it.canBeDeletedOnlyForSelf || it.canBeDeletedForAllUsers }) {
+                // Kept deleted messages (entinyGram FE002) can be deleted too, from the history.
+                if (
+                    properties.all { it.canBeDeletedOnlyForSelf || it.canBeDeletedForAllUsers } ||
+                    messages.all { it.isDeleted }
+                ) {
                     add(
                         MessageAction.Delete,
                     )

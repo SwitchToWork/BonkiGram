@@ -14,6 +14,7 @@ import dev.bonki.bonkigram.feature.chat.ui.forward.TargetPreferences
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * The parts of a conversation that act on messages: the actions sheet and what it does, selection mode, reports,
@@ -43,6 +44,7 @@ internal class ChatMessageActionParts(
             inThread = conversation.inThread,
             onSave = { saving.save(it) },
             onSelectionDeleted = { selection.clear() },
+            onForgetDeleted = { ids -> parts.scope.launch { repositories.messages.forgetDeleted(parts.chatId, ids) } },
             translationAction = features.translationAction,
             onRetractVote = features.onRetractVote,
             onStopPoll = features.onStopPoll,

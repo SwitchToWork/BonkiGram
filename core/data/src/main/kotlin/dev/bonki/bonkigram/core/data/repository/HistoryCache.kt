@@ -63,6 +63,20 @@ internal data class HistoryCache(
             }
     }
 
+    /**
+     * Removes [messageIds] from every window of [chatId]: messages kept as deleted that the user deletes for good
+     * ("Keep deleted messages"). Nothing is asked of TDLib, which deleted them already.
+     */
+    fun removingMessages(
+        chatId: Long,
+        messageIds: Set<Long>,
+    ): HistoryCache =
+        windows.keys
+            .filter { it.chatId == chatId }
+            .fold(this) { cache, key ->
+                cache.changing(key) { window -> window.applying(HistoryChange.Remove(messageIds)) }
+            }
+
     /** One more collector observes [key]. */
     fun observing(key: HistoryKey) = using(key) { it.copy(collectors = it.collectors + 1) }
 

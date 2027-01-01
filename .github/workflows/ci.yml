@@ -326,3 +326,13 @@ jobs:
           name: apk-size
           path: app/build/reports/apk-size/
           retention-days: 14
+
+      # The same R8 build the size budget measures, signed with the debug key: what a release feels like, for a phone
+      # to run beside the debug APK (a different application id, dev.bonki.bonkigram.debug vs dev.bonki.bonkigram).
+      - name: Upload the release-like APK
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bonkigram-foss-benchmark
+          path: app/build/outputs/apk/foss/benchmarkRelease/*.apk
+          retention-days: 14
