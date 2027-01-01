@@ -10,6 +10,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
+import dev.bonki.bonkigram.core.ui.sticker.VideoStickerDecoder
 import dev.bonki.bonkigram.feature.settings.R
 
 /**
@@ -33,6 +34,8 @@ internal fun BonkiFeaturesRoute(
     localPremiumViewModel: LocalPremiumViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
+    val videoStickerDecoder = remember { VideoStickerDecoder.decoderHere }
     SwitchErrors(
         snackbarHostState,
         ghostModeViewModel.errors,
@@ -67,6 +70,7 @@ internal fun BonkiFeaturesRoute(
         onHideEditedMarkChange = hideEditedMarkViewModel::onCheckedChange,
         localPremium = localPremiumViewModel.enabled.collectAsStateWithLifecycle().value,
         onLocalPremiumChange = localPremiumViewModel::onCheckedChange,
+        videoStickerDecoder = videoStickerDecoder,
     )
 }
 
@@ -105,6 +109,7 @@ internal fun BonkiFeaturesScreen(
     onHideEditedMarkChange: (Boolean) -> Unit = {},
     localPremium: Boolean? = null,
     onLocalPremiumChange: (Boolean) -> Unit = {},
+    videoStickerDecoder: String? = null,
 ) {
     SettingsPageScaffold(
         title = stringResource(R.string.settings_bonki_features),
@@ -122,6 +127,7 @@ internal fun BonkiFeaturesScreen(
             zalgoFilter?.let { zalgoFilterItem(it, onZalgoFilterChange) }
             hideEditedMark?.let { hideEditedMarkItem(it, onHideEditedMarkChange) }
             localPremium?.let { localPremiumItem(it, onLocalPremiumChange) }
+            videoStickerCheckItem(videoStickerDecoder)
         }
     }
 }

@@ -144,7 +144,7 @@ internal class CodecFrameStream private constructor(
          * whatever decoder the device offers for VP9, hardware or not (some ROMs list no software one). Null where it
          * has none.
          */
-        private fun decoderName(): String? {
+        internal fun decoderName(): String? {
             val codecs = MediaCodecList(MediaCodecList.REGULAR_CODECS)
             val software = codecs.codecInfos.firstOrNull { !it.isEncoder && it.name == DECODER }
             val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_VP9, STICKER_SIDE, STICKER_SIDE)
