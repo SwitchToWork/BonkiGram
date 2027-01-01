@@ -1684,6 +1684,7 @@
     <string name="settings_video_stickers">Video stickers</string>
     <string name="settings_video_stickers_decoder">Playing on %1$s</string>
     <string name="settings_video_stickers_none">No VP9 decoder on this device: they stay still</string>
+    <string name="settings_video_stickers_problem">Last sticker that failed: %1$s</string>
     <string name="settings_local_premium">Local Telegram Premium</string>
     <string name="settings_local_premium_summary">The account counts as Premium on this device: the premium badge and the account limit</string>
     <string name="settings_hide_edited_mark">Hide edited mark</string>

@@ -32,6 +32,7 @@ internal class StickerFailures(
         fileId: Int,
         problem: String,
     ) {
+        StickerProblems.record(problem)
         forget(fileId)
         if (failed.add(fileId) && log) Log.w(TAG, "A sticker could not be drawn: $problem")
     }

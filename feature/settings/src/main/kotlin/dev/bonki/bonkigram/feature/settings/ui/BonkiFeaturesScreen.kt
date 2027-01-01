@@ -10,6 +10,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
+import dev.bonki.bonkigram.core.ui.sticker.StickerProblems
 import dev.bonki.bonkigram.core.ui.sticker.VideoStickerDecoder
 import dev.bonki.bonkigram.feature.settings.R
 
@@ -41,6 +42,8 @@ internal fun BonkiFeaturesRoute(
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
     val videoStickerDecoder = remember { VideoStickerDecoder.decoderHere }
+    // The last sticker that could not be drawn, if any: the Video stickers row says why a sticker stays still.
+    val stickerProblem = remember { StickerProblems.last }
     SwitchErrors(
         snackbarHostState,
         ghostModeViewModel.errors,
@@ -89,6 +92,7 @@ internal fun BonkiFeaturesRoute(
         stickersHeldStill = stickerPowerViewModel.heldStill.collectAsStateWithLifecycle().value,
         onAlwaysAnimateStickersChange = alwaysAnimateStickersViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
+        stickerProblem = stickerProblem,
     )
 }
 
@@ -137,6 +141,7 @@ internal fun BonkiFeaturesScreen(
     stickersHeldStill: Boolean? = null,
     onAlwaysAnimateStickersChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
+    stickerProblem: String? = null,
 ) {
     SettingsPageScaffold(
         title = stringResource(R.string.settings_bonki_features),
@@ -163,7 +168,7 @@ internal fun BonkiFeaturesScreen(
             alwaysShowDownloads?.let { alwaysShowDownloadsItem(it, onAlwaysShowDownloadsChange) }
             signUpPrivacy?.let { signUpPrivacyItem(it, onSignUpPrivacyChange) }
             alwaysAnimateStickers?.let { alwaysAnimateStickersItem(it, onAlwaysAnimateStickersChange) }
-            videoStickerCheckItem(videoStickerDecoder)
+            videoStickerCheckItem(videoStickerDecoder, stickerProblem)
             stickerPowerItem(stickersHeldStill)
         }
     }
