@@ -374,15 +374,22 @@ internal data class HistoryWindow(
      * in its place by id while it falls between the oldest and newest loaded message. The window's limit still holds.
      */
     fun keeping(messages: List<Message>): HistoryWindow {
-        val oldest = this.messages.lastOrNull()?.id ?: return this
-        val newest = this.messages.firstOrNull()?.id ?: return this
+        val oldest = this.messages.lastOrNull()?.id
+        val newest = this.messages.firstOrNull()?.id
         val missing =
-            messages.filter { message ->
-                message.id in oldest..newest && this.messages.none { it.id == message.id }
+            if (oldest == null || newest == null) {
+                emptyList()
+            } else {
+                messages.filter { message ->
+                    message.id in oldest..newest && this.messages.none { it.id == message.id }
+                }
             }
-        if (missing.isEmpty()) return this
-        val merged = (this.messages + missing).sortedByDescending { it.id }.take(MAX_WINDOW_MESSAGES)
-        return copy(messages = merged.toPersistentList())
+        return if (missing.isEmpty()) {
+            this
+        } else {
+            val merged = (this.messages + missing).sortedByDescending { it.id }.take(MAX_WINDOW_MESSAGES)
+            copy(messages = merged.toPersistentList())
+        }
     }
 
     /** Someone observes the window, or waits for its load, whose page it must still be there for. */
