@@ -1,6 +1,7 @@
 package dev.bonki.bonkigram.feature.settings.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreview
 import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
@@ -19,6 +20,7 @@ internal fun SettingsGroupScope.unreadFirstItem(
         summary = stringResource(R.string.settings_unread_chats_first_summary),
         checked = checked,
         shapes = shapes,
+        modifier = Modifier.togglePulse(checked),
         onCheckedChange = onCheckedChange,
     )
 }
