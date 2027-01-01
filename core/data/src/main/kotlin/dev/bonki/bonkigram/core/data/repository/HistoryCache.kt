@@ -145,7 +145,12 @@ internal data class HistoryCache(
             windows.filterKeys { it.chatId == chatId }.values.flatMap { window ->
                 window.messages.filter { it.id in ids }
             }
-        val fromRecent = recent[chatId]?.messages.orEmpty().filter { it.id in ids }.map { it.toMessage() }
+        val fromRecent =
+            recent[chatId]
+                ?.messages
+                .orEmpty()
+                .filter { it.id in ids }
+                .map { it.toMessage() }
         val found = (fromWindows + fromRecent).distinctBy { it.id }
         if (found.isEmpty()) return this
         return kept(chatId, ids, found)
