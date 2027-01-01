@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Pingogram are documented here. The format follows
+All notable changes to BonkiGram are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
@@ -11,8 +11,8 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Changed
 
-- A pinned or scheduled message this version of Pingogram can't show now offers "Update Pingogram" on its page too, if
-  you got Pingogram from GitHub.
+- A pinned or scheduled message this version of BonkiGram can't show now offers "Update BonkiGram" on its page too, if
+  you got BonkiGram from GitHub.
 - Swipes on chats, messages, folders and cards, and the slider that answers a call, now give a clear, short vibration at
   the point where letting go does something. Before, many phones stayed silent there. A chat's swipe now also
   confirms every time it does something.
@@ -24,7 +24,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Private chats, groups, reminders and keyword alerts now also vibrate while your phone's sound is on. What you've set
   for their notifications in Android's settings stays as it is. To turn the vibration off, open Settings →
   Notifications → "Sound and vibration". There you can also turn it on where it stays off after the update, for example
-  because you picked a sound file that Pingogram can't open.
+  because you picked a sound file that BonkiGram can't open.
 
 ### Fixed
 
@@ -48,7 +48,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 ### Added
 
-- Pingogram from GitHub can now update itself. It looks for a new version once a day, shows what changed, and downloads
+- BonkiGram from GitHub can now update itself. It looks for a new version once a day, shows what changed, and downloads
   and installs it when you tap. Settings → About → "Check for updates" checks by hand and turns this off.
 - Tap the picture in someone's profile, or one of their photos below it, to see it in full screen, where you can swipe
   through all of their photos. Pull the profile down at its top, and the picture grows as wide as the page.
@@ -87,8 +87,8 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - While a message's menu is open, new messages no longer move the chat or count as read.
 - Turning the phone while you read a message taller than the screen keeps you at the same lines.
 - Text can no longer be selected and copied in chats, groups and channels that don't allow saving content.
-- Files you share to Pingogram from another app are no longer lost while they are being sent, on Android 10 and older.
-- Pingogram no longer closes when you send a photo with damaged details, or when memory runs out while you zoom into a
+- Files you share to BonkiGram from another app are no longer lost while they are being sent, on Android 10 and older.
+- BonkiGram no longer closes when you send a photo with damaged details, or when memory runs out while you zoom into a
   large picture.
 - A picture sent as a file stays sharp when you zoom in, long screenshots too, and one with a transparent background
   shows on light checks instead of black. A damaged photo says so instead of staying blurred.
@@ -126,20 +126,20 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 
 - A chat no longer keeps loading forever when you open it or come back to it after a while.
 - GIFs, photos and videos keep their shape in a chat; on most phones they looked stretched or cut off.
-- Pingogram no longer closes when a message has dozens of buttons, as search bots send, while a screen reader or
+- BonkiGram no longer closes when a message has dozens of buttons, as search bots send, while a screen reader or
   another accessibility service is on.
 - The comments of a post you haven't read yet open at the start, and closing them takes you back to where you were in
   the channel. A chat you scrolled up a little opens again where you left it.
 - After you miss many messages in a group or channel, none of them are skipped.
 - Sheets, such as a message's menu, no longer jump when they open while the keyboard is showing.
-- Photos, videos and files you picked are no longer lost when Android closes Pingogram in the background or when you
+- Photos, videos and files you picked are no longer lost when Android closes BonkiGram in the background or when you
   turn the phone.
 - A back swipe that starts on the record button no longer switches between voice and video messages or sends what it
   recorded.
 - Pressing a folder tab no longer cuts the names and unread counts of the tabs beside it.
 - A photo whose edits couldn't be applied no longer goes into your story without them.
 - Photos in long channel posts are sharp on tablets and in landscape.
-- When the account on screen changes while Pingogram is closed, the app opens at the new account's chat list.
+- When the account on screen changes while BonkiGram is closed, the app opens at the new account's chat list.
 - With TalkBack, closing the search in a chat takes you back to the message field, and the other ways to send are no
   longer offered while the send button is off.
 
@@ -151,7 +151,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Tap a big emoji in a private chat to play its effect for both of you.
 - See people's emoji status after their name in the chat list, in chats and in member lists.
 - Select chats in the chat list and add them all to a folder at once.
-- Pingogram is available in Brazilian Portuguese, translated by odbsalt and Rafael. Thank you!
+- BonkiGram is available in Brazilian Portuguese, translated by odbsalt and Rafael. Thank you!
 - Until 1 January, snow falls in Chats and Catch-up shows a winter picture. Appearance → Chat list → "Holiday
   decorations" turns both off.
 
@@ -175,7 +175,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Groups with topics no longer keep an unread count after you've read everything.
 - Your own photo as a wallpaper shows right away.
 - When you jump to an older message, the chat stays there.
-- In groups with slow mode, Pingogram says what the group can't take before anything is sent.
+- In groups with slow mode, BonkiGram says what the group can't take before anything is sent.
 - Editing a message no longer brings back a link preview you removed.
 - Archived chats you add to a folder show in it, and wherever you choose chats, you can find all of them.
 - Locked chats no longer show in Settings or where you choose chats while they are locked.
@@ -225,21 +225,21 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 ### Added
 - Video stickers play in the conversation, on Android 10 and later; on earlier versions they show their picture. Up
   to two play at once, and power saving holds them still.
-- Mini Apps: bots' own websites open in Pingogram from their buttons, their menu, "Open app" on their profile and
-  their links, once you turn on Settings → Chats → Mini Apps (off by default). The first time for each bot, Pingogram
+- Mini Apps: bots' own websites open in BonkiGram from their buttons, their menu, "Open app" on their profile and
+  their links, once you turn on Settings → Chats → Mini Apps (off by default). The first time for each bot, BonkiGram
   says whose website it is, what Telegram gives it and where its privacy policy is. A Mini App opened from a bot's
   keyboard button sends its answer back to the bot once, and Mini Apps reach their bot's server through Telegram.
-  When a Mini App asks whether its bot may message you and it can't yet, Pingogram asks you, and only "Allow" lets it.
+  When a Mini App asks whether its bot may message you and it can't yet, BonkiGram asks you, and only "Allow" lets it.
   When a Mini App asks for your phone number, only "Share" sends it, as your contact in the bot's chat. A Mini App can
   switch to its bot's inline mode: it closes, and "@bot query" waits in the message field of its chat, or of a chat
   you pick, never sent by itself. When a Mini App asks for a file, you pick it in Android's photo or file picker, and
-  only the files you pick reach it. A Mini App can offer a message its bot prepared: Pingogram shows it with the
+  only the files you pick reach it. A Mini App can offer a message its bot prepared: BonkiGram shows it with the
   chats it may go to, and sends it only to the one you pick, after you tap "Send". When a Mini App asks for your
-  location, Pingogram asks you once for that bot, and only "Allow" lets it get your location, once per request, while
+  location, BonkiGram asks you once for that bot, and only "Allow" lets it get your location, once per request, while
   it's open. You can change your answer from the Mini App's ⋮ menu → Location. The same menu's "Privacy policy"
   opens the bot's privacy policy, or says to send /privacy to a bot without one. Where Android System WebView is too
   old to run Mini Apps, none opens, and a snackbar offers to update it.
-- Without Google's services: Settings → Notifications → Push through UnifiedPush wakes Pingogram for new messages
+- Without Google's services: Settings → Notifications → Push through UnifiedPush wakes BonkiGram for new messages
   through a push app such as ntfy, instead of keeping a connection open.
 - Settings → Notifications → Send test notification checks that push notifications reach you on your current network.
 - Theme → Chat wallpaper colors: the whole app takes its colors from your chat wallpaper, in light and dark theme,
@@ -276,19 +276,19 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 ### Changed
 - The default theme's blue now matches the new app icon.
 - A new app icon, which the app's illustrations show too.
-- Pingogram opens faster when you're signed in: your chats appear while Telegram's local data is still opening,
+- BonkiGram opens faster when you're signed in: your chats appear while Telegram's local data is still opening,
   instead of after it, and fill in as it opens. If you were signed out meanwhile, the sign-in screen replaces them.
 - The chat list's "Connecting…", "Updating…" and "Waiting for network" pill shows only once the connection has been
-  away for a second, so a quick reconnect no longer flashes it, and the chat list stays still while Pingogram opens.
+  away for a second, so a quick reconnect no longer flashes it, and the chat list stays still while BonkiGram opens.
 - A photo wallpaper uses less memory on Android 10 and later: only the part of the photo a chat can show is
   kept, so a large photo stays ready instead of loading again each time you open a chat.
-- Pingogram keeps fewer decoded pictures in memory: as many as one screen of the chat list and one open chat show,
+- BonkiGram keeps fewer decoded pictures in memory: as many as one screen of the chat list and one open chat show,
   about 34 MB on a 1440 × 3120 phone and 20 MB on a 1080 × 2400 one, instead of 64 MB on both.
 - Group, channel, Saved Messages and community photos use less memory: once cut to their shape, they are kept in
   graphics memory only, instead of once in the app's memory and again in graphics memory.
-- Pingogram gives back more memory once it is out of sight: the pictures it keeps in memory (images, sticker frames,
+- BonkiGram gives back more memory once it is out of sight: the pictures it keeps in memory (images, sticker frames,
   notification avatars) shrink to those of the screen last shown, so other apps have more room and Android is less
-  likely to close Pingogram in the background.
+  likely to close BonkiGram in the background.
 - Settings → Appearance → Chats → Chat header chooses the conversation's top bar: Compact, the default, or Detailed,
   the taller one with a group's people over its name and the chat's call, notifications or timer as buttons.
 - A conversation's top bar is now compact: back, then the chat's picture with its name over its status, and More
@@ -379,7 +379,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Coming back to the chat list from a chat, the Unanswered button no longer disappears for a moment.
 - Reply quote cards now fill the bubble's inner width in text and media bubbles (capped to the media's width in media
   bubbles).
-- Links tapped in dialogs and sheets get the same handling as elsewhere: Pingogram's own links open in the app,
+- Links tapped in dialogs and sheets get the same handling as elsewhere: BonkiGram's own links open in the app,
   and others lose their tracking parameters when that setting is on.
 - With large text, the phone number's calling code and number sit one above the other, so "Code" is never cut in
   two.
@@ -449,7 +449,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 ## [2.5.1] - 2026-12-02
 
 ### Removed
-- Android Auto (the Play services build): message notifications no longer show in the car, so Pingogram can stay on
+- Android Auto (the Play services build): message notifications no longer show in the car, so BonkiGram can stay on
   Google Play. Notifications on the phone and on Wear OS watches are unchanged.
 
 ## [2.5.0] - 2026-11-25
@@ -458,7 +458,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Links you send and open lose their tracking parameters, such as utm_source and fbclid: Settings → Privacy and
   security → Remove tracking from links, on by default.
 - Incognito keyboard: Settings → Privacy and security asks your keyboard not to learn from what you type in
-  Pingogram; secret chats always ask.
+  BonkiGram; secret chats always ask.
 - Add contact has a "Share my phone number" switch, off unless you turn on "Share my phone number with new
   contacts" in Settings → Privacy and security → Contacts; the chat bar's "Add contact" follows that setting.
 - Folder tabs can leave out their unread counts: Settings → Chat folders → "Unread counters".
@@ -506,7 +506,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Calls connect more reliably: what the other phone sends to set up the call reaches it in the order it was sent.
 - Adding an account just after another one logged out no longer signs in to the account that is leaving, whose
   data was then deleted.
-- With more than one account, Pingogram opens without waiting for the other accounts to start: they start in the
+- With more than one account, BonkiGram opens without waiting for the other accounts to start: they start in the
   background.
 - The GIF panel no longer closes the app when a search's next page, or your saved GIFs, repeat a GIF: each shows once.
 - A malformed animated sticker shows nothing instead of closing the app, and the QR scanner says the camera is
@@ -533,7 +533,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Profiles and channel info have a Stories tab: the story albums, each with how many stories it holds, above the
   stories kept on the profile with their dates. Tap a story to watch from there, or an album to open it.
 - In a forum topic you have read, pull up past the newest message to open the next topic with unread messages.
-- Back up what Pingogram keeps only on this phone: Settings → On this phone → Backup & restore writes your settings,
+- Back up what BonkiGram keeps only on this phone: Settings → On this phone → Backup & restore writes your settings,
   bookmarks, reminders, keyword alerts and snippets into one file, encrypted with a password you set, in a folder you
   choose.
 - Restore a backup there with "Restore from file": after its password, see what it holds, then restore the settings
@@ -587,7 +587,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
   wallpaper now runs under the navigation bar too.
 - A chat with a wallpaper shows it across the whole screen: blurred behind the top bar, under the status bar, and
   around a floating message box.
-- Pingogram uses less of the phone's processor while it runs: each part of the app now wakes only for the kinds of
+- BonkiGram uses less of the phone's processor while it runs: each part of the app now wakes only for the kinds of
   TDLib update it handles, instead of every part waking for every update.
 - Dragging the messages hides the keyboard, so you can read further up; what you typed stays in the composer. Jumping
   to a message and new messages arriving leave the keyboard up.
@@ -618,8 +618,8 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
   options, "Name who posted" while no story notifies, and Power saving's options while it is off.
 
 ### Fixed
-- Pingogram no longer sometimes closes right as it opens.
-- The splash screen goes as soon as Pingogram knows whether you're signed in, instead of waiting for the app's other
+- BonkiGram no longer sometimes closes right as it opens.
+- The splash screen goes as soon as BonkiGram knows whether you're signed in, instead of waiting for the app's other
   start-up work, so the app opens faster again.
 - A new wallpaper set for a chat shows as "You set a new wallpaper for this chat", "Alice set a new wallpaper for this
   chat" or "You set a new wallpaper for you and Alice", in the chat and in the chat list, instead of "Chat event".
@@ -684,7 +684,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
   letter case, with or without accents), where to look (all chats, some folders, or muted chats only), and whether
   muted chats alert too. Its suggestions offer your first name and username. A message with one of your words in a
   muted chat alerts in a "Keyword alerts" notification, the word in bold, with "Open" (at the message) and "Mark as
-  read"; matching runs on the phone while Pingogram is connected.
+  read"; matching runs on the phone while BonkiGram is connected.
 - With "Show Keyword alerts in the chat list" on, the folder tabs end in "Keyword alerts" while chats had a match in
   the last week: those chats, the newest match first, each with its word, opening at the match.
 - A chat opened from a keyword alert shows "Keyword: launch · 1 of 4" at the top, whose arrows step through the chat's
@@ -773,12 +773,12 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - Sign-in follows the owner's board 23 more closely: the steps' texts are the board's, the email step says why it asks
   for an address, how long its code is and offers "Open email app", the QR code step says what to scan it with and reads
   its steps as a list, and the password step shows "Checking…" while Telegram checks the password.
-- Home screen widgets ask the launcher which of them are placed, and load their chats, 5 seconds after Pingogram
+- Home screen widgets ask the launcher which of them are placed, and load their chats, 5 seconds after BonkiGram
   starts rather than while it starts, unless a widget asks first; the chat list no longer waits for keyword alerts
   before showing its first chats.
 - In a call, Hold and "Add people" moved into a More button: the panel is Mute, the audio route, Camera, More and End.
-- The Welcome screen has a new look: Pingogram's logo in the theme's colors among chat avatars, the wordmark, "Your
-  Telegram account, in Material 3 Expressive." and a note that Pingogram is an unofficial client. On Android 13 and
+- The Welcome screen has a new look: BonkiGram's logo in the theme's colors among chat avatars, the wordmark, "Your
+  Telegram account, in Material 3 Expressive." and a note that BonkiGram is an unofficial client. On Android 13 and
   later, a language button at the top opens Android's list of the app's languages.
 - The media viewer: its top start button reads "Close" with the close symbol; a long caption ends in "Show more"
   (and "Show less"); taps turn pages within 96 dp of either side, at most a third of the width; at large font the
@@ -791,11 +791,11 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
 - The media viewer's toolbar is Forward, Share, Save and More: Delete moved into More, in red in a group of its own.
   The top bar's "3 of 128" is a chip.
 - At large font sizes the chat list's Focus pill wraps onto two lines instead of cutting its text, and the New
-  message tile in Quick Settings says "Pingogram" under its name.
+  message tile in Quick Settings says "BonkiGram" under its name.
 - Your own story has a ⋮ menu in the stories viewer with Delete, which asks first, then moves on to your next story.
 - Videos in the media viewer play at 0.5×, 1.25×, 1.5× or 2×, chosen from More; a chip among the controls shows the
   speed while it is not 1×.
-- Logging in with a QR code shows the code in a frame of the theme's main color, with Pingogram's logo on the frame's
+- Logging in with a QR code shows the code in a frame of the theme's main color, with BonkiGram's logo on the frame's
   edge, outside the code, so every scanner reads it.
 - Settings → Focus: "ON NOW" is a pill beside the profile's name, screen readers hear each profile as one card
   with its switch as an action, the templates show their symbols on their shapes, and the Weekend template turns on
@@ -811,7 +811,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
   a forum's avatar is a rounded square there; the unread counter stacks its avatars and keeps only the number at the
   largest font size; buttons and the reply field follow the launcher's inner corners on Android 12 and later.
 - Signing in, a phone number shorter than its country's numbers gets a note under the field the first time you tap
-  Next ("Too short for India numbers, which have 10 digits"). Tapping Next again sends it anyway; numbers Pingogram
+  Next ("Too short for India numbers, which have 10 digits"). Tapping Next again sends it anyway; numbers BonkiGram
   can't be sure about, such as anonymous +888 ones, are never held back.
 - The app opens a little faster: the navigation bar's tab names are measured while it starts, not in its first frame.
 - Signing in, countdowns show as a clock ("Try again in 4:59", "a new code in 0:42"), and waiting after too many
@@ -829,7 +829,7 @@ so keep headings exactly in the form `## [X.Y.Z] - YYYY-MM-DD`.
   entry counts its chats with unread messages, in a speech-bubble badge.
 - A profile's actions are Message, Mute and Call; "Secret chat" moved into the ⋮ menu at the top. Once the profile
   scrolls, the top bar keeps a Call button where the person can be called.
-- Watching a live story no longer asks for the microphone: you join muted and can't speak in it, so Pingogram never
+- Watching a live story no longer asks for the microphone: you join muted and can't speak in it, so BonkiGram never
   opens the microphone there. Voice chats and group calls still ask as before.
 - A forum's row in the chat list names its newest topics above its last message, as Telegram does: the newest topic on a
   tab joined to the message, the others after it, those with unread messages in bold.
@@ -870,7 +870,7 @@ A floating folder bar, the tabs' names back in the navigation bar, and a fix for
 - The navigation bar shows the tabs' names again, and New chat is round.
 
 ### Fixed
-- Opening the camera from a chat or a new story no longer crashes without the camera permission; Pingogram asks for it
+- Opening the camera from a chat or a new story no longer crashes without the camera permission; BonkiGram asks for it
   first.
 
 ## [2.1.0] - 2026-11-13
@@ -921,7 +921,7 @@ across the app.
 - "Summarize" on long channel posts: Telegram's summary shows in the post's bubble, labelled "Summary by Telegram", with
   "Show full text" to go back (in the reader's language where they don't read the post's).
 - "Message channel" in channels that take direct messages: it opens your private thread with the channel's admins. Where
-  messages cost Telegram Stars, the button shows the price and says Pingogram can't pay yet.
+  messages cost Telegram Stars, the button shows the price and says BonkiGram can't pay yet.
 - Your color: Edit profile → Your color picks the color of your name, with a preview; Telegram Premium colors show as
   information. Profiles show a user's emoji status after their name and their profile color in the header.
 - New sticker set: Settings → Stickers makes a set of your own: a name and a link checked as you type, stickers from
@@ -943,7 +943,7 @@ across the app.
   camera, reorder them, write a caption with bold, italic, links and spoilers, and choose who sees them: everyone, your
   contacts, your close friends or the contacts you pick. Videos longer than a minute are cut into several stories on the
   phone. While they post, "Your story" shows how far it is; tap it to see the progress or stop posting. They go on
-  posting with Pingogram in the background, under the "Transfers" notification.
+  posting with BonkiGram in the background, under the "Transfers" notification.
 - Live stories: a live story in the stories viewer offers "Watch live", which opens the stream full screen with its
   comments below.
 - Story albums: a profile shows the person's story albums above its shared media; open one to see its stories by day and
@@ -968,13 +968,13 @@ across the app.
 - Contact notes: a contact's profile ends its Info group with a note only you see, which stays with your contacts on all
   your devices; tap it to write or change it (up to 140 characters). Edit contact has the same field.
 - Paid posts: a post whose photos and videos unlock for Telegram Stars shows its blurred previews, its price and how
-  many photos and videos it holds, with a note that Pingogram can't pay yet; a post you paid for shows its album and
+  many photos and videos it holds, with a note that BonkiGram can't pay yet; a post you paid for shows its album and
   opens in the media viewer.
 - Giveaways: a channel's giveaway shows its prize, the participating channels (tap one to open it), when the winners are
   picked and who takes part; the winners message shows who won (tap to open a profile); "Learn more" tells whether you
   take part or won.
-- A message this version of Pingogram can't show says so and offers "Update Pingogram", a link to the latest release
-  (left out when an app store installed Pingogram).
+- A message this version of BonkiGram can't show says so and offers "Update BonkiGram", a link to the latest release
+  (left out when an app store installed BonkiGram).
 - A contact without a birthday on their profile offers "Suggest a birthday": pick the day (and the year, if you know
   it), and Telegram asks them whether to keep it.
 - Settings → Privacy and security → Passkeys lists the passkeys that sign in to your account, removes them, and on
@@ -989,7 +989,7 @@ across the app.
   options and close the poll after an hour, a day or at a chosen time.
 
 ### Changed
-- About leaves out "Check for updates" when Pingogram came from Google Play, Huawei AppGallery or Galaxy Store, which
+- About leaves out "Check for updates" when BonkiGram came from Google Play, Huawei AppGallery or Galaxy Store, which
   update it themselves.
 - TDLib 1.8.70 (`23383ae`), up from 1.8.68: what Telegram added since, among it the functions to add chats to a
   community and to list the communities you joined. Nothing changes on screen yet. Its larger library raises the APK
@@ -1014,7 +1014,7 @@ across the app.
 
 ## [2.0.0] - 2026-11-08
 
-Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts and Settings, now the only look.
+BonkiGram's new look: a bolder Material 3 Expressive design for chats, contacts and Settings, now the only look.
 
 ### Added
 - Group chats color each person's messages in their own hue (Appearance → Group bubbles: Automatic, Vivid or Tinted),
@@ -1032,7 +1032,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Active sessions lets you choose when unused sessions end (a week to a year), and a swipe ends a session.
 - About opens with "What's new" and "Check for updates", which open the release pages on GitHub.
 - A "Coral" color theme, and "Chat type icons" in Appearance → Chat list.
-- Photos sent as files show a thumbnail and open in Pingogram's own viewer.
+- Photos sent as files show a thumbnail and open in BonkiGram's own viewer.
 
 ### Changed
 - Chats, Contacts and Settings have a large header that shrinks as you scroll; search opens from the Chats header,
@@ -1052,7 +1052,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   the Expressive components), AndroidX Core 1.19.1, DataStore 1.3.0 and kotlinx.serialization 1.12.0.
 
 ### Removed
-- The "Experimental UI" switch: its look is Pingogram's look for everyone.
+- The "Experimental UI" switch: its look is BonkiGram's look for everyone.
 
 ### Fixed
 - Tapping an APK sent in a chat installs it again, after Android asks.
@@ -1073,16 +1073,16 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 
 ### Changed
 - Nothing in the app since 1.1.1. This version is the first build published on Google Play, which needed a new version
-  code once Play App Signing was set up with Pingogram's own key.
+  code once Play App Signing was set up with BonkiGram's own key.
 
 ## [1.1.1] - 2026-11-02
 
 ### Added
-- Pingogram's privacy policy, linked in Settings → About and on the first screen.
+- BonkiGram's privacy policy, linked in Settings → About and on the first screen.
 
 ### Fixed
 - The build with Google Play services no longer declares the advertising ID permission, which a library brought in and
-  nothing in Pingogram used.
+  nothing in BonkiGram used.
 
 ## [1.1.0] - 2026-11-02
 
@@ -1111,7 +1111,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   their way; they download again when opened.
 
 ### Changed
-- The store listing describes Pingogram as a Telegram client for Android in Material 3 Expressive design.
+- The store listing describes BonkiGram as a Telegram client for Android in Material 3 Expressive design.
 
 ### Fixed
 - Closing a photo or video no longer stutters: the conversation stays on screen under the media viewer, so the picture
@@ -1130,7 +1130,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   "Notifications from all accounts" lets only the account you use notify. Each home screen widget keeps the account
   it was placed in.
 - Privacy and security: "Chats in the share sheet" (on by default) can take your recent chats, with their names and
-  photos, out of Android's share sheet. Pingogram stays there, and you choose the chat in its own list.
+  photos, out of Android's share sheet. BonkiGram stays there, and you choose the chat in its own list.
 - Notifications → Private chats: "New stories" chooses which stories notify you (Telegram's automatic choice of the 5
   people you write to most, all, or none), and "Name who posted" whether the notification says whose story it is.
 - Privacy and security: "Show IDs" (off by default) shows the ID of a person on their profile, and of a group or
@@ -1142,11 +1142,11 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   chats, on all your devices (secret chats' drafts stay).
 - Custom emoji sets in Settings → Stickers → Emoji: your emoji sets in their order, which you can drag, archive, remove
   and share, with trending and archived emoji sets to add. Custom emoji set links (t.me/addemoji/…) open the set, ready
-  to add. Pingogram shows custom emoji in messages; it doesn't offer any to send yet.
+  to add. BonkiGram shows custom emoji in messages; it doesn't offer any to send yet.
 - Chats shown first: Settings → Appearance → Chats → "Chats shown first" picks up to 5 chats that the forward and share
   sheets list right after Saved Messages, in your order. They stay on this device.
 - Unlock with screen lock: Settings → Privacy and security → Passcode lock can let your phone's own PIN, pattern or
-  password open Pingogram and your locked chats (Android 11 and later). It's off by default, since anyone who knows the
+  password open BonkiGram and your locked chats (Android 11 and later). It's off by default, since anyone who knows the
   phone's PIN could then open your chats.
 - Saved Messages tabs: with messages saved from more than one chat, Saved Messages shows tabs below its top bar: All,
   My Notes, and one per chat you saved from. A tab shows only what was saved from there. New messages go to My Notes, so
@@ -1170,7 +1170,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   round video message, up to a minute, with the same gestures as a voice message: slide left to cancel, slide up to
   keep recording hands-free, let go to send. A round preview above the field shows what the camera sees and how much
   of the minute is used. Hands-free, you can flip between the front and back cameras, pause, delete or send. Tap the
-  camera to switch back to voice messages; Pingogram remembers which one you use. The first time, Pingogram says why
+  camera to switch back to voice messages; BonkiGram remembers which one you use. The first time, BonkiGram says why
   it needs the camera and the microphone before Android asks. The camera runs only while you record, and the video goes
   only into the message you send. Screen readers switch with an action on the button and record hands-free at once.
 - Settings → Data and storage → "Use less data for calls": never, on mobile data or always, the video you send in
@@ -1209,9 +1209,9 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   third of the screen shows the folder tab on the left (swiping right) or on the right (swiping left), its chats
   sliding in. Chats themselves don't swipe meanwhile; their actions stay in the selection toolbar.
 - Hide stories: Appearance → Chat list → "Show stories" turns the story rings above the chat list off. While they are
-  off, Pingogram loads no stories for the list.
+  off, BonkiGram loads no stories for the list.
 - Privacy: hide phone numbers. Settings → Privacy and security → "Hide phone numbers" shows every number in
-  Pingogram (your account, profiles, contacts, shared contacts) with its country code only, "+44 •••• ••••••", for
+  BonkiGram (your account, profiles, contacts, shared contacts) with its country code only, "+44 •••• ••••••", for
   sharing your screen or streaming. Copying and calling still use the whole number. Off by default.
 - Link previews in secret chats: off by default, and a switch in Privacy and security turns them on. Telegram's
   servers make link previews, so they would see the links sent in a secret chat.
@@ -1226,7 +1226,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   whether double taps react on others' messages, your own, or neither. A single tap still acts at once.
 - Reaction notifications: Settings → Notifications → Reactions chooses whose reactions to your messages and stories, and
   whose votes in your polls, notify you (everyone, your contacts, nobody), and whether the notification shows the
-  reaction. The settings belong to your Telegram account; Pingogram itself shows no reaction notifications yet.
+  reaction. The settings belong to your Telegram account; BonkiGram itself shows no reaction notifications yet.
 - Quote replies: select part of a message's text in its lifted bubble (a second long press) and tap "Quote" beside
   Copy; the reply quotes just that part. The reply bar and the reply's bubble show the quote with a quote mark, and
   quotes others send show the same way.
@@ -1248,7 +1248,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   hours (messages edited, deleted or pinned, people joining, leaving, promoted or restricted, changes to the info,
   settings and invite links, voice chats), from the info page's Administration, filtered by kind with chips.
 - Transfer ownership: the owner of a supergroup or channel makes an administrator or member the owner from their
-  rights page. Pingogram first asks Telegram whether it may be done now (it needs a 2-step verification password that
+  rights page. BonkiGram first asks Telegram whether it may be done now (it needs a 2-step verification password that
   is not new, on a device logged in for a while), then asks for that password in a question that says what changes.
 - Join requests: where people asked to join through a link that needs approval, the info page's Administration shows
   "Join requests" with how many wait. Its page lists them with their bio or the date, to add or dismiss one by one,
@@ -1266,7 +1266,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Chats: raise to listen. While a voice message plays, holding the phone to your ear plays it through the earpiece with
   the screen off; lowering it plays on through the speaker, or pauses if you turn on "Pause when lowered". Never with
   headphones, Bluetooth or during a call. Settings → Appearance → Chats, on by default.
-- Group calls by link: a `t.me/call/…` link opens Telegram's new end-to-end encrypted group calls. Pingogram asks
+- Group calls by link: a `t.me/call/…` link opens Telegram's new end-to-end encrypted group calls. BonkiGram asks
   "Join the group call?" first, then joins with your microphone off, and shows the call's four emojis under its title,
   which everyone in it sees the same while the call is secure. The rest works as in voice chats.
 - Calls: share your screen. "Share screen" at the top of a connected call asks Android for consent, then shares your
@@ -1277,14 +1277,14 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Proxies: Settings → Data and storage → Proxy adds, edits, checks and deletes SOCKS5, HTTP and MTProto proxies, and
   turns them on and off. Each shows how fast Telegram answers through it. A proxy link (`tg://proxy`, `t.me/socks`)
   opens a sheet that shows the proxy and connects through it only when you tap "Connect".
-- Network usage: Settings → Data and storage → Network usage shows how much data Pingogram sent and received on mobile
+- Network usage: Settings → Data and storage → Network usage shows how much data BonkiGram sent and received on mobile
   data, Wi-Fi and roaming since a date, in total and for messages, photos, videos, voice messages, music, files and
   calls, as counted on this device. "Reset statistics" starts counting again.
 - Voice chats: the others' videos show above the participants, up to four at once: the one you pinned first, then
   those speaking. Tap a video to pin it across the width, and again to unpin it. Leaving the screen keeps the pinned
   or first video in picture-in-picture.
 - Voice chats: where the voice chat allows video, a Camera button sends your camera, and your own picture shows above
-  the participants with "Switch camera" on it. Pingogram asks for the camera when you first turn it on. It sends less on
+  the participants with "Switch camera" on it. BonkiGram asks for the camera when you first turn it on. It sends less on
   mobile data and roaming, and stops while the call is on hold.
 - Rate this call: when Telegram asks for it after a call of at least a few seconds that ended normally, a sheet over
   the ended call asks for one to five stars, and what went wrong for one to three (echo, noise, sound cutting out,
@@ -1354,7 +1354,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - The chat list does less work while it scrolls: rows no longer paint a background that matches the list behind them,
   avatars with a photo skip laying out the initials it covers, and rows set up their swipe feedback only when you
   swipe them.
-- Pingogram starts with less work on the way to the chat list: notifications and share sheet chats that Android still
+- BonkiGram starts with less work on the way to the chat list: notifications and share sheet chats that Android still
   shows from the last time are not posted again, the parts that follow notifications, calls, transfers and the widget
   start in the background, the `gms` build starts Firebase only when it needs it, and the screen is no longer drawn
   twice at the start for "Hide phone numbers".
@@ -1366,7 +1366,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   readers no longer find it.
 - Screen readers hear "Connected" once the connection is back after the chat list said it was connecting, and a
   conversation's title now says "Waiting for network…", "Connecting…" or "Updating…" in place of the status while
-  Pingogram is not connected.
+  BonkiGram is not connected.
 - Screen readers hear whether a voice recording is recording or paused, the folder tabs as selected tabs rather than
   checked buttons, and the media viewer's caption as a button that expands and collapses.
 - Your own reactions show by more than their color: their badge on a message has a ring in your theme's accent color,
@@ -1392,7 +1392,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   you haven't seen. Tap one to watch: photos stay for five seconds, videos play once (with a mute button), and the
   next story and the next chat's follow by themselves. Tap the right side for the next story, the left for the
   previous one, hold to pause, swipe sideways to another chat and down to close. You can react with an emoji, and
-  reply privately to people's stories. Stories you watch are marked as seen, as in Telegram's apps; Pingogram has no
+  reply privately to people's stories. Stories you watch are marked as seen, as in Telegram's apps; BonkiGram has no
   way to watch them unseen, and doesn't post or save stories.
 - Chat export: "Export chat" on a profile or a group's or channel's info page (Saved Messages: on your own profile)
   writes the chat's history into a folder you choose, as a page to read in any browser (HTML) or as data (JSON), with
@@ -1401,7 +1401,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   behind. Nothing is uploaded. Secret chats and chats whose owner turned off saving can't be exported.
 - Video in calls: turn your camera on during a call with the new Camera button, and see the other person's video
   full screen with your own picture in a corner, where you can switch between the front and back cameras. A video call
-  says "Incoming video call" and is answered with your camera on once Pingogram may use it; Pingogram asks for the
+  says "Incoming video call" and is answered with your camera on once BonkiGram may use it; BonkiGram asks for the
   camera the first time you turn it on. Your video goes to the other person only, end-to-end encrypted. Leaving a
   video call keeps it going in picture-in-picture, with Hang up. On mobile data, when roaming or with Data Saver your
   camera sends a smaller picture, and so it does after the connection was lost once in the call. (Video call buttons
@@ -1409,10 +1409,10 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Custom emoji: messages show the custom emoji people send, animated ones playing, in place of the regular emoji they
   stand for, which shows until the picture is there and is what you copy or hear with a screen reader. A message of
   only one to three custom emoji shows them large; single-color ones take the text's color. Reactions show theirs too,
-  and so does the text field when you edit a message or open a draft that has some. Pingogram loads only those on
+  and so does the text field when you edit a message or open a draft that has some. BonkiGram loads only those on
   screen, and offers no custom emoji of its own to add.
-- Message translation: hold a message and tap "Translate" to read it in Pingogram's language (or your phone's, while
-  Pingogram follows it). Telegram translates it, nothing else sees it; the message shows the translation with
+- Message translation: hold a message and tap "Translate" to read it in BonkiGram's language (or your phone's, while
+  BonkiGram follows it). Telegram translates it, nothing else sees it; the message shows the translation with
   "Translated from …" next to its time, and "Show original" brings its text back. "Translate" is offered for messages
   your phone finds in a language you don't read (your phone's languages count as read); the language is told on your
   phone, without sending the text anywhere. Where Telegram suggests translating a whole chat (Telegram Premium), a bar
@@ -1429,20 +1429,20 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   switch between the two. Keyboards that are meant to be used once put themselves away after a tap, and keyboards a
   bot keeps on screen come back whenever your phone's keyboard closes. A button can send its text, share your phone
   number (after you agree), your location (through the usual location sheet), a new poll or quiz, people you pick or
-  one of your groups or channels (Pingogram shows only those the bot allows and says what the bot gets). When a bot
-  asks for a reply, the field starts replying to its message with the bot's hint. Mini App buttons say that Pingogram
+  one of your groups or channels (BonkiGram shows only those the bot allows and says what the bot gets). When a bot
+  asks for a reply, the field starts replying to its message with the bot's hint. Mini App buttons say that BonkiGram
   can't open them yet.
 - Send feedback: Settings → About → "Send feedback or report a bug" prepares a report on your phone (the app's version,
   your phone and Android version, the last crash and the end of the connection log, with messages, names and phone
-  numbers taken out) that you read first and then share with an app you choose or open as a GitHub issue. Pingogram
+  numbers taken out) that you read first and then share with an app you choose or open as a GitHub issue. BonkiGram
   sends nothing by itself.
 - Bot buttons: the buttons bots put under their messages now show, in rows under the message, and change when the
-  bot updates them. A button can answer with a short notice or an alert, open a link (Pingogram asks first when the
+  bot updates them. A button can answer with a short notice or an alert, open a link (BonkiGram asks first when the
   button's text hides where a web link goes), log you in to a site with your Telegram account after you agree (and
   only lets the bot message you if you allow it), ask for your 2-step verification password, put an inline query
   ("@bot …") into this chat's message field or into a chat you pick, copy a text, or open a profile. A button
   waiting for its bot shows a small progress indicator. Mini Apps, games and payments are not supported yet, and
-  Pingogram says so.
+  BonkiGram says so.
 - Bot commands: in chats with bots, a "/" button at the start of the message field lists the bots' commands with
   what each does (in groups, which bot it belongs to, with search when there are many). Tap one to send it, or the
   arrow beside it to put it into the field and add something after it. Typing "/" suggests the matching commands
@@ -1450,24 +1450,24 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   attachment button moves to the end of the field in these chats.
 - Bots you have not used yet show what they can do, with their picture, and a "Start" button that starts them. Links
   that start a bot (`t.me/bot?start=…`) open its chat with "Start" ready; nothing is sent until you tap it.
-- A bot's menu button appears at the start of the field. Bots whose menu opens a Mini App say that Pingogram can't
+- A bot's menu button appears at the start of the field. Bots whose menu opens a Mini App say that BonkiGram can't
   open Mini Apps yet.
 - Inline bots: type a bot's username and a space at the start of the message field, such as "@gif cats", and its
   results show above the field: GIFs, photos, stickers and videos in a grid, articles, places, songs and the like in
   a list, more loading as you scroll. Tap one to send it (replying, if you are), or hold it to send it without sound
   or schedule it; on a keyboard, the arrow keys pick one and Enter sends it. The bot's hint shows in the field until
-  you type. Bots that ask where you are ask you first, once per bot until Pingogram restarts; "Not now" searches
+  you type. Bots that ask where you are ask you first, once per bot until BonkiGram restarts; "Not now" searches
   without your location. Games from inline bots can't be played yet.
-- App shortcuts: long-press Pingogram's icon for New chat, Search and Saved Messages.
-- Voice calls: Pingogram rings with your ringtone when someone calls, on the lock screen too, where you slide to answer
+- App shortcuts: long-press BonkiGram's icon for New chat, Search and Saved Messages.
+- Voice calls: BonkiGram rings with your ringtone when someone calls, on the lock screen too, where you slide to answer
   or decline, or decline and write a message instead. During a call you can mute, switch between the phone, the speaker
   and a wired or Bluetooth headset, and put the call on hold; the screen turns off when you hold the phone to your ear.
   Four emojis show when the call is end-to-end encrypted: if the other person sees the same ones, nobody is listening
-  in. Calls work with your headset's buttons, your car and your watch, and a phone call puts a Pingogram call on hold.
-  Pingogram asks for the microphone before your first call, and on Android 12 and later for your Bluetooth headsets.
+  in. Calls work with your headset's buttons, your car and your watch, and a phone call puts a BonkiGram call on hold.
+  BonkiGram asks for the microphone before your first call, and on Android 12 and later for your Bluetooth headsets.
 - Incoming calls now ring in their own "Calls" notification channel with your ringtone; the call you are in shows in
   "Ongoing calls".
-- Color themes: Settings → Appearance → Theme lets you pick your wallpaper's colors, Pingogram's blue or one of twelve
+- Color themes: Settings → Appearance → Theme lets you pick your wallpaper's colors, BonkiGram's blue or one of twelve
   more (blue, teal, green, lime, yellow, orange, red, pink, purple, indigo, brown and monochrome), as round color
   chips, with a preview of a chat and messages in the theme. Dark theme, AMOLED black and contrast work
   with every theme, and the splash screen follows it (Android 13+). It replaces the "Dynamic color" switch.
@@ -1476,19 +1476,19 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Chat appearance (Settings → Appearance → Chat appearance): message text size from 85% to 130%, how round message
   bubbles are, and a wallpaper behind the messages, a tint or a gradient in your theme's colors, with a live preview.
   Every conversation shows them.
-- Pingogram can be translated on Hosted Weblate (docs/TRANSLATING.md). A language appears in Settings → Language and
+- BonkiGram can be translated on Hosted Weblate (docs/TRANSLATING.md). A language appears in Settings → Language and
   in Android's app languages once 80% of the app is translated; the rest shows in English.
 
 ### Changed
 - Tapping the title of Saved Messages opens your own profile, with its shared media and "Export chat".
-- Pingogram reaches its chats sooner after a cold start: it prepares TDLib's database key while TDLib starts, loads
+- BonkiGram reaches its chats sooner after a cold start: it prepares TDLib's database key while TDLib starts, loads
   its font before the first frame needs it, checks the network off the main thread, and redraws the home screen
   widget a few seconds after the start instead of while the chats load.
 - The chat list and conversations prepare the rows just ahead while you scroll and keep those you just passed, so
   scrolling, and flinging back, has less to do in each frame.
 
 ### Fixed
-- Unencrypted web traffic is now refused on Android 8 and 9 too, as later versions already did. Pingogram never
+- Unencrypted web traffic is now refused on Android 8 and 9 too, as later versions already did. BonkiGram never
   used any; this makes sure no part of it can.
 - The pinned messages bar counted its messages backwards. It now counts from the oldest, as the chat shows them, so
   the newest pinned message is "5 of 5" with its mark at the bottom, and the list of pinned messages starts with the
@@ -1515,12 +1515,12 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - On tablets and other wide windows, a chat opened from a link, from search or from a profile's "Message" now opens
   beside the chat list instead of covering it.
 - The conversation's avatar grows into the profile or info page it opens (unless animations are off).
-- Share into Pingogram: text, links, photos, videos and files shared from other apps open a "Send to" sheet with your
+- Share into BonkiGram: text, links, photos, videos and files shared from other apps open a "Send to" sheet with your
   chats (Saved Messages first, and search). Pick one chat to open it with the text in the message field or the files
   ready to send, so you can check and add to it before tapping send; pick several to send it to all of them at once,
   with an optional comment. `t.me/share` links open the same sheet. Your most recent chats also appear directly in
   Android's share sheet (Android 11 and later). A share waits until you are signed in and the app is unlocked, and
-  Pingogram needs no storage permission for it.
+  BonkiGram needs no storage permission for it.
 - Contacts: the Contacts tab lists your Telegram contacts alphabetically, with who is online and when the others were
   last seen, and a letter index along the edge of long lists to jump to a letter. Search filters the list as you type.
   Tap a contact to open your chat; long-press to edit or delete them. Add contacts by phone number or by username;
@@ -1529,14 +1529,14 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Secret chats: end-to-end encrypted chats that live on this phone only show a lock before their name in the chat
   list and the conversation. While one waits for the other person to come online, the chat list and the conversation
   say so and the composer explains why you cannot write yet; an ended one says "Secret chat ended". Their start
-  explains what a secret chat is, and Pingogram blocks screenshots and screen recordings while one is open, its
+  explains what a secret chat is, and BonkiGram blocks screenshots and screen recordings while one is open, its
   photos and videos in the media viewer too.
 - Self-destruct timer in secret chats: the timer button in the conversation's top bar picks how long after reading
   new messages delete themselves on both phones, from 1 second to 1 week, and shows the timer on a badge. Messages
   sent with a timer show it beside their time.
 - Encryption key: the key button in a secret chat shows its key as an image and as 32 pairs of characters, to compare
   with the other person's screen, and can end the secret chat for both of you.
-- Contacts sync, off unless you turn it on (on the Contacts tab or in Settings → Privacy and security): Pingogram
+- Contacts sync, off unless you turn it on (on the Contacts tab or in Settings → Privacy and security): BonkiGram
   explains first that the names and phone numbers of your phone's contacts go to Telegram, which finds who of them
   uses Telegram, then Android asks for access to your contacts. While it's on, the people it found are marked on the
   Contacts tab, and the rest are listed under "Invite to Telegram", each with an Invite button that opens your
@@ -1554,7 +1554,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   day, a week or a month. "New channel" asks for a name, a description and a photo, then whether the channel is
   private, with an invite link to copy or share, or public, with a t.me link checked as you type, and finally lets you
   add subscribers from your contacts or skip that. If someone's privacy settings keep Telegram from adding them,
-  Pingogram tells you who and offers to share the invite link instead. The new chat opens once it is ready.
+  BonkiGram tells you who and offers to share the invite link instead. The new chat opens once it is ready.
 - Group and channel info: tap the name at the top of a group or channel to see its photo, name, whether it is public
   or private and how many members or subscribers it has, its description with links, and its public link or, for
   admins, its invite link, to copy, share or show as a QR code. Mute or leave it from there, clear its history, and,
@@ -1567,14 +1567,14 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   do and set slow mode; promote members to admins and choose their rights, restrict, remove or let back removed
   users, one person at a time; and manage invite links: create links with a name, an expiry, a member limit or admin
   approval, edit, revoke and delete them.
-- Telegram links open in Pingogram: `tg://` links, and `t.me`, `telegram.me` and `telegram.dog` links from other apps
+- Telegram links open in BonkiGram: `tg://` links, and `t.me`, `telegram.me` and `telegram.dog` links from other apps
   or tapped in messages, bios and sponsored messages. A username opens the person's profile, or the chat of a bot,
   group or channel; a phone number or contact link the person's profile; a message link the chat at that message;
   links to Saved Messages, Contacts, Settings and its pages, Edit profile, New chat and search open those screens. A
-  link with a suggested text puts it in the chat's composer, never sending it. Links Pingogram can't open yet say so,
-  and web links among them offer "Open in browser". Pingogram never uses login codes from links. A link opened while
+  link with a suggested text puts it in the chat's composer, never sending it. Links BonkiGram can't open yet say so,
+  and web links among them offer "Open in browser". BonkiGram never uses login codes from links. A link opened while
   you are signed out opens once you've logged in, and one opened while the app is locked after you unlock it. On
-  Android 12 and later, Settings → About → "Open Telegram links" lets Pingogram open `t.me` links instead of the
+  Android 12 and later, Settings → About → "Open Telegram links" lets BonkiGram open `t.me` links instead of the
   browser.
 - Joining by invite link: an invite link (`t.me/+…`) opens a sheet with the group or channel's photo, name, description,
   how many are in it and a few members you may know. Nothing happens until you tap "Join"; where admins accept new
@@ -1582,16 +1582,16 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   it opens at once. Public groups and channels you're not in show "Join" in place of the composer, and search finds
   them by a typed `@username` or `t.me/` link too.
 - Scan QR codes: the Contacts tab's QR button opens a scanner that reads Telegram QR codes with the camera, or from an
-  image you pick. Pingogram asks for the camera only when you open the scanner, after saying why, and only uses it
+  image you pick. BonkiGram asks for the camera only when you open the scanner, after saying why, and only uses it
   there; codes are read on your phone, and nothing the camera sees leaves it. A code that isn't a Telegram link shows
   its text, which you can copy. Phones without a camera can still scan from an image.
 - Link desktop device: Settings → Privacy and security → Active sessions → "Link desktop device" scans the QR code
-  Telegram shows on your computer. Pingogram asks before logging the other device in, also for a login code opened
+  Telegram shows on your computer. BonkiGram asks before logging the other device in, also for a login code opened
   from another app, then shows the new session; an expired code says to show a new one.
 - Your QR code: the Contacts tab's other QR button shows a QR code of your profile link with your photo and name, to
   share or to let others scan. Without a username, it's a temporary link and says how long it works.
 - Boosts: admins of a channel or supergroup see its boost level, its boosts and how many more the next level needs in
-  its info page; boost links open the same page. Pingogram shows boosts but doesn't give them.
+  its info page; boost links open the same page. BonkiGram shows boosts but doesn't give them.
 - Pinned messages bar: a chat with pinned messages shows the pinned one at the top of the conversation, with "2 of 5"
   where there are several. Tap it to jump to the message; each tap then moves on to the next older pin. The list button
   shows them all, and the close button unpins the message if you may, or hides the bar until something new is pinned.
@@ -1611,11 +1611,11 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   buttons at its end, beside one round button that records voice messages or sends. Hold the send button to send
   without sound or to schedule the message.
 - Photos, videos and albums in a conversation are wider on phones, so their captions take fewer lines.
-- Pingogram starts faster right after installing, about a quarter faster from cold: it now ships a Baseline Profile, so
+- BonkiGram starts faster right after installing, about a quarter faster from cold: it now ships a Baseline Profile, so
   Android compiles the code used at start ahead of time instead of while you use it.
 
 ### Fixed
-- Coming back to Pingogram after a while in another app no longer leaves it "Connecting…" until it is closed from the
+- Coming back to BonkiGram after a while in another app no longer leaves it "Connecting…" until it is closed from the
   recent apps: it now tells Telegram's library when it is in use, which then reconnects at once.
 - Swiping a photo down to close it sometimes closed the chat too; it now closes only the photo.
 - A photo opened from a chat shows the picture the chat already loaded at once, instead of loading it again.
@@ -1625,7 +1625,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 
 ### Added
 - Releases now include a second set of APKs with "-gms" in their names, for phones with Google Play services: they get
-  notifications through Google's push service even when Pingogram is closed, without "Keep connected". The plain APKs
+  notifications through Google's push service even when BonkiGram is closed, without "Keep connected". The plain APKs
   stay free of Google services. Both are the same app, so installing one replaces the other and keeps your data.
 - Swipe to reply: swipe a message toward the other side of the screen (to the right, or to the left in right-to-left
   languages) and let go once the reply icon pops to start a reply to it, with a short vibration as you pass the point.
@@ -1638,8 +1638,8 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 
 ### Changed
 - On Android 16, the progress of files you send or download shows as a Live Update in the status bar and on the lock
-  screen while Pingogram is in the background. Android's settings can turn it off for Pingogram.
-- License: Pingogram stays GPL-3.0-or-later, with an additional permission to combine it with Google's Play services
+  screen while BonkiGram is in the background. Android's settings can turn it off for BonkiGram.
+- License: BonkiGram stays GPL-3.0-or-later, with an additional permission to combine it with Google's Play services
   and Firebase libraries, which the "-gms" builds need (`LICENSE-EXCEPTION.md`).
 - Settings on tablets and other wide windows shows its pages beside the list of settings, as the chats do: the page
   you pick opens beside them, the pages it leads to open in its place, and back returns through them. Phones keep
@@ -1688,16 +1688,16 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   sticker set you added, each a tap away in the row at the top; tapping a sticker sends it right away, as a reply if you
   were replying. Back or the keyboard button brings the keyboard back.
 - Animated stickers play, in chats and in the sticker panel, once they are downloaded. To save battery, at most eight
-  play at once, only while they are on screen and Pingogram is in front, and not at all when animations are turned off
+  play at once, only while they are on screen and BonkiGram is in front, and not at all when animations are turned off
   in Android's settings. Video stickers still show a still picture.
-- Files you send and files you tap to download keep going when you leave Pingogram: while they are on their way, a quiet
+- Files you send and files you tap to download keep going when you leave BonkiGram: while they are on their way, a quiet
   notification in the new "Transfers" channel shows how many files and how much of them, with "Cancel", and it goes
   away a moment after the last one. Files you save from a selection count too. Photos and videos that download by
-  themselves never keep Pingogram running in the background.
-- Language: Settings → Language chooses Pingogram's language apart from your phone's, or follows the phone's (the
-  default). Pingogram ships in English for now; the page lists every language once translations arrive. On Android 13
+  themselves never keep BonkiGram running in the background.
+- Language: Settings → Language chooses BonkiGram's language apart from your phone's, or follows the phone's (the
+  default). BonkiGram ships in English for now; the page lists every language once translations arrive. On Android 13
   and later the choice is the same as in Android's own app language settings, which the page also opens; on Android
-  8 to 12 Pingogram keeps it itself.
+  8 to 12 BonkiGram keeps it itself.
 - Two-step verification in Settings → Privacy and security: set a password with a hint and a recovery email (confirmed
   with the code Telegram sends there), change it, turn it off, or change the recovery email, each after entering the
   current password. A forgotten password is reset with a code sent to the recovery email, or, without one, after
@@ -1706,7 +1706,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   and when Telegram asks to wait, a countdown says how long.
 - Send your location: "Location" in the attach menu finds where you are and shows the coordinates and how accurate
   they are, improving while you look, with "Open in maps" to check them in your maps app. Send it now, without sound or
-  at a time. Pingogram explains why before Android asks for the location, uses it only while the sheet is open, never
+  at a time. BonkiGram explains why before Android asks for the location, uses it only while the sheet is open, never
   in the background, and works without Google Play services. If you allow only an approximate location, that is what
   is sent, and the sheet offers to ask for the precise one; if location is turned off, a snackbar takes you to the
   setting.
@@ -1726,10 +1726,10 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Report messages: "Report" in a message's actions (and in the selection toolbar) where Telegram allows it asks the
   reasons Telegram offers, and a comment where it wants one, then thanks you once the report is sent.
 - Save to Downloads: documents, music, videos, GIFs and photos can be saved to your phone's Downloads folder (in a
-  Pingogram folder) from a message's actions, where the chat allows saving. A file that isn't on the phone yet
-  downloads first. A snackbar confirms it, with a button that opens the file. On Android 8 and 9 Pingogram asks for
+  BonkiGram folder) from a message's actions, where the chat allows saving. A file that isn't on the phone yet
+  downloads first. A snackbar confirms it, with a button that opens the file. On Android 8 and 9 BonkiGram asks for
   storage access first.
-- Notifications for new messages, mentions, new secret chats and calls, while Pingogram is running. Each chat gets one
+- Notifications for new messages, mentions, new secret chats and calls, while BonkiGram is running. Each chat gets one
   notification that shows its latest messages with who sent them and their photos; media show as "Photo", "Voice
   message" and so on, and chats whose previews you turned off show "New message". Muted chats and exceptions work as
   in your other apps, and a notification goes away once you read the chat anywhere. Only new messages make a sound:
@@ -1738,16 +1738,16 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Notification channels for private chats, groups, channels, calls and everything else, so you can set their sound
   and importance in your device's settings. On Android 11 and later, chats show in the conversations section of the
   notification shade, where you can make one a priority conversation.
-- On Android 13 and later, the chat list explains why Pingogram asks to show notifications before it asks. Choose
+- On Android 13 and later, the chat list explains why BonkiGram asks to show notifications before it asks. Choose
   "Not now" and it won't ask again; if you refused before, it offers your device's notification settings instead.
 - Settings → Notifications: turn notifications and message previews on or off for private chats, groups and
   channels, choose whether mentions and replies notify in muted groups and whether pinned messages notify, and open
   each kind's sound and vibration in your device's settings. These settings belong to your Telegram account, so they
   apply on your other devices too. Exceptions lists the chats with settings of their own and whether they are muted
   (and until when); tap one to mute it for an hour, 8 hours, a day or for good, unmute it or let it follow the default
-  again. "Reset all notification settings" restores everything after asking. If your device blocks Pingogram's
+  again. "Reset all notification settings" restores everything after asking. If your device blocks BonkiGram's
   notifications, the page says so at the top and helps you turn them back on.
-- "Keep connected" (GitHub and F-Droid builds, off by default): keeps Pingogram connected in the background, so new
+- "Keep connected" (GitHub and F-Droid builds, off by default): keeps BonkiGram connected in the background, so new
   messages notify at once, at the cost of some battery. A quiet notification shows while it is on, with "Turn off".
   It starts again after your device restarts, but only if you turned it on, and stops when you log out.
 - Sponsored messages: channels and chats with bots show Telegram's sponsored messages as a card labelled
@@ -1759,12 +1759,12 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   marked. Tap one to add it, or tap it again to take it back. The picker also shows every reaction already on the
   message with how often it was added. Reactions that need Telegram Premium only show if you have it. Custom emoji
   reactions show as a still picture where Telegram has one.
-- Open-source licenses: About now lists the libraries, fonts and icons Pingogram is built with, each with its
+- Open-source licenses: About now lists the libraries, fonts and icons BonkiGram is built with, each with its
   version and license. Tap one to read the full license text, which you can select and copy, and to open its
   website. The list is made from the app's own build, so it always matches what you installed, and it works
   offline.
 - Push notifications for builds with Google Play services (the "gms" build, not yet published): new messages arrive
-  through Firebase Cloud Messaging even when Pingogram is closed. Telegram encrypts each push for your device, so
+  through Firebase Cloud Messaging even when BonkiGram is closed. Telegram encrypts each push for your device, so
   Google only sees that something arrived. The GitHub releases stay free of Google's services.
 - Forward messages: "Forward" in a message's actions (where Telegram allows it; protected content can't be forwarded)
   opens a sheet with your chats, Saved Messages first, and a search. Pick one or more chats you can write in, add a
@@ -1779,7 +1779,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   everyone, after asking), jump to it in its chat with "Show in chat", and copy a photo to paste it into another
   app. Copying and sharing stay off in chats that don't allow saving their content.
 - Passcode lock: Privacy and security → Passcode lock asks for a PIN of 4 to 8 digits, or a password, whenever you
-  come back to Pingogram: immediately, or after 1 minute, 5 minutes or an hour in the background, and always after a
+  come back to BonkiGram: immediately, or after 1 minute, 5 minutes or an hour in the background, and always after a
   restart. On Android 10 and later you can unlock with your fingerprint or face instead. While locked, nothing of your
   chats shows, screenshots are blocked, and a notification you tap opens its chat only after you unlock. "Hide content
   in recent apps" keeps your chats out of the recent apps screen (before Android 13 this also blocks screenshots).
@@ -1794,13 +1794,13 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   record and release to send; slide toward the start to cancel, or slide up to keep recording hands-free, then send,
   delete or pause and go on. The recording shows how long it is and a live waveform of your voice, and the message
   replies to the message you are replying to. Recordings shorter than a second aren't sent. With a screen reader or
-  a keyboard, the button records hands-free right away. Pingogram asks for the microphone the first time you hold the
+  a keyboard, the button records hands-free right away. BonkiGram asks for the microphone the first time you hold the
   button and explains why first; if you refused, it offers your device's settings. Leaving the app or turning the
   phone pauses a recording, which waits for you to go on, send or delete it.
 
 ### Changed
-- Pingogram now shows every screen in its own languages only: built-in texts of the libraries it uses (the date
-  picker, for example) no longer switch to your phone's language when Pingogram has no translation for it, and the
+- BonkiGram now shows every screen in its own languages only: built-in texts of the libraries it uses (the date
+  picker, for example) no longer switch to your phone's language when BonkiGram has no translation for it, and the
   download is a little smaller.
 - Search looks like the rest of the app: results come in rounded groups under their headings, one wavy progress line
   under the search field replaces the loading animations in every section, a section that failed shows its error in
@@ -1871,11 +1871,11 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Custom emoji reactions that haven't loaded show a soft placeholder instead of a dark dot, and stickers without an
   emoji show a rounded placeholder while they load.
 - The launch screen matches your theme: its background follows your wallpaper colors on Android 12 and later, and on
-  Android 13 and later also your Appearance choices (light or dark, wallpaper or Pingogram colors, AMOLED black) from
+  Android 13 and later also your Appearance choices (light or dark, wallpaper or BonkiGram colors, AMOLED black) from
   the next start on. It no longer cuts away: it fades out as its icon grows.
 - With a keyboard, the focused button or row shows a ring instead of a faint tint, which is easier to follow on
   tablets and Chromebooks.
-- Turning animations off in Android's settings now applies while Pingogram is open, and shapes that change, such as a
+- Turning animations off in Android's settings now applies while BonkiGram is open, and shapes that change, such as a
   selected chat's avatar turning into a check, switch at once instead of morphing.
 - More buttons change shape while you press them: back and close buttons in top bars, the media viewer's buttons,
   dialog buttons and "Try again" buttons.
@@ -1895,7 +1895,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 ## [0.3.0-beta.2] - 2026-10-19
 
 ### Added
-- Pingogram has its own icon, with a themed version that follows your wallpaper's colors on Android 13 and later. It
+- BonkiGram has its own icon, with a themed version that follows your wallpaper's colors on Android 13 and later. It
   also shows on the splash screen, on the Welcome screen and, with the full logo, at the top of About.
 
 ### Changed
@@ -1932,7 +1932,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
 - Data and storage: how much space downloaded files and the database use, and "Clear cache" to remove downloaded
   photos, videos, voice messages, music and files. Your chats and secret chats are not affected; files download
   again when you open them.
-- About: the app version, a link to the source code, the license and a note that Pingogram is an unofficial
+- About: the app version, a link to the source code, the license and a note that BonkiGram is an unofficial
   Telegram client.
 - Edit your profile from Settings: set a new profile photo from the photo picker (with upload progress) or remove
   it, and change your first and last name, your username and your bio. Usernames are checked as you type
@@ -2001,7 +2001,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   a seek slider, GIFs loop silently. The sender, date and caption show over the media; tap to hide them
   along with the system bars. Swipe down or go back to close. The viewer is always dark, like a photo app.
 - Photos, videos and GIFs grow out of their bubble into the media viewer and shrink back into it when you close
-  it. The viewer can share what it shows with another app or save it to Pictures/Pingogram or Movies/Pingogram,
+  it. The viewer can share what it shows with another app or save it to Pictures/BonkiGram or Movies/BonkiGram,
   unless the chat protects its content; on Android 8 and 9 saving first asks for storage access, with the reason.
   Tapping a downloaded document opens it in an app that can view it.
 - Search, from the round button beside the navigation bar or at the top of the rail. Before you type it shows the
@@ -2094,13 +2094,13 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   `keystore.properties` (v2/v3/v4), and release packaging fails early when signing is not configured.
 
 - Static analysis in `./gradlew check`: ktlint 1.8 (`./gradlew ktlintFormat`), detekt 1.23.8 with the
-  `PingogramHardcodedToken` rule (no literal colors, text sizes, sizes, shapes or animation specs in
+  `BonkiGramHardcodedToken` rule (no literal colors, text sizes, sizes, shapes or animation specs in
   `:feature:*` code), Android Lint with warnings as errors, and `./gradlew dependencyUpdates`.
 
 - `:benchmark` module: Macrobenchmark `StartupBenchmark` and Baseline/Startup Profile generation
   (`./gradlew :app:generateBaselineProfile`); release builds ship the profile via profileinstaller.
 
-- `PingogramTheme` on `MaterialExpressiveTheme`: six generated brand color schemes (seed `#E8457C`,
+- `BonkiGramTheme` on `MaterialExpressiveTheme`: six generated brand color schemes (seed `#E8457C`,
   standard/medium/high contrast), dynamic color on Android 12+, system contrast on Android 14+,
   AMOLED black, harmonized online green; the full Google Sans Flex type scale (15 styles + 15
   emphasized, per-style variable axes); the expressive shape scale with `MaterialShapes` helpers;
@@ -2112,7 +2112,7 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   32-bit x86 cannot install the app.
 
 - TDLib 1.8.68 for Android, built by the `Build TDLib` workflow and published as the `tdlib-a94b83d67a`
-  release; the build downloads it and verifies its pinned SHA-256 (`pingogram.tdlib.aar` overrides it with
+  release; the build downloads it and verifies its pinned SHA-256 (`bonkigram.tdlib.aar` overrides it with
   a local AAR).
 - `core:tdlib`: coroutine `TdlibClient` with typed authorization and connection state, automatic
   `SetTdlibParameters` (honest client identification), database key wrapped by the Android Keystore and
@@ -2138,39 +2138,39 @@ Pingogram's new look: a bolder Material 3 Expressive design for chats, contacts 
   dynamic color.
 
 ### Changed
-- Package root and `applicationId` are `dev.kyralabs.pingogram` (debug: `dev.kyralabs.pingogram.debug`).
+- Package root and `applicationId` are `dev.bonki.bonkigram` (debug: `dev.bonki.bonkigram.debug`).
 - `compileSdk` is 37 (needed by Compose 1.12); `targetSdk` stays 36.
 - Uses the pre-release `androidx.compose.material3:material3:1.5.0-beta01` (allowed by CLAUDE.md rule 7):
   in the stable 1.4.0 the Material 3 Expressive APIs (`MotionScheme.expressive()`, `MaterialShapes`,
   the emphasized type styles, the increased shape sizes) are internal.
 - Backups and device transfer are disabled for all app data.
 
-[Unreleased]: https://github.com/kyra-labs/pingogram-android/compare/v2.10.0...HEAD
-[2.10.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.9.1...v2.10.0
-[2.9.1]: https://github.com/kyra-labs/pingogram-android/compare/v2.9.0...v2.9.1
-[2.9.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.8.0...v2.9.0
-[2.8.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.7.0...v2.8.0
-[2.7.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.5.1...v2.7.0
-[2.5.1]: https://github.com/kyra-labs/pingogram-android/compare/v2.5.0...v2.5.1
-[2.5.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.4.0...v2.5.0
-[2.4.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.3.0...v2.4.0
-[2.3.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.2.0...v2.3.0
-[2.2.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.1.0...v2.2.0
-[2.1.0]: https://github.com/kyra-labs/pingogram-android/compare/v2.0.0...v2.1.0
-[2.0.0]: https://github.com/kyra-labs/pingogram-android/compare/v1.1.3...v2.0.0
-[1.1.3]: https://github.com/kyra-labs/pingogram-android/compare/v1.1.2...v1.1.3
-[1.1.2]: https://github.com/kyra-labs/pingogram-android/compare/v1.1.1...v1.1.2
-[1.1.1]: https://github.com/kyra-labs/pingogram-android/compare/v1.1.0...v1.1.1
-[1.1.0]: https://github.com/kyra-labs/pingogram-android/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/kyra-labs/pingogram-android/compare/v0.6.0...v1.0.0
-[0.6.0]: https://github.com/kyra-labs/pingogram-android/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/kyra-labs/pingogram-android/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/kyra-labs/pingogram-android/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/kyra-labs/pingogram-android/compare/v0.3.0-beta.3...v0.3.0
-[0.3.0-beta.3]: https://github.com/kyra-labs/pingogram-android/compare/v0.3.0-beta.2...v0.3.0-beta.3
-[0.3.0-beta.2]: https://github.com/kyra-labs/pingogram-android/compare/v0.3.0-beta.1...v0.3.0-beta.2
-[0.3.0-beta.1]: https://github.com/kyra-labs/pingogram-android/compare/v0.2.0...v0.3.0-beta.1
-[0.2.0]: https://github.com/kyra-labs/pingogram-android/compare/v0.1.2...v0.2.0
-[0.1.2]: https://github.com/kyra-labs/pingogram-android/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/kyra-labs/pingogram-android/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/kyra-labs/pingogram-android/releases/tag/v0.1.0
+[Unreleased]: https://github.com/kyra-labs/bonkigram-android/compare/v2.10.0...HEAD
+[2.10.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.9.1...v2.10.0
+[2.9.1]: https://github.com/kyra-labs/bonkigram-android/compare/v2.9.0...v2.9.1
+[2.9.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.8.0...v2.9.0
+[2.8.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.7.0...v2.8.0
+[2.7.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.5.1...v2.7.0
+[2.5.1]: https://github.com/kyra-labs/bonkigram-android/compare/v2.5.0...v2.5.1
+[2.5.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.4.0...v2.5.0
+[2.4.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.3.0...v2.4.0
+[2.3.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.2.0...v2.3.0
+[2.2.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/kyra-labs/bonkigram-android/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/kyra-labs/bonkigram-android/compare/v1.1.3...v2.0.0
+[1.1.3]: https://github.com/kyra-labs/bonkigram-android/compare/v1.1.2...v1.1.3
+[1.1.2]: https://github.com/kyra-labs/bonkigram-android/compare/v1.1.1...v1.1.2
+[1.1.1]: https://github.com/kyra-labs/bonkigram-android/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/kyra-labs/bonkigram-android/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.6.0...v1.0.0
+[0.6.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.3.0-beta.3...v0.3.0
+[0.3.0-beta.3]: https://github.com/kyra-labs/bonkigram-android/compare/v0.3.0-beta.2...v0.3.0-beta.3
+[0.3.0-beta.2]: https://github.com/kyra-labs/bonkigram-android/compare/v0.3.0-beta.1...v0.3.0-beta.2
+[0.3.0-beta.1]: https://github.com/kyra-labs/bonkigram-android/compare/v0.2.0...v0.3.0-beta.1
+[0.2.0]: https://github.com/kyra-labs/bonkigram-android/compare/v0.1.2...v0.2.0
+[0.1.2]: https://github.com/kyra-labs/bonkigram-android/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/kyra-labs/bonkigram-android/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/kyra-labs/bonkigram-android/releases/tag/v0.1.0

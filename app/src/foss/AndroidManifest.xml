@@ -42,7 +42,7 @@
             </intent-filter>
         </receiver>
         <!-- "Push through UnifiedPush": the distributor's broadcasts. Exported without a permission because the protocol
-             defines none, so any distributor app can reach it. It acts only on tokens Pingogram issued, so a forged
+             defines none, so any distributor app can reach it. It acts only on tokens BonkiGram issued, so a forged
              broadcast does nothing (UnifiedPushClient). -->
         <receiver
             android:name=".push.UnifiedPushReceiver"
@@ -57,7 +57,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- The protocol's raise service: a distributor binds it while it sends a message, so Android counts Pingogram
+        <!-- The protocol's raise service: a distributor binds it while it sends a message, so Android counts BonkiGram
              as in the foreground for a few seconds. Exported without a permission for the same reason; binding it does
              nothing else. -->
         <service

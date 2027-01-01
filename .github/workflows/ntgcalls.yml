@@ -2,7 +2,7 @@ name: Build NTgCalls
 
 # Builds the call engine NTgCalls (https://github.com/pytgcalls/ntgcalls, LGPL-3.0) for Android at the pinned commit,
 # packages it as an AAR and publishes it as a pre-release tagged ntgcalls-<short-sha>. The app's `fetchNtgcalls`
-# Gradle task (pingogram.ntgcalls, applied by :feature:calls) downloads that asset and checks it against
+# Gradle task (bonkigram.ntgcalls, applied by :feature:calls) downloads that asset and checks it against
 # ntgcallsAarSha256 in gradle/libs.versions.toml. See docs/adr/0015-call-media-engine.md.
 # Run manually (Actions → Build NTgCalls → Run workflow) after changing NTGCALLS_COMMIT.
 #
@@ -10,7 +10,7 @@ name: Build NTgCalls
 # libraries its version.properties pins (NDK r28b, Chromium's clang and libc++, WebRTC from pytgcalls/webrtc-build,
 # Boost, FFmpeg, OpenH264; their build scripts are public) and builds libntgcalls per ABI; its Gradle project in
 # targets/android then links the JNI layer it generates and packages the AAR. The changes made here: 32-bit x86,
-# which Pingogram does not ship (docs/RELEASE.md), is left out of both, and the patches of tools/ntgcalls/ are applied
+# which BonkiGram does not ship (docs/RELEASE.md), is left out of both, and the patches of tools/ntgcalls/ are applied
 # (docs/adr/0025-conference-calls.md), which the release's tag names (ntgcalls-<short-sha>-<NTGCALLS_PATCHES>) and its
 # source archive contains.
 
@@ -30,7 +30,7 @@ env:
   NTGCALLS_COMMIT: "e8ab467185017827625f664d024824947b5c5d5f"
   # The patches of tools/ntgcalls/ as one name, bumped whenever they change. Keep in sync with
   # gradle/libs.versions.toml → ntgcalls ("<commit>-<patches>").
-  NTGCALLS_PATCHES: "pingogram2"
+  NTGCALLS_PATCHES: "bonkigram2"
   ABIS: "arm64-v8a armeabi-v7a x86_64"
 
 jobs:
@@ -69,23 +69,23 @@ jobs:
           echo "full=$FULL" >> "$GITHUB_OUTPUT"
           echo "short=${FULL:0:10}-${NTGCALLS_PATCHES}" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout Pingogram's patches
+      - name: Checkout BonkiGram's patches
         uses: actions/checkout@v7
         with:
-          path: pingogram
+          path: bonkigram
           sparse-checkout: tools/ntgcalls
           fetch-depth: 1
 
-      - name: Apply Pingogram's patches
+      - name: Apply BonkiGram's patches
         working-directory: ntgcalls
         run: |
           set -euo pipefail
-          for patch in ../pingogram/tools/ntgcalls/*.patch; do
+          for patch in ../bonkigram/tools/ntgcalls/*.patch; do
             echo "Applying $(basename "$patch")"
             git apply --index "$patch"
           done
           # Committed, so the source archive below is the source the AAR was built from (LGPL-3.0).
-          git -c user.name="Pingogram CI" -c user.email="ci@localhost" commit -q -m "Pingogram patches (${NTGCALLS_PATCHES})"
+          git -c user.name="BonkiGram CI" -c user.email="ci@localhost" commit -q -m "BonkiGram patches (${NTGCALLS_PATCHES})"
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -162,7 +162,7 @@ jobs:
         run: |
           set -euo pipefail
           READELF=$(find ntgcalls/deps -path '*bin/llvm-readelf' | head -n 1)
-          python3 pingogram/tools/ntgcalls/check-jni-exports.py check "$READELF"
+          python3 bonkigram/tools/ntgcalls/check-jni-exports.py check "$READELF"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
@@ -178,8 +178,8 @@ jobs:
           name: NTgCalls ${{ steps.sha.outputs.short }} (Android AAR)
           prerelease: true
           body: |
-            Prebuilt NTgCalls for Android, the call engine of Pingogram (docs/adr/0015-call-media-engine.md).
-            - pytgcalls/ntgcalls commit: `${{ steps.sha.outputs.full }}`, with Pingogram's patches `${{ env.NTGCALLS_PATCHES }}`
+            Prebuilt NTgCalls for Android, the call engine of BonkiGram (docs/adr/0015-call-media-engine.md).
+            - pytgcalls/ntgcalls commit: `${{ steps.sha.outputs.full }}`, with BonkiGram's patches `${{ env.NTGCALLS_PATCHES }}`
               (tools/ntgcalls/ of this repository; the source archive contains them)
             - ABIs: ${{ env.ABIS }} (64-bit libraries 16 KB page aligned)
             - License: GNU Lesser General Public License v3.0 (https://github.com/pytgcalls/ntgcalls); the statically

@@ -1,13 +1,13 @@
-# Pingogram privacy policy
+# BonkiGram privacy policy
 
-Pingogram is an open-source client for Telegram accounts, made by Kyra Labs. This policy says what the app does with
+BonkiGram is an open-source client for Telegram accounts, made by Kyra Labs. This policy says what the app does with
 your data. It applies to every build: the ones on GitHub, Google Play, Samsung Galaxy Store and Huawei AppGallery.
 
 ## The short version
 
-- Pingogram has **no server**. It sends your data only to Telegram, the service you sign in to, through Telegram's
+- BonkiGram has **no server**. It sends your data only to Telegram, the service you sign in to, through Telegram's
   official library (TDLib), encrypted in transit.
-- **Updates**: a Pingogram you downloaded from GitHub asks GitHub once a day whether there is a newer version. GitHub
+- **Updates**: a BonkiGram you downloaded from GitHub asks GitHub once a day whether there is a newer version. GitHub
   sees your IP address and nothing about your account (see "Updates from GitHub" below).
 - **Mini Apps**, off unless you turn them on, are bots' own websites: one you open loads from the bot's servers and
   gets what Telegram passes it (see "Mini Apps" below).
@@ -30,64 +30,64 @@ your data. It applies to every build: the ones on GitHub, Google Play, Samsung G
   encrypted; their audio and video are streamed to the others and never stored. Sharing your screen in a call (Android
   asks you each time) sends it the same way, until you stop. Voice chats and live streams in groups and channels are
   not end-to-end encrypted: they go through Telegram's servers to everyone in them, and Telegram lets their
-  administrators record them. Pingogram itself records nothing.
-- **Your location**: only when you choose to send it in a chat. Pingogram never reads it in the background.
+  administrators record them. BonkiGram itself records nothing.
+- **Your location**: only when you choose to send it in a chat. BonkiGram never reads it in the background.
 - **Your phone's contacts**: only if you turn on contacts sync (off by default). Then the names and phone numbers of
   your contacts are sent to Telegram when you turn it on, when you open Contacts and when you tap "Sync now". Turning
   it off deletes them from Telegram.
-- **A push token** (Google Play build only): so that new messages can reach your phone while Pingogram is closed, the
+- **A push token** (Google Play build only): so that new messages can reach your phone while BonkiGram is closed, the
   app registers a Firebase Cloud Messaging token with Telegram. Telegram encrypts each push for your device; Google
   only sees that something arrived. To make the token, Firebase creates a random installation ID on the phone and
   registers it with Google; logging out deletes the token, not this ID. The GitHub builds without Google services send
   no token.
 - **A push address** (builds without Google services, only if you turn on "Push through UnifiedPush"): your push app,
-  such as ntfy, gives Pingogram an address on its server, and Pingogram registers it with Telegram for each account,
-  with a key made on your phone. Telegram sends a push there when a new message arrives; it only wakes Pingogram,
+  such as ntfy, gives BonkiGram an address on its server, and BonkiGram registers it with Telegram for each account,
+  with a key made on your phone. Telegram sends a push there when a new message arrives; it only wakes BonkiGram,
   which then fetches the message from Telegram. The push app's server (ntfy.sh by default, or a server you choose)
   sees when a push arrives and how big it is, not what it says. Turning it off or logging out removes the address
   from Telegram and from your push app.
-- **A test push** (the same builds, only when you tap "Send test notification"): Pingogram sends one push to your push
+- **A test push** (the same builds, only when you tap "Send test notification"): BonkiGram sends one push to your push
   app's server, at the address that server gave, over HTTPS, encrypted with your phone's key, holding nothing but random
-  bytes, to check that the push comes back. Otherwise Pingogram talks only to Telegram, apart from updates and the Mini
+  bytes, to check that the push comes back. Otherwise BonkiGram talks only to Telegram, apart from updates and the Mini
   Apps you open (both below).
 
 ## Updates from GitHub
 
-Only the Pingogram you downloaded from GitHub does this. One from an app store, or one that another app such as
+Only the BonkiGram you downloaded from GitHub does this. One from an app store, or one that another app such as
 Obtainium or F-Droid keeps up to date, never does.
 
-- **The check**: when you open Pingogram, at most once a day, it downloads a small file from GitHub that names the
+- **The check**: when you open BonkiGram, at most once a day, it downloads a small file from GitHub that names the
   newest version. You can turn this off in Settings → About → Check for updates, and check by hand there.
 - **The update**: it downloads only after you tap "Download", also from GitHub, and installs only after you tap
   "Install".
-- **What GitHub sees**: your IP address and that Pingogram asks, as with any website you visit. Pingogram sends no
+- **What GitHub sees**: your IP address and that BonkiGram asks, as with any website you visit. BonkiGram sends no
   account, no phone number, no identifier and no cookie, and not which version you have. GitHub's own privacy policy
   (https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) covers what it does with that.
-- **With a proxy**: Pingogram's proxies carry only its connection to Telegram. While one is on, the daily check stays
+- **With a proxy**: BonkiGram's proxies carry only its connection to Telegram. While one is on, the daily check stays
   off; checking by hand and downloading go straight to GitHub, which then sees your real IP address. The page says so.
 
 ## Mini Apps
 
-Some bots have a Mini App: their own website, which opens inside a Telegram app. Pingogram opens one only if you turn
+Some bots have a Mini App: their own website, which opens inside a Telegram app. BonkiGram opens one only if you turn
 on Settings → Chats → Mini Apps (off by default), and only when you tap a bot's button, its menu or "Open app", or a
 link to it, after asking you the first time for each bot.
 
-- A Mini App is the bot's website, made by the bot's developer, not by Telegram or Pingogram. It loads from the bot's
+- A Mini App is the bot's website, made by the bot's developer, not by Telegram or BonkiGram. It loads from the bot's
   servers and from whatever they load, sees what you type and tap in it, and gets what Telegram passes it: your name,
   username, profile photo, language and Telegram ID. What it does with them is up to the bot and its privacy policy.
-- Pingogram sends it nothing else and sees nothing of what you do in it. Each account's Mini Apps keep their cookies
+- BonkiGram sends it nothing else and sees nothing of what you do in it. Each account's Mini Apps keep their cookies
   and storage apart, on your phone, and logging out deletes them; on a phone whose WebView cannot keep them apart,
   they are deleted as each Mini App closes.
 - Opening a link to a bot that Telegram adds to the attachment menu adds it to your Telegram account's attachment
   menu, only after you tap "Open".
-- Android's WebView, which shows Mini Apps, sends Google no usage statistics from Pingogram. Its Safe Browsing stays
+- Android's WebView, which shows Mini Apps, sends Google no usage statistics from BonkiGram. Its Safe Browsing stays
   on: where your phone has Google Play services, Android checks the addresses a Mini App loads against Google's list
   of dangerous sites by sending Google short hash prefixes of them; without Play services it does nothing.
 
 ## What stays on your phone
 
 - Telegram's local database, encrypted with a key kept in the Android Keystore, and downloaded files.
-- Your Pingogram settings, the passcode (stored as a salted hash) and your recent emoji.
+- Your BonkiGram settings, the passcode (stored as a salted hash) and your recent emoji.
 - What the camera sees while you scan a QR code: it is decoded on the phone and dropped. In a video call, your camera's
   picture goes to the person you are talking to only, end-to-end encrypted, while your camera is on; it is not
   recorded or kept. A round video message is recorded only while you hold the record button, and goes only into the
@@ -98,15 +98,15 @@ link to it, after asking you the first time for each bot.
 
 ## Deleting your data
 
-- Log out to remove everything Pingogram stored on the phone, or uninstall it.
+- Log out to remove everything BonkiGram stored on the phone, or uninstall it.
 - Delete your Telegram account at https://my.telegram.org/auth?to=delete (and, from a later version, in Settings);
   Telegram then deletes your messages and contacts.
 
 ## Children
 
-Pingogram is not meant for children under 13, Telegram's minimum age.
+BonkiGram is not meant for children under 13, Telegram's minimum age.
 
 ## Contact and changes
 
-Questions: open an issue at https://github.com/kyra-labs/pingogram-android/issues. Changes to this policy are made
+Questions: open an issue at https://github.com/kyra-labs/bonkigram-android/issues. Changes to this policy are made
 in this file; its history is public.

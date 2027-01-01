@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Pingogram is a welcoming project. Everyone participating — in issues, pull requests,
+BonkiGram is a welcoming project. Everyone participating — in issues, pull requests,
 discussions, and chat — agrees to:
 
 - Be respectful and considerate; disagree on ideas, not people.

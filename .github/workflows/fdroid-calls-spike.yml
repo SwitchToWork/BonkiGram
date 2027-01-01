@@ -2,7 +2,7 @@ name: F-Droid calls spike
 
 # The spike of docs/adr/0030-calls-in-the-fdroid-build.md: can the call engine and WebRTC be built from source, with the
 # NDK alone, as F-Droid's build server would? Run manually (Actions → F-Droid calls spike → Run workflow); it builds
-# nothing Pingogram ships and publishes nothing but its report (in the job log, the job summary and a "spike-report"
+# nothing BonkiGram ships and publishes nothing but its report (in the job log, the job summary and a "spike-report"
 # artifact).
 #
 # Job "telegram-x" builds Telegram X at the commit F-Droid builds (fdroiddata metadata/org.thunderdog.challegram.yml,
@@ -12,7 +12,7 @@ name: F-Droid calls spike
 # It records the clone's size and time, the build's time and disk, and the size of every native library, above all
 # libtgcallsjni.so, the call engine and WebRTC, against NTgCalls' libntgcalls.so (20.5 MB on arm64-v8a).
 #
-# Job "ntgcalls-on-tgx-webrtc" checks NTgCalls (the engine Pingogram ships, docs/adr/0015-call-media-engine.md)
+# Job "ntgcalls-on-tgx-webrtc" checks NTgCalls (the engine BonkiGram ships, docs/adr/0015-call-media-engine.md)
 # against that WebRTC tree: which WebRTC headers NTgCalls includes that the tree lacks (screen capture, the frame
 # transformer conference calls rely on, H.264), the first question of building NTgCalls without Chromium's.
 
@@ -185,7 +185,7 @@ jobs:
             head -80 report/missing.txt
             echo '```'
             echo ""
-            echo "What the tree has of the APIs Pingogram needs:"
+            echo "What the tree has of the APIs BonkiGram needs:"
             for path in api/frame_transformer_interface.h api/crypto/frame_encryptor_interface.h \
               modules/desktop_capture modules/video_coding/codecs/h264 sdk/android/api/org/webrtc/ScreenCapturerAndroid.java; do
               if [ -e "webrtc/$path" ]; then echo "- $path: present"; else echo "- $path: missing"; fi

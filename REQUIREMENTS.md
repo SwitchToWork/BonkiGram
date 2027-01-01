@@ -1,16 +1,16 @@
-# Pingogram — Requirements
+# BonkiGram — Requirements
 
 Version: 1.0 · Status: living document · Owner: project maintainer
 
 ## 1. Product summary
 
-Pingogram is a third-party Telegram client for Android that follows Android's current platform
+BonkiGram is a third-party Telegram client for Android that follows Android's current platform
 guidance and **Material 3 Expressive** as closely as possible: dynamic color, adaptive
 layouts, predictive back, edge-to-edge, modern permissions and notification conventions. It uses
 Telegram's official client library, **TDLib**, so chats, media, groups, channels, bots and secret
 chats behave exactly like the official apps at the protocol level, while the UI is entirely ours.
 
-**One-line pitch:** "Telegram, in Material 3 Expressive." (Owner decision 2026-10-29: Pingogram is described by
+**One-line pitch:** "Telegram, in Material 3 Expressive." (Owner decision 2026-10-29: BonkiGram is described by
 the design system it follows, Material 3 Expressive, and Android's platform guidance, never by another company's
 apps or design.)
 
@@ -36,12 +36,12 @@ apps or design.)
 
 | Item | Decision |
 |---|---|
-| App name | **Pingogram** |
-| Repository | `pingogram-android` |
-| `applicationId` | `dev.kyralabs.pingogram` (debug builds: `dev.kyralabs.pingogram.debug`) |
-| Kotlin package root | `dev.kyralabs.pingogram` |
-| License | **GPL-3.0-or-later** with an additional permission (GPL §7) to combine Pingogram with Google's Play services and Firebase libraries for the `gms` flavor (`LICENSE-EXCEPTION.md`, owner decision 2026-10-21, `docs/adr/0010-gpl-additional-permission-for-play-services.md`); TDLib is Boost 1.0 |
-| Trademark | Must not use "Telegram" in name, icon, package or store title. "Pingogram — Telegram client" is acceptable as a *description*. |
+| App name | **BonkiGram** |
+| Repository | `bonkigram-android` |
+| `applicationId` | `dev.bonki.bonkigram` (debug builds: `dev.bonki.bonkigram.debug`) |
+| Kotlin package root | `dev.bonki.bonkigram` |
+| License | **GPL-3.0-or-later** with an additional permission (GPL §7) to combine BonkiGram with Google's Play services and Firebase libraries for the `gms` flavor (`LICENSE-EXCEPTION.md`, owner decision 2026-10-21, `docs/adr/0010-gpl-additional-permission-for-play-services.md`); TDLib is Boost 1.0 |
+| Trademark | Must not use "Telegram" in name, icon, package or store title. "BonkiGram — Telegram client" is acceptable as a *description*. |
 | Telegram API | Each build uses the owner's `api_id`/`api_hash` from https://my.telegram.org. Never committed. |
 | API Terms | https://core.telegram.org/api/terms and https://core.telegram.org/api/obtaining_api_id — binding. |
 | Sponsored messages | Must be shown in channels where TDLib returns them (`getChatSponsoredMessages`), rendered as a clearly-labelled card, never stripped. |
@@ -268,7 +268,7 @@ for that milestone; "Should" = do if cheap; "Later" = tracked, not scheduled.
   chosen by a drawn picture, as the message menu is). How chats behave is on its own page, Settings → Chats (owner decision 2026-11-19):
   double-tap to react, swipe to reply, the message menu, snippets, which Enter sends, voice messages (transcription,
   raise to listen, skip silence), and the chat list's swipes and chats shown first.
-- FR-S2a Must: Pingogram's look (`docs/DESIGN_SYSTEM.md` §13, `docs/adr/0035-experimental-ui.md`): first an opt-in
+- FR-S2a Must: BonkiGram's look (`docs/DESIGN_SYSTEM.md` §13, `docs/adr/0035-experimental-ui.md`): first an opt-in
   "Experimental UI" (owner decision 2026-11-07), the app's only look since the owner's decision of 2026-11-08, with no
   switch.
 
@@ -358,7 +358,7 @@ the typing status (FR-X17) and removing tracking from links (FR-X8) (owner decis
   once and remembered for the app for whatever plays next; music plays at 1×.
 - FR-X5 Removed: **Channel feed.** The followed channels' posts as one timeline, shipped in v2.4.0 and removed in
   v2.8.0 (owner's review of 2026-12-08, decided 2026-12-09, `docs/ROADMAP.md`); Catch-up and Mentions & replies stay.
-- FR-X6 Should: **Backup and restore of what Pingogram keeps on the phone** (`docs/adr/0039-local-backup-and-restore.md`,
+- FR-X6 Should: **Backup and restore of what BonkiGram keeps on the phone** (`docs/adr/0039-local-backup-and-restore.md`,
   owner decisions of 2026-11-17). Settings → On this phone → Backup & restore: a folder the user picks once (Storage
   Access Framework, no permission), "Back up now" into one file encrypted with a password set at the first backup,
   and the last backup's date and size; the settings (never the passcode, locked chats or one-time hints) and each
@@ -486,7 +486,7 @@ the typing status (FR-X17) and removing tracking from links (FR-X8) (owner decis
 - FR-X26 Should: **Listen to posts** (owner decisions 2026-11-25). Settings → Chats → "Listen to messages", on by
   default, adds "Listen" to the message menu and, in a channel with unread posts, "Listen to unread posts". Android's
   text-to-speech reads them aloud in the device's language, with a voice that needs no network connection (each
-  voice is checked); without one, Pingogram points to Android's text-to-speech settings to download one. A player pill
+  voice is checked); without one, BonkiGram points to Android's text-to-speech settings to download one. A player pill
   under the top bar pauses, skips to the next post and stops, at the voice messages' speed. It stops when the chat is
   left: no background playback, no new permission. Listening does not mark posts read. The setting goes into backups.
 - FR-X27 Should: **Proxies** (owner decisions 2026-11-25 and 2026-11-27, `docs/adr/0027-proxies.md`). Every account
@@ -495,7 +495,7 @@ the typing status (FR-X17) and removing tracking from links (FR-X8) (owner decis
   proxies are the same when their server, port, protocol and its secret or login are. Scanning a proxy's QR code opens
   its sheet. "Paste proxies" adds every proxy link in the clipboard that is not in the list, reading the clipboard
   only when tapped and connecting through none of them. "Test all" pings every proxy and sorts them by speed. "Switch
-  to a working proxy", off by default: after about 15 seconds of connecting through the proxy in use, Pingogram pings
+  to a working proxy", off by default: after about 15 seconds of connecting through the proxy in use, BonkiGram pings
   the others and uses the quickest that answers, on every account, and says which; it never turns the proxy off by
   itself. The setting goes into backups. While a proxy is on, the Chats tab's header shows a "Proxy on" chip (owner decision
   2026-12-21), and a tap opens the Proxy page.
@@ -525,10 +525,10 @@ the typing status (FR-X17) and removing tracking from links (FR-X8) (owner decis
   "Settings" to turn them on. On, they open the bot's website on its own screen, never in secret chats, after a dialog
   the first time for each bot on each account saying whose site it is, what Telegram gives it and where its privacy
   policy is. Payments, clipboard reads, biometry, device storage, sensors and shortcuts are refused, and nothing is
-  sent for the user without a tap in Pingogram's own dialog.
+  sent for the user without a tap in BonkiGram's own dialog.
 - FR-X31 Should: **Holiday decorations** (owner decisions 2026-12-24 and 2026-12-25). From 24 December to 1 January,
   both days included, by the phone's date: Catch-up's "All caught up" shows a winter picture in place of its badge, with
-  "Happy holidays from Pingogram" under the summary, and "Nothing to catch up on" shows the same picture. And once each
+  "Happy holidays from BonkiGram" under the summary, and "Nothing to catch up on" shows the same picture. And once each
   time the app is opened, the first time the Chats tab shows its expanded header over a loaded list, about 20 small
   shapes fall through the header like snow, behind its content and never behind a text, for about 5 seconds. Opening is
   coming to the foreground: starting the app, or coming back to it after it was out of sight, from another app too; not
@@ -557,19 +557,19 @@ the typing status (FR-X17) and removing tracking from links (FR-X8) (owner decis
   with the settings, and counts at once in an open chat; a swipe the other way does nothing. Off, messages are not
   swiped at all. "Reply" in a message's menu and for screen readers, and a double tap set to Reply (FR-X15), work
   whatever is chosen.
-- FR-X34 Should: **Updates in the app** for who installed Pingogram from GitHub (owner decision 2026-12-29,
+- FR-X34 Should: **Updates in the app** for who installed BonkiGram from GitHub (owner decision 2026-12-29,
   `docs/adr/0056-in-app-updater.md`). Never in an app store's build, the demo, or where an app store or another app
   such as Obtainium or F-Droid looks after updates.
-  - "Check for updates" and "Update Pingogram" (below) are only in the APKs on GitHub, and not where an app store
+  - "Check for updates" and "Update BonkiGram" (below) are only in the APKs on GitHub, and not where an app store
     installed one. Where another app looks after the updates of such an APK, both open GitHub's latest release.
   - Settings → About → "Check for updates" opens the Update page: the newest version, what changed in it, and the one
-    action that counts now: Download, then its progress with Cancel, then Install. "Update Pingogram" below a message
+    action that counts now: Download, then its progress with Cancel, then Install. "Update BonkiGram" below a message
     this version cannot show opens it too. Nothing downloads before a tap, and Android asks before it installs, where it
     wants to.
   - The download goes on in the background, with a notification in "Transfers", waits for a connection and resumes where
     it stopped. Before Install shows, its size, SHA-256, package name, version and signing certificate are checked; a
     file that fails is deleted. When Android refuses to install it, Android's own installer is offered.
-  - By itself Pingogram checks at most once in 24 hours, when the chat list shows, online, and never while a proxy is on;
+  - By itself BonkiGram checks at most once in 24 hours, when the chat list shows, online, and never while a proxy is on;
     a switch on the page turns that off (on by default, backed up with the settings). By hand it always checks.
   - Installing waits while the user is in a call, as it closes the app. No connection, too little space, a file that
     fails the checks and a refused installation each say what to do next.
@@ -578,7 +578,7 @@ the typing status (FR-X17) and removing tracking from links (FR-X8) (owner decis
 
 ### 6.1 Performance ("optimized Telegram")
 
-Pingogram must be measurably faster and lighter than the official app on the same device.
+BonkiGram must be measurably faster and lighter than the official app on the same device.
 Binding budgets and techniques are in `docs/PERFORMANCE.md`; headline targets:
 
 - Cold start → chat list ≤ 1.2 s, warm start ≤ 400 ms (Macrobenchmark, Baseline + Startup Profiles shipped).
@@ -603,19 +603,19 @@ Binding budgets and techniques are in `docs/PERFORMANCE.md`; headline targets:
 - Optional app passcode with biometric prompt; screen obscured in recents when enabled.
 - Network only to Telegram data centers (via TDLib) and user-requested links; no third-party
   network calls (the `gms` flavor's push service, FR-N3, is the one exception; with UnifiedPush on in `foss`, the
-  distributor app talks to its own server). Besides updates (below), the one call Pingogram itself makes to a server
+  distributor app talks to its own server). Besides updates (below), the one call BonkiGram itself makes to a server
   that isn't Telegram's is "Send test notification" (FR-N3, owner 2026-12-01): only when the user taps it, only to the
   push address the user's distributor gave, HTTPS only, off the main thread with a 10 s timeout, and nothing sent but
   the encrypted test push.
   `networkSecurityConfig` with cleartext disabled.
-- Updates (FR-X34, `docs/adr/0056-in-app-updater.md`), only in the builds on GitHub: Pingogram asks `github.com` for a
+- Updates (FR-X34, `docs/adr/0056-in-app-updater.md`), only in the builds on GitHub: BonkiGram asks `github.com` for a
   small file that names the newest version, and downloads the update from there after a tap. HTTPS only, redirects only
-  to `github.com` and `*.githubusercontent.com`, no cookies, no identifiers, `User-Agent: Pingogram` alone: GitHub sees
+  to `github.com` and `*.githubusercontent.com`, no cookies, no identifiers, `User-Agent: BonkiGram` alone: GitHub sees
   the IP address and nothing about the account. This connection doesn't use the user's proxy, so nothing is asked by
   itself while one is on. `PRIVACY.md` says so.
 - Mini Apps (FR-X30, `docs/adr/0044-mini-apps.md` point 8), off by default: a Mini App the user opens is the bot's
   website, loaded in a WebView from the bot's servers and whatever they load (HTTPS only); it gets the profile data
-  Telegram passes and sees what the user types into it; Pingogram sends it nothing else and sees nothing of it. Each
+  Telegram passes and sees what the user types into it; BonkiGram sends it nothing else and sees nothing of it. Each
   account has its own WebView profile, deleted at logout (without profiles, a Mini App's cookies and storage are
   cleared as it closes). The WebView's statistics are opted out
   (`android.webkit.WebView.MetricsOptOut`); Safe Browsing stays on: with Play services, Android sends Google short hash
@@ -642,7 +642,7 @@ Binding budgets and techniques are in `docs/PERFORMANCE.md`; headline targets:
   - Opening the camera app to take a photo for a chat (the composer's camera button, the attach menu's "Camera"), to
     record a video for it (the attach menu's "Video") or to take a photo for a new story ("Camera"), which Android
     allows only once the permission is granted, as the app declares it for the uses above (#497; owner decision
-    2026-11-14). Asked when the user first taps the camera, the tap saying why; Pingogram itself sees nothing until the
+    2026-11-14). Asked when the user first taps the camera, the tap saying why; BonkiGram itself sees nothing until the
     camera app hands back the photo or video, which goes only into what the user sends.
 
 ### 6.3 Accessibility (Android standards)
@@ -694,7 +694,7 @@ Every screen must satisfy this list before merge:
 ## 8. Release requirements
 
 - Semantic versioning `MAJOR.MINOR.PATCH`; tag `vX.Y.Z` triggers the release workflow.
-- Release artifacts: `pingogram-X.Y.Z-arm64-v8a.apk`, `-armeabi-v7a.apk`, `-x86_64.apk`,
+- Release artifacts: `bonkigram-X.Y.Z-arm64-v8a.apk`, `-armeabi-v7a.apk`, `-x86_64.apk`,
   `-universal.apk` (`foss`), the same four with a `-gms` suffix (`gms`, push through Firebase), `SHA256SUMS.txt`,
   and the `.aab` bundles of both flavors attached as a workflow artifact.
 - Signed with the owner's release keystore (GitHub secret); debug builds use a committed

@@ -2,34 +2,34 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo_full_dark.svg">
-  <img src="art/logo_full.svg" alt="Pingogram" width="280">
+  <img src="art/logo_full.svg" alt="BonkiGram" width="280">
 </picture>
 
 <h3>A fast, private Telegram client for Android, in Material 3 Expressive.</h3>
 
-<a href="https://play.google.com/store/apps/details?id=dev.kyralabs.pingogram"><img src="docs/images/google-play-badge.png" height="54" alt="Get it on Google Play"></a>
-<a href="https://github.com/kyra-labs/pingogram-android/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="Get it on GitHub"></a>
+<a href="https://play.google.com/store/apps/details?id=dev.bonki.bonkigram"><img src="docs/images/google-play-badge.png" height="54" alt="Get it on Google Play"></a>
+<a href="https://github.com/kyra-labs/bonkigram-android/releases/latest"><img src="docs/images/github-badge.png" height="54" alt="Get it on GitHub"></a>
 <a href="https://url.cloud.huawei.com/CXKdcPQ1DW"><img src="docs/images/appgallery-badge.png" height="54" alt="Explore it on AppGallery"></a>
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kyra-labs/pingogram-android"><img src="docs/images/obtainium-badge.png" height="54" alt="Get it on Obtainium"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kyra-labs/bonkigram-android"><img src="docs/images/obtainium-badge.png" height="54" alt="Get it on Obtainium"></a>
 
 <sub><a href="#highlights">Highlights</a> · <a href="#screenshots">Screenshots</a> ·
 <a href="#download-and-install">Download</a> · <a href="CHANGELOG.md">What's new</a> ·
-<a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://hosted.weblate.org/engage/pingogram/">Translate</a> · <a href="README_zh_CN.md">中文</a></sub>
+<a href="docs/ROADMAP.md">Roadmap</a> · <a href="https://hosted.weblate.org/engage/bonkigram/">Translate</a> · <a href="README_zh_CN.md">中文</a></sub>
 
 <!-- Generated from the Roborazzi goldens; regenerate with tools/readme/screenshots.sh -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.webp">
-  <img src="docs/screenshots/hero-light.webp" alt="Pingogram's chat list, a chat in its wallpaper's colors, a group chat in each person's color, and Settings" width="100%">
+  <img src="docs/screenshots/hero-light.webp" alt="BonkiGram's chat list, a chat in its wallpaper's colors, a group chat in each person's color, and Settings" width="100%">
 </picture>
 
 </div>
 
-Pingogram is an open-source Telegram client for Android, written from scratch in Kotlin and Jetpack Compose on
+BonkiGram is an open-source Telegram client for Android, written from scratch in Kotlin and Jetpack Compose on
 [TDLib](https://github.com/tdlib/td), Telegram's official client library. Sign in with your Telegram account and keep
 all your chats: what changes is the app around them. No analytics, no ads, no trackers.
 
 > [!NOTE]
-> Pingogram is an independent project, **not** affiliated with Telegram. It uses Telegram's official client library
+> BonkiGram is an independent project, **not** affiliated with Telegram. It uses Telegram's official client library
 > and follows the [Telegram API Terms of Service](https://core.telegram.org/api/terms).
 
 ## Highlights
@@ -79,7 +79,7 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
     </td>
     <td width="50%" valign="top">
       <b>UnifiedPush</b><br>
-      <i>New in 2.7.</i> Without Google's services, new messages wake Pingogram through a push app such as
+      <i>New in 2.7.</i> Without Google's services, new messages wake BonkiGram through a push app such as
       ntfy, instead of a connection kept open.
     </td>
   </tr>
@@ -131,7 +131,7 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
   fingerprint or face, and a privacy screen that blurs messages until you tap them.
 - Appearance: system, light or dark theme, AMOLED black, contrast, your phone's or your chat wallpaper's colors or one
   of 14 color themes, message text size, bubble corners and a compact or detailed chat header.
-- Backup & restore of what Pingogram keeps only on this phone (settings, bookmarks, reminders, keyword alerts,
+- Backup & restore of what BonkiGram keeps only on this phone (settings, bookmarks, reminders, keyword alerts,
   snippets, and your notes and names for chats), encrypted with your password, by hand or automatically.
 - Proxies for every account, from a link or a QR code, with a speed test and a switch to a working one.
 - Data and storage, language, and "Send feedback or report a bug", which prepares a report you read and share
@@ -143,8 +143,8 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 
 - A floating navigation bar on phones, a navigation rail with list-detail on larger screens, edge-to-edge, predictive
   back, and layouts that hold up at 200% font size and with TalkBack.
-- Telegram links (`tg://`, `t.me` and more) open in Pingogram; QR codes for login, joining and your own profile;
-  sharing into Pingogram from other apps; a recent chats widget and app shortcuts.
+- Telegram links (`tg://`, `t.me` and more) open in BonkiGram; QR codes for login, joining and your own profile;
+  sharing into BonkiGram from other apps; a recent chats widget and app shortcuts.
 - Sign in with your phone number (every code type), two-step verification, QR code login or a new account.
 
 **Not yet:** games and payments. The [roadmap](docs/ROADMAP.md) lists what is left.
@@ -250,25 +250,25 @@ from your phone's wallpaper by default. They follow your GitHub light or dark th
 
 ## Download and install
 
-Pingogram needs Android 8.0 or newer and installs alongside other Telegram apps.
+BonkiGram needs Android 8.0 or newer and installs alongside other Telegram apps.
 
-| Get it from | New messages while Pingogram is closed |
+| Get it from | New messages while BonkiGram is closed |
 |---|---|
-| **[Google Play](https://play.google.com/store/apps/details?id=dev.kyralabs.pingogram)**<br>For phones with Google Play services | Google's push service, as other apps use; nothing to set up |
-| **[GitHub](https://github.com/kyra-labs/pingogram-android/releases/latest), plain APK**<br>Without Google's services | Settings → Notifications → **Push through UnifiedPush**, with a push app such as [ntfy](https://ntfy.sh), or **Keep connected** |
-| **[GitHub](https://github.com/kyra-labs/pingogram-android/releases/latest), `-gms` APK**<br>For phones with Google Play services, outside the store | Google's push service, as other apps use; nothing to set up |
+| **[Google Play](https://play.google.com/store/apps/details?id=dev.bonki.bonkigram)**<br>For phones with Google Play services | Google's push service, as other apps use; nothing to set up |
+| **[GitHub](https://github.com/kyra-labs/bonkigram-android/releases/latest), plain APK**<br>Without Google's services | Settings → Notifications → **Push through UnifiedPush**, with a push app such as [ntfy](https://ntfy.sh), or **Keep connected** |
+| **[GitHub](https://github.com/kyra-labs/bonkigram-android/releases/latest), `-gms` APK**<br>For phones with Google Play services, outside the store | Google's push service, as other apps use; nothing to set up |
 | **[AppGallery](https://url.cloud.huawei.com/CXKdcPQ1DW)**<br>For Huawei phones | The plain build: UnifiedPush or Keep connected |
 | **[Obtainium](https://github.com/ImranR98/Obtainium)**<br>Updates straight from GitHub | The build its APK filter picks: `arm64-v8a\.apk$` plain, `arm64-v8a-gms\.apk$` with Google's push |
 
 - The plain and `-gms` APKs are the same app: one replaces the other and keeps your data.
 - Use `-universal.apk` unless you know your phone's ABI, and check it against `SHA256SUMS.txt`.
-- A Pingogram you downloaded from GitHub yourself updates itself: it looks for a new version once a day and tells you,
+- A BonkiGram you downloaded from GitHub yourself updates itself: it looks for a new version once a day and tells you,
   and downloads it only after a tap. In Settings → About → **Check for updates** you can check by hand or turn that off.
-- AppGallery offers Pingogram in every country it serves except India.
+- AppGallery offers BonkiGram in every country it serves except India.
 
 ## Translations
 
-Pingogram is translated on [Hosted Weblate](https://hosted.weblate.org/engage/pingogram/). A language ships once 80% of
+BonkiGram is translated on [Hosted Weblate](https://hosted.weblate.org/engage/bonkigram/). A language ships once 80% of
 the app is translated; [docs/TRANSLATING.md](docs/TRANSLATING.md) explains how to help.
 
 ## Building
@@ -308,17 +308,17 @@ is downloaded from this repository's `tdlib-*` releases and checked against a pi
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Commits must be signed off (DCO).
 Report security issues as described in [SECURITY.md](SECURITY.md).
 
-## Support Pingogram
+## Support BonkiGram
 
-Pingogram is free and has no ads of its own. If you like it, you can
-[buy me a coffee](https://buymeacoffee.com/kyralabs). It doesn't unlock anything: everyone gets the same app. If you'd
+BonkiGram is free and has no ads of its own. If you like it, you can
+[buy me a coffee](https://buymeacoffee.com/bonki). It doesn't unlock anything: everyone gets the same app. If you'd
 like to be named here, say so in your message.
 
-<a href="https://buymeacoffee.com/kyralabs"><img src="docs/images/buy-me-a-coffee.png" height="48" alt="Buy me a coffee"></a>
+<a href="https://buymeacoffee.com/bonki"><img src="docs/images/buy-me-a-coffee.png" height="48" alt="Buy me a coffee"></a>
 
 ## Credits
 
-Pingogram is built on the work of others. Thank you:
+BonkiGram is built on the work of others. Thank you:
 
 - [TDLib](https://github.com/tdlib/td), the Telegram Database Library, by Aliaksei Levin and Arseny Smirnov: Boost
   Software License 1.0.
@@ -334,15 +334,15 @@ Pingogram is built on the work of others. Thank you:
 - Every other library the app uses (Kotlin, AndroidX, Jetpack Compose, Media3 and the rest) is listed with its
   license in the app, under Settings → About → Open-source licenses, generated from the app's dependencies.
 - The store badges and the coffee button: see [docs/images/CREDITS.md](docs/images/CREDITS.md).
-- The translators on [Hosted Weblate](https://hosted.weblate.org/engage/pingogram/): odbsalt and Rafael (Brazilian
+- The translators on [Hosted Weblate](https://hosted.weblate.org/engage/bonkigram/): odbsalt and Rafael (Brazilian
   Portuguese), Gamerplayhdn (Russian, in progress), and everyone else who helps there.
 
 ## License
 
-GPL-3.0-or-later — see [LICENSE](LICENSE), with an additional permission to combine Pingogram with Google's Play
+GPL-3.0-or-later — see [LICENSE](LICENSE), with an additional permission to combine BonkiGram with Google's Play
 services and Firebase libraries, which the `gms` build uses for push notifications
 ([LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md)). The components above keep their own licenses.
 
-"Telegram" is a trademark of Telegram FZ-LLC; Pingogram is an independent project, not affiliated with Telegram.
+"Telegram" is a trademark of Telegram FZ-LLC; BonkiGram is an independent project, not affiliated with Telegram.
 Google Play and the Google Play logo are trademarks of Google LLC. HUAWEI and AppGallery are trademarks of Huawei
 Technologies Co., Ltd.; GitHub is a trademark of GitHub, Inc.; Google Sans Flex and Material Symbols are Google's.

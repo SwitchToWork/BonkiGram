@@ -1,25 +1,25 @@
 import com.android.build.api.variant.ResValue
 
 plugins {
-    alias(libs.plugins.pingogram.android.application)
+    alias(libs.plugins.bonkigram.android.application)
     // Kotlin warnings fail the build here (docs/audit/v1-readiness.md).
-    alias(libs.plugins.pingogram.kotlin.warnings)
-    alias(libs.plugins.pingogram.android.compose)
-    alias(libs.plugins.pingogram.android.hilt)
-    alias(libs.plugins.pingogram.android.roborazzi)
+    alias(libs.plugins.bonkigram.kotlin.warnings)
+    alias(libs.plugins.bonkigram.android.compose)
+    alias(libs.plugins.bonkigram.android.hilt)
+    alias(libs.plugins.bonkigram.android.roborazzi)
     alias(libs.plugins.androidx.baselineprofile)
-    alias(libs.plugins.pingogram.android.licenses)
+    alias(libs.plugins.bonkigram.android.licenses)
     // The languages it ships, from the translations (docs/TRANSLATING.md): locale config and resource filters.
-    alias(libs.plugins.pingogram.android.locales)
+    alias(libs.plugins.bonkigram.android.locales)
     // Firebase for the gms flavor's push notifications, and the check that keeps foss free of it.
-    alias(libs.plugins.pingogram.android.gms)
+    alias(libs.plugins.bonkigram.android.gms)
 }
 
 android {
-    namespace = "dev.kyralabs.pingogram"
+    namespace = "dev.bonki.bonkigram"
 
     defaultConfig {
-        applicationId = "dev.kyralabs.pingogram"
+        applicationId = "dev.bonki.bonkigram"
         // Whether the launch extras of BenchmarkOverrides are read: only in the builds :benchmark runs, below.
         buildConfigField("boolean", "BENCHMARK_OVERRIDES", "false")
     }
@@ -30,7 +30,7 @@ android {
     }
 
     // Settings → Language switches among these languages at run time, so a bundle installs all of them, not only the
-    // device's (Play would otherwise leave out the others, and Pingogram downloads nothing from Play).
+    // device's (Play would otherwise leave out the others, and BonkiGram downloads nothing from Play).
     bundle {
         language {
             enableSplit = false
@@ -77,7 +77,7 @@ android {
             dimension = "distribution"
             isDefault = true
         }
-        // google-services.json for its Firebase project: app/src/gms/ (pingogram.android.gms, docs/OWNER_SETUP.md).
+        // google-services.json for its Firebase project: app/src/gms/ (bonkigram.android.gms, docs/OWNER_SETUP.md).
         create("gms") {
             dimension = "distribution"
         }
@@ -114,7 +114,7 @@ dependencies {
     // The home screen widget of recent chats (docs/adr/0017-home-screen-widget.md).
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.androidx.glance.material3)
-    // HiltWorkerFactory for WorkManager's configuration (PingogramApplication); WorkManager itself comes with
+    // HiltWorkerFactory for WorkManager's configuration (BonkiGramApplication); WorkManager itself comes with
     // core:notifications.
     implementation(libs.androidx.hilt.work)
     // hiltViewModel() for the Conversation widget's chat picker, a dialog destination of :app's own.
@@ -175,7 +175,7 @@ tasks.withType<Test>().configureEach {
 
 // Uploading the gms bundle to Google Play's internal track (docs/PLAY_STORE.md §7): only when release.yml's optional
 // step passes a service account's key, so no build loads the plugin otherwise and no credentials live here.
-providers.gradleProperty("pingogram.play.serviceAccount").orNull?.let { key ->
+providers.gradleProperty("bonkigram.play.serviceAccount").orNull?.let { key ->
     apply(plugin = "com.github.triplet.play")
     configure<com.github.triplet.gradle.play.PlayPublisherExtension> {
         serviceAccountCredentials.set(file(key))

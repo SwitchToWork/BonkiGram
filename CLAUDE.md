@@ -1,6 +1,6 @@
-# Pingogram — Claude Code project rules
+# BonkiGram — Claude Code project rules
 
-Pingogram is an open-source, third-party **Telegram client for Android**, written from scratch on
+BonkiGram is an open-source, third-party **Telegram client for Android**, written from scratch on
 **TDLib** with **Kotlin + Jetpack Compose + Material 3 Expressive**. It is **not** a fork of the
 official Telegram app; no code from `DrKLO/Telegram` or Telegram X is copied into this repo.
 
@@ -39,8 +39,8 @@ when you open a matching file. Hooks in `.claude/hooks/` enforce the git rules b
    build with a clear message; never hard-code a fallback.
 2. **Branding.** The word "Telegram" never appears in: app name, `applicationId`, package names,
    launcher icon, notification channel names, or store/release titles. It is allowed only in
-   descriptive text such as "a Telegram client" or "Telegram account". The app is **Pingogram**,
-   package root `dev.kyralabs.pingogram`.
+   descriptive text such as "a Telegram client" or "Telegram account". The app is **BonkiGram**,
+   package root `dev.bonki.bonkigram`.
 3. **Telegram API Terms of Service** (https://core.telegram.org/api/terms) are mandatory:
    no spam/automation features, no hiding or altering sponsored messages in channels, no
    scraping, no circumventing limits, no misrepresenting the client as official. Identify the
@@ -51,7 +51,7 @@ when you open a matching file. Hooks in `.claude/hooks/` enforce the git rules b
    `docs/DESIGN_SYSTEM.md`: color roles only, the full type scale, the shape scale +
    `MaterialShapes`, `MotionScheme.expressive()` springs, and the Expressive component set.
    No literal colors, sizes, durations or easing in feature code (detekt rule
-   `PingogramHardcodedToken`). Exceptions: the manifest, splash theme, and framework-required
+   `BonkiGramHardcodedToken`). Exceptions: the manifest, splash theme, and framework-required
    resources (icons, strings, notification icons).
 4b. **Typography is Google Sans Flex (variable).** Bundled under OFL in `core:ui`; every text
    style sets `wght`, `opsz` (= size), `ROND`, `GRAD` (0; 25 with high contrast) and `slnt` through
@@ -202,7 +202,7 @@ commit, then start this step again:
 **3. Wait for CI on the PR's latest commit.** Poll every 2 minutes, for at most 75 minutes:
 
     SHA=$(git rev-parse HEAD)
-    gh api repos/kyra-labs/pingogram-android/commits/$SHA/check-runs \
+    gh api repos/kyra-labs/bonkigram-android/commits/$SHA/check-runs \
       --jq '.check_runs[] | select(.name=="build") | "\(.status) \(.conclusion)"'
 
 - `completed success` → continue. Anything else that is `completed` → read the failing job,
@@ -213,7 +213,7 @@ commit, then start this step again:
 
 **4. Merge with a squash, pinned to the commit you checked:**
 
-    gh api -X PUT repos/kyra-labs/pingogram-android/pulls/<N>/merge \
+    gh api -X PUT repos/kyra-labs/bonkigram-android/pulls/<N>/merge \
       -f merge_method=squash \
       -f sha="$SHA" \
       -f commit_title="<PR title> (#<N>)" \
@@ -227,7 +227,7 @@ commit, then start this step again:
   `git merge origin/main`, push, and go back to step 3. Never force anything.
 
 **5. After the merge:** confirm it with
-`gh api repos/kyra-labs/pingogram-android/pulls/<N> --jq .merged`, report the PR link and the
+`gh api repos/kyra-labs/bonkigram-android/pulls/<N> --jq .merged`, report the PR link and the
 commit on `main`, and stop using that branch. For the next task, start again from fresh
 `origin/main`. Never merge a PR this session did not open, and never push to `main` directly.
 

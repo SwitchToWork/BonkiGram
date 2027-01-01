@@ -1,4 +1,4 @@
-# Contributing to Pingogram
+# Contributing to BonkiGram
 
 Thanks for helping. Please read `CLAUDE.md`, `REQUIREMENTS.md` and `docs/` first — the same
 rules apply to humans and AI assistants.
@@ -23,7 +23,7 @@ rules apply to humans and AI assistants.
    `api_hash` from https://my.telegram.org. The build fails with a clear message without it.
 3. `./gradlew check` runs everything CI runs on a PR; `./gradlew :app:assembleFossDebug`
    builds an installable debug APK. The first build downloads the prebuilt TDLib AAR from this
-   repository's GitHub releases; to use one you built, see `docs/TDLIB.md` (`pingogram.tdlib.aar`).
+   repository's GitHub releases; to use one you built, see `docs/TDLIB.md` (`bonkigram.tdlib.aar`).
 
 ## Workflow
 

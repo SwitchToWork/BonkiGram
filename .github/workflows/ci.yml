@@ -187,7 +187,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
-          name: pingogram-foss-debug
+          name: bonkigram-foss-debug
           path: app/build/outputs/apk/foss/debug/*.apk
           retention-days: 14
 
@@ -230,7 +230,7 @@ jobs:
       - name: Download the debug APKs
         uses: actions/download-artifact@v8
         with:
-          name: pingogram-foss-debug
+          name: bonkigram-foss-debug
           path: ${{ runner.temp }}/debug-apks
 
       - name: Set up Python

@@ -24,7 +24,7 @@ paths:
 - Logging: never log message text, phone numbers, user or chat IDs, media paths or tokens.
 - KDoc: what the class does and why it exists, in at most about five lines. No history, no
   board or audit numbers. Comments explain why, never what.
-- A new module applies the `pingogram.*` convention plugins and is added to
+- A new module applies the `bonkigram.*` convention plugins and is added to
   `settings.gradle.kts` and to a group in `tools/ci/check-shards.json`.
 - `foss` must never depend on Google Play services or Firebase; that code lives in the `gms`
   source set behind an interface in a shared module.

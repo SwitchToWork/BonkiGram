@@ -115,17 +115,17 @@ jobs:
             flavor=$(basename "$(dirname "$(dirname "$f")")")
             abi=$(echo "$f" | grep -oE 'arm64-v8a|armeabi-v7a|x86_64|universal' || echo universal)
             suffix=""; [[ "$flavor" != "foss" ]] && suffix="-$flavor"
-            cp "$f" "dist/pingogram-${VERSION}-${abi}${suffix}.apk"
+            cp "$f" "dist/bonkigram-${VERSION}-${abi}${suffix}.apk"
           done
           for f in app/build/outputs/bundle/*/*.aab; do
             flavor=$(basename "$(dirname "$f")")
-            cp "$f" "dist/pingogram-${VERSION}-${flavor}.aab"
+            cp "$f" "dist/bonkigram-${VERSION}-${flavor}.aab"
           done
           ( cd dist && sha256sum *.apk > SHA256SUMS.txt )
           # The app stores' APKs stay out of dist, so they never reach the GitHub release (docs/STORES.md §1).
           from_bundle=app/build/outputs/apk_from_bundle
-          cp "$from_bundle/fossRelease/app-foss-release-universal.apk" "stores/pingogram-${VERSION}-appgallery.apk"
-          cp "$from_bundle/gmsRelease/app-gms-release-universal.apk" "stores/pingogram-${VERSION}-galaxy-store.apk"
+          cp "$from_bundle/fossRelease/app-foss-release-universal.apk" "stores/bonkigram-${VERSION}-appgallery.apk"
+          cp "$from_bundle/gmsRelease/app-gms-release-universal.apk" "stores/bonkigram-${VERSION}-galaxy-store.apk"
           ls -la dist stores
 
       # docs/PERFORMANCE.md §1: arm64-v8a at most 53 MB, universal at most 128 MB, in both flavors and in the app stores'
@@ -187,13 +187,13 @@ jobs:
             echo "- **x86_64** — emulators / Chromebooks"
             echo
             echo "The files ending in **-gms** are the same app for phones with Google Play services: they get"
-            echo "notifications through Google's push service even when Pingogram is closed. The others contain no"
+            echo "notifications through Google's push service even when BonkiGram is closed. The others contain no"
             echo "Google services; turn on Settings → Notifications → Keep connected to be notified while it is closed."
             echo "Both share their signature, so installing one replaces the other and keeps your data."
             echo
             echo "Verify with \`sha256sum -c SHA256SUMS.txt\`."
             echo
-            echo "Pingogram is an unofficial Telegram client. How it follows Telegram's API terms:"
+            echo "BonkiGram is an unofficial Telegram client. How it follows Telegram's API terms:"
             echo "[docs/API_TERMS.md](https://github.com/${GITHUB_REPOSITORY}/blob/v${VERSION}/docs/API_TERMS.md)."
           } >> release-notes.md
           cat release-notes.md
@@ -201,7 +201,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          name: Pingogram v${{ steps.version.outputs.version }}
+          name: BonkiGram v${{ steps.version.outputs.version }}
           body_path: release-notes.md
           prerelease: ${{ steps.version.outputs.prerelease }}
           files: |
@@ -213,7 +213,7 @@ jobs:
       - name: Upload AAB and R8 mapping (artifact only)
         uses: actions/upload-artifact@v7
         with:
-          name: pingogram-${{ steps.version.outputs.version }}-bundle-and-mapping
+          name: bonkigram-${{ steps.version.outputs.version }}-bundle-and-mapping
           path: |
             dist/*.aab
             app/build/outputs/mapping/**/mapping.txt
@@ -224,8 +224,8 @@ jobs:
       - name: Upload the Play bundle (gms)
         uses: actions/upload-artifact@v7
         with:
-          name: pingogram-${{ steps.version.outputs.version }}-play
-          path: dist/pingogram-${{ steps.version.outputs.version }}-gmsRelease.aab
+          name: bonkigram-${{ steps.version.outputs.version }}-play
+          path: dist/bonkigram-${{ steps.version.outputs.version }}-gmsRelease.aab
           if-no-files-found: error
           retention-days: 90
 
@@ -234,7 +234,7 @@ jobs:
       - name: Upload the app stores' APKs
         uses: actions/upload-artifact@v7
         with:
-          name: pingogram-${{ steps.version.outputs.version }}-stores
+          name: bonkigram-${{ steps.version.outputs.version }}-stores
           path: stores/*.apk
           if-no-files-found: error
           retention-days: 90
@@ -320,7 +320,7 @@ jobs:
       - name: Download the Play bundle
         uses: actions/download-artifact@v8
         with:
-          name: pingogram-${{ needs.release.outputs.version }}-play
+          name: bonkigram-${{ needs.release.outputs.version }}-play
           path: ${{ runner.temp }}/play-bundle
 
       - name: Upload to the internal track
@@ -336,4 +336,4 @@ jobs:
           trap 'rm -f "$key"' EXIT
           printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$key"
           ./gradlew :app:publishGmsReleaseBundle --artifact-dir "$RUNNER_TEMP/play-bundle" \
-            -Pversion="$VERSION" -Ppingogram.play.serviceAccount="$key" --stacktrace --no-daemon
+            -Pversion="$VERSION" -Pbonkigram.play.serviceAccount="$key" --stacktrace --no-daemon
