@@ -8,6 +8,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dev.bonki.bonkigram.BuildConfig
 import dev.bonki.bonkigram.core.common.ApplicationScope
+import dev.bonki.bonkigram.core.domain.repository.AlwaysAnimateStickersRepository
 import dev.bonki.bonkigram.core.domain.repository.PowerSavingPolicy
 import dev.bonki.bonkigram.core.domain.repository.StickerSettingsRepository
 import dev.bonki.bonkigram.core.ui.memory.trimWhenUiHidden
@@ -17,6 +18,7 @@ import dev.bonki.bonkigram.core.ui.sticker.StickerFileDecoder
 import dev.bonki.bonkigram.core.ui.sticker.VideoStickerDecoder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -41,23 +43,25 @@ object AnimatedStickersModule {
         shown: ShownAccount,
         powerSaving: PowerSavingPolicy,
         stickerSettings: StickerSettingsRepository,
+        alwaysAnimateStickers: AlwaysAnimateStickersRepository,
         @ApplicationScope scope: CoroutineScope,
     ): AnimatedStickers =
         AnimatedStickers(
             files = ActiveAccountFiles(shown),
             decoder = StickerFileDecoder(animated = LottieStickerDecoder(), video = VideoStickerDecoder()),
+            // "Animate stickers always" (Settings → Bonki features) plays them whatever power saving says.
             still =
-                powerSaving.inEffect
-                    .map { it.stillStickers }
-                    .stateIn(scope, SharingStarted.Eagerly, initialValue = false),
+                combine(powerSaving.inEffect, alwaysAnimateStickers.enabled) { effect, always ->
+                    effect.stillStickers && !always
+                }.stateIn(scope, SharingStarted.Eagerly, initialValue = false),
             loop =
                 stickerSettings.settings
                     .map { it.loop }
                     .stateIn(scope, SharingStarted.Eagerly, initialValue = true),
             videoStill =
-                powerSaving.inEffect
-                    .map { it.stillStickers || it.noAutoplay }
-                    .stateIn(scope, SharingStarted.Eagerly, initialValue = false),
+                combine(powerSaving.inEffect, alwaysAnimateStickers.enabled) { effect, always ->
+                    (effect.stillStickers || effect.noAutoplay) && !always
+                }.stateIn(scope, SharingStarted.Eagerly, initialValue = false),
             videoPlayable = { VideoStickerDecoder.playsHere },
             logProblems = BuildConfig.DEBUG,
             onUiHidden = context::trimWhenUiHidden,
