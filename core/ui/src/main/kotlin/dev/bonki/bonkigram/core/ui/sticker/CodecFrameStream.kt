@@ -5,7 +5,6 @@ import android.media.MediaCodecInfo
 import android.media.MediaCodecInfo.CodecCapabilities
 import android.media.MediaCodecList
 import android.media.MediaFormat
-import android.os.Build
 import dev.bonki.bonkigram.core.ui.sticker.VideoFramePixels.Picture
 import dev.bonki.bonkigram.core.ui.sticker.VideoFramePixels.PlaneBuffer
 import java.io.IOException
@@ -183,9 +182,10 @@ internal class CodecFrameStream private constructor(
             }
 
         /**
-         * Whether video stickers play here: Android 10 or later, where [DECODER] is the platform's own, and the device
-         * has it. Below that, or without it, each shows its still.
+         * Whether video stickers play here: the device has a VP9 decoder to read them with. Android 8, the app's
+         * oldest, gives all this stream needs (`MediaCodec.getOutputImage`, flexible YUV), so no version is turned
+         * away: a device without a decoder is the one that shows its stills.
          */
-        val available: Boolean by lazy { Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && decoderName() != null }
+        val available: Boolean by lazy { decoderName() != null }
     }
 }
