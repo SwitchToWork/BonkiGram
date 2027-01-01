@@ -100,8 +100,8 @@ enum class SettingsPage {
     /** Backup & restore (`docs/adr/0039-local-backup-and-restore.md`), in "On this phone". */
     Backup,
 
-    /** The switches ported from entinyGram and NagramXF ("Bonky features"), on a page of their own. */
-    BonkyFeatures,
+    /** The switches ported from entinyGram and NagramXF ("Bonki features"), on a page of their own. */
+    BonkiFeatures,
 }
 
 /**

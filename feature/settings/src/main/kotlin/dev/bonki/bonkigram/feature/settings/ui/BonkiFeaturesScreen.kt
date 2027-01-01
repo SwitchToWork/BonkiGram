@@ -13,13 +13,13 @@ import dev.bonki.bonkigram.core.ui.preview.BonkiGramPreviews
 import dev.bonki.bonkigram.feature.settings.R
 
 /**
- * "Bonky features": the switches BonkiGram ported from entinyGram and NagramXF, gathered on one page of their own so
+ * "Bonki features": the switches BonkiGram ported from entinyGram and NagramXF, gathered on one page of their own so
  * they are easy to find. Each switch keeps the store it had in Privacy and security, and a change that cannot be saved
  * is a snackbar.
  */
 @Composable
 @Suppress("LongParameterList", "LongMethod") // The page's switches, each its own view model.
-internal fun BonkyFeaturesRoute(
+internal fun BonkiFeaturesRoute(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     ghostModeViewModel: GhostModeViewModel = hiltViewModel(),
@@ -43,7 +43,7 @@ internal fun BonkyFeaturesRoute(
         zalgoFilterViewModel.errors,
         hideEditedMarkViewModel.errors,
     )
-    BonkyFeaturesScreen(
+    BonkiFeaturesScreen(
         onBack = onBack,
         modifier = modifier,
         snackbarHostState = snackbarHostState,
@@ -67,7 +67,7 @@ internal fun BonkyFeaturesRoute(
 }
 
 /**
- * "Bonky features": one group of the switches entinyGram and NagramXF brought, each null, and not shown, until it is
+ * "Bonki features": one group of the switches entinyGram and NagramXF brought, each null, and not shown, until it is
  * read:
  * - "Ghost mode" ([ghostMode]): reading, presence and typing stay on this device;
  * - "Hide last message preview" ([hidePreview]): the chat list shows no last message;
@@ -79,7 +79,7 @@ internal fun BonkyFeaturesRoute(
  */
 @Composable
 @Suppress("LongParameterList") // The page's switches.
-internal fun BonkyFeaturesScreen(
+internal fun BonkiFeaturesScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
@@ -101,12 +101,12 @@ internal fun BonkyFeaturesScreen(
     onHideEditedMarkChange: (Boolean) -> Unit = {},
 ) {
     SettingsPageScaffold(
-        title = stringResource(R.string.settings_bonky_features),
+        title = stringResource(R.string.settings_bonki_features),
         onBack = onBack,
         modifier = modifier,
         snackbarHostState = snackbarHostState,
     ) {
-        SettingsGroup(title = stringResource(R.string.settings_section_bonky_features)) {
+        SettingsGroup(title = stringResource(R.string.settings_section_bonki_features)) {
             ghostMode?.let { ghostModeItem(it, onGhostModeChange) }
             hidePreview?.let { hidePreviewItem(it, onHidePreviewChange) }
             keepDeleted?.let { keepDeletedItem(it, onKeepDeletedChange) }
@@ -121,9 +121,9 @@ internal fun BonkyFeaturesScreen(
 
 @BonkiGramPreviews
 @Composable
-private fun BonkyFeaturesScreenPreview() {
+private fun BonkiFeaturesScreenPreview() {
     BonkiGramPreview {
-        BonkyFeaturesScreen(
+        BonkiFeaturesScreen(
             onBack = {},
             ghostMode = true,
             hidePreview = true,
@@ -138,9 +138,9 @@ private fun BonkyFeaturesScreenPreview() {
 
 @BonkiGramPreviews
 @Composable
-private fun BonkyFeaturesScreenOnPreview() {
+private fun BonkiFeaturesScreenOnPreview() {
     BonkiGramPreview {
-        BonkyFeaturesScreen(
+        BonkiFeaturesScreen(
             onBack = {},
             ghostMode = true,
             hidePreview = true,

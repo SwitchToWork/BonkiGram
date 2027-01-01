@@ -29,7 +29,7 @@ private const val HIDE_EDITED_MARK = "hide_edited_mark"
 @Composable
 private fun HideEditedMarkItemPreview() {
     BonkiGramPreview {
-        SettingsGroup(title = stringResource(R.string.settings_section_bonky_features)) {
+        SettingsGroup(title = stringResource(R.string.settings_section_bonki_features)) {
             hideEditedMarkItem(checked = true, onCheckedChange = {})
         }
     }

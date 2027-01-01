@@ -115,31 +115,31 @@ internal val OnThisPhoneGroup: HomeGroup =
         footer = R.string.settings_home_on_this_phone_footer,
     )
 
-/** "Bonky features": the switches ported from entinyGram and NagramXF, on a page of their own. */
-internal val BonkyFeaturesGroup: HomeGroup =
+/** "Bonki features": the switches ported from entinyGram and NagramXF, on a page of their own. */
+internal val BonkiFeaturesGroup: HomeGroup =
     HomeGroup(
-        R.string.settings_bonky_features,
+        R.string.settings_bonki_features,
         listOf(
             page(
-                SettingsPage.BonkyFeatures,
-                R.string.settings_bonky_features,
-                R.string.settings_bonky_features_summary,
+                SettingsPage.BonkiFeatures,
+                R.string.settings_bonki_features,
+                R.string.settings_bonki_features_summary,
                 UiR.drawable.ic_auto_awesome,
             ),
         ),
         category = CategoryHue.Pink,
-        footer = R.string.settings_bonky_features_footer,
+        footer = R.string.settings_bonki_features_footer,
     )
 
 /**
- * Settings home's groups. Every page Settings home opens is in one of them: "Bonky features" first (entinyGram's and
+ * Settings home's groups. Every page Settings home opens is in one of them: "Bonki features" first (entinyGram's and
  * NagramXF's switches, 2027-01-01), then "On this phone" (shown once a tool there has a row), "Make it yours",
  * "Alerts and privacy", and "App" for the rest. Owner decisions: "On this phone" first (2026-11-15); no "More" group,
  * Devices with the alerts and privacy, Language in App, and Recent calls only on the Contacts tab (2026-11-19).
  */
 internal val HomeGroups: List<HomeGroup> =
     listOf(
-        BonkyFeaturesGroup,
+        BonkiFeaturesGroup,
         OnThisPhoneGroup,
         HomeGroup(
             R.string.settings_home_make_it_yours,

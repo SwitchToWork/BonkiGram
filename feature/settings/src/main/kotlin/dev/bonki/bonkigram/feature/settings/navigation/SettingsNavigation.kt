@@ -19,7 +19,7 @@ import dev.bonki.bonkigram.core.navigation.AppearanceRoute
 import dev.bonki.bonkigram.core.navigation.AutoDownloadRoute
 import dev.bonki.bonkigram.core.navigation.BackupRoute
 import dev.bonki.bonkigram.core.navigation.BlockedUsersRoute
-import dev.bonki.bonkigram.core.navigation.BonkyFeaturesRoute
+import dev.bonki.bonkigram.core.navigation.BonkiFeaturesRoute
 import dev.bonki.bonkigram.core.navigation.ChatAppearanceRoute
 import dev.bonki.bonkigram.core.navigation.ChatFolderEditRoute
 import dev.bonki.bonkigram.core.navigation.ChatFoldersRoute
@@ -79,7 +79,7 @@ import dev.bonki.bonkigram.feature.settings.ui.AboutRoute as AboutScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.ActiveSessionsRoute as ActiveSessionsScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.AppearanceRoute as AppearanceScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.AutoDownloadRoute as AutoDownloadScreenRoute
-import dev.bonki.bonkigram.feature.settings.ui.BonkyFeaturesRoute as BonkyFeaturesScreenRoute
+import dev.bonki.bonkigram.feature.settings.ui.BonkiFeaturesRoute as BonkiFeaturesScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.ChatAppearanceRoute as ChatAppearanceScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.ColorThemeRoute as ColorThemeScreenRoute
 import dev.bonki.bonkigram.feature.settings.ui.DataStorageRoute as DataStorageScreenRoute
@@ -263,7 +263,7 @@ fun NavGraphBuilder.settingsPages(
     settingsPage<KeywordAlertsRoute> { KeywordAlertsScreenRoute(onBack = onBack) }
     settingsPage<LanguageRoute> { LanguageScreenRoute(onBack = onBack) }
     settingsPage<RemindersRoute> { RemindersScreenRoute(onBack = onBack) }
-    settingsPage<BonkyFeaturesRoute> { BonkyFeaturesScreenRoute(onBack = onBack) }
+    settingsPage<BonkiFeaturesRoute> { BonkiFeaturesScreenRoute(onBack = onBack) }
     settingsPage<BackupRoute> { BackupScreenRoute(onBack, restore = it.toRoute<BackupRoute>().restore) }
     aboutPages(onOpen, onBack)
     privacyPages(onOpen, onBack)
@@ -404,7 +404,7 @@ internal val SettingsPage.route: Any
             SettingsPage.KeywordAlerts -> KeywordAlertsRoute
             SettingsPage.Reminders -> RemindersRoute
             SettingsPage.Backup -> BackupRoute()
-            SettingsPage.BonkyFeatures -> BonkyFeaturesRoute
+            SettingsPage.BonkiFeatures -> BonkiFeaturesRoute
         }
 
 private val NotificationSettingsPage.route: Any

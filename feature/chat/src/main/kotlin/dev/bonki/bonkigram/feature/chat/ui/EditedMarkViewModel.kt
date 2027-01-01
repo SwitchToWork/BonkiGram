@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 /**
- * Whether a bubble shows its "edited" mark (Settings → Bonky features, [HideEditedMarkRepository]): apart from
+ * Whether a bubble shows its "edited" mark (Settings → Bonki features, [HideEditedMarkRepository]): apart from
  * `ChatViewModel`, as the setting is the device's, not the chat's; the conversation's route hands it to the bubbles
  * through [LocalHideEditedMark].
  */

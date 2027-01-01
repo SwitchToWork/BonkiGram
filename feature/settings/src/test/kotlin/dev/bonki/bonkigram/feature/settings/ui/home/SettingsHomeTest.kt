@@ -591,8 +591,8 @@ class SettingsHomeTest {
     }
 
     @Test
-    fun `bonky features comes first, then on this phone`() {
-        assertEquals(BonkyFeaturesGroup, HomeGroups.first())
+    fun `bonki features comes first, then on this phone`() {
+        assertEquals(BonkiFeaturesGroup, HomeGroups.first())
         assertEquals(OnThisPhoneGroup, HomeGroups[1])
     }
 

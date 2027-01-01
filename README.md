@@ -12,7 +12,7 @@
 
 <sub><a href="#highlights">Highlights</a> · <a href="#screenshots">Screenshots</a> ·
 <a href="#download-and-install">Download</a> · <a href="CHANGELOG.md">What's new</a> ·
-<a href="docs/ROADMAP.md">Roadmap</a> · <a href="#bonky-features">Bonky features</a> · <a href="README_zh_CN.md">中文</a></sub>
+<a href="docs/ROADMAP.md">Roadmap</a> · <a href="#bonki-features">Bonki features</a> · <a href="README_zh_CN.md">中文</a></sub>
 
 <!-- Generated from the Roborazzi goldens; regenerate with tools/readme/screenshots.sh -->
 <picture>
@@ -30,13 +30,13 @@ all your chats: what changes is the app around them. No analytics, no ads, no tr
 > BonkiGram is an independent project, **not** affiliated with Telegram. It uses Telegram's official client library
 > and follows the [Telegram API Terms of Service](https://core.telegram.org/api/terms).
 
-BonkiGram is a fork of [Pingogram](https://github.com/kyra-labs/pingogram-android) (GPL-3.0) that adds the **Bonky
+BonkiGram is a fork of [Pingogram](https://github.com/kyra-labs/pingogram-android) (GPL-3.0) that adds the **Bonki
 features**: switches taken from the Telegram Android forks [entinyGram](https://github.com/entinyGram/android),
 [inugram](https://github.com/teidesu/inugram), [NagramXF](https://github.com/Keeperorowner/NagramXF),
 [AyuGram](https://github.com/AyuGram/AyuGram4A), [exteraGram](https://github.com/exteraSquad/exteraGram) and
-[TenSeiGram](https://github.com/Koustubh12345/TenseiGram), in one page of their own: Settings → **Bonky features**.
+[TenSeiGram](https://github.com/Koustubh12345/TenseiGram), in one page of their own: Settings → **Bonki features**.
 
-## Bonky features
+## Bonki features
 
 <table>
   <tr>
@@ -368,7 +368,7 @@ BonkiGram is built on the work of others. Thank you:
 - [entinyGram](https://github.com/entinyGram/android), [inugram](https://github.com/teidesu/inugram),
   [NagramXF](https://github.com/Keeperorowner/NagramXF), [AyuGram](https://github.com/AyuGram/AyuGram4A),
   [exteraGram](https://github.com/exteraSquad/exteraGram) and
-  [TenSeiGram](https://github.com/Koustubh12345/TenseiGram), the Telegram Android forks whose features the Bonky
+  [TenSeiGram](https://github.com/Koustubh12345/TenseiGram), the Telegram Android forks whose features the Bonki
   features come from, each under its own license.
 - [TDLib](https://github.com/tdlib/td), the Telegram Database Library, by Aliaksei Levin and Arseny Smirnov: Boost
   Software License 1.0.
