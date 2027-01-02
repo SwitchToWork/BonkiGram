@@ -38,6 +38,7 @@ internal fun BonkiFeaturesRoute(
     signUpPrivacyViewModel: SignUpPrivacyViewModel = hiltViewModel(),
     alwaysAnimateStickersViewModel: AlwaysAnimateStickersViewModel = hiltViewModel(),
     stickerPowerViewModel: StickerPowerViewModel = hiltViewModel(),
+    stickerTimeSettingViewModel: StickerTimeSettingViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -59,6 +60,7 @@ internal fun BonkiFeaturesRoute(
         alwaysShowDownloadsViewModel.errors,
         signUpPrivacyViewModel.errors,
         alwaysAnimateStickersViewModel.errors,
+        stickerTimeSettingViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -91,6 +93,8 @@ internal fun BonkiFeaturesRoute(
         alwaysAnimateStickers = alwaysAnimateStickersViewModel.enabled.collectAsStateWithLifecycle().value,
         stickersHeldStill = stickerPowerViewModel.heldStill.collectAsStateWithLifecycle().value,
         onAlwaysAnimateStickersChange = alwaysAnimateStickersViewModel::onCheckedChange,
+        hideStickerTime = stickerTimeSettingViewModel.enabled.collectAsStateWithLifecycle().value,
+        onHideStickerTimeChange = stickerTimeSettingViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
         stickerProblem = stickerProblem,
     )
@@ -140,6 +144,8 @@ internal fun BonkiFeaturesScreen(
     alwaysAnimateStickers: Boolean? = null,
     stickersHeldStill: Boolean? = null,
     onAlwaysAnimateStickersChange: (Boolean) -> Unit = {},
+    hideStickerTime: Boolean? = null,
+    onHideStickerTimeChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
     stickerProblem: String? = null,
 ) {
@@ -168,6 +174,7 @@ internal fun BonkiFeaturesScreen(
             alwaysShowDownloads?.let { alwaysShowDownloadsItem(it, onAlwaysShowDownloadsChange) }
             signUpPrivacy?.let { signUpPrivacyItem(it, onSignUpPrivacyChange) }
             alwaysAnimateStickers?.let { alwaysAnimateStickersItem(it, onAlwaysAnimateStickersChange) }
+            hideStickerTime?.let { hideStickerTimeItem(it, onHideStickerTimeChange) }
             videoStickerCheckItem(videoStickerDecoder, stickerProblem)
             stickerPowerItem(stickersHeldStill)
         }

@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import dev.bonki.bonkigram.core.domain.model.MessageContent
 import dev.bonki.bonkigram.core.ui.component.PausableLoadingIndicator
 import dev.bonki.bonkigram.core.ui.text.userContent
 import dev.bonki.bonkigram.core.ui.theme.BubbleColors
@@ -156,12 +157,16 @@ private fun MetaRow(
         LocalReminderChips.current?.let { chips ->
             chips.labelFor(bubble.id)?.let { ReminderChip(it, chipColors, onClick = { chips.open(bubble.id) }) }
         }
+        // "Hide time on stickers" (entinyGram's sticker time mode): a sticker's bubble shows no time and no ticks.
+        val stickerHidesTime = bubble.content is MessageContent.Sticker && LocalHideStickerTime.current
         if (bubble.schedule is BubbleSchedule.WhenOnline) {
             Text(stringResource(R.string.scheduled_meta_when_online), color = color, maxLines = 1, style = style)
-        } else {
+        } else if (!stickerHidesTime) {
             Text(bubble.time, color = color, maxLines = 1, style = style.userContent)
         }
-        bubble.status?.takeIf { it != OutgoingStatus.Failed }?.let { StatusIcon(it, statusTint) }
+        if (!stickerHidesTime) {
+            bubble.status?.takeIf { it != OutgoingStatus.Failed }?.let { StatusIcon(it, statusTint) }
+        }
     }
 }
 

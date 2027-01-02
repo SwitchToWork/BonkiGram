@@ -1671,6 +1671,8 @@
     <string name="settings_clean_links_summary">Links you send and open lose the parts that only tell sites where you came from, such as utm_source</string>
     <string name="settings_sign_up_privacy">Sign-up privacy</string>
     <string name="settings_sign_up_privacy_summary">When you register a new number, ask Telegram not to tell your contacts you joined</string>
+    <string name="settings_hide_sticker_time">Hide time on stickers</string>
+    <string name="settings_hide_sticker_time_summary">A sticker shows no time or ticks beside it</string>
     <string name="settings_always_animate_stickers">Animate stickers always</string>
     <string name="settings_always_animate_stickers_summary">Animated and video stickers play even while power saving holds them still</string>
     <string name="settings_always_show_downloads">Always show download</string>
