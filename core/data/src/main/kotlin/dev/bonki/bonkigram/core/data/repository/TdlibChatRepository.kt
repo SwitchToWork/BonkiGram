@@ -38,6 +38,10 @@ import dev.bonki.bonkigram.core.domain.model.UnreadMessageCount
 import dev.bonki.bonkigram.core.domain.repository.ChatRepository
 import dev.bonki.bonkigram.core.domain.repository.GhostModeOff
 import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
+import dev.bonki.bonkigram.core.domain.repository.LocalPinnedChatsOff
+import dev.bonki.bonkigram.core.domain.repository.LocalPinnedChatsRepository
+import dev.bonki.bonkigram.core.domain.repository.LocalPremiumOff
+import dev.bonki.bonkigram.core.domain.repository.LocalPremiumRepository
 import dev.bonki.bonkigram.core.domain.repository.UnreadFirstOff
 import dev.bonki.bonkigram.core.domain.repository.UnreadFirstRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
@@ -95,6 +99,9 @@ class TdlibChatRepository
         private val openChats: OpenChats,
         private val ghostMode: GhostModeRepository = GhostModeOff,
         private val unreadFirst: UnreadFirstRepository = UnreadFirstOff,
+        // Chats pinned beyond Telegram's limit while Local Telegram Premium is on (entinyGram's unlimited pins).
+        private val localPins: LocalPinnedChatsRepository = LocalPinnedChatsOff,
+        private val localPremium: LocalPremiumRepository = LocalPremiumOff,
     ) : ChatRepository,
         TdlibUpdateCache {
         private val store = UpdateStore(client, scope, CHAT_UPDATES, ChatCache(), ChatCache::reduce)
@@ -114,7 +121,9 @@ class TdlibChatRepository
                         .distinctUntilChanged { old, new -> old === new },
                     // Unread chats first (entinyGram): a setting, off by default.
                     unreadFirst.unreadFirst,
-                ) { chats, unreadFirstOn -> chats.sortedIn(list, unreadFirstOn) }
+                    // Pinned on this device beyond Telegram's limit, newest first.
+                    localPins.pinned,
+                ) { chats, unreadFirstOn, pinned -> chats.sortedIn(list, unreadFirstOn, pinned) }
                     .distinctUntilChanged()
                     .flowOn(dispatcher)
                     // Sorted while anyone collects it, and forgotten when no one does, so it is never stale.
@@ -195,12 +204,25 @@ class TdlibChatRepository
         override fun unreadMessageCount(list: ChatListType): Flow<UnreadMessageCount> =
             store.state.map { it.unreadMessageCounts[list] ?: UnreadMessageCount.None }.distinctUntilChanged()
 
-        /** `toggleChatIsPinned`. */
+        /**
+         * `toggleChatIsPinned`. Telegram refuses a pin over the account's limit ("The maximum number of pinned chats
+         * exceeded"); with Local Telegram Premium on, the pin is then kept on this device instead (entinyGram's
+         * unlimited pinned chats), shown pinned at the top of the list. Unpinning one of those takes it off here.
+         */
         override suspend fun setPinned(
             chatId: Long,
             list: ChatListType,
             isPinned: Boolean,
-        ): Outcome<Unit> = client.request(TdApi.ToggleChatIsPinned(list.toTdChatList(), chatId, isPinned)).map {}
+        ): Outcome<Unit> {
+            if (!isPinned && chatId in localPins.pinned.first()) {
+                return localPins.unpin(chatId)
+            }
+            val result = client.request(TdApi.ToggleChatIsPinned(list.toTdChatList(), chatId, isPinned))
+            if (isPinned && result == Outcome.Failure(DomainError.TooManyPinnedChats) && localPremium.enabled.first()) {
+                return localPins.pin(chatId)
+            }
+            return result.map {}
+        }
 
         /**
          * `setChatNotificationSettings` with the chat's current settings, as the last update reported them, with only
@@ -577,12 +599,30 @@ private fun Chat.withList(
 private fun Map<Long, CachedChat>.sortedIn(
     list: ChatListType,
     unreadFirst: Boolean = false,
+    localPins: List<Long> = emptyList(),
 ): ImmutableList<Chat> =
     values
-        .mapNotNull { cached -> cached.chat.positionIn(list)?.let { ListedChat(it.order, cached.chat) } }
+        .mapNotNull { cached ->
+            val position = cached.chat.positionIn(list) ?: return@mapNotNull null
+            val rank = localPins.indexOf(cached.chat.id)
+            // A chat pinned on this device beyond Telegram's limit shows pinned, above the server's pins.
+            if (rank < 0 || position.isPinned) {
+                ListedChat(position.order, cached.chat)
+            } else {
+                val pinned = position.copy(isPinned = true, order = LOCAL_PIN_ORDER - rank)
+                ListedChat(pinned.order, cached.chat.withPosition(pinned))
+            }
+        }
         .sortedWith(if (unreadFirst) UNREAD_FIRST_ORDER else TDLIB_ORDER)
         .map { it.chat }
         .toImmutableList()
+
+/** The order a chat pinned on this device takes: above every order Telegram gives a pinned chat. */
+private const val LOCAL_PIN_ORDER = Long.MAX_VALUE
+
+/** [this] with [position] in place of its position in that list. */
+private fun Chat.withPosition(position: ChatPosition): Chat =
+    copy(positions = positions.map { if (it.list == position.list) position else it }.toImmutableList())
 
 private class ListedChat(
     val order: Long,

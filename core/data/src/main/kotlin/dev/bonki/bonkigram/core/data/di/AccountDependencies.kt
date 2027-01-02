@@ -19,6 +19,7 @@ import dev.bonki.bonkigram.core.domain.repository.GhostModeRepository
 import dev.bonki.bonkigram.core.domain.repository.KeepDeletedMessagesRepository
 import dev.bonki.bonkigram.core.domain.repository.KeywordAlertsRepository
 import dev.bonki.bonkigram.core.domain.repository.LinkPreviewSettingsRepository
+import dev.bonki.bonkigram.core.domain.repository.LocalPinnedChatsRepository
 import dev.bonki.bonkigram.core.domain.repository.LocalPremiumRepository
 import dev.bonki.bonkigram.core.domain.repository.LockedChatIdsRepository
 import dev.bonki.bonkigram.core.domain.repository.PasscodeRepository
@@ -93,4 +94,7 @@ interface AccountDependencies {
 
     /** Sign-up privacy (entinyGram FE009): whether registering asks Telegram not to tell contacts the user joined. */
     fun signUpPrivacyRepository(): SignUpPrivacyRepository
+
+    /** Chats pinned on this device beyond Telegram's limit (entinyGram's unlimited pinned chats). */
+    fun localPinnedChatsRepository(): LocalPinnedChatsRepository
 }
