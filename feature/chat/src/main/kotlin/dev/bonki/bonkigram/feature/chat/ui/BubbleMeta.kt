@@ -128,6 +128,7 @@ internal fun SurfaceMeta(
     )
 }
 
+@Suppress("CyclomaticComplexMethod") // One row of marks, each on its own condition.
 @Composable
 private fun MetaRow(
     bubble: ChatItem.Bubble,

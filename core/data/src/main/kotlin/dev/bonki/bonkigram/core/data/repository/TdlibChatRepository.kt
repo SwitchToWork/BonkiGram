@@ -218,10 +218,12 @@ class TdlibChatRepository
                 return localPins.unpin(chatId)
             }
             val result = client.request(TdApi.ToggleChatIsPinned(list.toTdChatList(), chatId, isPinned))
-            if (isPinned && result == Outcome.Failure(DomainError.TooManyPinnedChats) && localPremium.enabled.first()) {
-                return localPins.pin(chatId)
+            val refused = result == Outcome.Failure(DomainError.TooManyPinnedChats)
+            return if (isPinned && refused && localPremium.enabled.first()) {
+                localPins.pin(chatId)
+            } else {
+                result.map {}
             }
-            return result.map {}
         }
 
         /**

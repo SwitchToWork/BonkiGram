@@ -112,7 +112,7 @@ internal fun BonkiFeaturesRoute(
  * - "Zalgo filter" ([zalgoFilter]): stacked combining marks are stripped from what is sent.
  */
 @Composable
-@Suppress("LongParameterList") // The page's switches.
+@Suppress("LongParameterList", "CyclomaticComplexMethod") // The page's switches and their rows.
 internal fun BonkiFeaturesScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
