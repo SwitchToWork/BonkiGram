@@ -177,7 +177,7 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var chatWallpapers: ChatWallpapers
 
-    /** "Disable FLAG_SECURE" (entinyGram's screenshot bypass): leaves the window capturable for view-once and protected. */
+    /** "Disable FLAG_SECURE" (entinyGram's screenshot bypass): the window stays capturable for protected content. */
     @Inject
     lateinit var disableSecureFlag: DisableSecureFlagRepository
 
