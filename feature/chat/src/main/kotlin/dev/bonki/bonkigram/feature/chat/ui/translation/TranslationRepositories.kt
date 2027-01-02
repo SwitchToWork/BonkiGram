@@ -1,6 +1,8 @@
 package dev.bonki.bonkigram.feature.chat.ui.translation
 
 import dev.bonki.bonkigram.core.domain.repository.AppLanguageRepository
+import dev.bonki.bonkigram.core.domain.repository.AutoTranslateOff
+import dev.bonki.bonkigram.core.domain.repository.AutoTranslateRepository
 import dev.bonki.bonkigram.core.domain.repository.DeviceLanguageDetector
 import dev.bonki.bonkigram.core.domain.repository.HiddenTranslateBarsRepository
 import dev.bonki.bonkigram.core.domain.repository.TextTranslationRepository
@@ -22,4 +24,6 @@ class TranslationRepositories
         val appLanguage: AppLanguageRepository,
         val hiddenBars: HiddenTranslateBarsRepository,
         val textTranslator: TextTranslationRepository,
+        // "Auto-translate chats" (entinyGram's auto translate all); off where not wired.
+        val autoTranslate: AutoTranslateRepository = AutoTranslateOff,
     )

@@ -39,6 +39,7 @@ internal fun BonkiFeaturesRoute(
     alwaysAnimateStickersViewModel: AlwaysAnimateStickersViewModel = hiltViewModel(),
     stickerPowerViewModel: StickerPowerViewModel = hiltViewModel(),
     stickerTimeSettingViewModel: StickerTimeSettingViewModel = hiltViewModel(),
+    autoTranslateViewModel: AutoTranslateViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -61,6 +62,7 @@ internal fun BonkiFeaturesRoute(
         signUpPrivacyViewModel.errors,
         alwaysAnimateStickersViewModel.errors,
         stickerTimeSettingViewModel.errors,
+        autoTranslateViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -94,6 +96,7 @@ internal fun BonkiFeaturesRoute(
         stickersHeldStill = stickerPowerViewModel.heldStill.collectAsStateWithLifecycle().value,
         onAlwaysAnimateStickersChange = alwaysAnimateStickersViewModel::onCheckedChange,
         hideStickerTime = stickerTimeSettingViewModel.enabled.collectAsStateWithLifecycle().value,
+        autoTranslate = autoTranslateViewModel.enabled.collectAsStateWithLifecycle().value,
         onHideStickerTimeChange = stickerTimeSettingViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
         stickerProblem = stickerProblem,
@@ -146,6 +149,8 @@ internal fun BonkiFeaturesScreen(
     onAlwaysAnimateStickersChange: (Boolean) -> Unit = {},
     hideStickerTime: Boolean? = null,
     onHideStickerTimeChange: (Boolean) -> Unit = {},
+    autoTranslate: Boolean? = null,
+    onAutoTranslateChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
     stickerProblem: String? = null,
 ) {
@@ -163,6 +168,13 @@ internal fun BonkiFeaturesScreen(
             hideOnline?.let { hideOnlineItem(it, onHideOnlineChange) }
             hidePreview?.let { hidePreviewItem(it, onHidePreviewChange) }
         }
+        SettingsGroup(
+            title = stringResource(R.string.settings_section_translator),
+            footer = stringResource(R.string.settings_section_translator_footer),
+        ) {
+            googleTranslate?.let { googleTranslateItem(it, onGoogleTranslateChange) }
+            autoTranslate?.let { autoTranslateItem(it, onAutoTranslateChange) }
+        }
         SettingsGroup(title = stringResource(R.string.settings_section_bonki_features)) {
             keepDeleted?.let { keepDeletedItem(it, onKeepDeletedChange) }
             hideSponsored?.let { hideSponsoredItem(it, onHideSponsoredChange) }
@@ -170,7 +182,6 @@ internal fun BonkiFeaturesScreen(
             zalgoFilter?.let { zalgoFilterItem(it, onZalgoFilterChange) }
             hideEditedMark?.let { hideEditedMarkItem(it, onHideEditedMarkChange) }
             localPremium?.let { localPremiumItem(it, onLocalPremiumChange) }
-            googleTranslate?.let { googleTranslateItem(it, onGoogleTranslateChange) }
             alwaysShowDownloads?.let { alwaysShowDownloadsItem(it, onAlwaysShowDownloadsChange) }
             signUpPrivacy?.let { signUpPrivacyItem(it, onSignUpPrivacyChange) }
             alwaysAnimateStickers?.let { alwaysAnimateStickersItem(it, onAlwaysAnimateStickersChange) }

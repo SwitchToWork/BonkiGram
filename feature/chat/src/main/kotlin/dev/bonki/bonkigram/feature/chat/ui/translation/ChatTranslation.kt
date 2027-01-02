@@ -122,12 +122,19 @@ internal class ChatTranslation(
     private val singles: StateFlow<LongArray> = savedState.getStateFlow(KEY_SINGLES, LongArray(0))
     private val originals: StateFlow<LongArray> = savedState.getStateFlow(KEY_ORIGINALS, LongArray(0))
 
+    /** "Auto-translate chats" (entinyGram's auto translate all): every chat starts with its translation on. */
+    private val autoTranslate: Flow<Boolean> = repositories.autoTranslate.enabled
+
     private val choices: Flow<Choices> =
         combine(
             chatOn,
             singles,
             originals,
-        ) { on, singles, originals -> Choices(on, singles.toSet(), originals.toSet()) }
+            autoTranslate,
+        ) { on, singles, originals, auto ->
+            // A chat where the user turned the translation off keeps it off: their choice is in the saved state.
+            Choices(on || (auto && !savedState.contains(KEY_CHAT)), singles.toSet(), originals.toSet())
+        }
 
     /** Telegram's translations, by message and language. */
     private val translated = MutableStateFlow<PersistentMap<TranslationKey, Translated>>(persistentMapOf())
