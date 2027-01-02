@@ -29,9 +29,7 @@ class DataStoreLocalPinnedChatsRepository
         override val pinned: Flow<List<Long>> =
             dataStore.data
                 .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
-                .map { preferences ->
-                    preferences[LOCAL_PINS].orEmpty().split(SEPARATOR).mapNotNull { it.toLongOrNull() }
-                }
+                .map { preferences -> preferences.pins() }
                 .distinctUntilChanged()
 
         override suspend fun pin(chatId: Long): Outcome<Unit> =
@@ -58,6 +56,10 @@ class DataStoreLocalPinnedChatsRepository
             const val SEPARATOR = ","
         }
     }
+
+/** The chat ids pinned locally in this settings file, newest first. */
+private fun Preferences.pins(): List<Long> =
+    this[LOCAL_PINS].orEmpty().split(SEPARATOR).mapNotNull { it.toLongOrNull() }
 
 // The key in the settings file; renaming it loses what users saved under it.
 private val LOCAL_PINS = stringPreferencesKey("bonki.local_pinned_chats")
