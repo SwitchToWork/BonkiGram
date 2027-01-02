@@ -106,23 +106,35 @@ class PrivateDnsVpnService : VpnService() {
         val buffer = ByteArray(MAX_PACKET)
         var running = true
         while (running && !Thread.currentThread().isInterrupted) {
-            val read =
-                try {
-                    input.read(buffer)
-                } catch (_: IOException) {
-                    -1
-                }
-            if (read <= 0) {
-                running = false
-            } else {
-                answer(buffer, read, host)?.let { reply ->
-                    try {
-                        output.write(reply)
-                    } catch (_: IOException) {
-                        running = false
-                    }
-                }
-            }
+            val read = readPacket(input, buffer)
+            running = read > 0 && forward(buffer, read, host, output)
+        }
+    }
+
+    /** One packet read off the tunnel into [buffer], or -1 where it closed or failed. */
+    private fun readPacket(
+        input: FileInputStream,
+        buffer: ByteArray,
+    ): Int =
+        try {
+            input.read(buffer)
+        } catch (_: IOException) {
+            -1
+        }
+
+    /** Answers the query [length] bytes of [buffer] into [output]; false where the tunnel can take no more. */
+    private fun forward(
+        buffer: ByteArray,
+        length: Int,
+        host: String,
+        output: FileOutputStream,
+    ): Boolean {
+        val reply = answer(buffer, length, host) ?: return true
+        return try {
+            output.write(reply)
+            true
+        } catch (_: IOException) {
+            false
         }
     }
 
@@ -179,15 +191,15 @@ class PrivateDnsVpnService : VpnService() {
         out[CHECKSUM_OFFSET + 1] = checksum.toByte()
         // The UDP header: the query's ports swapped, the answer's length, no checksum (none is required over IPv4).
         val udp = headerLength
-        out[udp] = packet[udp + 2]
-        out[udp + 1] = packet[udp + 3]
-        out[udp + 2] = packet[udp]
-        out[udp + 3] = packet[udp + 1]
+        out[udp + SOURCE_PORT_OFFSET] = packet[udp + DESTINATION_PORT_OFFSET]
+        out[udp + SOURCE_PORT_OFFSET + 1] = packet[udp + DESTINATION_PORT_OFFSET + 1]
+        out[udp + DESTINATION_PORT_OFFSET] = packet[udp + SOURCE_PORT_OFFSET]
+        out[udp + DESTINATION_PORT_OFFSET + 1] = packet[udp + SOURCE_PORT_OFFSET + 1]
         val udpLength = UDP_HEADER + answer.size
-        out[udp + 4] = (udpLength shr BYTE_BITS).toByte()
-        out[udp + 5] = udpLength.toByte()
-        out[udp + 6] = 0
-        out[udp + 7] = 0
+        out[udp + UDP_LENGTH_OFFSET] = (udpLength shr BYTE_BITS).toByte()
+        out[udp + UDP_LENGTH_OFFSET + 1] = udpLength.toByte()
+        out[udp + UDP_CHECKSUM_OFFSET] = 0
+        out[udp + UDP_CHECKSUM_OFFSET + 1] = 0
         System.arraycopy(answer, 0, out, udp + UDP_HEADER, answer.size)
         return out
     }
@@ -294,7 +306,9 @@ class PrivateDnsVpnService : VpnService() {
         private const val PROTOCOL_OFFSET = 9
         private const val TOTAL_LENGTH_OFFSET = 2
         private const val CHECKSUM_OFFSET = 10
+        private const val SOURCE_PORT_OFFSET = 0
         private const val DESTINATION_PORT_OFFSET = 2
+        private const val UDP_CHECKSUM_OFFSET = 6
         private const val UDP_LENGTH_OFFSET = 4
         private const val TIMEOUT_MILLIS = 8_000
     }
