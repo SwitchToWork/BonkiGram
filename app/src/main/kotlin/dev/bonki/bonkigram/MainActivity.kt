@@ -314,14 +314,7 @@ class MainActivity : ComponentActivity() {
                     // The app opens again when the shown account changes or the demo turns on or off (AccountRestart):
                     // read once per activity.
                     val slot = remember { accounts.activeSlot }
-                    val allowCapture by
-                        remember { disableSecureFlag.enabled }.collectAsStateWithLifecycle(initialValue = false)
-                    SecureWindowEffect(
-                        locked = locked,
-                        hideContent = hideContent,
-                        requests = secureRequests,
-                        allowCapture = allowCapture,
-                    )
+                    SecureWindow(locked, hideContent, secureRequests)
                     AppTheme(settings) {
                         CompositionLocalProvider(
                             LocalAnimatedStickers provides animatedStickers,
@@ -408,6 +401,17 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
         }
+    }
+
+    /** [SecureWindowEffect] with the "Disable FLAG_SECURE" setting (entinyGram's screenshot bypass) read here. */
+    @Composable
+    private fun SecureWindow(
+        locked: Boolean,
+        hideContent: Boolean,
+        requests: SecureWindowRequests,
+    ) {
+        val allowCapture by remember { disableSecureFlag.enabled }.collectAsStateWithLifecycle(initialValue = false)
+        SecureWindowEffect(locked = locked, hideContent = hideContent, requests = requests, allowCapture = allowCapture)
     }
 
     override fun onNewIntent(intent: Intent) {
