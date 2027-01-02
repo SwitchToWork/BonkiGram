@@ -62,7 +62,7 @@ class TdlibMessageActionRepository
             messageId: Long,
         ): Outcome<MessageProperties> =
             client.request(TdApi.GetMessageProperties(chatId, messageId)).map { properties ->
-                // "Protected chats": a message Telegram marks protected is offered as saveable, copyable and forwardable.
+                // "Protected chats": a protected message is offered as saveable, copyable and forwardable.
                 val bypass = bypassProtected.enabled.first()
                 MessageProperties(
                     canBeReplied = properties.canBeReplied,
