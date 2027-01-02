@@ -192,6 +192,7 @@ internal val BackedUpSettings: Set<String> =
         "bonki.hide_sticker_time",
         "bonki.auto_translate",
         "bonki.disable_secure_flag",
+        "bonki.private_dns_host",
         "proxy.auto_switch",
         "share.chats_shown_first",
         "stickers.suggestions",

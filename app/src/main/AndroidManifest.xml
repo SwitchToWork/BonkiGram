@@ -332,6 +332,17 @@
             </intent-filter>
         </service>
 
+        <!-- Private DNS (entinyGram's Private DNS setting): a VPN that carries only DNS, over DNS-over-TLS to the host
+             the setting names. BIND_VPN_SERVICE is what only the system holds, so only it may bind it. -->
+        <service
+            android:name="dev.bonki.bonkigram.core.ui.dns.PrivateDnsVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
         <!-- WorkManager starts when first used (BonkiGramApplication's Configuration.Provider, with Hilt's worker
              factory), not at every process start through App Startup. -->
         <provider

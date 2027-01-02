@@ -41,6 +41,7 @@ internal fun BonkiFeaturesRoute(
     stickerTimeSettingViewModel: StickerTimeSettingViewModel = hiltViewModel(),
     autoTranslateViewModel: AutoTranslateViewModel = hiltViewModel(),
     disableSecureFlagViewModel: DisableSecureFlagViewModel = hiltViewModel(),
+    privateDnsViewModel: PrivateDnsViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -65,6 +66,7 @@ internal fun BonkiFeaturesRoute(
         stickerTimeSettingViewModel.errors,
         autoTranslateViewModel.errors,
         disableSecureFlagViewModel.errors,
+        privateDnsViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -100,6 +102,7 @@ internal fun BonkiFeaturesRoute(
         hideStickerTime = stickerTimeSettingViewModel.enabled.collectAsStateWithLifecycle().value,
         autoTranslate = autoTranslateViewModel.enabled.collectAsStateWithLifecycle().value,
         disableSecureFlag = disableSecureFlagViewModel.enabled.collectAsStateWithLifecycle().value,
+        privateDnsHost = privateDnsViewModel.host.collectAsStateWithLifecycle().value,
         onHideStickerTimeChange = stickerTimeSettingViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
         stickerProblem = stickerProblem,
@@ -154,8 +157,10 @@ internal fun BonkiFeaturesScreen(
     onHideStickerTimeChange: (Boolean) -> Unit = {},
     autoTranslate: Boolean? = null,
     disableSecureFlag: Boolean? = null,
+    privateDnsHost: String? = null,
     onAutoTranslateChange: (Boolean) -> Unit = {},
     onDisableSecureFlagChange: (Boolean) -> Unit = {},
+    onPrivateDnsHostChange: (String) -> Unit = {},
     videoStickerDecoder: String? = null,
     stickerProblem: String? = null,
 ) {
@@ -178,6 +183,7 @@ internal fun BonkiFeaturesScreen(
             footer = stringResource(R.string.settings_section_bypass_footer),
         ) {
             disableSecureFlag?.let { disableSecureFlagItem(it, onDisableSecureFlagChange) }
+            privateDnsHost?.let { privateDnsItem(it, onPrivateDnsHostChange) }
         }
         SettingsGroup(
             title = stringResource(R.string.settings_section_translator),
