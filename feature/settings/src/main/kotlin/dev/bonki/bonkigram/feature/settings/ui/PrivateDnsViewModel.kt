@@ -3,6 +3,7 @@ package dev.bonki.bonkigram.feature.settings.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.bonki.bonkigram.core.common.result.DomainError
 import dev.bonki.bonkigram.core.common.result.onFailure
 import dev.bonki.bonkigram.core.domain.repository.PrivateDnsRepository
 import kotlinx.coroutines.channels.Channel
@@ -28,15 +29,15 @@ class PrivateDnsViewModel
         val host: StateFlow<String?> =
             repository.host.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), null)
 
-        private val mutableErrors = Channel<Unit>(Channel.BUFFERED)
+        private val errorChannel = Channel<DomainError>(Channel.BUFFERED)
 
         /** Settings changes that could not be saved, each once. */
-        val errors: Flow<Unit> = mutableErrors.receiveAsFlow()
+        val errors: Flow<DomainError> = errorChannel.receiveAsFlow()
 
         /** Saves [host] (empty turns Private DNS off); a change that cannot be saved is an error. */
         fun onHostChange(host: String) {
             viewModelScope.launch {
-                repository.setHost(host).onFailure { mutableErrors.trySend(Unit) }
+                repository.setHost(host).onFailure { errorChannel.trySend(it) }
             }
         }
 

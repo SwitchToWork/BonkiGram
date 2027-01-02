@@ -27,7 +27,6 @@ import dev.bonki.bonkigram.feature.settings.R
  * through (e.g. "dns.google"); saving it with the keyboard's Done starts the DNS-only tunnel, clearing it stops it.
  * Android asks the user once to allow the VPN, and only where the hostname is set.
  */
-@Composable
 internal fun SettingsGroupScope.privateDnsItem(
     host: String?,
     onHostChange: (String) -> Unit,
