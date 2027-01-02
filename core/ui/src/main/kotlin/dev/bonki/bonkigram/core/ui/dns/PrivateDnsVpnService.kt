@@ -104,19 +104,24 @@ class PrivateDnsVpnService : VpnService() {
         host: String,
     ) {
         val buffer = ByteArray(MAX_PACKET)
-        while (!Thread.currentThread().isInterrupted) {
+        var running = true
+        while (running && !Thread.currentThread().isInterrupted) {
             val read =
                 try {
                     input.read(buffer)
                 } catch (_: IOException) {
-                    break
+                    -1
                 }
-            if (read <= 0) break
-            val answer = answer(buffer, read, host) ?: continue
-            try {
-                output.write(answer)
-            } catch (_: IOException) {
-                break
+            if (read <= 0) {
+                running = false
+            } else {
+                answer(buffer, read, host)?.let { reply ->
+                    try {
+                        output.write(reply)
+                    } catch (_: IOException) {
+                        running = false
+                    }
+                }
             }
         }
     }
@@ -127,20 +132,26 @@ class PrivateDnsVpnService : VpnService() {
         length: Int,
         host: String,
     ): ByteArray? {
-        if (length < IPV4_HEADER_MIN + UDP_HEADER + DNS_HEADER_MIN) return null
-        if ((packet[0].toInt() and VERSION_MASK) != IPV4_VERSION) return null
         val headerLength = (packet[0].toInt() and HEADER_LENGTH_MASK) * WORDS_PER_HEADER
-        if (headerLength < IPV4_HEADER_MIN || packet[9].toInt() != PROTOCOL_UDP) return null
         val udp = headerLength
-        val destinationPort = unsignedShort(packet, udp + 2)
-        if (destinationPort != DNS_PORT) return null
-        val udpLength = unsignedShort(packet, udp + 4)
-        val queryLength = udpLength - UDP_HEADER
         val queryStart = udp + UDP_HEADER
-        if (queryLength <= 0 || queryStart + queryLength > length) return null
-        val query = packet.copyOfRange(queryStart, queryStart + queryLength)
-        val answer = resolveOverTls(host, query) ?: return null
-        return reply(packet, headerLength, answer)
+        val queryLength = unsignedShort(packet, udp + UDP_LENGTH_OFFSET) - UDP_HEADER
+        val header =
+            length >= IPV4_HEADER_MIN + UDP_HEADER + DNS_HEADER_MIN &&
+                (packet[0].toInt() and VERSION_MASK) == IPV4_VERSION &&
+                headerLength >= IPV4_HEADER_MIN &&
+                packet[PROTOCOL_OFFSET].toInt() == PROTOCOL_UDP
+        val query =
+            unsignedShort(packet, udp + DESTINATION_PORT_OFFSET) == DNS_PORT &&
+                queryLength > 0 &&
+                queryStart + queryLength <= length
+        val message =
+            if (header && query) {
+                resolveOverTls(host, packet.copyOfRange(queryStart, queryStart + queryLength))
+            } else {
+                null
+            }
+        return message?.let { reply(packet, headerLength, it) }
     }
 
     /** The IP and UDP headers of [packet] with the source and destination swapped, carrying [answer]. */
@@ -159,13 +170,13 @@ class PrivateDnsVpnService : VpnService() {
             out[from] = out[from + ADDRESS_BYTES]
             out[from + ADDRESS_BYTES] = source
         }
-        out[2] = (total shr BYTE_BITS).toByte()
-        out[3] = total.toByte()
-        out[10] = 0
-        out[11] = 0
+        out[TOTAL_LENGTH_OFFSET] = (total shr BYTE_BITS).toByte()
+        out[TOTAL_LENGTH_OFFSET + 1] = total.toByte()
+        out[CHECKSUM_OFFSET] = 0
+        out[CHECKSUM_OFFSET + 1] = 0
         val checksum = headerChecksum(out, headerLength)
-        out[10] = (checksum shr BYTE_BITS).toByte()
-        out[11] = checksum.toByte()
+        out[CHECKSUM_OFFSET] = (checksum shr BYTE_BITS).toByte()
+        out[CHECKSUM_OFFSET + 1] = checksum.toByte()
         // The UDP header: the query's ports swapped, the answer's length, no checksum (none is required over IPv4).
         val udp = headerLength
         out[udp] = packet[udp + 2]
@@ -280,6 +291,11 @@ class PrivateDnsVpnService : VpnService() {
         private const val DNS_PORT = 53
         private const val DNS_OVER_TLS_PORT = 853
         private const val ADDRESS_BYTES = 4
+        private const val PROTOCOL_OFFSET = 9
+        private const val TOTAL_LENGTH_OFFSET = 2
+        private const val CHECKSUM_OFFSET = 10
+        private const val DESTINATION_PORT_OFFSET = 2
+        private const val UDP_LENGTH_OFFSET = 4
         private const val TIMEOUT_MILLIS = 8_000
     }
 }

@@ -53,6 +53,7 @@ internal fun SettingsGroupScope.privateDnsItem(
         TextField(
             value = text,
             onValueChange = { text = it.trim() },
+            label = { Text(stringResource(R.string.settings_private_dns)) },
             placeholder = { Text(stringResource(R.string.settings_private_dns_hint)) },
             singleLine = true,
             keyboardOptions =
