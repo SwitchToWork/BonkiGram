@@ -11,6 +11,7 @@ import dev.bonki.bonkigram.core.data.attachment.UploadFiles
 import dev.bonki.bonkigram.core.data.export.DocumentTree
 import dev.bonki.bonkigram.core.data.repository.AndroidNetworkRepository
 import dev.bonki.bonkigram.core.domain.repository.AppLockRepository
+import dev.bonki.bonkigram.core.domain.repository.BypassProtectedRepository
 import dev.bonki.bonkigram.core.domain.repository.CleanLinksRepository
 import dev.bonki.bonkigram.core.domain.repository.ComposerSettingsRepository
 import dev.bonki.bonkigram.core.domain.repository.ContactSyncSettingsRepository
@@ -97,4 +98,7 @@ interface AccountDependencies {
 
     /** Chats pinned on this device beyond Telegram's limit (entinyGram's unlimited pinned chats). */
     fun localPinnedChatsRepository(): LocalPinnedChatsRepository
+
+    /** "Protected chats" (entinyGram's protected chats bypass): protected messages offered as saveable. */
+    fun bypassProtectedRepository(): BypassProtectedRepository
 }

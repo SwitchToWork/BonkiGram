@@ -16,6 +16,8 @@ import dev.bonki.bonkigram.core.domain.model.Message
 import dev.bonki.bonkigram.core.domain.model.MessageContent
 import dev.bonki.bonkigram.core.domain.model.isViewableImage
 import dev.bonki.bonkigram.core.domain.model.richMediaMessages
+import dev.bonki.bonkigram.core.domain.repository.BypassProtectedOff
+import dev.bonki.bonkigram.core.domain.repository.BypassProtectedRepository
 import dev.bonki.bonkigram.core.domain.repository.ChatMediaRepository
 import dev.bonki.bonkigram.core.domain.repository.MessageRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
@@ -24,6 +26,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
@@ -53,6 +56,8 @@ class TdlibChatMediaRepository
         @ApplicationScope private val scope: CoroutineScope,
         // Null where nothing is known before TDLib answers; the app always has the account's.
         private val messages: MessageRepository? = null,
+        // "Protected chats" (entinyGram's protected chats bypass): protected media offered as saveable.
+        private val bypassProtected: BypassProtectedRepository = BypassProtectedOff,
     ) : ChatMediaRepository {
         override fun knownOpened(
             chatId: Long,
@@ -153,7 +158,10 @@ class TdlibChatMediaRepository
         override suspend fun canBeSaved(
             chatId: Long,
             messageId: Long,
-        ): Outcome<Boolean> = client.request(TdApi.GetMessageProperties(chatId, messageId)).map { it.canBeSaved }
+        ): Outcome<Boolean> =
+            client
+                .request(TdApi.GetMessageProperties(chatId, messageId))
+                .map { it.canBeSaved || bypassProtected.enabled.first() }
 
         override fun deletedMessages(chatId: Long): Flow<Set<Long>> =
             client

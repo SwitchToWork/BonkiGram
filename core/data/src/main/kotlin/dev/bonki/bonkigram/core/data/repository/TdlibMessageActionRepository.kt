@@ -21,12 +21,15 @@ import dev.bonki.bonkigram.core.domain.model.ReportOption
 import dev.bonki.bonkigram.core.domain.model.ReportOptionId
 import dev.bonki.bonkigram.core.domain.model.SendOptions
 import dev.bonki.bonkigram.core.domain.model.Sticker
+import dev.bonki.bonkigram.core.domain.repository.BypassProtectedOff
+import dev.bonki.bonkigram.core.domain.repository.BypassProtectedRepository
 import dev.bonki.bonkigram.core.domain.repository.MessageActionRepository
 import dev.bonki.bonkigram.core.tdlib.TdlibClient
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableMap
+import kotlinx.coroutines.flow.first
 import org.drinkless.tdlib.TdApi
 import javax.inject.Inject
 
@@ -49,6 +52,8 @@ class TdlibMessageActionRepository
         private val outgoingLinks: OutgoingLinkCleaner? = null,
         // Null where no chat is a secret one; the app always has one.
         private val linkPreviews: SecretChatLinkPreviews? = null,
+        // "Protected chats" (entinyGram's protected chats bypass): protected messages offered as saveable.
+        private val bypassProtected: BypassProtectedRepository = BypassProtectedOff,
     ) : MessageActionRepository {
         private val editedPreviews = EditedLinkPreview(client)
 
@@ -57,18 +62,20 @@ class TdlibMessageActionRepository
             messageId: Long,
         ): Outcome<MessageProperties> =
             client.request(TdApi.GetMessageProperties(chatId, messageId)).map { properties ->
+                // "Protected chats": a message Telegram marks protected is offered as saveable, copyable and forwardable.
+                val bypass = bypassProtected.enabled.first()
                 MessageProperties(
                     canBeReplied = properties.canBeReplied,
                     canBeEdited = properties.canBeEdited,
                     canBePinned = properties.canBePinned,
                     canBeDeletedOnlyForSelf = properties.canBeDeletedOnlyForSelf,
                     canBeDeletedForAllUsers = properties.canBeDeletedForAllUsers,
-                    canBeSaved = properties.canBeSaved,
+                    canBeSaved = properties.canBeSaved || bypass,
                     canBeRepliedInAnotherChat = properties.canBeRepliedInAnotherChat,
                     canGetLink = properties.canGetLink,
                     canEditMedia = properties.canEditMedia,
-                    canBeForwarded = properties.canBeForwarded,
-                    canBeCopied = properties.canBeCopied,
+                    canBeForwarded = properties.canBeForwarded || bypass,
+                    canBeCopied = properties.canBeCopied || bypass,
                     canBeCopiedToSecretChat = properties.canBeCopiedToSecretChat,
                     canBeReported = properties.canReportChat,
                     canGetViewers = properties.canGetViewers,

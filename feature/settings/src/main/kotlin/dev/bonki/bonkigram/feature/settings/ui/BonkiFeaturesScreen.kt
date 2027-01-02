@@ -42,6 +42,7 @@ internal fun BonkiFeaturesRoute(
     autoTranslateViewModel: AutoTranslateViewModel = hiltViewModel(),
     disableSecureFlagViewModel: DisableSecureFlagViewModel = hiltViewModel(),
     privateDnsViewModel: PrivateDnsViewModel = hiltViewModel(),
+    bypassProtectedViewModel: BypassProtectedViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -67,6 +68,7 @@ internal fun BonkiFeaturesRoute(
         autoTranslateViewModel.errors,
         disableSecureFlagViewModel.errors,
         privateDnsViewModel.errors,
+        bypassProtectedViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -103,6 +105,7 @@ internal fun BonkiFeaturesRoute(
         autoTranslate = autoTranslateViewModel.enabled.collectAsStateWithLifecycle().value,
         disableSecureFlag = disableSecureFlagViewModel.enabled.collectAsStateWithLifecycle().value,
         privateDnsHost = privateDnsViewModel.host.collectAsStateWithLifecycle().value,
+        bypassProtected = bypassProtectedViewModel.enabled.collectAsStateWithLifecycle().value,
         onHideStickerTimeChange = stickerTimeSettingViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
         stickerProblem = stickerProblem,
@@ -158,9 +161,11 @@ internal fun BonkiFeaturesScreen(
     autoTranslate: Boolean? = null,
     disableSecureFlag: Boolean? = null,
     privateDnsHost: String? = null,
+    bypassProtected: Boolean? = null,
     onAutoTranslateChange: (Boolean) -> Unit = {},
     onDisableSecureFlagChange: (Boolean) -> Unit = {},
     onPrivateDnsHostChange: (String) -> Unit = {},
+    onBypassProtectedChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
     stickerProblem: String? = null,
 ) {
@@ -183,6 +188,7 @@ internal fun BonkiFeaturesScreen(
             footer = stringResource(R.string.settings_section_bypass_footer),
         ) {
             disableSecureFlag?.let { disableSecureFlagItem(it, onDisableSecureFlagChange) }
+            bypassProtected?.let { bypassProtectedItem(it, onBypassProtectedChange) }
             privateDnsHost?.let { privateDnsItem(it, onPrivateDnsHostChange) }
         }
         SettingsGroup(

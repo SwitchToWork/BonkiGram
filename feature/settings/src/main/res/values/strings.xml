@@ -358,6 +358,8 @@
     <string name="settings_bonki_features_footer">The switches BonkiGram brought from entinyGram and NagramXF, all in one place.</string>
     <string name="settings_section_bypass">Restrictions bypass</string>
     <string name="settings_section_bypass_footer">entinyGram\'s restrictions bypass: content protection off on this device.</string>
+    <string name="settings_bypass_protected">Protected chats</string>
+    <string name="settings_bypass_protected_summary">Forward, copy and save messages and media from protected chats</string>
     <string name="settings_private_dns">Private DNS</string>
     <string name="settings_private_dns_summary">DNS-over-TLS hostname the device resolves through, e.g. dns.google</string>
     <string name="settings_private_dns_hint">dns.google</string>
