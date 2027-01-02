@@ -53,13 +53,15 @@ class DataStoreLocalPinnedChatsRepository
         private companion object {
             /** As many as the chat list can show pinned; more would never be reached. */
             const val MAX_PINS = 100
-            const val SEPARATOR = ","
         }
     }
 
 /** The chat ids pinned locally in this settings file, newest first. */
 private fun Preferences.pins(): List<Long> =
     this[LOCAL_PINS].orEmpty().split(SEPARATOR).mapNotNull { it.toLongOrNull() }
+
+/** What the ids are joined by in the settings file. */
+private const val SEPARATOR = ","
 
 // The key in the settings file; renaming it loses what users saved under it.
 private val LOCAL_PINS = stringPreferencesKey("bonki.local_pinned_chats")
