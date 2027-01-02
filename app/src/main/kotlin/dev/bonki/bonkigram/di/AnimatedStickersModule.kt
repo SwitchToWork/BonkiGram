@@ -36,6 +36,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AnimatedStickersModule {
+    @Suppress("LongParameterList") // The app's own collaborators the player is made from.
     @Provides
     @Singleton
     fun animatedStickers(

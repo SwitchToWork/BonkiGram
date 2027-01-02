@@ -172,14 +172,15 @@ internal class CodecFrameStream private constructor(
         }
 
         /** Whether [info] decodes VP9 into the flexible YUV pictures [CodecFrameStream] reads. */
-        private fun readsFlexibleYuv(info: MediaCodecInfo): Boolean =
-            try {
-                info.getCapabilitiesForType(MediaFormat.MIMETYPE_VIDEO_VP9)
-                    .colorFormats
-                    .contains(CodecCapabilities.COLOR_FormatYUV420Flexible)
-            } catch (_: IllegalArgumentException) {
-                false
-            }
+        private fun readsFlexibleYuv(info: MediaCodecInfo): Boolean {
+            val formats =
+                try {
+                    info.getCapabilitiesForType(MediaFormat.MIMETYPE_VIDEO_VP9).colorFormats
+                } catch (_: IllegalArgumentException) {
+                    return false
+                }
+            return formats.contains(CodecCapabilities.COLOR_FormatYUV420Flexible)
+        }
 
         /**
          * Whether video stickers play here: the device has a VP9 decoder to read them with. Android 8, the app's
