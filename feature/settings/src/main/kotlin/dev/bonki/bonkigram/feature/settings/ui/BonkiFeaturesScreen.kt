@@ -40,6 +40,7 @@ internal fun BonkiFeaturesRoute(
     stickerPowerViewModel: StickerPowerViewModel = hiltViewModel(),
     stickerTimeSettingViewModel: StickerTimeSettingViewModel = hiltViewModel(),
     autoTranslateViewModel: AutoTranslateViewModel = hiltViewModel(),
+    disableSecureFlagViewModel: DisableSecureFlagViewModel = hiltViewModel(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // The VP9 decoder this device plays video stickers with, asked once (it lists the decoders): the page says which.
@@ -63,6 +64,7 @@ internal fun BonkiFeaturesRoute(
         alwaysAnimateStickersViewModel.errors,
         stickerTimeSettingViewModel.errors,
         autoTranslateViewModel.errors,
+        disableSecureFlagViewModel.errors,
     )
     BonkiFeaturesScreen(
         onBack = onBack,
@@ -97,6 +99,7 @@ internal fun BonkiFeaturesRoute(
         onAlwaysAnimateStickersChange = alwaysAnimateStickersViewModel::onCheckedChange,
         hideStickerTime = stickerTimeSettingViewModel.enabled.collectAsStateWithLifecycle().value,
         autoTranslate = autoTranslateViewModel.enabled.collectAsStateWithLifecycle().value,
+        disableSecureFlag = disableSecureFlagViewModel.enabled.collectAsStateWithLifecycle().value,
         onHideStickerTimeChange = stickerTimeSettingViewModel::onCheckedChange,
         videoStickerDecoder = videoStickerDecoder,
         stickerProblem = stickerProblem,
@@ -150,7 +153,9 @@ internal fun BonkiFeaturesScreen(
     hideStickerTime: Boolean? = null,
     onHideStickerTimeChange: (Boolean) -> Unit = {},
     autoTranslate: Boolean? = null,
+    disableSecureFlag: Boolean? = null,
     onAutoTranslateChange: (Boolean) -> Unit = {},
+    onDisableSecureFlagChange: (Boolean) -> Unit = {},
     videoStickerDecoder: String? = null,
     stickerProblem: String? = null,
 ) {
@@ -167,6 +172,12 @@ internal fun BonkiFeaturesScreen(
             ghostMode?.let { ghostModeItem(it, onGhostModeChange) }
             hideOnline?.let { hideOnlineItem(it, onHideOnlineChange) }
             hidePreview?.let { hidePreviewItem(it, onHidePreviewChange) }
+        }
+        SettingsGroup(
+            title = stringResource(R.string.settings_section_bypass),
+            footer = stringResource(R.string.settings_section_bypass_footer),
+        ) {
+            disableSecureFlag?.let { disableSecureFlagItem(it, onDisableSecureFlagChange) }
         }
         SettingsGroup(
             title = stringResource(R.string.settings_section_translator),

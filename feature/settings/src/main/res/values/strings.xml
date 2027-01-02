@@ -356,6 +356,10 @@
     <string name="settings_bonki_features">Bonki features</string>
     <string name="settings_bonki_features_summary">Ghost mode, hidden previews, deleted messages and the rest ported from entinyGram</string>
     <string name="settings_bonki_features_footer">The switches BonkiGram brought from entinyGram and NagramXF, all in one place.</string>
+    <string name="settings_section_bypass">Restrictions bypass</string>
+    <string name="settings_section_bypass_footer">entinyGram\'s restrictions bypass: content protection off on this device.</string>
+    <string name="settings_disable_secure_flag">Disable FLAG_SECURE</string>
+    <string name="settings_disable_secure_flag_summary">Allows screenshots and screen recording of view-once media and protected content</string>
     <string name="settings_section_translator">Translator</string>
     <string name="settings_section_translator_footer">entinyGram\'s translator: messages and whole chats through Google, without Telegram Premium.</string>
     <string name="settings_auto_translate">Auto-translate chats</string>

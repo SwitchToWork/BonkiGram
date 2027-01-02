@@ -191,6 +191,7 @@ internal val BackedUpSettings: Set<String> =
         "bonki.local_pinned_chats",
         "bonki.hide_sticker_time",
         "bonki.auto_translate",
+        "bonki.disable_secure_flag",
         "proxy.auto_switch",
         "share.chats_shown_first",
         "stickers.suggestions",

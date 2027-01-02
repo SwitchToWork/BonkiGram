@@ -40,6 +40,7 @@ import dev.bonki.bonkigram.core.data.di.Accounts
 import dev.bonki.bonkigram.core.domain.model.AppearanceSettings
 import dev.bonki.bonkigram.core.domain.repository.AppUpdateRepository
 import dev.bonki.bonkigram.core.domain.repository.ChatLockRepository
+import dev.bonki.bonkigram.core.domain.repository.DisableSecureFlagRepository
 import dev.bonki.bonkigram.core.domain.repository.LockState
 import dev.bonki.bonkigram.core.domain.repository.PowerSavingPolicy
 import dev.bonki.bonkigram.core.domain.repository.PushDistributors
@@ -176,6 +177,10 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var chatWallpapers: ChatWallpapers
 
+    /** "Disable FLAG_SECURE" (entinyGram's screenshot bypass): leaves the window capturable for view-once and protected. */
+    @Inject
+    lateinit var disableSecureFlag: DisableSecureFlagRepository
+
     /** Power saving, whose "Stop autoplay" holds the conversation's GIFs on their still ([LocalAutoplay]). */
     @Inject
     lateinit var powerSaving: PowerSavingPolicy
@@ -309,7 +314,14 @@ class MainActivity : ComponentActivity() {
                     // The app opens again when the shown account changes or the demo turns on or off (AccountRestart):
                     // read once per activity.
                     val slot = remember { accounts.activeSlot }
-                    SecureWindowEffect(locked = locked, hideContent = hideContent, requests = secureRequests)
+                    val allowCapture by
+                        remember { disableSecureFlag.enabled }.collectAsStateWithLifecycle(initialValue = false)
+                    SecureWindowEffect(
+                        locked = locked,
+                        hideContent = hideContent,
+                        requests = secureRequests,
+                        allowCapture = allowCapture,
+                    )
                     AppTheme(settings) {
                         CompositionLocalProvider(
                             LocalAnimatedStickers provides animatedStickers,
@@ -373,9 +385,13 @@ class MainActivity : ComponentActivity() {
         locked: Boolean,
         hideContent: Boolean,
         requests: SecureWindowRequests,
+        allowCapture: Boolean = false,
     ) {
         val recentsScreenshots = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-        val secure = locked || requests.isRequested || (hideContent && !recentsScreenshots)
+        // "Disable FLAG_SECURE" (entinyGram's screenshot bypass): view-once media and protected content stay
+        // capturable; the app's own lock keeps the window secure either way.
+        val guarded = !allowCapture && (requests.isRequested || (hideContent && !recentsScreenshots))
+        val secure = locked || guarded
         // Each change of the window's flags is a relayout (docs/audit/performance-review-2026-11.md, M3): set them
         // only when they differ from what the window has.
         SideEffect {
