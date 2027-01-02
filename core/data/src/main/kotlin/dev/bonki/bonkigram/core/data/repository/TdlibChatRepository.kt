@@ -600,9 +600,9 @@ private fun Map<Long, CachedChat>.sortedIn(
     list: ChatListType,
     unreadFirst: Boolean = false,
     localPins: List<Long> = emptyList(),
-): ImmutableList<Chat> =
-    values
-        .mapNotNull { cached ->
+): ImmutableList<Chat> {
+    val listed =
+        values.mapNotNull { cached ->
             val position = cached.chat.positionIn(list) ?: return@mapNotNull null
             val rank = localPins.indexOf(cached.chat.id)
             // A chat pinned on this device beyond Telegram's limit shows pinned, above the server's pins.
@@ -613,9 +613,11 @@ private fun Map<Long, CachedChat>.sortedIn(
                 ListedChat(pinned.order, cached.chat.withPosition(pinned))
             }
         }
+    return listed
         .sortedWith(if (unreadFirst) UNREAD_FIRST_ORDER else TDLIB_ORDER)
         .map { it.chat }
         .toImmutableList()
+}
 
 /** The order a chat pinned on this device takes: above every order Telegram gives a pinned chat. */
 private const val LOCAL_PIN_ORDER = Long.MAX_VALUE
