@@ -314,7 +314,7 @@ class MainActivity : ComponentActivity() {
                     // The app opens again when the shown account changes or the demo turns on or off (AccountRestart):
                     // read once per activity.
                     val slot = remember { accounts.activeSlot }
-                    SecureWindow(locked, hideContent, secureRequests)
+                    SecureWindowEffect(locked = locked, hideContent = hideContent, requests = secureRequests)
                     AppTheme(settings) {
                         CompositionLocalProvider(
                             LocalAnimatedStickers provides animatedStickers,
@@ -378,8 +378,9 @@ class MainActivity : ComponentActivity() {
         locked: Boolean,
         hideContent: Boolean,
         requests: SecureWindowRequests,
-        allowCapture: Boolean = false,
     ) {
+        // "Disable FLAG_SECURE" (entinyGram's screenshot bypass), read here: a change recomposes only this effect.
+        val allowCapture by remember { disableSecureFlag.enabled }.collectAsStateWithLifecycle(initialValue = false)
         val recentsScreenshots = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         // "Disable FLAG_SECURE" (entinyGram's screenshot bypass): view-once media and protected content stay
         // capturable; the app's own lock keeps the window secure either way.
@@ -401,17 +402,6 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
         }
-    }
-
-    /** [SecureWindowEffect] with the "Disable FLAG_SECURE" setting (entinyGram's screenshot bypass) read here. */
-    @Composable
-    private fun SecureWindow(
-        locked: Boolean,
-        hideContent: Boolean,
-        requests: SecureWindowRequests,
-    ) {
-        val allowCapture by remember { disableSecureFlag.enabled }.collectAsStateWithLifecycle(initialValue = false)
-        SecureWindowEffect(locked = locked, hideContent = hideContent, requests = requests, allowCapture = allowCapture)
     }
 
     override fun onNewIntent(intent: Intent) {
